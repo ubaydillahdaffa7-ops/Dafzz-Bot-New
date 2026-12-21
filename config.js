@@ -37,8 +37,8 @@ const config = {
   links: {
     channel: 'https://whatsapp.com/channel/0029Vb93ACfISTkOOZTWHD0Z', // tombol kanan menu
     group: '',
-    telegram: 'https://t.me/vanxone', // opsional: isi link Telegram kamu
-    instagram: 'https://instagram.com/vnzgg85',
+    telegram: '', // belum tersedia
+    instagram: '', // belum tersedia
     source: ''
   },
   // Saluran WhatsApp (dipakai fake reply, menu & info forward)
