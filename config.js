@@ -60,7 +60,7 @@ const config = {
   tmpDir: abs('tmp'),
 
   // ── 4. TAMPILAN & MENU ──────────────────────────────────
-  thumbnail: abs(env.MENU_THUMBNAIL || 'assets/menu-dafzz.jpg'), // gambar menu (URL / path)
+  thumbnail: abs(env.MENU_THUMBNAIL || 'legacy/source/media/foto/imgmenu.jpg'), // gambar menu (URL / path)
   replyImage: abs(env.REPLY_IMAGE || 'legacy/source/media/foto/imgdokumen.jpg'), // gambar fake reply
   footer: '◈ ᴅᴀꜰᴢᴢ ᴍᴅ • ꜰᴀꜱᴛ & ᴍᴏᴅᴇʀɴ',
   menu: {
@@ -178,7 +178,7 @@ const config = {
     },
     // Gambar bawaan (dipakai plugin lama sebagai global.image.*)
     image: {
-      menu: 'assets/menu-dafzz.jpg',
+      menu: 'https://pomf2.lain.la/f/ut0xqvuz.jpg',
       welcome: 'https://cdn.yasha.web.id/api/u/mx3bfj6c8a05.png',
       left: 'https://cdn.yasha.web.id/api/u/mx3bfj6c8a05.png',
       reply: 'https://cdn.yasha.web.id/api/u/mxn7wf2ge090.jpg',
