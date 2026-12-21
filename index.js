@@ -1,6 +1,6 @@
 // ═══════════════════════════════════════════════════════════
 //  DAFZZ BOT • index.js
-//  Koneksi Baileys • Pairing Code • Auto-Reconnect • Anti-Crash
+//  Koneksi Baileys • QR Pairing • Auto-Reconnect • Anti-Crash
 // ═══════════════════════════════════════════════════════════
 import './lib/esmfix.js'
 import fs from 'fs'
@@ -61,6 +61,7 @@ let badSessionCount = 0
 let backgroundStarted = false
 
 const logger = pino({ level: 'silent' })
+if (!config.owner.length) log.warn('OWNER_NUMBER belum diatur. Perintah Owner tidak akan bisa dipakai sampai nomor diisi di .env / panel hosting.')
 
 const DISCONNECT_TEXT = {
   [DisconnectReason.loggedOut]: 'Logout dari HP (401)',
