@@ -53,15 +53,11 @@ export default [
     category: 'info',
     desc: 'Kartu profil developer DAFZZ BOT',
     run: async ({ sock, m }) => {
-      const ownerNumber = config.owner[0] || ''
-      const ownerJid = ownerNumber ? `${ownerNumber}@s.whatsapp.net` : ''
+      const photoUrl = 'https://docku.web.id/69036696953e.png'
       let photo = null
-      if (ownerJid) {
-        try {
-          const photoUrl = await sock.profilePictureUrl(ownerJid, 'image')
-          photo = await getBuffer(photoUrl, { timeout: 8000 })
-        } catch {}
-      }
+      try {
+        photo = await getBuffer(photoUrl, { timeout: 15000 })
+      } catch {}
       const caption = [
         '╭━━━〔 ᴅᴇᴠᴇʟᴏᴘᴇʀ 〕━━━╮',
         `┃ ɴᴀᴍᴀ : ${config.ownerName}`,
