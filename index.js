@@ -4,15 +4,14 @@
 // ═══════════════════════════════════════════════════════════
 import './lib/esmfix.js'
 import fs from 'fs'
-import readline from 'readline'
 import pino from 'pino'
+import QRCode from 'qrcode'
 import makeWASocket, {
   useMultiFileAuthState,
   DisconnectReason,
   fetchLatestBaileysVersion,
   makeCacheableSignalKeyStore,
   Browsers,
-  delay
 } from '@whiskeysockets/baileys'
 
 import config from './config.js'
@@ -59,7 +58,6 @@ let sock = null
 let generation = 0
 let attempts = 0
 let badSessionCount = 0
-let pairingNumber = ''
 let backgroundStarted = false
 
 const logger = pino({ level: 'silent' })
@@ -73,35 +71,6 @@ const DISCONNECT_TEXT = {
   [DisconnectReason.restartRequired]: 'Perlu restart socket (515)',
   [DisconnectReason.forbidden]: 'Akses ditolak (403)',
   [DisconnectReason.unavailableService]: 'Layanan WhatsApp tidak tersedia (503)'
-}
-
-// ═══ INPUT NOMOR PAIRING ════════════════════════════════════
-function question(prompt) {
-  return new Promise((resolve) => {
-    const rl = readline.createInterface({ input: process.stdin, output: process.stdout })
-    rl.question(prompt, (answer) => {
-      rl.close()
-      resolve(answer)
-    })
-  })
-}
-
-function normalizeNumber(raw) {
-  let n = String(raw || '').replace(/\D/g, '')
-  if (n.startsWith('0')) n = '62' + n.slice(1) // 08xx -> 628xx
-  return n
-}
-
-async function getPairingNumber() {
-  if (pairingNumber) return pairingNumber
-  let n = normalizeNumber(config.pairingNumber || process.env.PAIRING_NUMBER)
-  while (!/^\d{8,15}$/.test(n)) {
-    log.ask('Masukkan nomor WhatsApp bot (contoh: 6281234567890), lalu tekan Enter:')
-    n = normalizeNumber(await question('  ➤ '))
-    if (!/^\d{8,15}$/.test(n)) log.warn('Nomor tidak valid. Gunakan format internasional tanpa + atau spasi.')
-  }
-  pairingNumber = n
-  return n
 }
 
 // ═══ TUGAS BACKGROUND (sekali saja) ═════════════════════════
@@ -171,7 +140,6 @@ async function startBot() {
   const { state, saveCreds } = await useMultiFileAuthState(config.sessionDir)
   const registered = !!state.creds.registered
 
-  if (!registered) await getPairingNumber()
 
   // Versi WhatsApp terbaru (matikan dengan config.engine.fetchVersion = false)
   let version
@@ -227,21 +195,19 @@ async function startBot() {
     if (res?.key?.id) trackSent(res.key.id, res.message)
     return res
   }
-  // ── Pairing code ────────────────────────────────────────
-  let pairingRequested = false
-  const requestPairing = async () => {
-    if (pairingRequested || myGen !== generation || s.authState.creds.registered) return
-    pairingRequested = true
+  // ── QR pairing (Baileys) ─────────────────────────────────
+  let lastQr = ''
+  const printQr = async (value) => {
+    if (!value || myGen !== generation || s.authState.creds.registered || value === lastQr) return
+    lastQr = value
     try {
-      await delay(1500)
-      const code = await s.requestPairingCode(pairingNumber)
-      log.pairing(code, pairingNumber)
+      const terminalQr = await QRCode.toString(value, { type: 'terminal', small: true })
+      console.log('\n' + terminalQr + '\n')
+      log.ask('Pindai QR di atas melalui WhatsApp > Perangkat tertaut > Tautkan perangkat.')
     } catch (e) {
-      pairingRequested = false
-      log.err('Gagal meminta pairing code', e)
+      log.err('Gagal menampilkan QR di terminal', e)
     }
   }
-  if (!registered) setTimeout(requestPairing, 8000).unref()
 
   // ── Events ──────────────────────────────────────────────
   s.ev.on('creds.update', saveCreds)
@@ -250,7 +216,7 @@ async function startBot() {
     if (myGen !== generation) return
     const { connection, lastDisconnect, qr } = update
 
-    if (qr && !s.authState.creds.registered) await requestPairing()
+    if (qr && !s.authState.creds.registered) await printQr(qr)
     if (connection === 'connecting') log.sys('conn', 'Menghubungkan ke WhatsApp...')
 
     if (connection === 'open') {
