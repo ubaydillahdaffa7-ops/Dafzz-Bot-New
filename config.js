@@ -26,7 +26,7 @@ const config = {
   botName: '𓆩 ᙃᴀ̷𝖿ᴢᴢ ༒ ᏴϴͲ 𓆪',
   ownerName: '𓆩 ᖽᐸɪղᘜ ༒ ᙃᴀ̷𝖿ᴢᴢ 𓆪',
   // Nomor owner (format internasional tanpa + / spasi). Boleh lebih dari satu, pisah koma.
-  owner: (env.OWNER_NUMBER || '6285743029234')
+  owner: (env.OWNER_NUMBER || '')
     .split(',')
     .map((v) => v.replace(/\D/g, ''))
     .filter(Boolean),
@@ -35,7 +35,7 @@ const config = {
 
   // Tautan resmi
   links: {
-    channel: 'https://whatsapp.com/channel/0029Vb9nHJVEawdtAZzgtd2N', // tombol kanan menu
+    channel: 'https://whatsapp.com/channel/0029Vb93ACfISTkOOZTWHD0Z', // tombol kanan menu
     group: '',
     telegram: 'https://t.me/vanxone', // opsional: isi link Telegram kamu
     instagram: 'https://instagram.com/vnzgg85',
@@ -43,7 +43,7 @@ const config = {
   },
   // Saluran WhatsApp (dipakai fake reply, menu & info forward)
   channel: {
-    link: 'https://whatsapp.com/channel/0029Vb9nHJVEawdtAZzgtd2N',
+    link: 'https://whatsapp.com/channel/0029Vb93ACfISTkOOZTWHD0Z',
     id: '120363433269158994@newsletter',
     name: '𝐈𝐍𝐅𝐎𝐑𝐌𝐀𝐓𝐈𝐎𝐍 | 𝐃𝐀𝐅𝐙𝐙'
   },
@@ -172,7 +172,7 @@ const config = {
     },
     // Saluran (otomatis dari bagian 1)
     channel: {
-      linkSaluran: 'https://whatsapp.com/channel/0029Vb9nHJVEawdtAZzgtd2N',
+      linkSaluran: 'https://whatsapp.com/channel/0029Vb93ACfISTkOOZTWHD0Z',
       idSaluran: '120363433269158994@newsletter',
       namaSaluran: '𝐈𝐍𝐅𝐎𝐑𝐌𝐀𝐓𝐈𝐎𝐍 | 𝐃𝐀𝐅𝐙𝐙'
     },
