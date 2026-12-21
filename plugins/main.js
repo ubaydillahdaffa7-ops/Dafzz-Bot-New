@@ -188,7 +188,7 @@ export default [
         '',
         'Terima kasih sudah menggunakan DAFZZ BOT.',
         `Saluran resmi: ${config.channel.link}`
-      ].join('\\n')
+      ].join('\n')
       try {
         const photo = await getBuffer(photoUrl, { timeout: 15000 })
         await sock.sendMessage(m.chat, { image: photo, caption }, { quoted: m.raw })
@@ -198,7 +198,7 @@ export default [
       const buttons = [button.url('◈ Chat Owner', `https://wa.me/${num}`), button.reply('☰ Menu', `${config.prefix[0]}menu`)]
       if (config.links.channel) buttons.push(button.url('◈ Saluran', config.links.channel))
       buttons.push(button.url('Telegram', config.links.telegram), button.url('Instagram', config.links.instagram))
-      await sendButtons({ text: `> ♔ *${smallCaps('owner bot')}*\\n\\n▸ *Nama* : ${config.ownerName}\\n▸ *Nomor* : +${num}\\n\\n_Hubungi owner untuk kerja sama atau laporan bug._`, buttons })
+      await sendButtons({ text: `> ♔ *${smallCaps('owner bot')}*\n\n▸ *Nama* : ${config.ownerName}\n▸ *Nomor* : +${num}\n\n_Hubungi owner untuk kerja sama atau laporan bug._`, buttons })
     }
   },
   {
