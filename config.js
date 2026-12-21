@@ -26,7 +26,7 @@ const config = {
   botName: '𓆩 ᙃᴀ̷𝖿ᴢᴢ ༒ ᏴϴͲ 𓆪',
   ownerName: '𓆩 ᖽᐸɪղᘜ ༒ ᙃᴀ̷𝖿ᴢᴢ 𓆪',
   // Nomor owner (format internasional tanpa + / spasi). Boleh lebih dari satu, pisah koma.
-  owner: (env.OWNER_NUMBER || '')
+  owner: (env.OWNER_NUMBER || '6285743029234')
     .split(',')
     .map((v) => v.replace(/\D/g, ''))
     .filter(Boolean),
