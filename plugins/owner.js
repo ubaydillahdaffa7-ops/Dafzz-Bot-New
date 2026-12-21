@@ -12,7 +12,7 @@ import config from '../config.js'
 import { button } from '../lib/button.js'
 import { getSettings, markDirty, saveDB } from '../lib/database.js'
 import { cleanSession } from '../lib/cleaner.js'
-import { tmpPath, removeFile, formatBytes } from '../lib/myfunc.js'
+import { tmpPath, removeFile, formatBytes, getBuffer } from '../lib/myfunc.js'
 
 const require = createRequire(import.meta.url)
 const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor
@@ -47,6 +47,39 @@ async function evaluate(code, scope) {
 }
 
 export default [
+  {
+    name: 'owner',
+    alias: ['creator', 'developer'],
+    category: 'info',
+    desc: 'Kartu profil developer DAFZZ BOT',
+    run: async ({ sock, m }) => {
+      const ownerNumber = config.owner[0] || ''
+      const ownerJid = ownerNumber ? `${ownerNumber}@s.whatsapp.net` : ''
+      let photo = null
+      if (ownerJid) {
+        try {
+          const photoUrl = await sock.profilePictureUrl(ownerJid, 'image')
+          photo = await getBuffer(photoUrl, { timeout: 8000 })
+        } catch {}
+      }
+      const caption = [
+        '╭━━━〔 ᴅᴇᴠᴇʟᴏᴘᴇʀ 〕━━━╮',
+        `┃ ɴᴀᴍᴀ : ${config.ownerName}`,
+        `┃ ʙᴏᴛ  : ${config.botName}`,
+        '┃ ʀᴏʟᴇ : Creator & Developer',
+        '┃ ꜱᴛᴀᴛᴜꜱ : Official',
+        '╰━━━━━━━━━━━━━━━━━━╯',
+        '',
+        'Terima kasih sudah menggunakan DAFZZ BOT.',
+        `Saluran resmi: ${config.channel.link}`
+      ].join('\n')
+      if (photo) {
+        await sock.sendMessage(m.chat, { image: photo, caption }, { quoted: m.raw })
+      } else {
+        await m.reply(caption)
+      }
+    }
+  },
   {
     name: 'self',
     category: 'owner',
@@ -86,6 +119,7 @@ export default [
     owner: true,
     desc: 'Kirim zip script ke chat pribadi owner',
     run: async ({ sock, m }) => {
+      if (!config.owner[0]) return m.reply('OWNER_NUMBER belum diatur. Isi nomor owner di .env atau Environment Variables panel.')
       await m.reply(config.msg.wait)
       saveDB(true)
       const out = tmpPath('zip')
