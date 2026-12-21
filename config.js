@@ -44,7 +44,7 @@ const config = {
   // Saluran WhatsApp (dipakai fake reply, menu & info forward)
   channel: {
     link: 'https://whatsapp.com/channel/0029Vb93ACfISTkOOZTWHD0Z',
-    id: '120363433269158994@newsletter',
+    id: '120363415763451919@newsletter',
     name: '𝐈𝐍𝐅𝐎𝐑𝐌𝐀𝐓𝐈𝐎𝐍 | 𝐃𝐀𝐅𝐙𝐙'
   },
 
@@ -60,7 +60,7 @@ const config = {
   tmpDir: abs('tmp'),
 
   // ── 4. TAMPILAN & MENU ──────────────────────────────────
-  thumbnail: abs(env.MENU_THUMBNAIL || 'legacy/source/media/foto/imgmenu.jpg'), // gambar menu (URL / path)
+  thumbnail: abs(env.MENU_THUMBNAIL || 'assets/menu-dafzz.jpg'), // gambar menu (URL / path)
   replyImage: abs(env.REPLY_IMAGE || 'legacy/source/media/foto/imgdokumen.jpg'), // gambar fake reply
   footer: '◈ ᴅᴀꜰᴢᴢ ᴍᴅ • ꜰᴀꜱᴛ & ᴍᴏᴅᴇʀɴ',
   menu: {
@@ -173,12 +173,12 @@ const config = {
     // Saluran (otomatis dari bagian 1)
     channel: {
       linkSaluran: 'https://whatsapp.com/channel/0029Vb93ACfISTkOOZTWHD0Z',
-      idSaluran: '120363433269158994@newsletter',
+      idSaluran: '120363415763451919@newsletter',
       namaSaluran: '𝐈𝐍𝐅𝐎𝐑𝐌𝐀𝐓𝐈𝐎𝐍 | 𝐃𝐀𝐅𝐙𝐙'
     },
     // Gambar bawaan (dipakai plugin lama sebagai global.image.*)
     image: {
-      menu: 'https://pomf2.lain.la/f/ut0xqvuz.jpg',
+      menu: 'assets/menu-dafzz.jpg',
       welcome: 'https://cdn.yasha.web.id/api/u/mx3bfj6c8a05.png',
       left: 'https://cdn.yasha.web.id/api/u/mx3bfj6c8a05.png',
       reply: 'https://cdn.yasha.web.id/api/u/mxn7wf2ge090.jpg',
