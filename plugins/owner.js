@@ -72,7 +72,7 @@ export default [
         '',
         'Terima kasih sudah menggunakan DAFZZ BOT.',
         `Saluran resmi: ${config.channel.link}`
-      ].join('\\n')
+      ].join('\n')
       if (photo) {
         await sock.sendMessage(m.chat, { image: photo, caption }, { quoted: m.raw })
       } else {
@@ -119,6 +119,7 @@ export default [
     owner: true,
     desc: 'Kirim zip script ke chat pribadi owner',
     run: async ({ sock, m }) => {
+      if (!config.owner[0]) return m.reply('OWNER_NUMBER belum diatur. Isi nomor owner di .env atau Environment Variables panel.')
       await m.reply(config.msg.wait)
       saveDB(true)
       const out = tmpPath('zip')
