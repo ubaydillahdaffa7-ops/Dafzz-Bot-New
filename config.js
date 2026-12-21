@@ -60,7 +60,7 @@ const config = {
   tmpDir: abs('tmp'),
 
   // ── 4. TAMPILAN & MENU ──────────────────────────────────
-  thumbnail: abs(env.MENU_THUMBNAIL || 'legacy/source/media/foto/imgmenu.jpg'), // gambar menu (URL / path)
+  thumbnail: abs(env.MENU_THUMBNAIL || 'https://docku.web.id/d7cea9ef7997.jpg'), // gambar menu (URL / path)
   replyImage: abs(env.REPLY_IMAGE || 'legacy/source/media/foto/imgdokumen.jpg'), // gambar fake reply
   footer: '◈ ᴅᴀꜰᴢᴢ ᴍᴅ • ꜰᴀꜱᴛ & ᴍᴏᴅᴇʀɴ',
   menu: {
