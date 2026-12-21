@@ -26,7 +26,7 @@ const configHelper = {
     },
     get saluran() {
         return {
-            id: global.linkSaluran || 'https://whatsapp.com/channel/0029VbE7ZOaBKfiAt0K1qB0b',
+            id: global.linkSaluran || 'https://whatsapp.com/channel/0029Vb93ACfISTkOOZTWHD0Z',
             name: global.namaSaluran || global.botname || 'DAFZZ BOT'
         };
     },
