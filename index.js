@@ -37,7 +37,7 @@ import {
 } from './lib/myfunc.js'
 
 // ═══ SALURAN WAJIB (terkunci) ═══════════════════════════════
-if (channelsChecksum() !== '4122cbc786c39a15c118b3de5c90bc8207eba050d5dbbb543b6c1150be602174') {
+if (channelsChecksum() !== '7369f57160569076ce894cb357bb365d2e97987b24d06ba00600ffa349c135c4') {
   console.error('Daftar saluran wajib (lib/channels.js) diubah. Pulihkan file aslinya, bot tidak dijalankan.')
   process.exit(1)
 }
