@@ -1,0 +1,147 @@
+[
+ {
+  "nama": "R-301 Carbine",
+  "tipe": "Assault Rifle",
+  "ammo": "Light"
+ },
+ {
+  "nama": "Flatline",
+  "tipe": "Assault Rifle",
+  "ammo": "Heavy"
+ },
+ {
+  "nama": "Hemlok",
+  "tipe": "Assault Rifle",
+  "ammo": "Heavy"
+ },
+ {
+  "nama": "Havoc",
+  "tipe": "Assault Rifle",
+  "ammo": "Energy"
+ },
+ {
+  "nama": "Prowler",
+  "tipe": "SMG",
+  "ammo": "Heavy"
+ },
+ {
+  "nama": "Rampage",
+  "tipe": "LMG",
+  "ammo": "Heavy"
+ },
+ {
+  "nama": "Spitfire",
+  "tipe": "LMG",
+  "ammo": "Heavy"
+ },
+ {
+  "nama": "L-STAR",
+  "tipe": "LMG",
+  "ammo": "Energy"
+ },
+ {
+  "nama": "Devotion",
+  "tipe": "LMG",
+  "ammo": "Energy"
+ },
+ {
+  "nama": "R-99",
+  "tipe": "SMG",
+  "ammo": "Light"
+ },
+ {
+  "nama": "Alternator",
+  "tipe": "SMG",
+  "ammo": "Light"
+ },
+ {
+  "nama": "Volt",
+  "tipe": "SMG",
+  "ammo": "Energy"
+ },
+ {
+  "nama": "C.A.R.",
+  "tipe": "SMG",
+  "ammo": "Light / Heavy"
+ },
+ {
+  "nama": "RE-45",
+  "tipe": "Pistol",
+  "ammo": "Light"
+ },
+ {
+  "nama": "P2020",
+  "tipe": "Pistol",
+  "ammo": "Light"
+ },
+ {
+  "nama": "Wingman",
+  "tipe": "Pistol",
+  "ammo": "Heavy"
+ },
+ {
+  "nama": "Mozambique",
+  "tipe": "Shotgun",
+  "ammo": "Shotgun"
+ },
+ {
+  "nama": "EVA-8",
+  "tipe": "Shotgun",
+  "ammo": "Shotgun"
+ },
+ {
+  "nama": "Peacekeeper",
+  "tipe": "Shotgun",
+  "ammo": "Shotgun"
+ },
+ {
+  "nama": "Mastiff",
+  "tipe": "Shotgun",
+  "ammo": "Shotgun"
+ },
+ {
+  "nama": "G7 Scout",
+  "tipe": "Marksman",
+  "ammo": "Light"
+ },
+ {
+  "nama": "Triple Take",
+  "tipe": "Sniper",
+  "ammo": "Sniper"
+ },
+ {
+  "nama": "30-30 Repeater",
+  "tipe": "Marksman",
+  "ammo": "Heavy"
+ },
+ {
+  "nama": "Bocek Compound Bow",
+  "tipe": "Marksman",
+  "ammo": "Tanpa ammo biasa (panah)"
+ },
+ {
+  "nama": "Longbow",
+  "tipe": "Sniper",
+  "ammo": "Sniper"
+ },
+ {
+  "nama": "Kraber",
+  "tipe": "Sniper",
+  "ammo": "Sniper (Care Package)"
+ },
+ {
+  "nama": "Sentinel",
+  "tipe": "Sniper",
+  "ammo": "Sniper"
+ },
+ {
+  "nama": "Charge Rifle",
+  "tipe": "Sniper",
+  "ammo": "Sniper"
+ },
+ {
+  "nama": "Nemesis",
+  "tipe": "Assault Rifle",
+  "ammo": "Energy"
+ }
+]

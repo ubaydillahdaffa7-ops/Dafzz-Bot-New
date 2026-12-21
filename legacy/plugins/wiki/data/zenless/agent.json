@@ -1,0 +1,622 @@
+[
+ {
+  "nama": "Alexandrina Sebastiane",
+  "atribut": "Electric",
+  "peran": "Support",
+  "rank": "S",
+  "faksi": "Victoria Housekeeping Co.",
+  "versi": "1.0",
+  "rilis": "2024-07-04",
+  "info": "Memberi buff, penyembuhan, atau bantuan agar tim bertarung lebih kuat. Faksi Victoria Housekeeping Co., dirilis versi 1.0 (2024-07-04)."
+ },
+ {
+  "nama": "Anby Demara",
+  "atribut": "Electric",
+  "peran": "Stun",
+  "rank": "A",
+  "faksi": "Cunning Hares",
+  "versi": "1.0",
+  "rilis": "2024-07-04",
+  "info": "Mengumpulkan gauge stun musuh agar tim bisa menyerang dengan damage lebih besar. Faksi Cunning Hares, dirilis versi 1.0 (2024-07-04)."
+ },
+ {
+  "nama": "Anton Ivanov",
+  "atribut": "Electric",
+  "peran": "Attack",
+  "rank": "A",
+  "faksi": "Belobog Heavy Industries",
+  "versi": "1.0",
+  "rilis": "2024-07-04",
+  "info": "Penyerang utama yang fokus memberi damage besar ke musuh. Faksi Belobog Heavy Industries, dirilis versi 1.0 (2024-07-04)."
+ },
+ {
+  "nama": "Ben Bigger",
+  "atribut": "Fire",
+  "peran": "Defense",
+  "rank": "A",
+  "faksi": "Belobog Heavy Industries",
+  "versi": "1.0",
+  "rilis": "2024-07-04",
+  "info": "Melindungi tim dengan pertahanan dan perisai serta menahan serangan. Faksi Belobog Heavy Industries, dirilis versi 1.0 (2024-07-04)."
+ },
+ {
+  "nama": "Billy Kid",
+  "atribut": "Physical",
+  "peran": "Attack",
+  "rank": "A",
+  "faksi": "Cunning Hares",
+  "versi": "1.0",
+  "rilis": "2024-07-04",
+  "info": "Penyerang utama yang fokus memberi damage besar ke musuh. Faksi Cunning Hares, dirilis versi 1.0 (2024-07-04)."
+ },
+ {
+  "nama": "Corin Wickes",
+  "atribut": "Physical",
+  "peran": "Attack",
+  "rank": "A",
+  "faksi": "Victoria Housekeeping Co.",
+  "versi": "1.0",
+  "rilis": "2024-07-04",
+  "info": "Penyerang utama yang fokus memberi damage besar ke musuh. Faksi Victoria Housekeeping Co., dirilis versi 1.0 (2024-07-04)."
+ },
+ {
+  "nama": "Ellen Joe",
+  "atribut": "Ice",
+  "peran": "Attack",
+  "rank": "S",
+  "faksi": "Victoria Housekeeping Co.",
+  "versi": "1.0",
+  "rilis": "2024-07-04",
+  "info": "Penyerang utama yang fokus memberi damage besar ke musuh. Faksi Victoria Housekeeping Co., dirilis versi 1.0 (2024-07-04)."
+ },
+ {
+  "nama": "Grace Howard",
+  "atribut": "Electric",
+  "peran": "Anomaly",
+  "rank": "S",
+  "faksi": "Belobog Heavy Industries",
+  "versi": "1.0",
+  "rilis": "2024-07-04",
+  "info": "Menumpuk akumulasi anomali elemen untuk memicu efek khusus pada musuh. Faksi Belobog Heavy Industries, dirilis versi 1.0 (2024-07-04)."
+ },
+ {
+  "nama": "Koleda Belobog",
+  "atribut": "Fire",
+  "peran": "Stun",
+  "rank": "S",
+  "faksi": "Belobog Heavy Industries",
+  "versi": "1.0",
+  "rilis": "2024-07-04",
+  "info": "Mengumpulkan gauge stun musuh agar tim bisa menyerang dengan damage lebih besar. Faksi Belobog Heavy Industries, dirilis versi 1.0 (2024-07-04)."
+ },
+ {
+  "nama": "Luciana de Montefio",
+  "atribut": "Fire",
+  "peran": "Support",
+  "rank": "A",
+  "faksi": "Sons of Calydon",
+  "versi": "1.0",
+  "rilis": "2024-07-04",
+  "info": "Memberi buff, penyembuhan, atau bantuan agar tim bertarung lebih kuat. Faksi Sons of Calydon, dirilis versi 1.0 (2024-07-04)."
+ },
+ {
+  "nama": "Nekomiya Mana",
+  "atribut": "Physical",
+  "peran": "Attack",
+  "rank": "S",
+  "faksi": "Cunning Hares",
+  "versi": "1.0",
+  "rilis": "2024-07-04",
+  "info": "Penyerang utama yang fokus memberi damage besar ke musuh. Faksi Cunning Hares, dirilis versi 1.0 (2024-07-04)."
+ },
+ {
+  "nama": "Nicole Demara",
+  "atribut": "Ether",
+  "peran": "Support",
+  "rank": "A",
+  "faksi": "Cunning Hares",
+  "versi": "1.0",
+  "rilis": "2024-07-04",
+  "info": "Memberi buff, penyembuhan, atau bantuan agar tim bertarung lebih kuat. Faksi Cunning Hares, dirilis versi 1.0 (2024-07-04)."
+ },
+ {
+  "nama": "Piper Wheel",
+  "atribut": "Physical",
+  "peran": "Anomaly",
+  "rank": "A",
+  "faksi": "Sons of Calydon",
+  "versi": "1.0",
+  "rilis": "2024-07-04",
+  "info": "Menumpuk akumulasi anomali elemen untuk memicu efek khusus pada musuh. Faksi Sons of Calydon, dirilis versi 1.0 (2024-07-04)."
+ },
+ {
+  "nama": "Soldier 11",
+  "atribut": "Fire",
+  "peran": "Attack",
+  "rank": "S",
+  "faksi": "Obol Squad",
+  "versi": "1.0",
+  "rilis": "2024-07-04",
+  "info": "Penyerang utama yang fokus memberi damage besar ke musuh. Faksi Obol Squad, dirilis versi 1.0 (2024-07-04)."
+ },
+ {
+  "nama": "Soukaku",
+  "atribut": "Ice",
+  "peran": "Support",
+  "rank": "A",
+  "faksi": "Hollow Special Operations Section 6",
+  "versi": "1.0",
+  "rilis": "2024-07-04",
+  "info": "Memberi buff, penyembuhan, atau bantuan agar tim bertarung lebih kuat. Faksi Hollow Special Operations Section 6, dirilis versi 1.0 (2024-07-04)."
+ },
+ {
+  "nama": "Von Lycaon",
+  "atribut": "Ice",
+  "peran": "Stun",
+  "rank": "S",
+  "faksi": "Victoria Housekeeping Co.",
+  "versi": "1.0",
+  "rilis": "2024-07-04",
+  "info": "Mengumpulkan gauge stun musuh agar tim bisa menyerang dengan damage lebih besar. Faksi Victoria Housekeeping Co., dirilis versi 1.0 (2024-07-04)."
+ },
+ {
+  "nama": "Zhu Yuan",
+  "atribut": "Ether",
+  "peran": "Attack",
+  "rank": "S",
+  "faksi": "Criminal Investigation Special Response Team",
+  "versi": "1.0",
+  "rilis": "2024-07-24",
+  "info": "Penyerang utama yang fokus memberi damage besar ke musuh. Faksi Criminal Investigation Special Response Team, dirilis versi 1.0 (2024-07-24)."
+ },
+ {
+  "nama": "Qingyi",
+  "atribut": "Electric",
+  "peran": "Stun",
+  "rank": "S",
+  "faksi": "Criminal Investigation Special Response Team",
+  "versi": "1.1",
+  "rilis": "2024-08-14",
+  "info": "Mengumpulkan gauge stun musuh agar tim bisa menyerang dengan damage lebih besar. Faksi Criminal Investigation Special Response Team, dirilis versi 1.1 (2024-08-14)."
+ },
+ {
+  "nama": "Jane Doe",
+  "atribut": "Physical",
+  "peran": "Anomaly",
+  "rank": "S",
+  "faksi": "Criminal Investigation Special Response Team",
+  "versi": "1.1",
+  "rilis": "2024-09-04",
+  "info": "Menumpuk akumulasi anomali elemen untuk memicu efek khusus pada musuh. Faksi Criminal Investigation Special Response Team, dirilis versi 1.1 (2024-09-04)."
+ },
+ {
+  "nama": "Seth Lowell",
+  "atribut": "Electric",
+  "peran": "Defense",
+  "rank": "A",
+  "faksi": "Criminal Investigation Special Response Team",
+  "versi": "1.1",
+  "rilis": "2024-09-04",
+  "info": "Melindungi tim dengan pertahanan dan perisai serta menahan serangan. Faksi Criminal Investigation Special Response Team, dirilis versi 1.1 (2024-09-04)."
+ },
+ {
+  "nama": "Caesar King",
+  "atribut": "Physical",
+  "peran": "Defense",
+  "rank": "S",
+  "faksi": "Sons of Calydon",
+  "versi": "1.2",
+  "rilis": "2024-09-25",
+  "info": "Melindungi tim dengan pertahanan dan perisai serta menahan serangan. Faksi Sons of Calydon, dirilis versi 1.2 (2024-09-25)."
+ },
+ {
+  "nama": "Burnice White",
+  "atribut": "Fire",
+  "peran": "Anomaly",
+  "rank": "S",
+  "faksi": "Sons of Calydon",
+  "versi": "1.2",
+  "rilis": "2024-10-16",
+  "info": "Menumpuk akumulasi anomali elemen untuk memicu efek khusus pada musuh. Faksi Sons of Calydon, dirilis versi 1.2 (2024-10-16)."
+ },
+ {
+  "nama": "Tsukishiro Yanagi",
+  "atribut": "Electric",
+  "peran": "Anomaly",
+  "rank": "S",
+  "faksi": "Hollow Special Operations Section 6",
+  "versi": "1.3",
+  "rilis": "2024-11-06",
+  "info": "Menumpuk akumulasi anomali elemen untuk memicu efek khusus pada musuh. Faksi Hollow Special Operations Section 6, dirilis versi 1.3 (2024-11-06)."
+ },
+ {
+  "nama": "Lighter",
+  "atribut": "Fire",
+  "peran": "Stun",
+  "rank": "S",
+  "faksi": "Sons of Calydon",
+  "versi": "1.3",
+  "rilis": "2024-11-27",
+  "info": "Mengumpulkan gauge stun musuh agar tim bisa menyerang dengan damage lebih besar. Faksi Sons of Calydon, dirilis versi 1.3 (2024-11-27)."
+ },
+ {
+  "nama": "Asaba Harumasa",
+  "atribut": "Electric",
+  "peran": "Attack",
+  "rank": "S",
+  "faksi": "Hollow Special Operations Section 6",
+  "versi": "1.4",
+  "rilis": "2024-12-18",
+  "info": "Penyerang utama yang fokus memberi damage besar ke musuh. Faksi Hollow Special Operations Section 6, dirilis versi 1.4 (2024-12-18)."
+ },
+ {
+  "nama": "Hoshimi Miyabi",
+  "atribut": "Frost",
+  "peran": "Anomaly",
+  "rank": "S",
+  "faksi": "Hollow Special Operations Section 6",
+  "versi": "1.4",
+  "rilis": "2024-12-18",
+  "info": "Menumpuk akumulasi anomali elemen untuk memicu efek khusus pada musuh. Faksi Hollow Special Operations Section 6, dirilis versi 1.4 (2024-12-18)."
+ },
+ {
+  "nama": "Astra Yao",
+  "atribut": "Ether",
+  "peran": "Support",
+  "rank": "S",
+  "faksi": "Stars of Lyra",
+  "versi": "1.5",
+  "rilis": "2025-01-22",
+  "info": "Memberi buff, penyembuhan, atau bantuan agar tim bertarung lebih kuat. Faksi Stars of Lyra, dirilis versi 1.5 (2025-01-22)."
+ },
+ {
+  "nama": "Evelyn Chevalier",
+  "atribut": "Fire",
+  "peran": "Attack",
+  "rank": "S",
+  "faksi": "Stars of Lyra",
+  "versi": "1.5",
+  "rilis": "2025-02-12",
+  "info": "Penyerang utama yang fokus memberi damage besar ke musuh. Faksi Stars of Lyra, dirilis versi 1.5 (2025-02-12)."
+ },
+ {
+  "nama": "Pulchra Fellini",
+  "atribut": "Physical",
+  "peran": "Stun",
+  "rank": "A",
+  "faksi": "Sons of Calydon",
+  "versi": "1.6",
+  "rilis": "2025-03-12",
+  "info": "Mengumpulkan gauge stun musuh agar tim bisa menyerang dengan damage lebih besar. Faksi Sons of Calydon, dirilis versi 1.6 (2025-03-12)."
+ },
+ {
+  "nama": "Soldier 0 - Anby",
+  "atribut": "Electric",
+  "peran": "Attack",
+  "rank": "S",
+  "faksi": "Defense Force - Silver Squad",
+  "versi": "1.6",
+  "rilis": "2025-03-12",
+  "info": "Penyerang utama yang fokus memberi damage besar ke musuh. Faksi Defense Force - Silver Squad, dirilis versi 1.6 (2025-03-12)."
+ },
+ {
+  "nama": "Trigger",
+  "atribut": "Electric",
+  "peran": "Stun",
+  "rank": "S",
+  "faksi": "Obol Squad",
+  "versi": "1.6",
+  "rilis": "2025-04-02",
+  "info": "Mengumpulkan gauge stun musuh agar tim bisa menyerang dengan damage lebih besar. Faksi Obol Squad, dirilis versi 1.6 (2025-04-02)."
+ },
+ {
+  "nama": "Vivian Banshee",
+  "atribut": "Ether",
+  "peran": "Anomaly",
+  "rank": "S",
+  "faksi": "Mockingbird",
+  "versi": "1.7",
+  "rilis": "2025-04-23",
+  "info": "Menumpuk akumulasi anomali elemen untuk memicu efek khusus pada musuh. Faksi Mockingbird, dirilis versi 1.7 (2025-04-23)."
+ },
+ {
+  "nama": "Hugo Vlad",
+  "atribut": "Ice",
+  "peran": "Attack",
+  "rank": "S",
+  "faksi": "Mockingbird",
+  "versi": "1.7",
+  "rilis": "2025-05-14",
+  "info": "Penyerang utama yang fokus memberi damage besar ke musuh. Faksi Mockingbird, dirilis versi 1.7 (2025-05-14)."
+ },
+ {
+  "nama": "Pan Yinhu",
+  "atribut": "Physical",
+  "peran": "Defense",
+  "rank": "A",
+  "faksi": "Yunkui Summit",
+  "versi": "2.0",
+  "rilis": "2025-06-06",
+  "info": "Melindungi tim dengan pertahanan dan perisai serta menahan serangan. Faksi Yunkui Summit, dirilis versi 2.0 (2025-06-06)."
+ },
+ {
+  "nama": "Yixuan",
+  "atribut": "Auric Ink",
+  "peran": "Rupture",
+  "rank": "S",
+  "faksi": "Yunkui Summit",
+  "versi": "2.0",
+  "rilis": "2025-06-06",
+  "info": "Memberi damage tembus (sheer) yang tidak bergantung pada pertahanan musuh. Faksi Yunkui Summit, dirilis versi 2.0 (2025-06-06)."
+ },
+ {
+  "nama": "Ju Fufu",
+  "atribut": "Fire",
+  "peran": "Stun",
+  "rank": "S",
+  "faksi": "Yunkui Summit",
+  "versi": "2.0",
+  "rilis": "2025-06-25",
+  "info": "Mengumpulkan gauge stun musuh agar tim bisa menyerang dengan damage lebih besar. Faksi Yunkui Summit, dirilis versi 2.0 (2025-06-25)."
+ },
+ {
+  "nama": "Ukinami Yuzuha",
+  "atribut": "Physical",
+  "peran": "Support",
+  "rank": "S",
+  "faksi": "Spook Shack",
+  "versi": "2.1",
+  "rilis": "2025-07-16",
+  "info": "Memberi buff, penyembuhan, atau bantuan agar tim bertarung lebih kuat. Faksi Spook Shack, dirilis versi 2.1 (2025-07-16)."
+ },
+ {
+  "nama": "Alice Thymefield",
+  "atribut": "Physical",
+  "peran": "Anomaly",
+  "rank": "S",
+  "faksi": "Spook Shack",
+  "versi": "2.1",
+  "rilis": "2025-08-06",
+  "info": "Menumpuk akumulasi anomali elemen untuk memicu efek khusus pada musuh. Faksi Spook Shack, dirilis versi 2.1 (2025-08-06)."
+ },
+ {
+  "nama": "Seed",
+  "atribut": "Electric",
+  "peran": "Attack",
+  "rank": "S",
+  "faksi": "Obol Squad",
+  "versi": "2.2",
+  "rilis": "2025-09-04",
+  "info": "Penyerang utama yang fokus memberi damage besar ke musuh. Faksi Obol Squad, dirilis versi 2.2 (2025-09-04)."
+ },
+ {
+  "nama": "Orphie Magnusson & Magus",
+  "atribut": "Fire",
+  "peran": "Attack",
+  "rank": "S",
+  "faksi": "Obol Squad",
+  "versi": "2.2",
+  "rilis": "2025-09-24",
+  "info": "Penyerang utama yang fokus memberi damage besar ke musuh. Faksi Obol Squad, dirilis versi 2.2 (2025-09-24)."
+ },
+ {
+  "nama": "Komano Manato",
+  "atribut": "Fire",
+  "peran": "Rupture",
+  "rank": "A",
+  "faksi": "Spook Shack",
+  "versi": "2.3",
+  "rilis": "2025-10-15",
+  "info": "Memberi damage tembus (sheer) yang tidak bergantung pada pertahanan musuh. Faksi Spook Shack, dirilis versi 2.3 (2025-10-15)."
+ },
+ {
+  "nama": "Lucia Elowen",
+  "atribut": "Ether",
+  "peran": "Support",
+  "rank": "S",
+  "faksi": "Spook Shack",
+  "versi": "2.3",
+  "rilis": "2025-10-15",
+  "info": "Memberi buff, penyembuhan, atau bantuan agar tim bertarung lebih kuat. Faksi Spook Shack, dirilis versi 2.3 (2025-10-15)."
+ },
+ {
+  "nama": "Yidhari Murphy",
+  "atribut": "Ice",
+  "peran": "Rupture",
+  "rank": "S",
+  "faksi": "Spook Shack",
+  "versi": "2.3",
+  "rilis": "2025-11-05",
+  "info": "Memberi damage tembus (sheer) yang tidak bergantung pada pertahanan musuh. Faksi Spook Shack, dirilis versi 2.3 (2025-11-05)."
+ },
+ {
+  "nama": "Dialyn",
+  "atribut": "Physical",
+  "peran": "Stun",
+  "rank": "S",
+  "faksi": "Krampus Compliance Authority",
+  "versi": "2.4",
+  "rilis": "2025-11-26",
+  "info": "Mengumpulkan gauge stun musuh agar tim bisa menyerang dengan damage lebih besar. Faksi Krampus Compliance Authority, dirilis versi 2.4 (2025-11-26)."
+ },
+ {
+  "nama": "Banyue",
+  "atribut": "Fire",
+  "peran": "Rupture",
+  "rank": "S",
+  "faksi": "Krampus Compliance Authority",
+  "versi": "2.4",
+  "rilis": "2025-12-17",
+  "info": "Memberi damage tembus (sheer) yang tidak bergantung pada pertahanan musuh. Faksi Krampus Compliance Authority, dirilis versi 2.4 (2025-12-17)."
+ },
+ {
+  "nama": "Ye Shunguang",
+  "atribut": "Honed Edge",
+  "peran": "Attack",
+  "rank": "S",
+  "faksi": "Yunkui Summit",
+  "versi": "2.5",
+  "rilis": "2025-12-30",
+  "info": "Penyerang utama yang fokus memberi damage besar ke musuh. Faksi Yunkui Summit, dirilis versi 2.5 (2025-12-30)."
+ },
+ {
+  "nama": "Zhao",
+  "atribut": "Ice",
+  "peran": "Defense",
+  "rank": "S",
+  "faksi": "Krampus Compliance Authority",
+  "versi": "2.5",
+  "rilis": "2025-12-30",
+  "info": "Melindungi tim dengan pertahanan dan perisai serta menahan serangan. Faksi Krampus Compliance Authority, dirilis versi 2.5 (2025-12-30)."
+ },
+ {
+  "nama": "Sunna",
+  "atribut": "Physical",
+  "peran": "Support",
+  "rank": "S",
+  "faksi": "Angels of Delusion",
+  "versi": "2.6",
+  "rilis": "2026-02-06",
+  "info": "Memberi buff, penyembuhan, atau bantuan agar tim bertarung lebih kuat. Faksi Angels of Delusion, dirilis versi 2.6 (2026-02-06)."
+ },
+ {
+  "nama": "Aria",
+  "atribut": "Ether",
+  "peran": "Anomaly",
+  "rank": "S",
+  "faksi": "Angels of Delusion",
+  "versi": "2.6",
+  "rilis": "2026-03-04",
+  "info": "Menumpuk akumulasi anomali elemen untuk memicu efek khusus pada musuh. Faksi Angels of Delusion, dirilis versi 2.6 (2026-03-04)."
+ },
+ {
+  "nama": "Nangong Yu",
+  "atribut": "Ether",
+  "peran": "Stun",
+  "rank": "S",
+  "faksi": "Angels of Delusion",
+  "versi": "2.7",
+  "rilis": "2026-03-24",
+  "info": "Mengumpulkan gauge stun musuh agar tim bisa menyerang dengan damage lebih besar. Faksi Angels of Delusion, dirilis versi 2.7 (2026-03-24)."
+ },
+ {
+  "nama": "Cissia",
+  "atribut": "Electric",
+  "peran": "Attack",
+  "rank": "S",
+  "faksi": "Metropolitan Order Division",
+  "versi": "2.7",
+  "rilis": "2026-04-15",
+  "info": "Penyerang utama yang fokus memberi damage besar ke musuh. Faksi Metropolitan Order Division, dirilis versi 2.7 (2026-04-15)."
+ },
+ {
+  "nama": "Promeia",
+  "atribut": "Ice",
+  "peran": "Anomaly",
+  "rank": "S",
+  "faksi": "Krampus Compliance Authority",
+  "versi": "2.8",
+  "rilis": "2026-05-06",
+  "info": "Menumpuk akumulasi anomali elemen untuk memicu efek khusus pada musuh. Faksi Krampus Compliance Authority, dirilis versi 2.8 (2026-05-06)."
+ },
+ {
+  "nama": "Starlight - Billy Kid",
+  "atribut": "Physical",
+  "peran": "Rupture",
+  "rank": "S",
+  "faksi": "Cunning Hares",
+  "versi": "2.8",
+  "rilis": "2026-05-27",
+  "info": "Memberi damage tembus (sheer) yang tidak bergantung pada pertahanan musuh. Faksi Cunning Hares, dirilis versi 2.8 (2026-05-27)."
+ },
+ {
+  "nama": "Pyrois",
+  "atribut": "Ether",
+  "peran": "Attack",
+  "rank": "I",
+  "faksi": "Phaethon",
+  "versi": "3.0",
+  "rilis": "2026-06-17",
+  "info": "Penyerang utama yang fokus memberi damage besar ke musuh. Faksi Phaethon, dirilis versi 3.0 (2026-06-17). Satu-satunya agent berrank I."
+ },
+ {
+  "nama": "Velina Airgid",
+  "atribut": "Wind",
+  "peran": "Anomaly",
+  "rank": "S",
+  "faksi": "External Strategy Department",
+  "versi": "3.0",
+  "rilis": "2026-06-17",
+  "info": "Menumpuk akumulasi anomali elemen untuk memicu efek khusus pada musuh. Faksi External Strategy Department, dirilis versi 3.0 (2026-06-17)."
+ },
+ {
+  "nama": "Norma Hollowell",
+  "atribut": "Fire",
+  "peran": "Stun",
+  "rank": "S",
+  "faksi": "External Strategy Department",
+  "versi": "3.0",
+  "rilis": "2026-07-08",
+  "info": "Mengumpulkan gauge stun musuh agar tim bisa menyerang dengan damage lebih besar. Faksi External Strategy Department, dirilis versi 3.0 (2026-07-08)."
+ },
+ {
+  "nama": "Remielle Dan",
+  "atribut": "Lumiflux",
+  "peran": "Anomaly",
+  "rank": "S",
+  "faksi": "Covenant of Dayat",
+  "versi": "3.1",
+  "rilis": "2026-07-29",
+  "info": "Menumpuk akumulasi anomali elemen untuk memicu efek khusus pada musuh. Faksi Covenant of Dayat, dirilis versi 3.1 (2026-07-29)."
+ },
+ {
+  "nama": "Sigrid de L'Azur",
+  "atribut": "Ice",
+  "peran": "Attack",
+  "rank": "S",
+  "faksi": "Airspace Patrol Department",
+  "versi": "3.1",
+  "rilis": "2026-08-19",
+  "info": "Penyerang utama yang fokus memberi damage besar ke musuh. Faksi Airspace Patrol Department, dirilis versi 3.1 (2026-08-19)."
+ },
+ {
+  "nama": "Claret Flint",
+  "atribut": "Electric",
+  "peran": "Armorer",
+  "rank": "S",
+  "faksi": "Flint Workshop",
+  "versi": "3.2",
+  "rilis": "2026-09-09",
+  "info": "Spesialisasi baru yang debut bersama Claret Flint, W-Engine-nya berbasis DEF. Faksi Flint Workshop, dirilis versi 3.2 (2026-09-09)."
+ },
+ {
+  "nama": "Roxy Ifrita Pryce",
+  "atribut": "Wind",
+  "peran": "Stun",
+  "rank": "S",
+  "faksi": "Flint Workshop",
+  "versi": "3.2",
+  "rilis": "2026-09-30",
+  "info": "Mengumpulkan gauge stun musuh agar tim bisa menyerang dengan damage lebih besar. Faksi Flint Workshop, dirilis versi 3.2 (2026-09-30)."
+ },
+ {
+  "nama": "Phoenix Reffaella",
+  "atribut": "Fire",
+  "peran": "Anomaly",
+  "rank": "S",
+  "faksi": "Krampus Compliance Authority",
+  "versi": "3.3",
+  "rilis": "2026-10-21",
+  "info": "Menumpuk akumulasi anomali elemen untuk memicu efek khusus pada musuh. Faksi Krampus Compliance Authority, dirilis versi 3.3 (2026-10-21)."
+ },
+ {
+  "nama": "Severian Lowell",
+  "atribut": "Wind",
+  "peran": "Attack",
+  "rank": "S",
+  "faksi": "Metropolitan Order Division",
+  "versi": "3.3",
+  "rilis": "2026-11-11",
+  "info": "Penyerang utama yang fokus memberi damage besar ke musuh. Faksi Metropolitan Order Division, dirilis versi 3.3 (2026-11-11). Dijadwalkan rilis 11 November 2026, cek apakah sudah live."
+ }
+]

@@ -1,0 +1,152 @@
+[
+ {
+  "nama": "Bulbasaur",
+  "no": 1,
+  "tipe": "Grass/Poison"
+ },
+ {
+  "nama": "Ivysaur",
+  "no": 2,
+  "tipe": "Grass/Poison"
+ },
+ {
+  "nama": "Venusaur",
+  "no": 3,
+  "tipe": "Grass/Poison"
+ },
+ {
+  "nama": "Charmander",
+  "no": 4,
+  "tipe": "Fire"
+ },
+ {
+  "nama": "Charmeleon",
+  "no": 5,
+  "tipe": "Fire"
+ },
+ {
+  "nama": "Charizard",
+  "no": 6,
+  "tipe": "Fire/Flying"
+ },
+ {
+  "nama": "Squirtle",
+  "no": 7,
+  "tipe": "Water"
+ },
+ {
+  "nama": "Wartortle",
+  "no": 8,
+  "tipe": "Water"
+ },
+ {
+  "nama": "Blastoise",
+  "no": 9,
+  "tipe": "Water"
+ },
+ {
+  "nama": "Pikachu",
+  "no": 25,
+  "tipe": "Electric"
+ },
+ {
+  "nama": "Raichu",
+  "no": 26,
+  "tipe": "Electric"
+ },
+ {
+  "nama": "Jigglypuff",
+  "no": 39,
+  "tipe": "Normal/Fairy"
+ },
+ {
+  "nama": "Psyduck",
+  "no": 54,
+  "tipe": "Water"
+ },
+ {
+  "nama": "Arcanine",
+  "no": 59,
+  "tipe": "Fire"
+ },
+ {
+  "nama": "Gengar",
+  "no": 94,
+  "tipe": "Ghost/Poison"
+ },
+ {
+  "nama": "Gyarados",
+  "no": 130,
+  "tipe": "Water/Flying"
+ },
+ {
+  "nama": "Lapras",
+  "no": 131,
+  "tipe": "Water/Ice"
+ },
+ {
+  "nama": "Eevee",
+  "no": 133,
+  "tipe": "Normal"
+ },
+ {
+  "nama": "Snorlax",
+  "no": 143,
+  "tipe": "Normal"
+ },
+ {
+  "nama": "Dragonite",
+  "no": 149,
+  "tipe": "Dragon/Flying"
+ },
+ {
+  "nama": "Mewtwo",
+  "no": 150,
+  "tipe": "Psychic"
+ },
+ {
+  "nama": "Mew",
+  "no": 151,
+  "tipe": "Psychic"
+ },
+ {
+  "nama": "Umbreon",
+  "no": 197,
+  "tipe": "Dark"
+ },
+ {
+  "nama": "Espeon",
+  "no": 196,
+  "tipe": "Psychic"
+ },
+ {
+  "nama": "Rayquaza",
+  "no": 384,
+  "tipe": "Dragon/Flying"
+ },
+ {
+  "nama": "Garchomp",
+  "no": 445,
+  "tipe": "Dragon/Ground"
+ },
+ {
+  "nama": "Lucario",
+  "no": 448,
+  "tipe": "Fighting/Steel"
+ },
+ {
+  "nama": "Sylveon",
+  "no": 700,
+  "tipe": "Fairy"
+ },
+ {
+  "nama": "Greninja",
+  "no": 658,
+  "tipe": "Water/Dark"
+ },
+ {
+  "nama": "Mimikyu",
+  "no": 778,
+  "tipe": "Ghost/Fairy"
+ }
+]

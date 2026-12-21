@@ -1,0 +1,52 @@
+[
+ {
+  "nama": "Crewmate",
+  "tim": "Crew",
+  "info": "Peran dasar yang menyelesaikan task dan mencari Impostor lewat meeting."
+ },
+ {
+  "nama": "Impostor",
+  "tim": "Impostor",
+  "info": "Membunuh crew, memakai vent, dan melakukan sabotase tanpa ketahuan."
+ },
+ {
+  "nama": "Scientist",
+  "tim": "Crew",
+  "info": "Crew yang bisa melihat status hidup atau mati anggota lain lewat vitals dari mana saja untuk waktu terbatas."
+ },
+ {
+  "nama": "Engineer",
+  "tim": "Crew",
+  "info": "Crew yang bisa memakai vent untuk berpindah dengan cepat."
+ },
+ {
+  "nama": "Guardian Angel",
+  "tim": "Crew",
+  "info": "Hantu crew yang bisa melindungi pemain hidup dari serangan sementara."
+ },
+ {
+  "nama": "Shapeshifter",
+  "tim": "Impostor",
+  "info": "Impostor yang bisa berubah wujud menjadi pemain lain untuk mengelabui."
+ },
+ {
+  "nama": "Noisemaker",
+  "tim": "Crew",
+  "info": "Crew yang memicu alarm dan tanda lokasi ketika mati sehingga memperlihatkan tempat pembunuhan."
+ },
+ {
+  "nama": "Phantom",
+  "tim": "Impostor",
+  "info": "Impostor yang bisa menjadi tak terlihat dan menghilang sesaat untuk bergerak diam-diam."
+ },
+ {
+  "nama": "Tracker",
+  "tim": "Crew",
+  "info": "Crew yang bisa melacak posisi pemain lain dalam waktu terbatas."
+ },
+ {
+  "nama": "Detective",
+  "tim": "Crew",
+  "info": "Crew yang bisa menyelidiki dan memeriksa petunjuk tentang pemain lain."
+ }
+]

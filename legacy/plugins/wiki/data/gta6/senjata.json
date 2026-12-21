@@ -1,0 +1,37 @@
+[
+ {
+  "nama": "Girardi ES9",
+  "tipe": "Pistol",
+  "info": "Pistol personal Jason di Ultimate Edition."
+ },
+ {
+  "nama": "Klose K17",
+  "tipe": "Pistol",
+  "info": "Pistol khas Lucia, ada varian berukir di Ultimate Edition."
+ },
+ {
+  "nama": "Hawk & Little Morgan",
+  "tipe": "Revolver",
+  "info": "Revolver enam peluru untuk mode cerita dan Online, tersedia versi personal Jason dan Lucia."
+ },
+ {
+  "nama": "Pump Action Shotgun",
+  "tipe": "Shotgun",
+  "info": "Shotgun pompa yang terlihat di footage Extended Look."
+ },
+ {
+  "nama": "Duke 556",
+  "tipe": "Assault Rifle",
+  "info": "Senapan serbu dari Duke Arms Company yang terlihat di trailer."
+ },
+ {
+  "nama": "Molotov",
+  "tipe": "Lempar",
+  "info": "Bom bakar yang terlihat di footage Extended Look."
+ },
+ {
+  "nama": "Grenade Launcher",
+  "tipe": "Senjata berat",
+  "info": "Peluncur granat, dipakai Lucia menghancurkan mobil polisi di trailer kedua."
+ }
+]

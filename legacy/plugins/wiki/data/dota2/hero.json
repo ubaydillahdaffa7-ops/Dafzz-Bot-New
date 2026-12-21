@@ -1,0 +1,164 @@
+[
+ {
+  "nama": "Axe",
+  "atribut": "Strength",
+  "peran": "Offlane",
+  "info": "Atribut dan peran bisa berubah tiap patch."
+ },
+ {
+  "nama": "Juggernaut",
+  "atribut": "Agility",
+  "peran": "Carry",
+  "info": "Atribut dan peran bisa berubah tiap patch."
+ },
+ {
+  "nama": "Pudge",
+  "atribut": "Strength",
+  "peran": "Roamer / Offlane",
+  "info": "Atribut dan peran bisa berubah tiap patch."
+ },
+ {
+  "nama": "Invoker",
+  "atribut": "Universal",
+  "peran": "Mid",
+  "info": "Atribut dan peran bisa berubah tiap patch."
+ },
+ {
+  "nama": "Crystal Maiden",
+  "atribut": "Intelligence",
+  "peran": "Support",
+  "info": "Atribut dan peran bisa berubah tiap patch."
+ },
+ {
+  "nama": "Sniper",
+  "atribut": "Agility",
+  "peran": "Carry / Mid",
+  "info": "Atribut dan peran bisa berubah tiap patch."
+ },
+ {
+  "nama": "Lion",
+  "atribut": "Intelligence",
+  "peran": "Support",
+  "info": "Atribut dan peran bisa berubah tiap patch."
+ },
+ {
+  "nama": "Phantom Assassin",
+  "atribut": "Agility",
+  "peran": "Carry",
+  "info": "Atribut dan peran bisa berubah tiap patch."
+ },
+ {
+  "nama": "Anti-Mage",
+  "atribut": "Agility",
+  "peran": "Carry",
+  "info": "Atribut dan peran bisa berubah tiap patch."
+ },
+ {
+  "nama": "Sven",
+  "atribut": "Strength",
+  "peran": "Carry",
+  "info": "Atribut dan peran bisa berubah tiap patch."
+ },
+ {
+  "nama": "Tiny",
+  "atribut": "Strength",
+  "peran": "Mid / Offlane",
+  "info": "Atribut dan peran bisa berubah tiap patch."
+ },
+ {
+  "nama": "Earthshaker",
+  "atribut": "Strength",
+  "peran": "Support / Offlane",
+  "info": "Atribut dan peran bisa berubah tiap patch."
+ },
+ {
+  "nama": "Shadow Fiend",
+  "atribut": "Agility",
+  "peran": "Mid",
+  "info": "Atribut dan peran bisa berubah tiap patch."
+ },
+ {
+  "nama": "Drow Ranger",
+  "atribut": "Agility",
+  "peran": "Carry",
+  "info": "Atribut dan peran bisa berubah tiap patch."
+ },
+ {
+  "nama": "Storm Spirit",
+  "atribut": "Intelligence",
+  "peran": "Mid",
+  "info": "Atribut dan peran bisa berubah tiap patch."
+ },
+ {
+  "nama": "Zeus",
+  "atribut": "Intelligence",
+  "peran": "Mid / Support",
+  "info": "Atribut dan peran bisa berubah tiap patch."
+ },
+ {
+  "nama": "Lina",
+  "atribut": "Intelligence",
+  "peran": "Mid / Carry",
+  "info": "Atribut dan peran bisa berubah tiap patch."
+ },
+ {
+  "nama": "Rubick",
+  "atribut": "Intelligence",
+  "peran": "Support",
+  "info": "Atribut dan peran bisa berubah tiap patch."
+ },
+ {
+  "nama": "Tidehunter",
+  "atribut": "Strength",
+  "peran": "Offlane",
+  "info": "Atribut dan peran bisa berubah tiap patch."
+ },
+ {
+  "nama": "Mirana",
+  "atribut": "Agility",
+  "peran": "Support / Carry",
+  "info": "Atribut dan peran bisa berubah tiap patch."
+ },
+ {
+  "nama": "Faceless Void",
+  "atribut": "Agility",
+  "peran": "Carry",
+  "info": "Atribut dan peran bisa berubah tiap patch."
+ },
+ {
+  "nama": "Slark",
+  "atribut": "Agility",
+  "peran": "Carry",
+  "info": "Atribut dan peran bisa berubah tiap patch."
+ },
+ {
+  "nama": "Witch Doctor",
+  "atribut": "Intelligence",
+  "peran": "Support",
+  "info": "Atribut dan peran bisa berubah tiap patch."
+ },
+ {
+  "nama": "Ogre Magi",
+  "atribut": "Strength",
+  "peran": "Support / Offlane",
+  "info": "Atribut dan peran bisa berubah tiap patch."
+ },
+ {
+  "nama": "Sand King",
+  "atribut": "Strength",
+  "peran": "Offlane",
+  "info": "Atribut dan peran bisa berubah tiap patch."
+ },
+ {
+  "nama": "Bristleback",
+  "atribut": "Strength",
+  "peran": "Offlane",
+  "info": "Atribut dan peran bisa berubah tiap patch."
+ },
+ {
+  "nama": "Legion Commander",
+  "atribut": "Strength",
+  "peran": "Offlane",
+  "info": "Atribut dan peran bisa berubah tiap patch."
+ }
+]

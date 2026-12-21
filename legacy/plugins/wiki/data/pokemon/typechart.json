@@ -1,0 +1,276 @@
+{
+ "tipe": {
+  "Normal": {
+   "lemah": [
+    "Fighting"
+   ],
+   "tahan": [],
+   "kebal": [
+    "Ghost"
+   ]
+  },
+  "Fire": {
+   "lemah": [
+    "Water",
+    "Ground",
+    "Rock"
+   ],
+   "tahan": [
+    "Fire",
+    "Grass",
+    "Ice",
+    "Bug",
+    "Steel",
+    "Fairy"
+   ],
+   "kebal": []
+  },
+  "Water": {
+   "lemah": [
+    "Electric",
+    "Grass"
+   ],
+   "tahan": [
+    "Fire",
+    "Water",
+    "Ice",
+    "Steel"
+   ],
+   "kebal": []
+  },
+  "Electric": {
+   "lemah": [
+    "Ground"
+   ],
+   "tahan": [
+    "Electric",
+    "Flying",
+    "Steel"
+   ],
+   "kebal": []
+  },
+  "Grass": {
+   "lemah": [
+    "Fire",
+    "Ice",
+    "Poison",
+    "Flying",
+    "Bug"
+   ],
+   "tahan": [
+    "Water",
+    "Electric",
+    "Grass",
+    "Ground"
+   ],
+   "kebal": []
+  },
+  "Ice": {
+   "lemah": [
+    "Fire",
+    "Fighting",
+    "Rock",
+    "Steel"
+   ],
+   "tahan": [
+    "Ice"
+   ],
+   "kebal": []
+  },
+  "Fighting": {
+   "lemah": [
+    "Flying",
+    "Psychic",
+    "Fairy"
+   ],
+   "tahan": [
+    "Bug",
+    "Rock",
+    "Dark"
+   ],
+   "kebal": []
+  },
+  "Poison": {
+   "lemah": [
+    "Ground",
+    "Psychic"
+   ],
+   "tahan": [
+    "Grass",
+    "Fighting",
+    "Poison",
+    "Bug",
+    "Fairy"
+   ],
+   "kebal": []
+  },
+  "Ground": {
+   "lemah": [
+    "Water",
+    "Grass",
+    "Ice"
+   ],
+   "tahan": [
+    "Poison",
+    "Rock"
+   ],
+   "kebal": [
+    "Electric"
+   ]
+  },
+  "Flying": {
+   "lemah": [
+    "Electric",
+    "Ice",
+    "Rock"
+   ],
+   "tahan": [
+    "Grass",
+    "Fighting",
+    "Bug"
+   ],
+   "kebal": [
+    "Ground"
+   ]
+  },
+  "Psychic": {
+   "lemah": [
+    "Bug",
+    "Ghost",
+    "Dark"
+   ],
+   "tahan": [
+    "Fighting",
+    "Psychic"
+   ],
+   "kebal": []
+  },
+  "Bug": {
+   "lemah": [
+    "Fire",
+    "Flying",
+    "Rock"
+   ],
+   "tahan": [
+    "Grass",
+    "Fighting",
+    "Ground"
+   ],
+   "kebal": []
+  },
+  "Rock": {
+   "lemah": [
+    "Water",
+    "Grass",
+    "Fighting",
+    "Ground",
+    "Steel"
+   ],
+   "tahan": [
+    "Normal",
+    "Fire",
+    "Poison",
+    "Flying"
+   ],
+   "kebal": []
+  },
+  "Ghost": {
+   "lemah": [
+    "Ghost",
+    "Dark"
+   ],
+   "tahan": [
+    "Poison",
+    "Bug"
+   ],
+   "kebal": [
+    "Normal",
+    "Fighting"
+   ]
+  },
+  "Dragon": {
+   "lemah": [
+    "Ice",
+    "Dragon",
+    "Fairy"
+   ],
+   "tahan": [
+    "Fire",
+    "Water",
+    "Electric",
+    "Grass"
+   ],
+   "kebal": []
+  },
+  "Dark": {
+   "lemah": [
+    "Fighting",
+    "Bug",
+    "Fairy"
+   ],
+   "tahan": [
+    "Ghost",
+    "Dark"
+   ],
+   "kebal": [
+    "Psychic"
+   ]
+  },
+  "Steel": {
+   "lemah": [
+    "Fire",
+    "Fighting",
+    "Ground"
+   ],
+   "tahan": [
+    "Normal",
+    "Grass",
+    "Ice",
+    "Flying",
+    "Psychic",
+    "Bug",
+    "Rock",
+    "Dragon",
+    "Steel",
+    "Fairy"
+   ],
+   "kebal": [
+    "Poison"
+   ]
+  },
+  "Fairy": {
+   "lemah": [
+    "Poison",
+    "Steel"
+   ],
+   "tahan": [
+    "Fighting",
+    "Bug",
+    "Dark"
+   ],
+   "kebal": [
+    "Dragon"
+   ]
+  }
+ },
+ "alias": {
+  "api": "Fire",
+  "air": "Water",
+  "listrik": "Electric",
+  "rumput": "Grass",
+  "es": "Ice",
+  "bertarung": "Fighting",
+  "racun": "Poison",
+  "tanah": "Ground",
+  "terbang": "Flying",
+  "psikis": "Psychic",
+  "serangga": "Bug",
+  "batu": "Rock",
+  "hantu": "Ghost",
+  "naga": "Dragon",
+  "gelap": "Dark",
+  "baja": "Steel",
+  "peri": "Fairy",
+  "normal": "Normal"
+ }
+}

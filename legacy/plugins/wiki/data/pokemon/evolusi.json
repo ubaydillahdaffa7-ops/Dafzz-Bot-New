@@ -1,0 +1,147 @@
+[
+ {
+  "nama": "Bulbasaur",
+  "rantai": "Bulbasaur -> Ivysaur (Lv 16) -> Venusaur (Lv 32)",
+  "info": "Level evolusi bisa berbeda di generasi tertentu."
+ },
+ {
+  "nama": "Charmander",
+  "rantai": "Charmander -> Charmeleon (Lv 16) -> Charizard (Lv 36)",
+  "info": "Level evolusi bisa berbeda di generasi tertentu."
+ },
+ {
+  "nama": "Squirtle",
+  "rantai": "Squirtle -> Wartortle (Lv 16) -> Blastoise (Lv 36)",
+  "info": "Level evolusi bisa berbeda di generasi tertentu."
+ },
+ {
+  "nama": "Pikachu",
+  "rantai": "Pichu -> Pikachu (persahabatan) -> Raichu (Thunder Stone)",
+  "info": "Level evolusi bisa berbeda di generasi tertentu."
+ },
+ {
+  "nama": "Eevee",
+  "rantai": "Eevee -> Vaporeon (Water Stone), Jolteon (Thunder Stone), Flareon (Fire Stone), Espeon (persahabatan siang), Umbreon (persahabatan malam), Leafeon (Leaf Stone), Glaceon (Ice Stone), Sylveon (persahabatan + move Fairy)",
+  "info": "Level evolusi bisa berbeda di generasi tertentu."
+ },
+ {
+  "nama": "Magikarp",
+  "rantai": "Magikarp -> Gyarados (Lv 20)",
+  "info": "Level evolusi bisa berbeda di generasi tertentu."
+ },
+ {
+  "nama": "Gastly",
+  "rantai": "Gastly -> Haunter (Lv 25) -> Gengar (trade)",
+  "info": "Level evolusi bisa berbeda di generasi tertentu."
+ },
+ {
+  "nama": "Abra",
+  "rantai": "Abra -> Kadabra (Lv 16) -> Alakazam (trade)",
+  "info": "Level evolusi bisa berbeda di generasi tertentu."
+ },
+ {
+  "nama": "Machop",
+  "rantai": "Machop -> Machoke (Lv 28) -> Machamp (trade)",
+  "info": "Level evolusi bisa berbeda di generasi tertentu."
+ },
+ {
+  "nama": "Dratini",
+  "rantai": "Dratini -> Dragonair (Lv 30) -> Dragonite (Lv 55)",
+  "info": "Level evolusi bisa berbeda di generasi tertentu."
+ },
+ {
+  "nama": "Larvitar",
+  "rantai": "Larvitar -> Pupitar (Lv 30) -> Tyranitar (Lv 55)",
+  "info": "Level evolusi bisa berbeda di generasi tertentu."
+ },
+ {
+  "nama": "Ralts",
+  "rantai": "Ralts -> Kirlia (Lv 20) -> Gardevoir (Lv 30) / Gallade (Dawn Stone, jantan)",
+  "info": "Level evolusi bisa berbeda di generasi tertentu."
+ },
+ {
+  "nama": "Riolu",
+  "rantai": "Riolu -> Lucario (persahabatan siang)",
+  "info": "Level evolusi bisa berbeda di generasi tertentu."
+ },
+ {
+  "nama": "Gible",
+  "rantai": "Gible -> Gabite (Lv 24) -> Garchomp (Lv 48)",
+  "info": "Level evolusi bisa berbeda di generasi tertentu."
+ },
+ {
+  "nama": "Trapinch",
+  "rantai": "Trapinch -> Vibrava (Lv 35) -> Flygon (Lv 45)",
+  "info": "Level evolusi bisa berbeda di generasi tertentu."
+ },
+ {
+  "nama": "Beldum",
+  "rantai": "Beldum -> Metang (Lv 20) -> Metagross (Lv 45)",
+  "info": "Level evolusi bisa berbeda di generasi tertentu."
+ },
+ {
+  "nama": "Zubat",
+  "rantai": "Zubat -> Golbat (Lv 22) -> Crobat (persahabatan)",
+  "info": "Level evolusi bisa berbeda di generasi tertentu."
+ },
+ {
+  "nama": "Chikorita",
+  "rantai": "Chikorita -> Bayleef (Lv 16) -> Meganium (Lv 32)",
+  "info": "Level evolusi bisa berbeda di generasi tertentu."
+ },
+ {
+  "nama": "Cyndaquil",
+  "rantai": "Cyndaquil -> Quilava (Lv 14) -> Typhlosion (Lv 36)",
+  "info": "Level evolusi bisa berbeda di generasi tertentu."
+ },
+ {
+  "nama": "Totodile",
+  "rantai": "Totodile -> Croconaw (Lv 18) -> Feraligatr (Lv 30)",
+  "info": "Level evolusi bisa berbeda di generasi tertentu."
+ },
+ {
+  "nama": "Treecko",
+  "rantai": "Treecko -> Grovyle (Lv 16) -> Sceptile (Lv 36)",
+  "info": "Level evolusi bisa berbeda di generasi tertentu."
+ },
+ {
+  "nama": "Torchic",
+  "rantai": "Torchic -> Combusken (Lv 16) -> Blaziken (Lv 36)",
+  "info": "Level evolusi bisa berbeda di generasi tertentu."
+ },
+ {
+  "nama": "Mudkip",
+  "rantai": "Mudkip -> Marshtomp (Lv 16) -> Swampert (Lv 36)",
+  "info": "Level evolusi bisa berbeda di generasi tertentu."
+ },
+ {
+  "nama": "Turtwig",
+  "rantai": "Turtwig -> Grotle (Lv 18) -> Torterra (Lv 32)",
+  "info": "Level evolusi bisa berbeda di generasi tertentu."
+ },
+ {
+  "nama": "Chimchar",
+  "rantai": "Chimchar -> Monferno (Lv 14) -> Infernape (Lv 36)",
+  "info": "Level evolusi bisa berbeda di generasi tertentu."
+ },
+ {
+  "nama": "Piplup",
+  "rantai": "Piplup -> Prinplup (Lv 16) -> Empoleon (Lv 36)",
+  "info": "Level evolusi bisa berbeda di generasi tertentu."
+ },
+ {
+  "nama": "Snivy",
+  "rantai": "Snivy -> Servine (Lv 17) -> Serperior (Lv 36)",
+  "info": "Level evolusi bisa berbeda di generasi tertentu."
+ },
+ {
+  "nama": "Tepig",
+  "rantai": "Tepig -> Pignite (Lv 17) -> Emboar (Lv 36)",
+  "info": "Level evolusi bisa berbeda di generasi tertentu."
+ },
+ {
+  "nama": "Oshawott",
+  "rantai": "Oshawott -> Dewott (Lv 17) -> Samurott (Lv 36)",
+  "info": "Level evolusi bisa berbeda di generasi tertentu."
+ }
+]

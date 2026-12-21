@@ -1,0 +1,37 @@
+[
+ {
+  "nama": "Jason Duval",
+  "peran": "Protagonis",
+  "info": "Mantan tentara yang mencoba meninggalkan masa muda yang kelam, lalu pindah ke Leonida Keys dan bekerja untuk pengedar narkoba lokal. Senjata khasnya adalah pistol Girardi ES9."
+ },
+ {
+  "nama": "Lucia Caminos",
+  "peran": "Protagonis",
+  "info": "Petarung yang baru bebas dari Leonida Penitentiary. Ia besar di Liberty City dan diajari bertarung oleh ayahnya. Pistol khasnya adalah Klose K17."
+ },
+ {
+  "nama": "Brian Heder",
+  "peran": "Karakter pendukung",
+  "info": "Pengedar narkoba lama di Keys sekaligus pemilik tempat tinggal Jason. Jason dan Lucia membantunya menagih utang dan menekan orang."
+ },
+ {
+  "nama": "Lori",
+  "peran": "Karakter pendukung",
+  "info": "Orang dekat Brian dan Jason di lingkaran Keys (detail terbatas dari trailer)."
+ },
+ {
+  "nama": "Cal",
+  "peran": "Karakter pendukung",
+  "info": "Bagian dari lingkaran Jason di Keys bersama Brian dan Lori (detail terbatas dari trailer)."
+ },
+ {
+  "nama": "Valentina",
+  "peran": "Karakter pendukung",
+  "info": "Menyewa Jason dan Lucia sebagai keamanan untuk Andres de Leon."
+ },
+ {
+  "nama": "Andres de Leon",
+  "peran": "Karakter pendukung",
+  "info": "Tokoh hiburan yang dilindungi oleh Jason dan Lucia atas permintaan Valentina."
+ }
+]

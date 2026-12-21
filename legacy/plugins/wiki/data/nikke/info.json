@@ -1,0 +1,30 @@
+[
+ {
+  "nama": "rilis",
+  "info": "Dikembangkan Shift Up dan dirilis global pada 4 November 2022. Penerbit global: Level Infinite."
+ },
+ {
+  "nama": "genre",
+  "info": "Shooter bergaya gacha pertarungan tim, kamu berperan sebagai Commander yang memimpin para Nikke melawan Raptures."
+ },
+ {
+  "nama": "manufaktur",
+  "info": "Nikke dikelompokkan berdasarkan perusahaan pembuatnya: Elysion, Missilis, Tetra Line, Pilgrim, dan Abnormal."
+ },
+ {
+  "nama": "code",
+  "info": "Elemen (Code) dalam NIKKE: Fire, Water, Wind, Iron, dan Electric. Ada siklus kelemahan antar elemen."
+ },
+ {
+  "nama": "senjata",
+  "info": "Tipe senjata utama: Assault Rifle, SMG, Shotgun, Sniper Rifle, Rocket Launcher, dan Minigun."
+ },
+ {
+  "nama": "burst",
+  "info": "Tahap Burst I, II, dan III. Susunan tim butuh Burst I lalu II lalu III agar rangkaian skill bisa berjalan."
+ },
+ {
+  "nama": "catatan",
+  "info": "Roster karakter belum dimasukkan karena banyak dan rawan salah. Beri tahu saya kalau mau dibuatkan lewat sumber data publik."
+ }
+]

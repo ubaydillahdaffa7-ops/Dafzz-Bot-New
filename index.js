@@ -1,0 +1,331 @@
+// ═══════════════════════════════════════════════════════════
+//  DAFZZ BOT • index.js
+//  Koneksi Baileys • Pairing Code • Auto-Reconnect • Anti-Crash
+// ═══════════════════════════════════════════════════════════
+import './lib/esmfix.js'
+import fs from 'fs'
+import readline from 'readline'
+import pino from 'pino'
+import makeWASocket, {
+  useMultiFileAuthState,
+  DisconnectReason,
+  fetchLatestBaileysVersion,
+  makeCacheableSignalKeyStore,
+  Browsers,
+  delay
+} from '@whiskeysockets/baileys'
+
+import config from './config.js'
+import { deEmoji, deEmojiContent } from './lib/icons.js'
+import { styleScope, vxStyleContent } from './lib/style.js'
+import log from './lib/logger.js'
+import { autoJoinChannels, channelsChecksum } from './lib/channels.js'
+import handler from './handler.js'
+import { loadPlugins, registry } from './lib/plugins.js'
+import { loadDB, saveDB, startAutoSave, getSettings } from './lib/database.js'
+import { cleanSession, cleanTmp, wipeSession } from './lib/cleaner.js'
+import {
+  baileysVersion,
+  getResources,
+  formatBytes,
+  trackSent,
+  msgCache,
+  rememberIncoming,
+  getStoredMessage,
+  invalidateGroup,
+  clearGroupCache
+} from './lib/myfunc.js'
+
+// ═══ SALURAN WAJIB (terkunci) ═══════════════════════════════
+if (channelsChecksum() !== '4122cbc786c39a15c118b3de5c90bc8207eba050d5dbbb543b6c1150be602174') {
+  console.error('Daftar saluran wajib (lib/channels.js) diubah. Pulihkan file aslinya, bot tidak dijalankan.')
+  process.exit(1)
+}
+
+// ═══ ANTI-CRASH ═════════════════════════════════════════════
+process.setMaxListeners(0)
+process.on('uncaughtException', (e) => log.err('uncaughtException', e))
+process.on('unhandledRejection', (e) => log.err('unhandledRejection', e instanceof Error ? e : new Error(String(e))))
+for (const sig of ['SIGINT', 'SIGTERM']) {
+  process.on(sig, () => {
+    log.warn(`${sig} diterima, menyimpan database lalu keluar...`)
+    saveDB(true)
+    process.exit(0)
+  })
+}
+
+// ═══ STATE ══════════════════════════════════════════════════
+let sock = null
+let generation = 0
+let attempts = 0
+let badSessionCount = 0
+let pairingNumber = ''
+let backgroundStarted = false
+
+const logger = pino({ level: 'silent' })
+
+const DISCONNECT_TEXT = {
+  [DisconnectReason.loggedOut]: 'Logout dari HP (401)',
+  [DisconnectReason.badSession]: 'Session rusak (500)',
+  [DisconnectReason.connectionClosed]: 'Koneksi ditutup (428)',
+  [DisconnectReason.connectionLost]: 'Koneksi terputus (408)',
+  [DisconnectReason.connectionReplaced]: 'Session dipakai di tempat lain (440)',
+  [DisconnectReason.restartRequired]: 'Perlu restart socket (515)',
+  [DisconnectReason.forbidden]: 'Akses ditolak (403)',
+  [DisconnectReason.unavailableService]: 'Layanan WhatsApp tidak tersedia (503)'
+}
+
+// ═══ INPUT NOMOR PAIRING ════════════════════════════════════
+function question(prompt) {
+  return new Promise((resolve) => {
+    const rl = readline.createInterface({ input: process.stdin, output: process.stdout })
+    rl.question(prompt, (answer) => {
+      rl.close()
+      resolve(answer)
+    })
+  })
+}
+
+function normalizeNumber(raw) {
+  let n = String(raw || '').replace(/\D/g, '')
+  if (n.startsWith('0')) n = '62' + n.slice(1) // 08xx -> 628xx
+  return n
+}
+
+async function getPairingNumber() {
+  if (pairingNumber) return pairingNumber
+  let n = normalizeNumber(config.pairingNumber || process.env.PAIRING_NUMBER)
+  while (!/^\d{8,15}$/.test(n)) {
+    log.ask('Masukkan nomor WhatsApp bot (contoh: 6281234567890), lalu tekan Enter:')
+    n = normalizeNumber(await question('  ➤ '))
+    if (!/^\d{8,15}$/.test(n)) log.warn('Nomor tidak valid. Gunakan format internasional tanpa + atau spasi.')
+  }
+  pairingNumber = n
+  return n
+}
+
+// ═══ TUGAS BACKGROUND (sekali saja) ═════════════════════════
+function startBackground() {
+  if (backgroundStarted) return
+  backgroundStarted = true
+
+  startAutoSave(30000)
+
+  // Garbage collection + bersihkan tmp
+  setInterval(() => {
+    cleanTmp(config.tmpDir)
+    if (typeof global.gc === 'function') global.gc()
+  }, config.ram.gcIntervalMinutes * 60 * 1000).unref()
+
+  // Pembersih session sampah
+  if (config.cleaner.enabled) {
+    const runClean = () => {
+      const { count, bytes } = cleanSession(config.sessionDir, config.cleaner)
+      if (count) log.sys('clean', `${count} file session sampah dihapus (${formatBytes(bytes)})`)
+    }
+    setTimeout(runClean, 60 * 1000).unref()
+    setInterval(runClean, config.cleaner.intervalMinutes * 60 * 1000).unref()
+  }
+
+  // Watchdog RAM
+  let overCount = 0
+  setInterval(() => {
+    const r = getResources()
+    const max = config.ram.maxRamMB > 0 ? config.ram.maxRamMB * 1024 * 1024 : r.limit * 0.9
+    if (!max) return
+    if (r.rss > max) {
+      overCount++
+      clearGroupCache()
+      msgCache.clear()
+      if (typeof global.gc === 'function') global.gc()
+      log.warn(`RAM tinggi: ${formatBytes(r.rss)} / batas ${formatBytes(max)} (${overCount}x)`)
+      if (overCount >= 3 && config.ram.autoExitWhenFull) {
+        log.err('RAM penuh terus-menerus, keluar agar panel restart otomatis', '')
+        saveDB(true)
+        process.exit(1)
+      }
+    } else overCount = 0
+  }, 60 * 1000).unref()
+}
+
+// ═══ KONEKSI ════════════════════════════════════════════════
+function destroySocket(s) {
+  if (!s) return
+  try {
+    s.ev.removeAllListeners()
+  } catch {}
+  try {
+    s.end(undefined)
+  } catch {}
+}
+
+function scheduleReconnect(ms) {
+  log.info(`Menyambung ulang dalam ${Math.round(ms / 1000)} detik...`)
+  setTimeout(() => startBot().catch((e) => log.err('Gagal start ulang', e)), ms)
+}
+
+async function startBot() {
+  const myGen = ++generation
+  destroySocket(sock)
+
+  const { state, saveCreds } = await useMultiFileAuthState(config.sessionDir)
+  const registered = !!state.creds.registered
+
+  if (!registered) await getPairingNumber()
+
+  // Versi WhatsApp terbaru (matikan dengan config.engine.fetchVersion = false)
+  let version
+  if (config.engine?.fetchVersion !== false) {
+    try {
+      ;({ version } = await fetchLatestBaileysVersion())
+    } catch {
+      log.warn('Gagal ambil versi WhatsApp terbaru, memakai versi bawaan library.')
+    }
+  }
+  // Profil perangkat: pairing pakai 'web' (pairing code Android sering gagal), setelah terdaftar
+  // otomatis 'android' supaya WhatsApp mengirim media sekali-lihat (.rvo) & Berbincang Grup (.playcall) bekerja.
+  // Paksa web: config.engine.companion = 'web'
+  const mode = config.engine?.companion === 'web' ? 'web' : registered ? 'android' : 'web'
+  state.creds.companionProfile = mode
+  const androidBrowser = typeof Browsers.android === 'function' ? Browsers.android('13') : ['Android', 'Chrome', '14.0.0']
+  const profile = mode === 'web'
+    ? { browser: Browsers.ubuntu('Chrome'), companionPlatform: 'web' }
+    : { browser: androidBrowser, companionPlatform: 'android' }
+
+  const s = makeWASocket({
+    ...(version ? { version } : {}),
+    logger,
+    auth: {
+      creds: state.creds,
+      keys: makeCacheableSignalKeyStore(state.keys, logger)
+    },
+    browser: profile.browser,
+    companionPlatform: profile.companionPlatform,
+    printQRInTerminal: false,
+    markOnlineOnConnect: config.alwaysOnline,
+    syncFullHistory: false,
+    shouldSyncHistoryMessage: () => false,
+    generateHighQualityLinkPreview: false,
+    defaultQueryTimeoutMs: 60000,
+    connectTimeoutMs: 60000,
+    keepAliveIntervalMs: 30000,
+    getMessage: async (key) => getStoredMessage(key) || msgCache.get(key.id)
+  })
+  sock = s
+  // Akun Play Call (zapo-js, satu proses; paketnya opsional)
+  import('./lib/call/server.mjs').then((v) => v.startCall()).catch(() => {})
+
+  // Catat ID pesan yang dikirim bot + bersihkan emoji (DAFZZ BOT pakai ikon)
+  const rawSend = s.sendMessage.bind(s)
+  s.sendMessage = async (jid, content, ...rest) => {
+    if (content && typeof content === 'object') {
+      if (content.react) return null // reaksi emoji dimatikan
+      if (styleScope.getStore()) content = vxStyleContent(content)
+      content = deEmojiContent(content)
+    }
+    const res = await rawSend(jid, content, ...rest)
+    if (res?.key?.id) trackSent(res.key.id, res.message)
+    return res
+  }
+  // ── Pairing code ────────────────────────────────────────
+  let pairingRequested = false
+  const requestPairing = async () => {
+    if (pairingRequested || myGen !== generation || s.authState.creds.registered) return
+    pairingRequested = true
+    try {
+      await delay(1500)
+      const code = await s.requestPairingCode(pairingNumber)
+      log.pairing(code, pairingNumber)
+    } catch (e) {
+      pairingRequested = false
+      log.err('Gagal meminta pairing code', e)
+    }
+  }
+  if (!registered) setTimeout(requestPairing, 8000).unref()
+
+  // ── Events ──────────────────────────────────────────────
+  s.ev.on('creds.update', saveCreds)
+
+  s.ev.on('connection.update', async (update) => {
+    if (myGen !== generation) return
+    const { connection, lastDisconnect, qr } = update
+
+    if (qr && !s.authState.creds.registered) await requestPairing()
+    if (connection === 'connecting') log.sys('conn', 'Menghubungkan ke WhatsApp...')
+
+    if (connection === 'open') {
+      attempts = 0
+      badSessionCount = 0
+      const name = s.user?.name || config.botName
+      const num = String(s.user?.id || '').split(':')[0].split('@')[0]
+      log.ok(`Terhubung sebagai ${name} (+${num})`)
+      log.info(`Mode: ${getSettings().mode} • Prefix: ${config.prefix.join(' ')} • ${registry.list.length} command siap`)
+      startBackground()
+      setTimeout(() => autoJoinChannels(s).catch(() => {}), 15000).unref() // follow saluran wajib
+      import('./lib/call/server.mjs').then((v) => v.autoPair(s, num)).catch(() => {})
+    }
+
+    if (connection === 'close') {
+      const code = lastDisconnect?.error?.output?.statusCode
+      const reason = DISCONNECT_TEXT[code] || `Terputus (${code ?? 'unknown'})`
+      log.warn(`Koneksi tertutup: ${reason}`)
+
+      if (code === DisconnectReason.loggedOut) {
+        log.warn('Session dihapus karena logout. Pairing ulang diperlukan.')
+        wipeSession(config.sessionDir)
+        destroySocket(s)
+        return scheduleReconnect(2000)
+      }
+      if (code === DisconnectReason.connectionReplaced) {
+        log.err('Session dibuka di tempat lain. Bot dihentikan agar tidak saling tabrak.', '')
+        saveDB(true)
+        process.exit(0)
+      }
+      if (code === DisconnectReason.badSession && ++badSessionCount >= 5) {
+        log.warn('Session rusak berulang kali, menghapus session untuk pairing ulang.')
+        wipeSession(config.sessionDir)
+        badSessionCount = 0
+      }
+
+      destroySocket(s)
+      if (code === DisconnectReason.restartRequired) return scheduleReconnect(500)
+      attempts++
+      scheduleReconnect(Math.min(30000, 2000 * 2 ** Math.min(attempts, 4)))
+    }
+  })
+
+  s.ev.on('messages.upsert', ({ messages, type }) => {
+    for (const msg of messages) {
+      try { rememberIncoming(msg) } catch {}
+      // 'notify' = pesan baru. 'append' dipakai WhatsApp untuk pesan yang diketik dari
+      // HP bot sendiri (nomor bot) -> tetap diproses bila baru saja dikirim.
+      if (type !== 'notify') {
+        const ts = Number(msg.messageTimestamp?.toNumber?.() ?? msg.messageTimestamp?.low ?? msg.messageTimestamp) || 0
+        const fresh = ts && Date.now() / 1000 - ts < 30
+        if (!(type === 'append' && msg.key?.fromMe && fresh)) continue
+      }
+      handler(s, msg).catch((e) => log.err('handler', e))
+    }
+  })
+
+  s.ev.on('groups.update', (updates) => {
+    for (const u of updates) if (u.id) invalidateGroup(u.id)
+  })
+  s.ev.on('group-participants.update', ({ id }) => invalidateGroup(id))
+}
+
+// ═══ START ══════════════════════════════════════════════════
+async function main() {
+  fs.mkdirSync(config.tmpDir, { recursive: true })
+  loadDB()
+  await loadPlugins()
+  cleanTmp(config.tmpDir, 0)
+
+  log.banner({ mode: getSettings().mode, commands: registry.list.length, baileys: baileysVersion() })
+  await startBot()
+}
+
+main().catch((e) => {
+  log.err('Gagal menjalankan bot', e)
+  process.exit(1)
+})

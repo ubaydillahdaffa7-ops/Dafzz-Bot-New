@@ -1,0 +1,172 @@
+[
+ {
+  "nama": "AK-47",
+  "kategori": "Assault Rifle",
+  "info": "Senjata serbaguna untuk jarak menengah."
+ },
+ {
+  "nama": "M4",
+  "kategori": "Assault Rifle",
+  "info": "Senjata serbaguna untuk jarak menengah."
+ },
+ {
+  "nama": "ASM10",
+  "kategori": "Assault Rifle",
+  "info": "Senjata serbaguna untuk jarak menengah."
+ },
+ {
+  "nama": "Type 25",
+  "kategori": "Assault Rifle",
+  "info": "Senjata serbaguna untuk jarak menengah."
+ },
+ {
+  "nama": "Kilo Bolt-Action",
+  "kategori": "Assault Rifle",
+  "info": "Senjata serbaguna untuk jarak menengah."
+ },
+ {
+  "nama": "DR-H",
+  "kategori": "Assault Rifle",
+  "info": "Senjata serbaguna untuk jarak menengah."
+ },
+ {
+  "nama": "Fennec",
+  "kategori": "SMG",
+  "info": "Laju tembak tinggi, kuat di jarak dekat sampai menengah."
+ },
+ {
+  "nama": "MSMC",
+  "kategori": "SMG",
+  "info": "Laju tembak tinggi, kuat di jarak dekat sampai menengah."
+ },
+ {
+  "nama": "QQ9",
+  "kategori": "SMG",
+  "info": "Laju tembak tinggi, kuat di jarak dekat sampai menengah."
+ },
+ {
+  "nama": "CBR4",
+  "kategori": "SMG",
+  "info": "Laju tembak tinggi, kuat di jarak dekat sampai menengah."
+ },
+ {
+  "nama": "Chicom",
+  "kategori": "SMG",
+  "info": "Laju tembak tinggi, kuat di jarak dekat sampai menengah."
+ },
+ {
+  "nama": "PDW-57",
+  "kategori": "SMG",
+  "info": "Laju tembak tinggi, kuat di jarak dekat sampai menengah."
+ },
+ {
+  "nama": "Razorback",
+  "kategori": "SMG",
+  "info": "Laju tembak tinggi, kuat di jarak dekat sampai menengah."
+ },
+ {
+  "nama": "Cordite",
+  "kategori": "SMG",
+  "info": "Laju tembak tinggi, kuat di jarak dekat sampai menengah."
+ },
+ {
+  "nama": "RPD",
+  "kategori": "LMG",
+  "info": "Magazen besar, cocok menekan musuh dari jarak menengah."
+ },
+ {
+  "nama": "Holger 26",
+  "kategori": "LMG",
+  "info": "Magazen besar, cocok menekan musuh dari jarak menengah."
+ },
+ {
+  "nama": "Hades",
+  "kategori": "LMG",
+  "info": "Magazen besar, cocok menekan musuh dari jarak menengah."
+ },
+ {
+  "nama": "UL736",
+  "kategori": "LMG",
+  "info": "Magazen besar, cocok menekan musuh dari jarak menengah."
+ },
+ {
+  "nama": "Locus",
+  "kategori": "Sniper Rifle",
+  "info": "Damage besar per tembakan untuk jarak jauh."
+ },
+ {
+  "nama": "DL Q33",
+  "kategori": "Sniper Rifle",
+  "info": "Damage besar per tembakan untuk jarak jauh."
+ },
+ {
+  "nama": "XPR-50",
+  "kategori": "Sniper Rifle",
+  "info": "Damage besar per tembakan untuk jarak jauh."
+ },
+ {
+  "nama": "Outlaw",
+  "kategori": "Sniper Rifle",
+  "info": "Damage besar per tembakan untuk jarak jauh."
+ },
+ {
+  "nama": "Rytec AMR",
+  "kategori": "Sniper Rifle",
+  "info": "Damage besar per tembakan untuk jarak jauh."
+ },
+ {
+  "nama": "M21 EBR",
+  "kategori": "Marksman Rifle",
+  "info": "Semi-auto, akurat untuk jarak menengah sampai jauh."
+ },
+ {
+  "nama": "SKS",
+  "kategori": "Marksman Rifle",
+  "info": "Semi-auto, akurat untuk jarak menengah sampai jauh."
+ },
+ {
+  "nama": "MK2",
+  "kategori": "Marksman Rifle",
+  "info": "Semi-auto, akurat untuk jarak menengah sampai jauh."
+ },
+ {
+  "nama": "HS2126",
+  "kategori": "Shotgun",
+  "info": "Sangat mematikan di jarak dekat."
+ },
+ {
+  "nama": "KRM-262",
+  "kategori": "Shotgun",
+  "info": "Sangat mematikan di jarak dekat."
+ },
+ {
+  "nama": "Striker",
+  "kategori": "Shotgun",
+  "info": "Sangat mematikan di jarak dekat."
+ },
+ {
+  "nama": "BY15",
+  "kategori": "Shotgun",
+  "info": "Sangat mematikan di jarak dekat."
+ },
+ {
+  "nama": "MW11",
+  "kategori": "Pistol",
+  "info": "Senjata sekunder yang ringan dan cepat dipakai."
+ },
+ {
+  "nama": "J358",
+  "kategori": "Pistol",
+  "info": "Senjata sekunder yang ringan dan cepat dipakai."
+ },
+ {
+  "nama": "Shorty",
+  "kategori": "Pistol",
+  "info": "Senjata sekunder yang ringan dan cepat dipakai."
+ },
+ {
+  "nama": ".50 GS",
+  "kategori": "Pistol",
+  "info": "Senjata sekunder yang ringan dan cepat dipakai."
+ }
+]

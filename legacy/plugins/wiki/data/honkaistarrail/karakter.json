@@ -1,0 +1,649 @@
+[
+ {
+  "nama": "Seele",
+  "bintang": 5,
+  "elemen": "Quantum",
+  "jalur": "Hunt",
+  "info": "Memburu satu target dengan damage tunggal tinggi dan serangan cepat."
+ },
+ {
+  "nama": "Jing Yuan",
+  "bintang": 5,
+  "elemen": "Lightning",
+  "jalur": "Erudition",
+  "info": "Menyerang banyak musuh sekaligus dengan damage area."
+ },
+ {
+  "nama": "Bronya",
+  "bintang": 5,
+  "elemen": "Wind",
+  "jalur": "Harmony",
+  "info": "Memberi buff ke tim, mempercepat giliran, dan menambah damage sekutu."
+ },
+ {
+  "nama": "Clara",
+  "bintang": 5,
+  "elemen": "Physical",
+  "jalur": "Destruction",
+  "info": "Fokus menerima dan menghasilkan damage besar, sering mengorbankan HP."
+ },
+ {
+  "nama": "Gepard",
+  "bintang": 5,
+  "elemen": "Ice",
+  "jalur": "Preservation",
+  "info": "Melindungi tim dengan shield dan menahan serangan."
+ },
+ {
+  "nama": "Bailu",
+  "bintang": 5,
+  "elemen": "Lightning",
+  "jalur": "Abundance",
+  "info": "Menyembuhkan tim dan menghapus efek buruk."
+ },
+ {
+  "nama": "Himeko",
+  "bintang": 5,
+  "elemen": "Fire",
+  "jalur": "Erudition",
+  "info": "Menyerang banyak musuh sekaligus dengan damage area."
+ },
+ {
+  "nama": "Welt",
+  "bintang": 5,
+  "elemen": "Imaginary",
+  "jalur": "Nihility",
+  "info": "Memberi debuff dan damage berkelanjutan (DoT) ke musuh."
+ },
+ {
+  "nama": "Yanqing",
+  "bintang": 5,
+  "elemen": "Ice",
+  "jalur": "Hunt",
+  "info": "Memburu satu target dengan damage tunggal tinggi dan serangan cepat."
+ },
+ {
+  "nama": "Blade",
+  "bintang": 5,
+  "elemen": "Wind",
+  "jalur": "Destruction",
+  "info": "Fokus menerima dan menghasilkan damage besar, sering mengorbankan HP."
+ },
+ {
+  "nama": "Kafka",
+  "bintang": 5,
+  "elemen": "Lightning",
+  "jalur": "Nihility",
+  "info": "Memberi debuff dan damage berkelanjutan (DoT) ke musuh."
+ },
+ {
+  "nama": "Silver Wolf",
+  "bintang": 5,
+  "elemen": "Quantum",
+  "jalur": "Nihility",
+  "info": "Memberi debuff dan damage berkelanjutan (DoT) ke musuh."
+ },
+ {
+  "nama": "Luocha",
+  "bintang": 5,
+  "elemen": "Imaginary",
+  "jalur": "Abundance",
+  "info": "Menyembuhkan tim dan menghapus efek buruk."
+ },
+ {
+  "nama": "Fu Xuan",
+  "bintang": 5,
+  "elemen": "Quantum",
+  "jalur": "Preservation",
+  "info": "Melindungi tim dengan shield dan menahan serangan."
+ },
+ {
+  "nama": "Dan Heng • Imbibitor Lunae",
+  "bintang": 5,
+  "elemen": "Imaginary",
+  "jalur": "Destruction",
+  "info": "Fokus menerima dan menghasilkan damage besar, sering mengorbankan HP."
+ },
+ {
+  "nama": "Jingliu",
+  "bintang": 5,
+  "elemen": "Ice",
+  "jalur": "Destruction",
+  "info": "Fokus menerima dan menghasilkan damage besar, sering mengorbankan HP."
+ },
+ {
+  "nama": "Topaz & Numby",
+  "bintang": 5,
+  "elemen": "Fire",
+  "jalur": "Hunt",
+  "info": "Memburu satu target dengan damage tunggal tinggi dan serangan cepat."
+ },
+ {
+  "nama": "Huohuo",
+  "bintang": 5,
+  "elemen": "Wind",
+  "jalur": "Abundance",
+  "info": "Menyembuhkan tim dan menghapus efek buruk."
+ },
+ {
+  "nama": "Argenti",
+  "bintang": 5,
+  "elemen": "Physical",
+  "jalur": "Erudition",
+  "info": "Menyerang banyak musuh sekaligus dengan damage area."
+ },
+ {
+  "nama": "Ruan Mei",
+  "bintang": 5,
+  "elemen": "Ice",
+  "jalur": "Harmony",
+  "info": "Memberi buff ke tim, mempercepat giliran, dan menambah damage sekutu."
+ },
+ {
+  "nama": "Dr. Ratio",
+  "bintang": 5,
+  "elemen": "Imaginary",
+  "jalur": "Hunt",
+  "info": "Memburu satu target dengan damage tunggal tinggi dan serangan cepat."
+ },
+ {
+  "nama": "Black Swan",
+  "bintang": 5,
+  "elemen": "Wind",
+  "jalur": "Nihility",
+  "info": "Memberi debuff dan damage berkelanjutan (DoT) ke musuh."
+ },
+ {
+  "nama": "Sparkle",
+  "bintang": 5,
+  "elemen": "Quantum",
+  "jalur": "Harmony",
+  "info": "Memberi buff ke tim, mempercepat giliran, dan menambah damage sekutu."
+ },
+ {
+  "nama": "Acheron",
+  "bintang": 5,
+  "elemen": "Lightning",
+  "jalur": "Nihility",
+  "info": "Memberi debuff dan damage berkelanjutan (DoT) ke musuh."
+ },
+ {
+  "nama": "Aventurine",
+  "bintang": 5,
+  "elemen": "Imaginary",
+  "jalur": "Preservation",
+  "info": "Melindungi tim dengan shield dan menahan serangan."
+ },
+ {
+  "nama": "Robin",
+  "bintang": 5,
+  "elemen": "Physical",
+  "jalur": "Harmony",
+  "info": "Memberi buff ke tim, mempercepat giliran, dan menambah damage sekutu."
+ },
+ {
+  "nama": "Boothill",
+  "bintang": 5,
+  "elemen": "Physical",
+  "jalur": "Hunt",
+  "info": "Memburu satu target dengan damage tunggal tinggi dan serangan cepat."
+ },
+ {
+  "nama": "Firefly",
+  "bintang": 5,
+  "elemen": "Fire",
+  "jalur": "Destruction",
+  "info": "Fokus menerima dan menghasilkan damage besar, sering mengorbankan HP."
+ },
+ {
+  "nama": "Jade",
+  "bintang": 5,
+  "elemen": "Quantum",
+  "jalur": "Erudition",
+  "info": "Menyerang banyak musuh sekaligus dengan damage area."
+ },
+ {
+  "nama": "Yunli",
+  "bintang": 5,
+  "elemen": "Physical",
+  "jalur": "Destruction",
+  "info": "Fokus menerima dan menghasilkan damage besar, sering mengorbankan HP."
+ },
+ {
+  "nama": "Jiaoqiu",
+  "bintang": 5,
+  "elemen": "Fire",
+  "jalur": "Nihility",
+  "info": "Memberi debuff dan damage berkelanjutan (DoT) ke musuh."
+ },
+ {
+  "nama": "Feixiao",
+  "bintang": 5,
+  "elemen": "Wind",
+  "jalur": "Hunt",
+  "info": "Memburu satu target dengan damage tunggal tinggi dan serangan cepat."
+ },
+ {
+  "nama": "Lingsha",
+  "bintang": 5,
+  "elemen": "Fire",
+  "jalur": "Abundance",
+  "info": "Menyembuhkan tim dan menghapus efek buruk."
+ },
+ {
+  "nama": "Rappa",
+  "bintang": 5,
+  "elemen": "Imaginary",
+  "jalur": "Erudition",
+  "info": "Menyerang banyak musuh sekaligus dengan damage area."
+ },
+ {
+  "nama": "Sunday",
+  "bintang": 5,
+  "elemen": "Imaginary",
+  "jalur": "Harmony",
+  "info": "Memberi buff ke tim, mempercepat giliran, dan menambah damage sekutu."
+ },
+ {
+  "nama": "Fugue",
+  "bintang": 5,
+  "elemen": "Fire",
+  "jalur": "Nihility",
+  "info": "Memberi debuff dan damage berkelanjutan (DoT) ke musuh."
+ },
+ {
+  "nama": "Aglaea",
+  "bintang": 5,
+  "elemen": "Lightning",
+  "jalur": "Remembrance",
+  "info": "Memanggil memosprite untuk membantu bertarung dan memberi dukungan."
+ },
+ {
+  "nama": "Tribbie",
+  "bintang": 5,
+  "elemen": "Quantum",
+  "jalur": "Harmony",
+  "info": "Memberi buff ke tim, mempercepat giliran, dan menambah damage sekutu."
+ },
+ {
+  "nama": "Mydei",
+  "bintang": 5,
+  "elemen": "Imaginary",
+  "jalur": "Destruction",
+  "info": "Fokus menerima dan menghasilkan damage besar, sering mengorbankan HP."
+ },
+ {
+  "nama": "Castorice",
+  "bintang": 5,
+  "elemen": "Quantum",
+  "jalur": "Remembrance",
+  "info": "Memanggil memosprite untuk membantu bertarung dan memberi dukungan."
+ },
+ {
+  "nama": "Anaxa",
+  "bintang": 5,
+  "elemen": "Wind",
+  "jalur": "Erudition",
+  "info": "Menyerang banyak musuh sekaligus dengan damage area."
+ },
+ {
+  "nama": "Dan Heng",
+  "bintang": 4,
+  "elemen": "Wind",
+  "jalur": "Hunt",
+  "info": "Memburu satu target dengan damage tunggal tinggi dan serangan cepat."
+ },
+ {
+  "nama": "March 7th",
+  "bintang": 4,
+  "elemen": "Ice",
+  "jalur": "Preservation",
+  "info": "Melindungi tim dengan shield dan menahan serangan."
+ },
+ {
+  "nama": "Herta",
+  "bintang": 4,
+  "elemen": "Ice",
+  "jalur": "Erudition",
+  "info": "Menyerang banyak musuh sekaligus dengan damage area."
+ },
+ {
+  "nama": "Asta",
+  "bintang": 4,
+  "elemen": "Fire",
+  "jalur": "Harmony",
+  "info": "Memberi buff ke tim, mempercepat giliran, dan menambah damage sekutu."
+ },
+ {
+  "nama": "Natasha",
+  "bintang": 4,
+  "elemen": "Physical",
+  "jalur": "Abundance",
+  "info": "Menyembuhkan tim dan menghapus efek buruk."
+ },
+ {
+  "nama": "Serval",
+  "bintang": 4,
+  "elemen": "Lightning",
+  "jalur": "Erudition",
+  "info": "Menyerang banyak musuh sekaligus dengan damage area."
+ },
+ {
+  "nama": "Sampo",
+  "bintang": 4,
+  "elemen": "Wind",
+  "jalur": "Nihility",
+  "info": "Memberi debuff dan damage berkelanjutan (DoT) ke musuh."
+ },
+ {
+  "nama": "Hook",
+  "bintang": 4,
+  "elemen": "Fire",
+  "jalur": "Destruction",
+  "info": "Fokus menerima dan menghasilkan damage besar, sering mengorbankan HP."
+ },
+ {
+  "nama": "Pela",
+  "bintang": 4,
+  "elemen": "Ice",
+  "jalur": "Nihility",
+  "info": "Memberi debuff dan damage berkelanjutan (DoT) ke musuh."
+ },
+ {
+  "nama": "Qingque",
+  "bintang": 4,
+  "elemen": "Quantum",
+  "jalur": "Erudition",
+  "info": "Menyerang banyak musuh sekaligus dengan damage area."
+ },
+ {
+  "nama": "Tingyun",
+  "bintang": 4,
+  "elemen": "Lightning",
+  "jalur": "Harmony",
+  "info": "Memberi buff ke tim, mempercepat giliran, dan menambah damage sekutu."
+ },
+ {
+  "nama": "Luka",
+  "bintang": 4,
+  "elemen": "Physical",
+  "jalur": "Nihility",
+  "info": "Memberi debuff dan damage berkelanjutan (DoT) ke musuh."
+ },
+ {
+  "nama": "Sushang",
+  "bintang": 4,
+  "elemen": "Physical",
+  "jalur": "Hunt",
+  "info": "Memburu satu target dengan damage tunggal tinggi dan serangan cepat."
+ },
+ {
+  "nama": "Yukong",
+  "bintang": 4,
+  "elemen": "Imaginary",
+  "jalur": "Harmony",
+  "info": "Memberi buff ke tim, mempercepat giliran, dan menambah damage sekutu."
+ },
+ {
+  "nama": "Gallagher",
+  "bintang": 4,
+  "elemen": "Fire",
+  "jalur": "Abundance",
+  "info": "Menyembuhkan tim dan menghapus efek buruk."
+ },
+ {
+  "nama": "Hanya",
+  "bintang": 4,
+  "elemen": "Physical",
+  "jalur": "Harmony",
+  "info": "Memberi buff ke tim, mempercepat giliran, dan menambah damage sekutu."
+ },
+ {
+  "nama": "Misha",
+  "bintang": 4,
+  "elemen": "Ice",
+  "jalur": "Destruction",
+  "info": "Fokus menerima dan menghasilkan damage besar, sering mengorbankan HP."
+ },
+ {
+  "nama": "Guinaifen",
+  "bintang": 4,
+  "elemen": "Fire",
+  "jalur": "Nihility",
+  "info": "Memberi debuff dan damage berkelanjutan (DoT) ke musuh."
+ },
+ {
+  "nama": "Xueyi",
+  "bintang": 4,
+  "elemen": "Quantum",
+  "jalur": "Destruction",
+  "info": "Fokus menerima dan menghasilkan damage besar, sering mengorbankan HP."
+ },
+ {
+  "nama": "Lynx",
+  "bintang": 4,
+  "elemen": "Quantum",
+  "jalur": "Abundance",
+  "info": "Menyembuhkan tim dan menghapus efek buruk."
+ },
+ {
+  "nama": "Moze",
+  "bintang": 4,
+  "elemen": "Lightning",
+  "jalur": "Hunt",
+  "info": "Memburu satu target dengan damage tunggal tinggi dan serangan cepat."
+ },
+ {
+  "nama": "Trailblazer (Physical)",
+  "bintang": 5,
+  "elemen": "Physical",
+  "jalur": "Destruction",
+  "info": "Fokus menerima dan menghasilkan damage besar, sering mengorbankan HP."
+ },
+ {
+  "nama": "Trailblazer (Fire)",
+  "bintang": 5,
+  "elemen": "Fire",
+  "jalur": "Preservation",
+  "info": "Melindungi tim dengan shield dan menahan serangan."
+ },
+ {
+  "nama": "Trailblazer (Imaginary)",
+  "bintang": 5,
+  "elemen": "Imaginary",
+  "jalur": "Harmony",
+  "info": "Memberi buff ke tim, mempercepat giliran, dan menambah damage sekutu."
+ },
+ {
+  "nama": "Arlan",
+  "bintang": 4,
+  "elemen": "Lightning",
+  "jalur": "Destruction",
+  "info": "Karakter destruction bintang 4 yang mengorbankan HP sendiri untuk damage besar.",
+  "versi": "1.0"
+ },
+ {
+  "nama": "Dan Heng • Permansor Terrae",
+  "bintang": 5,
+  "elemen": "Imaginary",
+  "jalur": "Preservation",
+  "info": "Karakter preservation Imaginary yang melindungi tim dengan perisai dan membantu serangan balik.",
+  "versi": "3.5"
+ },
+ {
+  "nama": "The Herta",
+  "bintang": 5,
+  "elemen": "Ice",
+  "jalur": "Erudition",
+  "info": "Karakter erudition Ice dengan damage area besar yang makin kuat seiring pertarungan.",
+  "versi": "3.0"
+ },
+ {
+  "nama": "Remembrance Trailblazer",
+  "bintang": 5,
+  "elemen": "Ice",
+  "jalur": "Remembrance",
+  "info": "Trailblazer jalur Remembrance dengan memosprite pendamping untuk dukungan tim.",
+  "versi": "3.0"
+ },
+ {
+  "nama": "Hyacine",
+  "bintang": 5,
+  "elemen": "Wind",
+  "jalur": "Remembrance",
+  "info": "Karakter remembrance Wind bergaya healer yang menyembuhkan tim lewat memosprite.",
+  "versi": "3.3"
+ },
+ {
+  "nama": "Cipher",
+  "bintang": 5,
+  "elemen": "Quantum",
+  "jalur": "Nihility",
+  "info": "Karakter nihility Quantum yang memberi debuff dan mencuri damage dari musuh.",
+  "versi": "3.4"
+ },
+ {
+  "nama": "Archer",
+  "bintang": 5,
+  "elemen": "Quantum",
+  "jalur": "Hunt",
+  "info": "Karakter hunt Quantum kolaborasi Fate dengan damage tunggal kuat dan pengisian skill cepat.",
+  "versi": "3.4"
+ },
+ {
+  "nama": "Saber",
+  "bintang": 5,
+  "elemen": "Wind",
+  "jalur": "Destruction",
+  "info": "Karakter destruction Wind kolaborasi Fate dengan damage tinggi dan pemulihan energi.",
+  "versi": "3.4"
+ },
+ {
+  "nama": "Phainon",
+  "bintang": 5,
+  "elemen": "Physical",
+  "jalur": "Destruction",
+  "info": "Karakter destruction Physical dengan wujud khusus yang memberi damage besar dari mode transformasi.",
+  "versi": "3.5"
+ },
+ {
+  "nama": "Hysilens",
+  "bintang": 5,
+  "elemen": "Physical",
+  "jalur": "Nihility",
+  "info": "Karakter nihility Physical yang fokus pada damage berkala (DoT) dan debuff.",
+  "versi": "3.6"
+ },
+ {
+  "nama": "Cerydra",
+  "bintang": 5,
+  "elemen": "Wind",
+  "jalur": "Harmony",
+  "info": "Karakter harmony Wind yang memberi buff dan membantu karakter damage utama tim.",
+  "versi": "3.6"
+ },
+ {
+  "nama": "Evernight",
+  "bintang": 5,
+  "elemen": "Ice",
+  "jalur": "Remembrance",
+  "info": "Karakter remembrance Ice dengan memosprite pendamping untuk damage dan dukungan.",
+  "versi": "3.6"
+ },
+ {
+  "nama": "Cyrene",
+  "bintang": 5,
+  "elemen": "Ice",
+  "jalur": "Remembrance",
+  "info": "Karakter remembrance Ice dengan peran dukungan tim, dirilis 5 November 2025.",
+  "versi": "3.7"
+ },
+ {
+  "nama": "The Dahlia",
+  "bintang": 5,
+  "elemen": "Fire",
+  "jalur": "Nihility",
+  "info": "Karakter nihility Fire dengan damage dan debuff pada musuh, dirilis 7 Desember 2025.",
+  "versi": "3.8"
+ },
+ {
+  "nama": "Yao Guang",
+  "bintang": 5,
+  "elemen": "Physical",
+  "jalur": "Elation",
+  "info": "Karakter jalur Elation Physical, dirilis 13 Februari 2026.",
+  "versi": "4.0"
+ },
+ {
+  "nama": "Sparxie",
+  "bintang": 5,
+  "elemen": "Fire",
+  "jalur": "Elation",
+  "info": "Versi alternatif Sparkle di jalur Elation Fire, dirilis 14 Februari 2026.",
+  "versi": "4.0"
+ },
+ {
+  "nama": "Ashveil",
+  "bintang": 5,
+  "elemen": "Lightning",
+  "jalur": "Hunt",
+  "info": "Karakter hunt Lightning, dirilis 25 Maret 2026.",
+  "versi": "4.1"
+ },
+ {
+  "nama": "Silver Wolf Lv.999",
+  "bintang": 5,
+  "elemen": "Imaginary",
+  "jalur": "Elation",
+  "info": "Versi alternatif Silver Wolf di jalur Elation Imaginary, dirilis 22 April 2026.",
+  "versi": "4.2"
+ },
+ {
+  "nama": "Elation Trailblazer",
+  "bintang": 5,
+  "elemen": "Lightning",
+  "jalur": "Elation",
+  "info": "Trailblazer jalur Elation Lightning, dirilis 22 April 2026.",
+  "versi": "4.2"
+ },
+ {
+  "nama": "Evanescia",
+  "bintang": 5,
+  "elemen": "Physical",
+  "jalur": "Elation",
+  "info": "Karakter jalur Elation Physical, dirilis 13 Mei 2026.",
+  "versi": "4.2"
+ },
+ {
+  "nama": "Mortenax Blade",
+  "bintang": 5,
+  "elemen": "Fire",
+  "jalur": "Nihility",
+  "info": "Karakter nihility Fire, dirilis 3 Juni 2026.",
+  "versi": "4.3"
+ },
+ {
+  "nama": "Himeko Nova",
+  "bintang": 5,
+  "elemen": "Fire",
+  "jalur": "Erudition",
+  "info": "Versi alternatif Himeko dengan jalur Erudition Fire, dirilis Juli 2026.",
+  "versi": "4.4"
+ },
+ {
+  "nama": "Gilgamesh",
+  "bintang": 5,
+  "elemen": "Lightning",
+  "jalur": "Destruction",
+  "info": "Karakter destruction Lightning kolaborasi Fate, dirilis Juli 2026.",
+  "versi": "4.4"
+ },
+ {
+  "nama": "Rin Tohsaka",
+  "bintang": 5,
+  "elemen": "Quantum",
+  "jalur": "Erudition",
+  "info": "Karakter erudition Quantum kolaborasi Fate, dirilis Juli 2026.",
+  "versi": "4.4"
+ }
+]

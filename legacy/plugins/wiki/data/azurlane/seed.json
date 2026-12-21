@@ -1,0 +1,92 @@
+[
+ {
+  "nama": "Enterprise",
+  "kelas": "CV",
+  "faksi": "Eagle Union",
+  "info": "Kapal CV dari faksi Eagle Union."
+ },
+ {
+  "nama": "Vestal",
+  "kelas": "AR",
+  "faksi": "Eagle Union",
+  "info": "Kapal AR dari faksi Eagle Union."
+ },
+ {
+  "nama": "Laffey",
+  "kelas": "DD",
+  "faksi": "Eagle Union",
+  "info": "Kapal DD dari faksi Eagle Union."
+ },
+ {
+  "nama": "Belfast",
+  "kelas": "CL",
+  "faksi": "Royal Navy",
+  "info": "Kapal CL dari faksi Royal Navy."
+ },
+ {
+  "nama": "Illustrious",
+  "kelas": "CV",
+  "faksi": "Royal Navy",
+  "info": "Kapal CV dari faksi Royal Navy."
+ },
+ {
+  "nama": "Warspite",
+  "kelas": "BB",
+  "faksi": "Royal Navy",
+  "info": "Kapal BB dari faksi Royal Navy."
+ },
+ {
+  "nama": "Hood",
+  "kelas": "BC",
+  "faksi": "Royal Navy",
+  "info": "Kapal BC dari faksi Royal Navy."
+ },
+ {
+  "nama": "Akagi",
+  "kelas": "CV",
+  "faksi": "Sakura Empire",
+  "info": "Kapal CV dari faksi Sakura Empire."
+ },
+ {
+  "nama": "Kaga",
+  "kelas": "CV",
+  "faksi": "Sakura Empire",
+  "info": "Kapal CV dari faksi Sakura Empire."
+ },
+ {
+  "nama": "Taihou",
+  "kelas": "CV",
+  "faksi": "Sakura Empire",
+  "info": "Kapal CV dari faksi Sakura Empire."
+ },
+ {
+  "nama": "Atago",
+  "kelas": "CA",
+  "faksi": "Sakura Empire",
+  "info": "Kapal CA dari faksi Sakura Empire."
+ },
+ {
+  "nama": "Takao",
+  "kelas": "CA",
+  "faksi": "Sakura Empire",
+  "info": "Kapal CA dari faksi Sakura Empire."
+ },
+ {
+  "nama": "Prinz Eugen",
+  "kelas": "CA",
+  "faksi": "Iron Blood",
+  "info": "Kapal CA dari faksi Iron Blood."
+ },
+ {
+  "nama": "Bismarck",
+  "kelas": "BB",
+  "faksi": "Iron Blood",
+  "info": "Kapal BB dari faksi Iron Blood."
+ },
+ {
+  "nama": "Z23",
+  "kelas": "DD",
+  "faksi": "Iron Blood",
+  "info": "Kapal DD dari faksi Iron Blood."
+ }
+]

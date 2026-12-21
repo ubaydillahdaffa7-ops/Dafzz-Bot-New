@@ -1,0 +1,48 @@
+{
+ "kelas": [
+  {
+   "nama": "Striker",
+   "info": "Murid garis depan yang tampil di medan tempur. Satu tim membawa 4 Striker. Bisa bertugas sebagai penyerang atau tank."
+  },
+  {
+   "nama": "Special",
+   "info": "Murid garis belakang yang mendukung tim lewat heal, buff, debuff, atau damage jarak jauh. Satu tim membawa 2 Special."
+  }
+ ],
+ "peran": [
+  {
+   "nama": "Attacker",
+   "info": "Penyerang utama yang fokus memberi damage besar."
+  },
+  {
+   "nama": "Tank",
+   "info": "Penahan serangan di depan, menarik perhatian musuh dan melindungi tim."
+  },
+  {
+   "nama": "Healer",
+   "info": "Penyembuh yang memulihkan HP rekan satu tim."
+  },
+  {
+   "nama": "Supporter",
+   "info": "Pemberi buff ke sekutu atau debuff ke musuh."
+  },
+  {
+   "nama": "T.S.",
+   "info": "Tactical Support: peran serbaguna yang membantu tim dengan fungsi taktis di luar peran utama lain."
+  }
+ ],
+ "posisi": [
+  {
+   "nama": "Front",
+   "info": "Posisi depan. Menerima serangan musuh lebih dulu."
+  },
+  {
+   "nama": "Middle",
+   "info": "Posisi tengah."
+  },
+  {
+   "nama": "Back",
+   "info": "Posisi belakang. Biasanya jarak serang jauh dan lebih aman."
+  }
+ ]
+}

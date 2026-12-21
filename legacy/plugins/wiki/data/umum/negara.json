@@ -1,0 +1,1184 @@
+[
+ {
+  "kode": "AF",
+  "nama": "Afghanistan",
+  "ibukota": "Kabul",
+  "benua": "Asia"
+ },
+ {
+  "kode": "AM",
+  "nama": "Armenia",
+  "ibukota": "Yerevan",
+  "benua": "Asia"
+ },
+ {
+  "kode": "AZ",
+  "nama": "Azerbaijan",
+  "ibukota": "Baku",
+  "benua": "Asia"
+ },
+ {
+  "kode": "BH",
+  "nama": "Bahrain",
+  "ibukota": "Manama",
+  "benua": "Asia"
+ },
+ {
+  "kode": "BD",
+  "nama": "Bangladesh",
+  "ibukota": "Dhaka",
+  "benua": "Asia"
+ },
+ {
+  "kode": "BT",
+  "nama": "Bhutan",
+  "ibukota": "Thimphu",
+  "benua": "Asia"
+ },
+ {
+  "kode": "BN",
+  "nama": "Brunei Darussalam",
+  "ibukota": "Bandar Seri Begawan",
+  "benua": "Asia"
+ },
+ {
+  "kode": "KH",
+  "nama": "Kamboja",
+  "ibukota": "Phnom Penh",
+  "benua": "Asia"
+ },
+ {
+  "kode": "CN",
+  "nama": "Tiongkok",
+  "ibukota": "Beijing",
+  "benua": "Asia"
+ },
+ {
+  "kode": "GE",
+  "nama": "Georgia",
+  "ibukota": "Tbilisi",
+  "benua": "Asia"
+ },
+ {
+  "kode": "IN",
+  "nama": "India",
+  "ibukota": "New Delhi",
+  "benua": "Asia"
+ },
+ {
+  "kode": "ID",
+  "nama": "Indonesia",
+  "ibukota": "Jakarta",
+  "benua": "Asia"
+ },
+ {
+  "kode": "IR",
+  "nama": "Iran",
+  "ibukota": "Teheran",
+  "benua": "Asia"
+ },
+ {
+  "kode": "IQ",
+  "nama": "Irak",
+  "ibukota": "Baghdad",
+  "benua": "Asia"
+ },
+ {
+  "kode": "IL",
+  "nama": "Israel",
+  "ibukota": "Yerusalem (status disengketakan)",
+  "benua": "Asia"
+ },
+ {
+  "kode": "JP",
+  "nama": "Jepang",
+  "ibukota": "Tokyo",
+  "benua": "Asia"
+ },
+ {
+  "kode": "JO",
+  "nama": "Yordania",
+  "ibukota": "Amman",
+  "benua": "Asia"
+ },
+ {
+  "kode": "KZ",
+  "nama": "Kazakhstan",
+  "ibukota": "Astana",
+  "benua": "Asia"
+ },
+ {
+  "kode": "KW",
+  "nama": "Kuwait",
+  "ibukota": "Kuwait City",
+  "benua": "Asia"
+ },
+ {
+  "kode": "KG",
+  "nama": "Kirgizstan",
+  "ibukota": "Bishkek",
+  "benua": "Asia"
+ },
+ {
+  "kode": "LA",
+  "nama": "Laos",
+  "ibukota": "Vientiane",
+  "benua": "Asia"
+ },
+ {
+  "kode": "LB",
+  "nama": "Lebanon",
+  "ibukota": "Beirut",
+  "benua": "Asia"
+ },
+ {
+  "kode": "MY",
+  "nama": "Malaysia",
+  "ibukota": "Kuala Lumpur",
+  "benua": "Asia"
+ },
+ {
+  "kode": "MV",
+  "nama": "Maladewa",
+  "ibukota": "Malé",
+  "benua": "Asia"
+ },
+ {
+  "kode": "MN",
+  "nama": "Mongolia",
+  "ibukota": "Ulaanbaatar",
+  "benua": "Asia"
+ },
+ {
+  "kode": "MM",
+  "nama": "Myanmar",
+  "ibukota": "Naypyidaw",
+  "benua": "Asia"
+ },
+ {
+  "kode": "NP",
+  "nama": "Nepal",
+  "ibukota": "Kathmandu",
+  "benua": "Asia"
+ },
+ {
+  "kode": "KP",
+  "nama": "Korea Utara",
+  "ibukota": "Pyongyang",
+  "benua": "Asia"
+ },
+ {
+  "kode": "OM",
+  "nama": "Oman",
+  "ibukota": "Muskat",
+  "benua": "Asia"
+ },
+ {
+  "kode": "PK",
+  "nama": "Pakistan",
+  "ibukota": "Islamabad",
+  "benua": "Asia"
+ },
+ {
+  "kode": "PS",
+  "nama": "Palestina",
+  "ibukota": "Yerusalem Timur (diklaim), pusat pemerintahan di Ramallah",
+  "benua": "Asia"
+ },
+ {
+  "kode": "PH",
+  "nama": "Filipina",
+  "ibukota": "Manila",
+  "benua": "Asia"
+ },
+ {
+  "kode": "QA",
+  "nama": "Qatar",
+  "ibukota": "Doha",
+  "benua": "Asia"
+ },
+ {
+  "kode": "SA",
+  "nama": "Arab Saudi",
+  "ibukota": "Riyadh",
+  "benua": "Asia"
+ },
+ {
+  "kode": "SG",
+  "nama": "Singapura",
+  "ibukota": "Singapura",
+  "benua": "Asia"
+ },
+ {
+  "kode": "KR",
+  "nama": "Korea Selatan",
+  "ibukota": "Seoul",
+  "benua": "Asia"
+ },
+ {
+  "kode": "LK",
+  "nama": "Sri Lanka",
+  "ibukota": "Sri Jayawardenepura Kotte",
+  "benua": "Asia"
+ },
+ {
+  "kode": "SY",
+  "nama": "Suriah",
+  "ibukota": "Damaskus",
+  "benua": "Asia"
+ },
+ {
+  "kode": "TJ",
+  "nama": "Tajikistan",
+  "ibukota": "Dushanbe",
+  "benua": "Asia"
+ },
+ {
+  "kode": "TH",
+  "nama": "Thailand",
+  "ibukota": "Bangkok",
+  "benua": "Asia"
+ },
+ {
+  "kode": "TL",
+  "nama": "Timor Leste",
+  "ibukota": "Dili",
+  "benua": "Asia"
+ },
+ {
+  "kode": "TR",
+  "nama": "Turki",
+  "ibukota": "Ankara",
+  "benua": "Asia"
+ },
+ {
+  "kode": "TM",
+  "nama": "Turkmenistan",
+  "ibukota": "Ashgabat",
+  "benua": "Asia"
+ },
+ {
+  "kode": "AE",
+  "nama": "Uni Emirat Arab",
+  "ibukota": "Abu Dhabi",
+  "benua": "Asia"
+ },
+ {
+  "kode": "UZ",
+  "nama": "Uzbekistan",
+  "ibukota": "Tashkent",
+  "benua": "Asia"
+ },
+ {
+  "kode": "VN",
+  "nama": "Vietnam",
+  "ibukota": "Hanoi",
+  "benua": "Asia"
+ },
+ {
+  "kode": "YE",
+  "nama": "Yaman",
+  "ibukota": "Sana'a",
+  "benua": "Asia"
+ },
+ {
+  "kode": "TW",
+  "nama": "Taiwan",
+  "ibukota": "Taipei",
+  "benua": "Asia"
+ },
+ {
+  "kode": "AL",
+  "nama": "Albania",
+  "ibukota": "Tirana",
+  "benua": "Eropa"
+ },
+ {
+  "kode": "AD",
+  "nama": "Andorra",
+  "ibukota": "Andorra la Vella",
+  "benua": "Eropa"
+ },
+ {
+  "kode": "AT",
+  "nama": "Austria",
+  "ibukota": "Wina",
+  "benua": "Eropa"
+ },
+ {
+  "kode": "BY",
+  "nama": "Belarus",
+  "ibukota": "Minsk",
+  "benua": "Eropa"
+ },
+ {
+  "kode": "BE",
+  "nama": "Belgia",
+  "ibukota": "Brussel",
+  "benua": "Eropa"
+ },
+ {
+  "kode": "BA",
+  "nama": "Bosnia dan Herzegovina",
+  "ibukota": "Sarajevo",
+  "benua": "Eropa"
+ },
+ {
+  "kode": "BG",
+  "nama": "Bulgaria",
+  "ibukota": "Sofia",
+  "benua": "Eropa"
+ },
+ {
+  "kode": "HR",
+  "nama": "Kroasia",
+  "ibukota": "Zagreb",
+  "benua": "Eropa"
+ },
+ {
+  "kode": "CY",
+  "nama": "Siprus",
+  "ibukota": "Nikosia",
+  "benua": "Eropa"
+ },
+ {
+  "kode": "CZ",
+  "nama": "Ceko",
+  "ibukota": "Praha",
+  "benua": "Eropa"
+ },
+ {
+  "kode": "DK",
+  "nama": "Denmark",
+  "ibukota": "Kopenhagen",
+  "benua": "Eropa"
+ },
+ {
+  "kode": "EE",
+  "nama": "Estonia",
+  "ibukota": "Tallinn",
+  "benua": "Eropa"
+ },
+ {
+  "kode": "FI",
+  "nama": "Finlandia",
+  "ibukota": "Helsinki",
+  "benua": "Eropa"
+ },
+ {
+  "kode": "FR",
+  "nama": "Prancis",
+  "ibukota": "Paris",
+  "benua": "Eropa"
+ },
+ {
+  "kode": "DE",
+  "nama": "Jerman",
+  "ibukota": "Berlin",
+  "benua": "Eropa"
+ },
+ {
+  "kode": "GR",
+  "nama": "Yunani",
+  "ibukota": "Athena",
+  "benua": "Eropa"
+ },
+ {
+  "kode": "HU",
+  "nama": "Hungaria",
+  "ibukota": "Budapest",
+  "benua": "Eropa"
+ },
+ {
+  "kode": "IS",
+  "nama": "Islandia",
+  "ibukota": "Reykjavik",
+  "benua": "Eropa"
+ },
+ {
+  "kode": "IE",
+  "nama": "Irlandia",
+  "ibukota": "Dublin",
+  "benua": "Eropa"
+ },
+ {
+  "kode": "IT",
+  "nama": "Italia",
+  "ibukota": "Roma",
+  "benua": "Eropa"
+ },
+ {
+  "kode": "XK",
+  "nama": "Kosovo",
+  "ibukota": "Pristina",
+  "benua": "Eropa"
+ },
+ {
+  "kode": "LV",
+  "nama": "Latvia",
+  "ibukota": "Riga",
+  "benua": "Eropa"
+ },
+ {
+  "kode": "LI",
+  "nama": "Liechtenstein",
+  "ibukota": "Vaduz",
+  "benua": "Eropa"
+ },
+ {
+  "kode": "LT",
+  "nama": "Lituania",
+  "ibukota": "Vilnius",
+  "benua": "Eropa"
+ },
+ {
+  "kode": "LU",
+  "nama": "Luksemburg",
+  "ibukota": "Luksemburg",
+  "benua": "Eropa"
+ },
+ {
+  "kode": "MT",
+  "nama": "Malta",
+  "ibukota": "Valletta",
+  "benua": "Eropa"
+ },
+ {
+  "kode": "MD",
+  "nama": "Moldova",
+  "ibukota": "Chisinau",
+  "benua": "Eropa"
+ },
+ {
+  "kode": "MC",
+  "nama": "Monako",
+  "ibukota": "Monako",
+  "benua": "Eropa"
+ },
+ {
+  "kode": "ME",
+  "nama": "Montenegro",
+  "ibukota": "Podgorica",
+  "benua": "Eropa"
+ },
+ {
+  "kode": "NL",
+  "nama": "Belanda",
+  "ibukota": "Amsterdam",
+  "benua": "Eropa"
+ },
+ {
+  "kode": "MK",
+  "nama": "Makedonia Utara",
+  "ibukota": "Skopje",
+  "benua": "Eropa"
+ },
+ {
+  "kode": "NO",
+  "nama": "Norwegia",
+  "ibukota": "Oslo",
+  "benua": "Eropa"
+ },
+ {
+  "kode": "PL",
+  "nama": "Polandia",
+  "ibukota": "Warsawa",
+  "benua": "Eropa"
+ },
+ {
+  "kode": "PT",
+  "nama": "Portugal",
+  "ibukota": "Lisboa",
+  "benua": "Eropa"
+ },
+ {
+  "kode": "RO",
+  "nama": "Rumania",
+  "ibukota": "Bukares",
+  "benua": "Eropa"
+ },
+ {
+  "kode": "RU",
+  "nama": "Rusia",
+  "ibukota": "Moskwa",
+  "benua": "Eropa"
+ },
+ {
+  "kode": "SM",
+  "nama": "San Marino",
+  "ibukota": "San Marino",
+  "benua": "Eropa"
+ },
+ {
+  "kode": "RS",
+  "nama": "Serbia",
+  "ibukota": "Beograd",
+  "benua": "Eropa"
+ },
+ {
+  "kode": "SK",
+  "nama": "Slovakia",
+  "ibukota": "Bratislava",
+  "benua": "Eropa"
+ },
+ {
+  "kode": "SI",
+  "nama": "Slovenia",
+  "ibukota": "Ljubljana",
+  "benua": "Eropa"
+ },
+ {
+  "kode": "ES",
+  "nama": "Spanyol",
+  "ibukota": "Madrid",
+  "benua": "Eropa"
+ },
+ {
+  "kode": "SE",
+  "nama": "Swedia",
+  "ibukota": "Stockholm",
+  "benua": "Eropa"
+ },
+ {
+  "kode": "CH",
+  "nama": "Swiss",
+  "ibukota": "Bern",
+  "benua": "Eropa"
+ },
+ {
+  "kode": "UA",
+  "nama": "Ukraina",
+  "ibukota": "Kyiv",
+  "benua": "Eropa"
+ },
+ {
+  "kode": "GB",
+  "nama": "Britania Raya",
+  "ibukota": "London",
+  "benua": "Eropa"
+ },
+ {
+  "kode": "VA",
+  "nama": "Vatikan",
+  "ibukota": "Kota Vatikan",
+  "benua": "Eropa"
+ },
+ {
+  "kode": "DZ",
+  "nama": "Aljazair",
+  "ibukota": "Aljir",
+  "benua": "Afrika"
+ },
+ {
+  "kode": "AO",
+  "nama": "Angola",
+  "ibukota": "Luanda",
+  "benua": "Afrika"
+ },
+ {
+  "kode": "BJ",
+  "nama": "Benin",
+  "ibukota": "Porto-Novo",
+  "benua": "Afrika"
+ },
+ {
+  "kode": "BW",
+  "nama": "Botswana",
+  "ibukota": "Gaborone",
+  "benua": "Afrika"
+ },
+ {
+  "kode": "BF",
+  "nama": "Burkina Faso",
+  "ibukota": "Ouagadougou",
+  "benua": "Afrika"
+ },
+ {
+  "kode": "BI",
+  "nama": "Burundi",
+  "ibukota": "Gitega",
+  "benua": "Afrika"
+ },
+ {
+  "kode": "CV",
+  "nama": "Tanjung Verde",
+  "ibukota": "Praia",
+  "benua": "Afrika"
+ },
+ {
+  "kode": "CM",
+  "nama": "Kamerun",
+  "ibukota": "Yaoundé",
+  "benua": "Afrika"
+ },
+ {
+  "kode": "CF",
+  "nama": "Republik Afrika Tengah",
+  "ibukota": "Bangui",
+  "benua": "Afrika"
+ },
+ {
+  "kode": "TD",
+  "nama": "Chad",
+  "ibukota": "N'Djamena",
+  "benua": "Afrika"
+ },
+ {
+  "kode": "KM",
+  "nama": "Komoro",
+  "ibukota": "Moroni",
+  "benua": "Afrika"
+ },
+ {
+  "kode": "CG",
+  "nama": "Republik Kongo",
+  "ibukota": "Brazzaville",
+  "benua": "Afrika"
+ },
+ {
+  "kode": "CD",
+  "nama": "Republik Demokratik Kongo",
+  "ibukota": "Kinshasa",
+  "benua": "Afrika"
+ },
+ {
+  "kode": "CI",
+  "nama": "Pantai Gading",
+  "ibukota": "Yamoussoukro",
+  "benua": "Afrika"
+ },
+ {
+  "kode": "DJ",
+  "nama": "Djibouti",
+  "ibukota": "Djibouti",
+  "benua": "Afrika"
+ },
+ {
+  "kode": "EG",
+  "nama": "Mesir",
+  "ibukota": "Kairo",
+  "benua": "Afrika"
+ },
+ {
+  "kode": "GQ",
+  "nama": "Guinea Khatulistiwa",
+  "ibukota": "Malabo",
+  "benua": "Afrika"
+ },
+ {
+  "kode": "ER",
+  "nama": "Eritrea",
+  "ibukota": "Asmara",
+  "benua": "Afrika"
+ },
+ {
+  "kode": "SZ",
+  "nama": "Eswatini",
+  "ibukota": "Mbabane",
+  "benua": "Afrika"
+ },
+ {
+  "kode": "ET",
+  "nama": "Etiopia",
+  "ibukota": "Addis Ababa",
+  "benua": "Afrika"
+ },
+ {
+  "kode": "GA",
+  "nama": "Gabon",
+  "ibukota": "Libreville",
+  "benua": "Afrika"
+ },
+ {
+  "kode": "GM",
+  "nama": "Gambia",
+  "ibukota": "Banjul",
+  "benua": "Afrika"
+ },
+ {
+  "kode": "GH",
+  "nama": "Ghana",
+  "ibukota": "Accra",
+  "benua": "Afrika"
+ },
+ {
+  "kode": "GN",
+  "nama": "Guinea",
+  "ibukota": "Conakry",
+  "benua": "Afrika"
+ },
+ {
+  "kode": "GW",
+  "nama": "Guinea-Bissau",
+  "ibukota": "Bissau",
+  "benua": "Afrika"
+ },
+ {
+  "kode": "KE",
+  "nama": "Kenya",
+  "ibukota": "Nairobi",
+  "benua": "Afrika"
+ },
+ {
+  "kode": "LS",
+  "nama": "Lesotho",
+  "ibukota": "Maseru",
+  "benua": "Afrika"
+ },
+ {
+  "kode": "LR",
+  "nama": "Liberia",
+  "ibukota": "Monrovia",
+  "benua": "Afrika"
+ },
+ {
+  "kode": "LY",
+  "nama": "Libya",
+  "ibukota": "Tripoli",
+  "benua": "Afrika"
+ },
+ {
+  "kode": "MG",
+  "nama": "Madagaskar",
+  "ibukota": "Antananarivo",
+  "benua": "Afrika"
+ },
+ {
+  "kode": "MW",
+  "nama": "Malawi",
+  "ibukota": "Lilongwe",
+  "benua": "Afrika"
+ },
+ {
+  "kode": "ML",
+  "nama": "Mali",
+  "ibukota": "Bamako",
+  "benua": "Afrika"
+ },
+ {
+  "kode": "MR",
+  "nama": "Mauritania",
+  "ibukota": "Nouakchott",
+  "benua": "Afrika"
+ },
+ {
+  "kode": "MU",
+  "nama": "Mauritius",
+  "ibukota": "Port Louis",
+  "benua": "Afrika"
+ },
+ {
+  "kode": "MA",
+  "nama": "Maroko",
+  "ibukota": "Rabat",
+  "benua": "Afrika"
+ },
+ {
+  "kode": "MZ",
+  "nama": "Mozambik",
+  "ibukota": "Maputo",
+  "benua": "Afrika"
+ },
+ {
+  "kode": "NA",
+  "nama": "Namibia",
+  "ibukota": "Windhoek",
+  "benua": "Afrika"
+ },
+ {
+  "kode": "NE",
+  "nama": "Niger",
+  "ibukota": "Niamey",
+  "benua": "Afrika"
+ },
+ {
+  "kode": "NG",
+  "nama": "Nigeria",
+  "ibukota": "Abuja",
+  "benua": "Afrika"
+ },
+ {
+  "kode": "RW",
+  "nama": "Rwanda",
+  "ibukota": "Kigali",
+  "benua": "Afrika"
+ },
+ {
+  "kode": "ST",
+  "nama": "Sao Tome dan Principe",
+  "ibukota": "São Tomé",
+  "benua": "Afrika"
+ },
+ {
+  "kode": "SN",
+  "nama": "Senegal",
+  "ibukota": "Dakar",
+  "benua": "Afrika"
+ },
+ {
+  "kode": "SC",
+  "nama": "Seychelles",
+  "ibukota": "Victoria",
+  "benua": "Afrika"
+ },
+ {
+  "kode": "SL",
+  "nama": "Sierra Leone",
+  "ibukota": "Freetown",
+  "benua": "Afrika"
+ },
+ {
+  "kode": "SO",
+  "nama": "Somalia",
+  "ibukota": "Mogadishu",
+  "benua": "Afrika"
+ },
+ {
+  "kode": "ZA",
+  "nama": "Afrika Selatan",
+  "ibukota": "Pretoria (eksekutif), Cape Town (legislatif), Bloemfontein (yudikatif)",
+  "benua": "Afrika"
+ },
+ {
+  "kode": "SS",
+  "nama": "Sudan Selatan",
+  "ibukota": "Juba",
+  "benua": "Afrika"
+ },
+ {
+  "kode": "SD",
+  "nama": "Sudan",
+  "ibukota": "Khartoum",
+  "benua": "Afrika"
+ },
+ {
+  "kode": "TZ",
+  "nama": "Tanzania",
+  "ibukota": "Dodoma",
+  "benua": "Afrika"
+ },
+ {
+  "kode": "TG",
+  "nama": "Togo",
+  "ibukota": "Lomé",
+  "benua": "Afrika"
+ },
+ {
+  "kode": "TN",
+  "nama": "Tunisia",
+  "ibukota": "Tunis",
+  "benua": "Afrika"
+ },
+ {
+  "kode": "UG",
+  "nama": "Uganda",
+  "ibukota": "Kampala",
+  "benua": "Afrika"
+ },
+ {
+  "kode": "ZM",
+  "nama": "Zambia",
+  "ibukota": "Lusaka",
+  "benua": "Afrika"
+ },
+ {
+  "kode": "ZW",
+  "nama": "Zimbabwe",
+  "ibukota": "Harare",
+  "benua": "Afrika"
+ },
+ {
+  "kode": "AG",
+  "nama": "Antigua dan Barbuda",
+  "ibukota": "Saint John's",
+  "benua": "Amerika Utara"
+ },
+ {
+  "kode": "BS",
+  "nama": "Bahama",
+  "ibukota": "Nassau",
+  "benua": "Amerika Utara"
+ },
+ {
+  "kode": "BB",
+  "nama": "Barbados",
+  "ibukota": "Bridgetown",
+  "benua": "Amerika Utara"
+ },
+ {
+  "kode": "BZ",
+  "nama": "Belize",
+  "ibukota": "Belmopan",
+  "benua": "Amerika Utara"
+ },
+ {
+  "kode": "CA",
+  "nama": "Kanada",
+  "ibukota": "Ottawa",
+  "benua": "Amerika Utara"
+ },
+ {
+  "kode": "CR",
+  "nama": "Kosta Rika",
+  "ibukota": "San José",
+  "benua": "Amerika Utara"
+ },
+ {
+  "kode": "CU",
+  "nama": "Kuba",
+  "ibukota": "Havana",
+  "benua": "Amerika Utara"
+ },
+ {
+  "kode": "DM",
+  "nama": "Dominika",
+  "ibukota": "Roseau",
+  "benua": "Amerika Utara"
+ },
+ {
+  "kode": "DO",
+  "nama": "Republik Dominika",
+  "ibukota": "Santo Domingo",
+  "benua": "Amerika Utara"
+ },
+ {
+  "kode": "SV",
+  "nama": "El Salvador",
+  "ibukota": "San Salvador",
+  "benua": "Amerika Utara"
+ },
+ {
+  "kode": "GD",
+  "nama": "Grenada",
+  "ibukota": "Saint George's",
+  "benua": "Amerika Utara"
+ },
+ {
+  "kode": "GT",
+  "nama": "Guatemala",
+  "ibukota": "Guatemala City",
+  "benua": "Amerika Utara"
+ },
+ {
+  "kode": "HT",
+  "nama": "Haiti",
+  "ibukota": "Port-au-Prince",
+  "benua": "Amerika Utara"
+ },
+ {
+  "kode": "HN",
+  "nama": "Honduras",
+  "ibukota": "Tegucigalpa",
+  "benua": "Amerika Utara"
+ },
+ {
+  "kode": "JM",
+  "nama": "Jamaika",
+  "ibukota": "Kingston",
+  "benua": "Amerika Utara"
+ },
+ {
+  "kode": "MX",
+  "nama": "Meksiko",
+  "ibukota": "Mexico City",
+  "benua": "Amerika Utara"
+ },
+ {
+  "kode": "NI",
+  "nama": "Nikaragua",
+  "ibukota": "Managua",
+  "benua": "Amerika Utara"
+ },
+ {
+  "kode": "PA",
+  "nama": "Panama",
+  "ibukota": "Panama City",
+  "benua": "Amerika Utara"
+ },
+ {
+  "kode": "KN",
+  "nama": "Saint Kitts dan Nevis",
+  "ibukota": "Basseterre",
+  "benua": "Amerika Utara"
+ },
+ {
+  "kode": "LC",
+  "nama": "Saint Lucia",
+  "ibukota": "Castries",
+  "benua": "Amerika Utara"
+ },
+ {
+  "kode": "VC",
+  "nama": "Saint Vincent dan Grenadines",
+  "ibukota": "Kingstown",
+  "benua": "Amerika Utara"
+ },
+ {
+  "kode": "TT",
+  "nama": "Trinidad dan Tobago",
+  "ibukota": "Port of Spain",
+  "benua": "Amerika Utara"
+ },
+ {
+  "kode": "US",
+  "nama": "Amerika Serikat",
+  "ibukota": "Washington, D.C.",
+  "benua": "Amerika Utara"
+ },
+ {
+  "kode": "AR",
+  "nama": "Argentina",
+  "ibukota": "Buenos Aires",
+  "benua": "Amerika Selatan"
+ },
+ {
+  "kode": "BO",
+  "nama": "Bolivia",
+  "ibukota": "Sucre (konstitusional), La Paz (pemerintahan)",
+  "benua": "Amerika Selatan"
+ },
+ {
+  "kode": "BR",
+  "nama": "Brasil",
+  "ibukota": "Brasília",
+  "benua": "Amerika Selatan"
+ },
+ {
+  "kode": "CL",
+  "nama": "Chili",
+  "ibukota": "Santiago",
+  "benua": "Amerika Selatan"
+ },
+ {
+  "kode": "CO",
+  "nama": "Kolombia",
+  "ibukota": "Bogotá",
+  "benua": "Amerika Selatan"
+ },
+ {
+  "kode": "EC",
+  "nama": "Ekuador",
+  "ibukota": "Quito",
+  "benua": "Amerika Selatan"
+ },
+ {
+  "kode": "GY",
+  "nama": "Guyana",
+  "ibukota": "Georgetown",
+  "benua": "Amerika Selatan"
+ },
+ {
+  "kode": "PY",
+  "nama": "Paraguay",
+  "ibukota": "Asunción",
+  "benua": "Amerika Selatan"
+ },
+ {
+  "kode": "PE",
+  "nama": "Peru",
+  "ibukota": "Lima",
+  "benua": "Amerika Selatan"
+ },
+ {
+  "kode": "SR",
+  "nama": "Suriname",
+  "ibukota": "Paramaribo",
+  "benua": "Amerika Selatan"
+ },
+ {
+  "kode": "UY",
+  "nama": "Uruguay",
+  "ibukota": "Montevideo",
+  "benua": "Amerika Selatan"
+ },
+ {
+  "kode": "VE",
+  "nama": "Venezuela",
+  "ibukota": "Caracas",
+  "benua": "Amerika Selatan"
+ },
+ {
+  "kode": "AU",
+  "nama": "Australia",
+  "ibukota": "Canberra",
+  "benua": "Oseania"
+ },
+ {
+  "kode": "FJ",
+  "nama": "Fiji",
+  "ibukota": "Suva",
+  "benua": "Oseania"
+ },
+ {
+  "kode": "KI",
+  "nama": "Kiribati",
+  "ibukota": "Tarawa Selatan",
+  "benua": "Oseania"
+ },
+ {
+  "kode": "MH",
+  "nama": "Kepulauan Marshall",
+  "ibukota": "Majuro",
+  "benua": "Oseania"
+ },
+ {
+  "kode": "FM",
+  "nama": "Mikronesia",
+  "ibukota": "Palikir",
+  "benua": "Oseania"
+ },
+ {
+  "kode": "NR",
+  "nama": "Nauru",
+  "ibukota": "Yaren",
+  "benua": "Oseania"
+ },
+ {
+  "kode": "NZ",
+  "nama": "Selandia Baru",
+  "ibukota": "Wellington",
+  "benua": "Oseania"
+ },
+ {
+  "kode": "PW",
+  "nama": "Palau",
+  "ibukota": "Ngerulmud",
+  "benua": "Oseania"
+ },
+ {
+  "kode": "PG",
+  "nama": "Papua Nugini",
+  "ibukota": "Port Moresby",
+  "benua": "Oseania"
+ },
+ {
+  "kode": "WS",
+  "nama": "Samoa",
+  "ibukota": "Apia",
+  "benua": "Oseania"
+ },
+ {
+  "kode": "SB",
+  "nama": "Kepulauan Solomon",
+  "ibukota": "Honiara",
+  "benua": "Oseania"
+ },
+ {
+  "kode": "TO",
+  "nama": "Tonga",
+  "ibukota": "Nuku'alofa",
+  "benua": "Oseania"
+ },
+ {
+  "kode": "TV",
+  "nama": "Tuvalu",
+  "ibukota": "Funafuti",
+  "benua": "Oseania"
+ },
+ {
+  "kode": "VU",
+  "nama": "Vanuatu",
+  "ibukota": "Port Vila",
+  "benua": "Oseania"
+ }
+]

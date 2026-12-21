@@ -1,0 +1,212 @@
+// ═══════════════════════════════════════════════════════════
+// handler.js • pusat pemrosesan pesan masuk
+// prefix • cooldown • permission • antilink • eksekusi plugin
+// ═══════════════════════════════════════════════════════════
+import config from './config.js'
+import log from './lib/logger.js'
+import { registry } from './lib/plugins.js'
+import { sendButtons } from './lib/button.js'
+import { getUser, getGroup, getSettings, markDirty } from './lib/database.js'
+import { smsg, getGroupMeta, getAdminInfo, number, sentIds } from './lib/myfunc.js'
+import db from './lib/database.js'
+
+const cooldowns = new Map() // num -> { last, warned }
+setInterval(() => {
+  const now = Date.now()
+  for (const [k, v] of cooldowns) if (now - v.last > 60000) cooldowns.delete(k)
+}, 60000).unref()
+
+const IGNORED_TYPES = new Set([
+  'protocolMessage',
+  'senderKeyDistributionMessage',
+  'messageContextInfo',
+  'reactionMessage',
+  'encReactionMessage',
+  'pollUpdateMessage',
+  'keepInChatMessage',
+  'peerDataOperationRequestMessage'
+])
+
+const LINK_REGEX = /chat\.whatsapp\.com\/[A-Za-z0-9]{10,}/i
+
+// ── Parse command ───────────────────────────────────────────
+function parseCommand(text, isOwner) {
+  const t = text.replace(/^\s+/, '')
+  if (!t) return null
+
+  // Trigger tanpa prefix (>, =>, $) hanya untuk owner dan harus diikuti spasi
+  if (isOwner) {
+    for (const { prefix, cmd } of registry.custom) {
+      if (t.startsWith(prefix) && /^\s/.test(t.slice(prefix.length))) {
+        const rest = t.slice(prefix.length).trim()
+        return { cmd, command: cmd.name, prefix, text: rest, args: rest.split(/\s+/).filter(Boolean) }
+      }
+    }
+  }
+
+  const prefix = config.prefix.find((p) => t.startsWith(p))
+  if (!prefix) return null
+  const match = t.slice(prefix.length).match(/^(\S+)(?:\s+([\s\S]*))?$/)
+  if (!match) return null
+
+  const command = match[1].toLowerCase()
+  const cmd = registry.commands.get(command) || registry.matchers.find((x) => x.re.test(command))?.cmd
+  if (!cmd || cmd.customOnly) return null
+
+  const rest = (match[2] || '').trim()
+  return { cmd, command, prefix, text: rest, args: rest.split(/\s+/).filter(Boolean) }
+}
+
+// ── Handler utama ───────────────────────────────────────────
+export default async function handler(sock, raw) {
+  if (!raw?.message || !raw.key?.remoteJid) return
+  const chatJid = raw.key.remoteJid
+
+  if (chatJid.endsWith('@newsletter')) return
+  if (chatJid === 'status@broadcast') {
+    if (config.autoReadStatus) await sock.readMessages([raw.key]).catch(() => {})
+    return
+  }
+  if (sentIds.has(raw.key.id)) return // abaikan pesan yang dikirim bot sendiri
+
+  const m = await smsg(sock, raw)
+  if (!m || IGNORED_TYPES.has(m.type)) return
+
+  // ── Konteks grup & permission ─────────────────────────────
+  let meta = null
+  let isAdmin = false
+  let isBotAdmin = false
+  if (m.isGroup) {
+    meta = await getGroupMeta(sock, m.chat).catch(() => null)
+    if (meta) ({ isAdmin, isBotAdmin } = getAdminInfo(meta, m))
+  }
+
+  const ownerNums = config.owner
+  // Bot anakan (jadibot): pengguna jadibot BUKAN owner bot utama, meski pesan dikirim dari nomornya sendiri
+  const isChild = !!sock.__isChild
+  const isOwner = isChild ? m.senderIds.some((id) => ownerNums.includes(number(id))) : m.fromMe || m.senderIds.some((id) => ownerNums.includes(number(id)))
+  // Owner memiliki akses setara role Admin untuk command bot; status Admin WhatsApp asli tetap tidak dipalsukan.
+  const hasAdminAccess = isAdmin || isOwner
+
+  const user = getUser(m.number)
+  if (m.pushName) user.name = m.pushName
+  user.lastSeen = Date.now()
+
+  const parsed = m.text ? parseCommand(m.text, isOwner) : null
+
+  // ── Log chat ke console ───────────────────────────────────
+  log.chat({
+    isGroup: m.isGroup,
+    groupName: meta?.subject,
+    name: m.pushName || user.name,
+    num: m.number,
+    type: m.type,
+    text: m.text,
+    command: !!parsed,
+    fromMe: m.fromMe
+  })
+
+  if (user.banned && !isOwner) return
+  if (config.autoRead) sock.readMessages([m.key]).catch(() => {})
+
+  // ── Antilink ──────────────────────────────────────────────
+  if (m.isGroup && !m.fromMe && !isAdmin && !isOwner && m.text && LINK_REGEX.test(m.text)) {
+    if (getGroup(m.chat).antilink && isBotAdmin) {
+      await sock.sendMessage(m.chat, { delete: m.key }).catch(() => {})
+      await sock
+        .sendMessage(m.chat, {
+          text: `⊘ *ᴀɴᴛɪʟɪɴᴋ*\n@${m.number} mengirim link grup${config.antilinkKick ? ' dan dikeluarkan.' : '. Pesan dihapus.'}`,
+          mentions: [m.sender]
+        })
+        .catch(() => {})
+      if (config.antilinkKick) await sock.groupParticipantsUpdate(m.chat, [m.sender], 'remove').catch(() => {})
+      return
+    }
+  }
+
+  // ── Hook pesan non-command (jawaban game, dll. dari plugin legacy) ──
+  if (registry.hooks.length && !m.fromMe && (getSettings().mode !== 'self' || isOwner)) {
+    const hookCtx = { sock, m, isOwner, isAdmin: hasAdminAccess, isBotAdmin, meta, parsed, user }
+    for (const hook of registry.hooks) {
+      try {
+        if (await hook(hookCtx)) return
+      } catch (e) {
+        log.err('hook legacy', e)
+      }
+    }
+  }
+
+  if (!parsed) return
+  const { cmd, command, prefix, text, args } = parsed
+
+  // ── Mode bot ──────────────────────────────────────────────
+  if (getSettings().mode === 'self' && !isOwner) return
+
+  // ── Permission ────────────────────────────────────────────
+  const deny = (txt) => m.reply(txt)
+  if (cmd.owner && !isOwner) return deny(config.msg.owner)
+  if (cmd.group && !m.isGroup) return deny(config.msg.group)
+  if (cmd.private && m.isGroup) return deny(config.msg.private)
+  if (cmd.admin && !hasAdminAccess) return deny(config.msg.admin)
+  if (cmd.botAdmin && !isBotAdmin) return deny(config.msg.botAdmin)
+  if (cmd.premium && !(isOwner || user.premium)) return deny(config.msg.premium)
+
+  // ── Cooldown / anti-spam ──────────────────────────────────
+  if (!isOwner && config.cooldown > 0) {
+    const now = Date.now()
+    const cd = cooldowns.get(m.number)
+    if (cd && now - cd.last < config.cooldown * 1000) {
+      if (!cd.warned) {
+        cd.warned = true
+        await m.reply(config.msg.cooldown(Math.ceil((config.cooldown * 1000 - (now - cd.last)) / 1000)))
+      }
+      return
+    }
+    cooldowns.set(m.number, { last: now, warned: false })
+  }
+
+  // ── Argumen wajib ─────────────────────────────────────────
+  if (cmd.needsText && !text && !m.quoted?.text) {
+    return m.reply(`◈ *Cara pakai:*\n\`${prefix}${cmd.name} ${cmd.usage || '<teks>'}\``)
+  }
+
+  // ── Eksekusi ──────────────────────────────────────────────
+  const started = Date.now()
+  if (config.autoTyping) sock.sendPresenceUpdate('composing', m.chat).catch(() => {})
+
+  const ctx = {
+    sock,
+    m,
+    args,
+    text,
+    command,
+    prefix,
+    cmd,
+    config,
+    db,
+    registry,
+    meta,
+    participants: meta?.participants || [],
+    isOwner,
+    isAdmin: hasAdminAccess,
+    isBotAdmin,
+    isGroup: m.isGroup,
+    user,
+    reply: (t, o) => m.reply(t, o),
+    sendButtons: (opts) => sendButtons(sock, m.chat, opts, m)
+  }
+
+  try {
+    await cmd.run(ctx)
+    user.commandCount++
+    db.data.stats.commands++
+    markDirty()
+    log.cmd(`${prefix}${command}`, Date.now() - started, true)
+  } catch (e) {
+    log.cmd(`${prefix}${command}`, Date.now() - started, false)
+    log.err(`Error di command ${command}`, e)
+    await m.reply(`${config.msg.error}\n\n\`${String(e.message || e).slice(0, 300)}\``).catch(() => {})
+  } finally {
+    if (config.autoTyping) sock.sendPresenceUpdate('paused', m.chat).catch(() => {})
+  }
+}

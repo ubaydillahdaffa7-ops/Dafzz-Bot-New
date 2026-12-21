@@ -1,0 +1,232 @@
+[
+ {
+  "nama": "M4A1",
+  "tipe": "Assault Rifle",
+  "info": "AR serbaguna dengan recoil rendah dan akurasi bagus di jarak menengah."
+ },
+ {
+  "nama": "AK",
+  "tipe": "Assault Rifle",
+  "info": "AR damage besar, recoil lebih terasa tapi sangat kuat di jarak menengah."
+ },
+ {
+  "nama": "SCAR",
+  "tipe": "Assault Rifle",
+  "info": "AR stabil dengan akurasi baik, cocok untuk pemula."
+ },
+ {
+  "nama": "Groza",
+  "tipe": "Assault Rifle",
+  "info": "AR damage tinggi dari airdrop, kuat di jarak dekat sampai menengah."
+ },
+ {
+  "nama": "XM8",
+  "tipe": "Assault Rifle",
+  "info": "AR dengan laju tembak cepat dan recoil rendah."
+ },
+ {
+  "nama": "FAMAS",
+  "tipe": "Assault Rifle",
+  "info": "AR burst dengan damage per tembakan tinggi."
+ },
+ {
+  "nama": "Parafal",
+  "tipe": "Assault Rifle",
+  "info": "AR dengan damage besar dan kontrol recoil yang menantang."
+ },
+ {
+  "nama": "AN94",
+  "tipe": "Assault Rifle",
+  "info": "AR dengan damage burst presisi dan recoil rendah."
+ },
+ {
+  "nama": "M60",
+  "tipe": "LMG",
+  "info": "LMG dengan magasin besar dan damage tinggi, mobilitas rendah."
+ },
+ {
+  "nama": "M249",
+  "tipe": "LMG",
+  "info": "LMG magasin besar, cocok untuk tembakan menekan musuh."
+ },
+ {
+  "nama": "Kord",
+  "tipe": "LMG",
+  "info": "LMG dengan damage kuat dan recoil terkontrol di jarak menengah."
+ },
+ {
+  "nama": "MP40",
+  "tipe": "SMG",
+  "info": "SMG laju tembak tinggi, mematikan di jarak dekat."
+ },
+ {
+  "nama": "UMP",
+  "tipe": "SMG",
+  "info": "SMG stabil dengan damage lumayan dan reload cepat."
+ },
+ {
+  "nama": "MP5",
+  "tipe": "SMG",
+  "info": "SMG dengan recoil kecil dan akurasi baik di jarak dekat."
+ },
+ {
+  "nama": "Thompson",
+  "tipe": "SMG",
+  "info": "SMG damage besar, cocok untuk pertarungan jarak dekat."
+ },
+ {
+  "nama": "P90",
+  "tipe": "SMG",
+  "info": "SMG dengan magasin besar dan laju tembak sangat cepat."
+ },
+ {
+  "nama": "Vector",
+  "tipe": "SMG",
+  "info": "SMG damage cepat, kuat untuk aksi agresif."
+ },
+ {
+  "nama": "CG15",
+  "tipe": "SMG",
+  "info": "SMG dengan laju tembak tinggi dan damage kuat di jarak dekat."
+ },
+ {
+  "nama": "Bizon",
+  "tipe": "SMG",
+  "info": "SMG magasin besar, cocok untuk menyemprot di jarak dekat."
+ },
+ {
+  "nama": "MAC10",
+  "tipe": "SMG",
+  "info": "SMG laju tembak sangat cepat, jarak dekat."
+ },
+ {
+  "nama": "M1887",
+  "tipe": "Shotgun",
+  "info": "Shotgun double barrel dengan damage tertinggi di jarak dekat."
+ },
+ {
+  "nama": "M1014",
+  "tipe": "Shotgun",
+  "info": "Shotgun semi-otomatis dengan laju tembak lebih cepat."
+ },
+ {
+  "nama": "SPAS12",
+  "tipe": "Shotgun",
+  "info": "Shotgun pump dengan damage tinggi dan peluru banyak."
+ },
+ {
+  "nama": "MAG-7",
+  "tipe": "Shotgun",
+  "info": "Shotgun dengan magasin dan damage kuat di jarak dekat."
+ },
+ {
+  "nama": "Trogon",
+  "tipe": "Shotgun",
+  "info": "Shotgun semi-otomatis dengan rentang tembak lumayan."
+ },
+ {
+  "nama": "Charge Buster",
+  "tipe": "Shotgun",
+  "info": "Shotgun dengan damage besar dan efek tambahan."
+ },
+ {
+  "nama": "AWM",
+  "tipe": "Sniper",
+  "info": "Sniper bolt-action dengan damage sangat tinggi, satu tembakan di kepala."
+ },
+ {
+  "nama": "Kar98k",
+  "tipe": "Sniper",
+  "info": "Sniper bolt-action klasik dengan damage dan akurasi tinggi."
+ },
+ {
+  "nama": "M82B",
+  "tipe": "Sniper",
+  "info": "Sniper semi-otomatis dengan damage tinggi dan tembakan cepat."
+ },
+ {
+  "nama": "SVD",
+  "tipe": "DMR",
+  "info": "DMR semi-otomatis dengan damage kuat di jarak jauh."
+ },
+ {
+  "nama": "Woodpecker",
+  "tipe": "DMR",
+  "info": "DMR dengan damage tinggi dan akurasi di jarak jauh."
+ },
+ {
+  "nama": "M14",
+  "tipe": "DMR",
+  "info": "DMR damage kuat, jarak menengah sampai jauh."
+ },
+ {
+  "nama": "VSS",
+  "tipe": "Sniper",
+  "info": "Sniper dengan suara redam, cocok untuk menyergap."
+ },
+ {
+  "nama": "SKS",
+  "tipe": "DMR",
+  "info": "DMR dengan laju tembak lumayan di jarak menengah."
+ },
+ {
+  "nama": "Desert Eagle",
+  "tipe": "Pistol",
+  "info": "Pistol damage besar, akurasi sedang, cocok untuk cadangan."
+ },
+ {
+  "nama": "M1873",
+  "tipe": "Pistol",
+  "info": "Revolver dengan damage kuat di jarak dekat."
+ },
+ {
+  "nama": "USP",
+  "tipe": "Pistol",
+  "info": "Pistol standar dengan magasin lumayan dan kontrol mudah."
+ },
+ {
+  "nama": "G18",
+  "tipe": "Pistol",
+  "info": "Pistol otomatis dengan laju tembak tinggi."
+ },
+ {
+  "nama": "M500",
+  "tipe": "Pistol",
+  "info": "Revolver dengan damage sangat tinggi tapi tembakan lambat."
+ },
+ {
+  "nama": "Plasma Gun",
+  "tipe": "Pistol",
+  "info": "Senjata plasma dengan efek damage listrik dan jarak dekat."
+ },
+ {
+  "nama": "Katana",
+  "tipe": "Melee",
+  "info": "Senjata jarak dekat dengan damage kuat dan jangkauan lumayan."
+ },
+ {
+  "nama": "Machete",
+  "tipe": "Melee",
+  "info": "Senjata jarak dekat serbaguna."
+ },
+ {
+  "nama": "Frag Grenade",
+  "tipe": "Lempar",
+  "info": "Granat pecah dengan damage area, bagus untuk membersihkan ruangan."
+ },
+ {
+  "nama": "Smoke Grenade",
+  "tipe": "Lempar",
+  "info": "Granat asap untuk menutup pandangan musuh."
+ },
+ {
+  "nama": "Flashbang",
+  "tipe": "Lempar",
+  "info": "Granat kilat yang membutakan musuh sesaat."
+ },
+ {
+  "nama": "Gloo Wall",
+  "tipe": "Lempar",
+  "info": "Dinding gel yang dipakai sebagai pelindung sesaat."
+ }
+]

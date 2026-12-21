@@ -1,0 +1,62 @@
+[
+ {
+  "nama": "Saber",
+  "info": "Kelas seimbang dengan serangan jarak dekat. Kuat melawan Lancer, lemah terhadap Archer."
+ },
+ {
+  "nama": "Archer",
+  "info": "Penembak jarak jauh. Kuat melawan Rider, lemah terhadap Saber."
+ },
+ {
+  "nama": "Lancer",
+  "info": "Pengguna tombak dengan serangan cepat. Kuat melawan Archer, lemah terhadap Saber."
+ },
+ {
+  "nama": "Rider",
+  "info": "Servant dengan gaya bertarung bervariasi. Kuat melawan Caster, lemah terhadap Archer."
+ },
+ {
+  "nama": "Caster",
+  "info": "Pengguna sihir dengan kemampuan dukungan. Kuat melawan Assassin, lemah terhadap Rider."
+ },
+ {
+  "nama": "Assassin",
+  "info": "Servant bergerak cepat dan menyerang dari bayang. Kuat melawan Rider, lemah terhadap Caster."
+ },
+ {
+  "nama": "Berserker",
+  "info": "Servant dengan kekuatan besar namun pertahanan rendah. Kuat melawan hampir semua kelas, tapi rentan diserang balik."
+ },
+ {
+  "nama": "Ruler",
+  "info": "Kelas langka yang jarang muncul dan biasanya punya peran khusus."
+ },
+ {
+  "nama": "Avenger",
+  "info": "Servant berbasis dendam. Kuat melawan Ruler, lemah terhadap Moon Cancer."
+ },
+ {
+  "nama": "Moon Cancer",
+  "info": "Kelas khusus dengan sifat berbeda dari kelas lain."
+ },
+ {
+  "nama": "Alter Ego",
+  "info": "Kelas campuran yang unik dan memiliki sifat bervariasi."
+ },
+ {
+  "nama": "Foreigner",
+  "info": "Kelas khusus yang berasal dari entitas di luar sistem normal."
+ },
+ {
+  "nama": "Shielder",
+  "info": "Kelas pertahanan yang berfokus pada perisai, seperti Mash Kyrielight."
+ },
+ {
+  "nama": "Pretender",
+  "info": "Kelas khusus yang menyamar sebagai kelas lain."
+ },
+ {
+  "nama": "Beast",
+  "info": "Kelas langka yang membawa ancaman besar bagi umat manusia."
+ }
+]

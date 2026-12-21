@@ -1,0 +1,77 @@
+[
+ {
+  "nama": "False Knight",
+  "lokasi": "Forgotten Crossroads",
+  "info": "Boss pertama yang biasanya ditemui pemain."
+ },
+ {
+  "nama": "Hornet",
+  "lokasi": "Greenpath",
+  "info": "Penjaga Greenpath yang kemudian muncul lagi di Kingdom's Edge."
+ },
+ {
+  "nama": "Mantis Lords",
+  "lokasi": "Mantis Village",
+  "info": "Tiga ksatria mantis yang menguji pemain."
+ },
+ {
+  "nama": "Soul Master",
+  "lokasi": "City of Tears (Soul Sanctum)",
+  "info": "Boss penyihir yang memberi Desolate Dive."
+ },
+ {
+  "nama": "Dung Defender",
+  "lokasi": "Royal Waterways",
+  "info": "Penjaga kotoran di Royal Waterways."
+ },
+ {
+  "nama": "Broken Vessel",
+  "lokasi": "Ancient Basin",
+  "info": "Boss dengan serangan infeksi."
+ },
+ {
+  "nama": "Watcher Knights",
+  "lokasi": "City of Tears (Watcher's Spire)",
+  "info": "Dua ksatria raksasa."
+ },
+ {
+  "nama": "Nosk",
+  "lokasi": "Deepnest",
+  "info": "Boss makhluk peniru."
+ },
+ {
+  "nama": "Uumuu",
+  "lokasi": "Fog Canyon",
+  "info": "Boss ubur-ubur raksasa."
+ },
+ {
+  "nama": "Hive Knight",
+  "lokasi": "The Hive",
+  "info": "Penjaga The Hive."
+ },
+ {
+  "nama": "Collector",
+  "lokasi": "City of Tears (Tower of Love)",
+  "info": "Boss yang mengurung banyak makhluk."
+ },
+ {
+  "nama": "Traitor Lord",
+  "lokasi": "Queen's Gardens",
+  "info": "Boss mantis yang berkhianat."
+ },
+ {
+  "nama": "Grimm",
+  "lokasi": "Dirtmouth (Grimm Troupe)",
+  "info": "Pertarungan dengan Troupe Master Grimm."
+ },
+ {
+  "nama": "The Radiance",
+  "lokasi": "Dream (Godhome / Hollow Knight ending)",
+  "info": "Boss final di salah satu akhir permainan."
+ },
+ {
+  "nama": "Hollow Knight",
+  "lokasi": "Black Egg",
+  "info": "Boss di bagian akhir cerita."
+ }
+]

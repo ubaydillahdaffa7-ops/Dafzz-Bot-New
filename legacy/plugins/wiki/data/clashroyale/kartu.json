@@ -1,0 +1,470 @@
+[
+ {
+  "nama": "Knight",
+  "tipe": "Troop",
+  "elixir": 3,
+  "info": "Pasukan tank murah dengan damage serangan darat."
+ },
+ {
+  "nama": "Archers",
+  "tipe": "Troop",
+  "elixir": 3,
+  "info": "Dua pemanah jarak menengah."
+ },
+ {
+  "nama": "Goblins",
+  "tipe": "Troop",
+  "elixir": 2,
+  "info": "Tiga goblin cepat dengan damage tinggi."
+ },
+ {
+  "nama": "Giant",
+  "tipe": "Troop",
+  "elixir": 5,
+  "info": "Tank yang hanya menyerang bangunan."
+ },
+ {
+  "nama": "P.E.K.K.A",
+  "tipe": "Troop",
+  "elixir": 7,
+  "info": "Pasukan mahal berdamage dan HP sangat tinggi."
+ },
+ {
+  "nama": "Minions",
+  "tipe": "Troop",
+  "elixir": 3,
+  "info": "Tiga minion terbang."
+ },
+ {
+  "nama": "Balloon",
+  "tipe": "Troop",
+  "elixir": 5,
+  "info": "Pasukan udara yang menjatuhkan bom ke bangunan."
+ },
+ {
+  "nama": "Witch",
+  "tipe": "Troop",
+  "elixir": 5,
+  "info": "Memanggil skeleton dan menyerang area."
+ },
+ {
+  "nama": "Barbarians",
+  "tipe": "Troop",
+  "elixir": 5,
+  "info": "Lima barbar dengan damage kuat."
+ },
+ {
+  "nama": "Golem",
+  "tipe": "Troop",
+  "elixir": 8,
+  "info": "Tank besar yang pecah jadi Golemite."
+ },
+ {
+  "nama": "Skeletons",
+  "tipe": "Troop",
+  "elixir": 1,
+  "info": "Tiga skeleton kecil murah."
+ },
+ {
+  "nama": "Valkyrie",
+  "tipe": "Troop",
+  "elixir": 4,
+  "info": "Serangan area di sekelilingnya."
+ },
+ {
+  "nama": "Skeleton Army",
+  "tipe": "Troop",
+  "elixir": 3,
+  "info": "Banyak skeleton, efektif melawan tank."
+ },
+ {
+  "nama": "Bomber",
+  "tipe": "Troop",
+  "elixir": 2,
+  "info": "Pelempar bom jarak dekat berdamage area."
+ },
+ {
+  "nama": "Musketeer",
+  "tipe": "Troop",
+  "elixir": 4,
+  "info": "Penembak jarak jauh stabil."
+ },
+ {
+  "nama": "Baby Dragon",
+  "tipe": "Troop",
+  "elixir": 4,
+  "info": "Naga udara dengan serangan area."
+ },
+ {
+  "nama": "Prince",
+  "tipe": "Troop",
+  "elixir": 5,
+  "info": "Menyerbu dengan damage besar setelah berlari."
+ },
+ {
+  "nama": "Wizard",
+  "tipe": "Troop",
+  "elixir": 5,
+  "info": "Serangan api area."
+ },
+ {
+  "nama": "Mini P.E.K.K.A",
+  "tipe": "Troop",
+  "elixir": 4,
+  "info": "Damage tunggal sangat besar."
+ },
+ {
+  "nama": "Hog Rider",
+  "tipe": "Troop",
+  "elixir": 4,
+  "info": "Cepat, melompati sungai, menyerang bangunan."
+ },
+ {
+  "nama": "Ice Spirit",
+  "tipe": "Troop",
+  "elixir": 1,
+  "info": "Membekukan musuh sebentar saat meledak."
+ },
+ {
+  "nama": "Fire Spirit",
+  "tipe": "Troop",
+  "elixir": 1,
+  "info": "Memberi damage area saat meledak."
+ },
+ {
+  "nama": "Miner",
+  "tipe": "Troop",
+  "elixir": 3,
+  "info": "Muncul di mana saja di arena."
+ },
+ {
+  "nama": "Sparky",
+  "tipe": "Troop",
+  "elixir": 6,
+  "info": "Tembakan listrik sangat kuat namun lambat."
+ },
+ {
+  "nama": "Mega Knight",
+  "tipe": "Troop",
+  "elixir": 7,
+  "info": "Melompat dan memberi damage area."
+ },
+ {
+  "nama": "Lava Hound",
+  "tipe": "Troop",
+  "elixir": 7,
+  "info": "Tank udara yang pecah jadi Lava Pup."
+ },
+ {
+  "nama": "Royal Giant",
+  "tipe": "Troop",
+  "elixir": 6,
+  "info": "Menyerang bangunan dari jarak jauh."
+ },
+ {
+  "nama": "Princess",
+  "tipe": "Troop",
+  "elixir": 3,
+  "info": "Penembak jarak sangat jauh."
+ },
+ {
+  "nama": "Night Witch",
+  "tipe": "Troop",
+  "elixir": 4,
+  "info": "Memanggil kelelawar."
+ },
+ {
+  "nama": "Electro Wizard",
+  "tipe": "Troop",
+  "elixir": 4,
+  "info": "Menyetrum dan mengejutkan target."
+ },
+ {
+  "nama": "Inferno Dragon",
+  "tipe": "Troop",
+  "elixir": 4,
+  "info": "Semakin lama menembak, semakin besar damage."
+ },
+ {
+  "nama": "Bandit",
+  "tipe": "Troop",
+  "elixir": 3,
+  "info": "Dash menembus pasukan dan menyerang."
+ },
+ {
+  "nama": "Ram Rider",
+  "tipe": "Troop",
+  "elixir": 5,
+  "info": "Penunggang domba dengan jerat."
+ },
+ {
+  "nama": "Lumberjack",
+  "tipe": "Troop",
+  "elixir": 4,
+  "info": "Menjatuhkan Rage saat tewas."
+ },
+ {
+  "nama": "Executioner",
+  "tipe": "Troop",
+  "elixir": 5,
+  "info": "Melempar kapak yang menyerang barisan musuh."
+ },
+ {
+  "nama": "Fisherman",
+  "tipe": "Troop",
+  "elixir": 3,
+  "info": "Menarik target menggunakan kail."
+ },
+ {
+  "nama": "Magic Archer",
+  "tipe": "Troop",
+  "elixir": 4,
+  "info": "Panah yang menembus beberapa musuh."
+ },
+ {
+  "nama": "Zappies",
+  "tipe": "Troop",
+  "elixir": 4,
+  "info": "Tiga unit yang menyetrum musuh."
+ },
+ {
+  "nama": "Royal Ghost",
+  "tipe": "Troop",
+  "elixir": 3,
+  "info": "Tidak terlihat saat tidak menyerang."
+ },
+ {
+  "nama": "Ice Golem",
+  "tipe": "Troop",
+  "elixir": 2,
+  "info": "Tank murah yang memperlambat musuh saat tewas."
+ },
+ {
+  "nama": "Mega Minion",
+  "tipe": "Troop",
+  "elixir": 3,
+  "info": "Pasukan udara berdamage tinggi."
+ },
+ {
+  "nama": "Dart Goblin",
+  "tipe": "Troop",
+  "elixir": 3,
+  "info": "Penembak cepat jarak jauh."
+ },
+ {
+  "nama": "Goblin Gang",
+  "tipe": "Troop",
+  "elixir": 3,
+  "info": "Campuran goblin biasa dan Spear Goblin."
+ },
+ {
+  "nama": "Firecracker",
+  "tipe": "Troop",
+  "elixir": 3,
+  "info": "Petasan berjarak jauh dengan pecahan area."
+ },
+ {
+  "nama": "Mighty Miner",
+  "tipe": "Troop",
+  "elixir": 4,
+  "info": "Penambang kuat yang bisa berpindah jalur."
+ },
+ {
+  "nama": "Archer Queen",
+  "tipe": "Troop",
+  "elixir": 5,
+  "info": "Champion dengan kemampuan Cloaking Cape."
+ },
+ {
+  "nama": "Golden Knight",
+  "tipe": "Troop",
+  "elixir": 4,
+  "info": "Champion dengan kemampuan Dashing Dash."
+ },
+ {
+  "nama": "Skeleton King",
+  "tipe": "Troop",
+  "elixir": 4,
+  "info": "Champion yang memanggil Skeleton."
+ },
+ {
+  "nama": "Monk",
+  "tipe": "Troop",
+  "elixir": 5,
+  "info": "Champion dengan kemampuan Pensive Protection."
+ },
+ {
+  "nama": "Hunter",
+  "tipe": "Troop",
+  "elixir": 4,
+  "info": "Senapan sebar jarak dekat."
+ },
+ {
+  "nama": "Electro Giant",
+  "tipe": "Troop",
+  "elixir": 7,
+  "info": "Tank besar yang menyetrum penyerang."
+ },
+ {
+  "nama": "Giant Skeleton",
+  "tipe": "Troop",
+  "elixir": 6,
+  "info": "Skeleton raksasa dengan bom saat tewas."
+ },
+ {
+  "nama": "Dark Prince",
+  "tipe": "Troop",
+  "elixir": 4,
+  "info": "Mirip Prince dengan perisai dan damage area."
+ },
+ {
+  "nama": "Fireball",
+  "tipe": "Spell",
+  "elixir": 4,
+  "info": "Damage area dan dorongan."
+ },
+ {
+  "nama": "Arrows",
+  "tipe": "Spell",
+  "elixir": 3,
+  "info": "Damage area luas untuk pasukan kecil."
+ },
+ {
+  "nama": "Zap",
+  "tipe": "Spell",
+  "elixir": 2,
+  "info": "Mengejutkan target dan reset serangan."
+ },
+ {
+  "nama": "Lightning",
+  "tipe": "Spell",
+  "elixir": 6,
+  "info": "Menyambar tiga target dengan HP terbesar."
+ },
+ {
+  "nama": "Rocket",
+  "tipe": "Spell",
+  "elixir": 6,
+  "info": "Damage besar ke area kecil."
+ },
+ {
+  "nama": "The Log",
+  "tipe": "Spell",
+  "elixir": 2,
+  "info": "Menggulung ke depan mendorong pasukan."
+ },
+ {
+  "nama": "Poison",
+  "tipe": "Spell",
+  "elixir": 4,
+  "info": "Damage per detik di area."
+ },
+ {
+  "nama": "Freeze",
+  "tipe": "Spell",
+  "elixir": 4,
+  "info": "Membekukan pasukan dan bangunan."
+ },
+ {
+  "nama": "Rage",
+  "tipe": "Spell",
+  "elixir": 2,
+  "info": "Mempercepat pasukan di area."
+ },
+ {
+  "nama": "Tornado",
+  "tipe": "Spell",
+  "elixir": 3,
+  "info": "Menarik pasukan ke pusat."
+ },
+ {
+  "nama": "Clone",
+  "tipe": "Spell",
+  "elixir": 3,
+  "info": "Menggandakan pasukan di area."
+ },
+ {
+  "nama": "Earthquake",
+  "tipe": "Spell",
+  "elixir": 3,
+  "info": "Kuat melawan bangunan."
+ },
+ {
+  "nama": "Graveyard",
+  "tipe": "Spell",
+  "elixir": 5,
+  "info": "Memanggil skeleton terus-menerus di area."
+ },
+ {
+  "nama": "Goblin Barrel",
+  "tipe": "Spell",
+  "elixir": 3,
+  "info": "Menjatuhkan goblin di lokasi tertentu."
+ },
+ {
+  "nama": "Cannon",
+  "tipe": "Bangunan",
+  "elixir": 3,
+  "info": "Bangunan pertahanan darat."
+ },
+ {
+  "nama": "Tesla",
+  "tipe": "Bangunan",
+  "elixir": 4,
+  "info": "Bisa bersembunyi saat tidak aktif."
+ },
+ {
+  "nama": "Inferno Tower",
+  "tipe": "Bangunan",
+  "elixir": 5,
+  "info": "Damage naik terhadap target tunggal."
+ },
+ {
+  "nama": "Mortar",
+  "tipe": "Bangunan",
+  "elixir": 4,
+  "info": "Pertahanan area jarak jauh."
+ },
+ {
+  "nama": "Bomb Tower",
+  "tipe": "Bangunan",
+  "elixir": 4,
+  "info": "Menjatuhkan bom area."
+ },
+ {
+  "nama": "X-Bow",
+  "tipe": "Bangunan",
+  "elixir": 6,
+  "info": "Menyerang bangunan dari jarak sangat jauh."
+ },
+ {
+  "nama": "Furnace",
+  "tipe": "Bangunan",
+  "elixir": 4,
+  "info": "Memanggil Fire Spirit."
+ },
+ {
+  "nama": "Elixir Collector",
+  "tipe": "Bangunan",
+  "elixir": 6,
+  "info": "Menghasilkan elixir saat dibangun."
+ },
+ {
+  "nama": "Tombstone",
+  "tipe": "Bangunan",
+  "elixir": 3,
+  "info": "Memanggil skeleton secara berkala."
+ },
+ {
+  "nama": "Barbarian Hut",
+  "tipe": "Bangunan",
+  "elixir": 7,
+  "info": "Memanggil barbar secara berkala."
+ },
+ {
+  "nama": "Goblin Hut",
+  "tipe": "Bangunan",
+  "elixir": 5,
+  "info": "Memanggil Spear Goblin secara berkala."
+ }
+]

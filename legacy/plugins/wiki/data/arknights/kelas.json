@@ -1,0 +1,34 @@
+[
+ {
+  "nama": "Vanguard",
+  "info": "Penghasil DP (Deployment Points) yang diturunkan di awal. Subkelas contoh: Pioneer, Charger, Tactician, Standard Bearer."
+ },
+ {
+  "nama": "Guard",
+  "info": "Pemberi damage jarak dekat di garis depan. Subkelas contoh: Centurion, Dreadnought, Lord, Arts Fighter."
+ },
+ {
+  "nama": "Defender",
+  "info": "Penahan serangan dengan pertahanan tinggi. Subkelas contoh: Protector, Guardian, Juggernaut."
+ },
+ {
+  "nama": "Sniper",
+  "info": "Penembak jarak jauh dengan damage fisik, efektif melawan musuh udara. Subkelas contoh: Marksman, Deadeye, Spreadshooter, Heavyshooter, Artilleryman."
+ },
+ {
+  "nama": "Caster",
+  "info": "Pemberi Arts damage dari jarak jauh. Subkelas contoh: Core Caster, Splash Caster, Mystic Caster, Chain Caster."
+ },
+ {
+  "nama": "Medic",
+  "info": "Penyembuh HP sekutu. Subkelas contoh: Single-target, Multi-target, Wandering, Incantation Medic."
+ },
+ {
+  "nama": "Supporter",
+  "info": "Pemberi buff ke sekutu atau debuff ke musuh. Subkelas contoh: Decel Binder, Summoner, Hexer, Bard."
+ },
+ {
+  "nama": "Specialist",
+  "info": "Peran unik di luar kelas lain (dorong/tarik musuh, redeploy cepat, dan lain-lain). Subkelas contoh: Executor, Pusher, Hookmaster, Dollkeeper, Merchant."
+ }
+]

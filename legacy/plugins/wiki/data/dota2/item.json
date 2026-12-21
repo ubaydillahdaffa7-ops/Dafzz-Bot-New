@@ -1,0 +1,122 @@
+[
+ {
+  "nama": "Blink Dagger",
+  "tipe": "Mobilitas",
+  "info": "Teleport jarak pendek ke arah yang ditunjuk."
+ },
+ {
+  "nama": "Black King Bar",
+  "tipe": "Pertahanan",
+  "info": "Memberi spell immunity selama durasi tertentu."
+ },
+ {
+  "nama": "Boots of Speed",
+  "tipe": "Dasar",
+  "info": "Menambah movement speed, dasar banyak sepatu lain."
+ },
+ {
+  "nama": "Town Portal Scroll",
+  "tipe": "Konsumabel",
+  "info": "Teleport ke bangunan sekutu setelah beberapa detik."
+ },
+ {
+  "nama": "Magic Stick",
+  "tipe": "Konsumabel",
+  "info": "Memulihkan HP dan mana berdasarkan charge."
+ },
+ {
+  "nama": "Force Staff",
+  "tipe": "Mobilitas",
+  "info": "Mendorong diri sendiri atau unit lain ke arah menghadap."
+ },
+ {
+  "nama": "Eul's Scepter of Divinity",
+  "tipe": "Aktif",
+  "info": "Mengangkat target ke udara sebentar, bisa untuk diri sendiri."
+ },
+ {
+  "nama": "Aghanim's Scepter",
+  "tipe": "Upgrade",
+  "info": "Memberi stat dan meng-upgrade kemampuan hero tertentu."
+ },
+ {
+  "nama": "Divine Rapier",
+  "tipe": "Damage",
+  "info": "Damage sangat besar, jatuh jika pemilik tewas."
+ },
+ {
+  "nama": "Heart of Tarrasque",
+  "tipe": "Bertahan",
+  "info": "HP besar dan regenerasi tinggi."
+ },
+ {
+  "nama": "Butterfly",
+  "tipe": "Agility",
+  "info": "Evasion dan attack speed tinggi."
+ },
+ {
+  "nama": "Desolator",
+  "tipe": "Damage",
+  "info": "Mengurangi armor target."
+ },
+ {
+  "nama": "Monkey King Bar",
+  "tipe": "Damage",
+  "info": "Serangan tidak bisa meleset, menembus evasion."
+ },
+ {
+  "nama": "Daedalus",
+  "tipe": "Damage",
+  "info": "Peluang critical hit besar."
+ },
+ {
+  "nama": "Satanic",
+  "tipe": "Lifesteal",
+  "info": "Lifesteal besar yang bisa diaktifkan."
+ },
+ {
+  "nama": "Shadow Blade",
+  "tipe": "Mobilitas",
+  "info": "Membuat hero tak terlihat dan menyerang diam-diam."
+ },
+ {
+  "nama": "Mekansm",
+  "tipe": "Support",
+  "info": "Menyembuhkan dan memberi armor sementara pada sekutu di sekitar."
+ },
+ {
+  "nama": "Bottle",
+  "tipe": "Konsumabel",
+  "info": "Memulihkan HP dan mana, bisa menampung rune."
+ },
+ {
+  "nama": "Observer Ward",
+  "tipe": "Vision",
+  "info": "Memberi penglihatan area di peta."
+ },
+ {
+  "nama": "Sentry Ward",
+  "tipe": "Vision",
+  "info": "Mendeteksi unit tak terlihat."
+ },
+ {
+  "nama": "Smoke of Deceit",
+  "tipe": "Konsumabel",
+  "info": "Membuat tim tak terlihat bagi musuh sementara."
+ },
+ {
+  "nama": "Dust of Appearance",
+  "tipe": "Konsumabel",
+  "info": "Mengungkap musuh tak terlihat di sekitar."
+ },
+ {
+  "nama": "Tango",
+  "tipe": "Konsumabel",
+  "info": "Memakan pohon untuk memulihkan HP."
+ },
+ {
+  "nama": "Healing Salve",
+  "tipe": "Konsumabel",
+  "info": "Memulihkan HP sampai terkena damage."
+ }
+]

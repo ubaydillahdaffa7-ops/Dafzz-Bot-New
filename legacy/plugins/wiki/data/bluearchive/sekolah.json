@@ -1,0 +1,59 @@
+[
+ {
+  "nama": "Abydos High School",
+  "info": "Sekolah di wilayah gurun yang terdampak pasir dan hutang besar. Dikenal lewat Abydos Student Council dan Foreclosure Task Force.",
+  "siswa": "Shiroko"
+ },
+ {
+  "nama": "Millennium Science School",
+  "info": "Sekolah sains dan teknologi dengan banyak klub riset, seperti Game Development Department dan Seminar.",
+  "siswa": "Momoi, Midori, Yuuka"
+ },
+ {
+  "nama": "Trinity General School",
+  "info": "Sekolah besar bernuansa keagamaan dan elit, dikelola oleh beberapa faksi seperti Tea Party.",
+  "siswa": "Mika, Koharu"
+ },
+ {
+  "nama": "Gehenna Academy",
+  "info": "Sekolah dengan reputasi paling kacau, dijaga oleh Prefect Team dan penuh klub nakal.",
+  "siswa": "Hina, Iori, Aru"
+ },
+ {
+  "nama": "Hyakkiyako Alliance Academy",
+  "info": "Sekolah bernuansa Jepang tradisional dengan pengaruh ninja dan banyak klub bergaya klasik.",
+  "siswa": "Wakamo"
+ },
+ {
+  "nama": "Red Winter Federal Academy",
+  "info": "Sekolah di wilayah bersalju dengan sistem federasi.",
+  "siswa": "Cherino"
+ },
+ {
+  "nama": "Shanhaijing Senior Secondary School",
+  "info": "Sekolah bernuansa Tiongkok klasik.",
+  "siswa": "Kai, Shun"
+ },
+ {
+  "nama": "Valkyrie Police Academy",
+  "info": "Akademi kepolisian yang menjaga ketertiban kota Kivotos.",
+  "siswa": "Kanna"
+ },
+ {
+  "nama": "SRT Special Academy",
+  "info": "Akademi pasukan khusus yang dikenal disiplin dan terlatih."
+ },
+ {
+  "nama": "Arius Satellite School",
+  "info": "Sekolah cabang Arius, dikenal dari jalan cerita Arius Squad."
+ },
+ {
+  "nama": "Highlander Railroad Academy",
+  "info": "Sekolah bernuansa kereta api dan wilayah pegunungan."
+ },
+ {
+  "nama": "Wildhunt Academy",
+  "info": "Sekolah bernuansa berburu dan pertahanan.",
+  "siswa": "Eri, Kanoe"
+ }
+]

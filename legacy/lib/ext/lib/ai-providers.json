@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Groq",
+    "baseURL": "https://api.groq.com/openai/v1",
+    "apiKey": "",
+    "model": "llama-3.3-70b-versatile"
+  },
+  {
+    "name": "OpenRouter",
+    "baseURL": "https://openrouter.ai/api/v1",
+    "apiKey": "sk-or-v1-ISI_API_KEY_OPENROUTER_KAMU_DISINI",
+    "model": "openai/gpt-4o-mini"
+  }
+]

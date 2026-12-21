@@ -1,0 +1,62 @@
+[
+ {
+  "nama": "Joker (Ren Amamiya)",
+  "codename": "Joker",
+  "persona": "Arsene",
+  "info": "Protagonis dan pemimpin Phantom Thieves, memiliki kemampuan Wild Card."
+ },
+ {
+  "nama": "Ryuji Sakamoto",
+  "codename": "Skull",
+  "persona": "Captain Kidd",
+  "info": "Teman pertama Joker, atlet lari yang berani."
+ },
+ {
+  "nama": "Morgana",
+  "codename": "Mona",
+  "persona": "Zorro",
+  "info": "Makhluk misterius yang menjadi pemandu di Metaverse."
+ },
+ {
+  "nama": "Ann Takamaki",
+  "codename": "Panther",
+  "persona": "Carmen",
+  "info": "Model sekolah yang menjadi bagian Phantom Thieves."
+ },
+ {
+  "nama": "Yusuke Kitagawa",
+  "codename": "Fox",
+  "persona": "Goemon",
+  "info": "Pelukis berbakat dan murid seniman terkenal."
+ },
+ {
+  "nama": "Makoto Niijima",
+  "codename": "Queen",
+  "persona": "Johanna",
+  "info": "Ketua OSIS yang tajam dan strategis."
+ },
+ {
+  "nama": "Futaba Sakura",
+  "codename": "Oracle",
+  "persona": "Prometheus",
+  "info": "Peretas jenius, menjadi navigator tim."
+ },
+ {
+  "nama": "Haru Okumura",
+  "codename": "Noir",
+  "persona": "Milady",
+  "info": "Putri pengusaha yang halus namun tangguh."
+ },
+ {
+  "nama": "Goro Akechi",
+  "codename": "Crow",
+  "persona": "Robin Hood",
+  "info": "Detektif muda yang terkenal di media."
+ },
+ {
+  "nama": "Sumire Yoshizawa",
+  "codename": "Violet",
+  "persona": "Cendrillon",
+  "info": "Karakter di Persona 5 Royal, gimnastik ritmik."
+ }
+]

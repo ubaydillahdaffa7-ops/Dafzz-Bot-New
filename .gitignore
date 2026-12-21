@@ -1,0 +1,9 @@
+node_modules/
+session/
+tmp/
+database/
+*.zip
+.env
+
+.env.*
+!.env.example

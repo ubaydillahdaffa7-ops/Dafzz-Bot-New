@@ -1,0 +1,233 @@
+[
+ {
+  "nama": "Ahri",
+  "gelar": "the Nine-Tailed Fox",
+  "role": "Mage",
+  "lane": "Mid",
+  "info": "Lane mengikuti penamaan Wild Rift (Baron, Mid, Dragon, Support, Jungle)."
+ },
+ {
+  "nama": "Garen",
+  "gelar": "The Might of Demacia",
+  "role": "Fighter",
+  "lane": "Baron",
+  "info": "Lane mengikuti penamaan Wild Rift (Baron, Mid, Dragon, Support, Jungle)."
+ },
+ {
+  "nama": "Ashe",
+  "gelar": "the Frost Archer",
+  "role": "Marksman",
+  "lane": "Dragon",
+  "info": "Lane mengikuti penamaan Wild Rift (Baron, Mid, Dragon, Support, Jungle)."
+ },
+ {
+  "nama": "Lux",
+  "gelar": "the Lady of Luminosity",
+  "role": "Mage",
+  "lane": "Mid / Support",
+  "info": "Lane mengikuti penamaan Wild Rift (Baron, Mid, Dragon, Support, Jungle)."
+ },
+ {
+  "nama": "Yasuo",
+  "gelar": "the Unforgiven",
+  "role": "Fighter",
+  "lane": "Mid / Baron",
+  "info": "Lane mengikuti penamaan Wild Rift (Baron, Mid, Dragon, Support, Jungle)."
+ },
+ {
+  "nama": "Zed",
+  "gelar": "the Master of Shadows",
+  "role": "Assassin",
+  "lane": "Mid",
+  "info": "Lane mengikuti penamaan Wild Rift (Baron, Mid, Dragon, Support, Jungle)."
+ },
+ {
+  "nama": "Jinx",
+  "gelar": "the Loose Cannon",
+  "role": "Marksman",
+  "lane": "Dragon",
+  "info": "Lane mengikuti penamaan Wild Rift (Baron, Mid, Dragon, Support, Jungle)."
+ },
+ {
+  "nama": "Thresh",
+  "gelar": "the Chain Warden",
+  "role": "Support",
+  "lane": "Support",
+  "info": "Lane mengikuti penamaan Wild Rift (Baron, Mid, Dragon, Support, Jungle)."
+ },
+ {
+  "nama": "Lee Sin",
+  "gelar": "the Blind Monk",
+  "role": "Fighter",
+  "lane": "Jungle",
+  "info": "Lane mengikuti penamaan Wild Rift (Baron, Mid, Dragon, Support, Jungle)."
+ },
+ {
+  "nama": "Teemo",
+  "gelar": "the Swift Scout",
+  "role": "Marksman",
+  "lane": "Baron",
+  "info": "Lane mengikuti penamaan Wild Rift (Baron, Mid, Dragon, Support, Jungle)."
+ },
+ {
+  "nama": "Annie",
+  "gelar": "the Dark Child",
+  "role": "Mage",
+  "lane": "Mid / Support",
+  "info": "Lane mengikuti penamaan Wild Rift (Baron, Mid, Dragon, Support, Jungle)."
+ },
+ {
+  "nama": "Darius",
+  "gelar": "the Hand of Noxus",
+  "role": "Fighter",
+  "lane": "Baron",
+  "info": "Lane mengikuti penamaan Wild Rift (Baron, Mid, Dragon, Support, Jungle)."
+ },
+ {
+  "nama": "Ezreal",
+  "gelar": "the Prodigal Explorer",
+  "role": "Marksman",
+  "lane": "Dragon",
+  "info": "Lane mengikuti penamaan Wild Rift (Baron, Mid, Dragon, Support, Jungle)."
+ },
+ {
+  "nama": "Katarina",
+  "gelar": "the Sinister Blade",
+  "role": "Assassin",
+  "lane": "Mid",
+  "info": "Lane mengikuti penamaan Wild Rift (Baron, Mid, Dragon, Support, Jungle)."
+ },
+ {
+  "nama": "Leona",
+  "gelar": "the Radiant Dawn",
+  "role": "Tank",
+  "lane": "Support",
+  "info": "Lane mengikuti penamaan Wild Rift (Baron, Mid, Dragon, Support, Jungle)."
+ },
+ {
+  "nama": "Morgana",
+  "gelar": "Fallen",
+  "role": "Mage",
+  "lane": "Support",
+  "info": "Lane mengikuti penamaan Wild Rift (Baron, Mid, Dragon, Support, Jungle)."
+ },
+ {
+  "nama": "Nasus",
+  "gelar": "the Curator of the Sands",
+  "role": "Fighter",
+  "lane": "Baron",
+  "info": "Lane mengikuti penamaan Wild Rift (Baron, Mid, Dragon, Support, Jungle)."
+ },
+ {
+  "nama": "Vayne",
+  "gelar": "the Night Hunter",
+  "role": "Marksman",
+  "lane": "Dragon",
+  "info": "Lane mengikuti penamaan Wild Rift (Baron, Mid, Dragon, Support, Jungle)."
+ },
+ {
+  "nama": "Jhin",
+  "gelar": "the Virtuoso",
+  "role": "Marksman",
+  "lane": "Dragon",
+  "info": "Lane mengikuti penamaan Wild Rift (Baron, Mid, Dragon, Support, Jungle)."
+ },
+ {
+  "nama": "Caitlyn",
+  "gelar": "the Sheriff of Piltover",
+  "role": "Marksman",
+  "lane": "Dragon",
+  "info": "Lane mengikuti penamaan Wild Rift (Baron, Mid, Dragon, Support, Jungle)."
+ },
+ {
+  "nama": "Master Yi",
+  "gelar": "the Wuju Bladesman",
+  "role": "Assassin",
+  "lane": "Jungle",
+  "info": "Lane mengikuti penamaan Wild Rift (Baron, Mid, Dragon, Support, Jungle)."
+ },
+ {
+  "nama": "Blitzcrank",
+  "gelar": "the Great Steam Golem",
+  "role": "Tank",
+  "lane": "Support",
+  "info": "Lane mengikuti penamaan Wild Rift (Baron, Mid, Dragon, Support, Jungle)."
+ },
+ {
+  "nama": "Kai'Sa",
+  "gelar": "Daughter of the Void",
+  "role": "Marksman",
+  "lane": "Dragon",
+  "info": "Lane mengikuti penamaan Wild Rift (Baron, Mid, Dragon, Support, Jungle)."
+ },
+ {
+  "nama": "Akali",
+  "gelar": "the Rogue Assassin",
+  "role": "Assassin",
+  "lane": "Mid / Baron",
+  "info": "Lane mengikuti penamaan Wild Rift (Baron, Mid, Dragon, Support, Jungle)."
+ },
+ {
+  "nama": "Riven",
+  "gelar": "the Exile",
+  "role": "Fighter",
+  "lane": "Baron",
+  "info": "Lane mengikuti penamaan Wild Rift (Baron, Mid, Dragon, Support, Jungle)."
+ },
+ {
+  "nama": "Fiora",
+  "gelar": "the Grand Duelist",
+  "role": "Fighter",
+  "lane": "Baron",
+  "info": "Lane mengikuti penamaan Wild Rift (Baron, Mid, Dragon, Support, Jungle)."
+ },
+ {
+  "nama": "Irelia",
+  "gelar": "the Blade Dancer",
+  "role": "Fighter",
+  "lane": "Baron / Mid",
+  "info": "Lane mengikuti penamaan Wild Rift (Baron, Mid, Dragon, Support, Jungle)."
+ },
+ {
+  "nama": "Sett",
+  "gelar": "the Boss",
+  "role": "Fighter",
+  "lane": "Baron",
+  "info": "Lane mengikuti penamaan Wild Rift (Baron, Mid, Dragon, Support, Jungle)."
+ },
+ {
+  "nama": "Amumu",
+  "gelar": "the Sad Mummy",
+  "role": "Tank",
+  "lane": "Jungle",
+  "info": "Lane mengikuti penamaan Wild Rift (Baron, Mid, Dragon, Support, Jungle)."
+ },
+ {
+  "nama": "Malphite",
+  "gelar": "Shard of the Monolith",
+  "role": "Tank",
+  "lane": "Baron",
+  "info": "Lane mengikuti penamaan Wild Rift (Baron, Mid, Dragon, Support, Jungle)."
+ },
+ {
+  "nama": "Soraka",
+  "gelar": "the Starchild",
+  "role": "Support",
+  "lane": "Support",
+  "info": "Lane mengikuti penamaan Wild Rift (Baron, Mid, Dragon, Support, Jungle)."
+ },
+ {
+  "nama": "Miss Fortune",
+  "gelar": "the Bounty Hunter",
+  "role": "Marksman",
+  "lane": "Dragon",
+  "info": "Lane mengikuti penamaan Wild Rift (Baron, Mid, Dragon, Support, Jungle)."
+ },
+ {
+  "nama": "Renekton",
+  "gelar": "the Butcher of the Sands",
+  "role": "Fighter",
+  "lane": "Baron",
+  "info": "Lane mengikuti penamaan Wild Rift (Baron, Mid, Dragon, Support, Jungle)."
+ }
+]

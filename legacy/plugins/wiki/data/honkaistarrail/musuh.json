@@ -1,0 +1,50 @@
+[
+ {
+  "nama": "Antimatter Legion",
+  "jenis": "Faksi",
+  "lokasi": "Herta Space Station dan berbagai dunia",
+  "info": "Pasukan antagonis yang membawa kekuatan Antimatter dan menyerang Herta Space Station di awal cerita. Anggotanya termasuk Voidranger."
+ },
+ {
+  "nama": "Stellaron Hunters",
+  "jenis": "Faksi",
+  "lokasi": "Berbagai dunia",
+  "info": "Kelompok pemburu Stellaron yang beranggotakan Kafka, Blade, Silver Wolf, dan Elio. Sering menjadi lawan sekaligus pemicu konflik besar."
+ },
+ {
+  "nama": "Automaton",
+  "jenis": "Jenis musuh",
+  "lokasi": "Herta Space Station dan Jarilo-VI",
+  "info": "Musuh mekanik seperti Automaton Spider, Beetle, Direwolf, dan Grizzly yang ditemui sejak awal permainan."
+ },
+ {
+  "nama": "Voidranger",
+  "jenis": "Jenis musuh",
+  "lokasi": "Herta Space Station",
+  "info": "Pejuang dari Antimatter Legion, contohnya Voidranger: Reaver."
+ },
+ {
+  "nama": "Mara-Struck Soldier",
+  "jenis": "Jenis musuh",
+  "lokasi": "Xianzhou Luofu",
+  "info": "Prajurit yang terkena kutukan Mara dan kehilangan kendali atas dirinya."
+ },
+ {
+  "nama": "Fragmentum Monstrosity",
+  "jenis": "Jenis musuh",
+  "lokasi": "Xianzhou Luofu",
+  "info": "Monster besar hasil Fragmentum yang muncul sebagai ancaman di Xianzhou Luofu."
+ },
+ {
+  "nama": "Cocolia",
+  "jenis": "Bos",
+  "lokasi": "Jarilo-VI",
+  "info": "Bos cerita di Jarilo-VI, dikenal sebagai Cocolia, Mother of Deception."
+ },
+ {
+  "nama": "Svarog",
+  "jenis": "Bos",
+  "lokasi": "Jarilo-VI",
+  "info": "Robot penjaga raksasa yang dihadapi dalam alur cerita Jarilo-VI."
+ }
+]

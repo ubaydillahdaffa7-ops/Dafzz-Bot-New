@@ -1,0 +1,314 @@
+[
+ {
+  "nama": "Shelly",
+  "rarity": "Trophy Road",
+  "kelas": "Damage Dealer",
+  "info": "Kelas bisa berubah mengikuti update permainan."
+ },
+ {
+  "nama": "Nita",
+  "rarity": "Rare",
+  "kelas": "Damage Dealer",
+  "info": "Kelas bisa berubah mengikuti update permainan."
+ },
+ {
+  "nama": "Colt",
+  "rarity": "Rare",
+  "kelas": "Damage Dealer",
+  "info": "Kelas bisa berubah mengikuti update permainan."
+ },
+ {
+  "nama": "Bull",
+  "rarity": "Rare",
+  "kelas": "Tank",
+  "info": "Kelas bisa berubah mengikuti update permainan."
+ },
+ {
+  "nama": "Brock",
+  "rarity": "Rare",
+  "kelas": "Marksman",
+  "info": "Kelas bisa berubah mengikuti update permainan."
+ },
+ {
+  "nama": "El Primo",
+  "rarity": "Rare",
+  "kelas": "Tank",
+  "info": "Kelas bisa berubah mengikuti update permainan."
+ },
+ {
+  "nama": "Barley",
+  "rarity": "Rare",
+  "kelas": "Artillery",
+  "info": "Kelas bisa berubah mengikuti update permainan."
+ },
+ {
+  "nama": "Poco",
+  "rarity": "Rare",
+  "kelas": "Support",
+  "info": "Kelas bisa berubah mengikuti update permainan."
+ },
+ {
+  "nama": "Rosa",
+  "rarity": "Rare",
+  "kelas": "Tank",
+  "info": "Kelas bisa berubah mengikuti update permainan."
+ },
+ {
+  "nama": "Jessie",
+  "rarity": "Super Rare",
+  "kelas": "Support",
+  "info": "Kelas bisa berubah mengikuti update permainan."
+ },
+ {
+  "nama": "Dynamike",
+  "rarity": "Super Rare",
+  "kelas": "Artillery",
+  "info": "Kelas bisa berubah mengikuti update permainan."
+ },
+ {
+  "nama": "Tick",
+  "rarity": "Super Rare",
+  "kelas": "Artillery",
+  "info": "Kelas bisa berubah mengikuti update permainan."
+ },
+ {
+  "nama": "8-Bit",
+  "rarity": "Super Rare",
+  "kelas": "Damage Dealer",
+  "info": "Kelas bisa berubah mengikuti update permainan."
+ },
+ {
+  "nama": "Rico",
+  "rarity": "Super Rare",
+  "kelas": "Marksman",
+  "info": "Kelas bisa berubah mengikuti update permainan."
+ },
+ {
+  "nama": "Darryl",
+  "rarity": "Super Rare",
+  "kelas": "Tank",
+  "info": "Kelas bisa berubah mengikuti update permainan."
+ },
+ {
+  "nama": "Penny",
+  "rarity": "Super Rare",
+  "kelas": "Artillery",
+  "info": "Kelas bisa berubah mengikuti update permainan."
+ },
+ {
+  "nama": "Carl",
+  "rarity": "Super Rare",
+  "kelas": "Damage Dealer",
+  "info": "Kelas bisa berubah mengikuti update permainan."
+ },
+ {
+  "nama": "Jacky",
+  "rarity": "Super Rare",
+  "kelas": "Tank",
+  "info": "Kelas bisa berubah mengikuti update permainan."
+ },
+ {
+  "nama": "Gus",
+  "rarity": "Super Rare",
+  "kelas": "Support",
+  "info": "Kelas bisa berubah mengikuti update permainan."
+ },
+ {
+  "nama": "Bo",
+  "rarity": "Epic",
+  "kelas": "Controller",
+  "info": "Kelas bisa berubah mengikuti update permainan."
+ },
+ {
+  "nama": "Piper",
+  "rarity": "Epic",
+  "kelas": "Marksman",
+  "info": "Kelas bisa berubah mengikuti update permainan."
+ },
+ {
+  "nama": "Pam",
+  "rarity": "Epic",
+  "kelas": "Support",
+  "info": "Kelas bisa berubah mengikuti update permainan."
+ },
+ {
+  "nama": "Frank",
+  "rarity": "Epic",
+  "kelas": "Tank",
+  "info": "Kelas bisa berubah mengikuti update permainan."
+ },
+ {
+  "nama": "Bibi",
+  "rarity": "Epic",
+  "kelas": "Damage Dealer",
+  "info": "Kelas bisa berubah mengikuti update permainan."
+ },
+ {
+  "nama": "Bea",
+  "rarity": "Epic",
+  "kelas": "Marksman",
+  "info": "Kelas bisa berubah mengikuti update permainan."
+ },
+ {
+  "nama": "Nani",
+  "rarity": "Epic",
+  "kelas": "Marksman",
+  "info": "Kelas bisa berubah mengikuti update permainan."
+ },
+ {
+  "nama": "Edgar",
+  "rarity": "Epic",
+  "kelas": "Assassin",
+  "info": "Kelas bisa berubah mengikuti update permainan."
+ },
+ {
+  "nama": "Griff",
+  "rarity": "Epic",
+  "kelas": "Damage Dealer",
+  "info": "Kelas bisa berubah mengikuti update permainan."
+ },
+ {
+  "nama": "Grom",
+  "rarity": "Epic",
+  "kelas": "Artillery",
+  "info": "Kelas bisa berubah mengikuti update permainan."
+ },
+ {
+  "nama": "Mortis",
+  "rarity": "Mythic",
+  "kelas": "Assassin",
+  "info": "Kelas bisa berubah mengikuti update permainan."
+ },
+ {
+  "nama": "Tara",
+  "rarity": "Mythic",
+  "kelas": "Damage Dealer",
+  "info": "Kelas bisa berubah mengikuti update permainan."
+ },
+ {
+  "nama": "Gene",
+  "rarity": "Mythic",
+  "kelas": "Support",
+  "info": "Kelas bisa berubah mengikuti update permainan."
+ },
+ {
+  "nama": "Max",
+  "rarity": "Mythic",
+  "kelas": "Support",
+  "info": "Kelas bisa berubah mengikuti update permainan."
+ },
+ {
+  "nama": "Mr. P",
+  "rarity": "Mythic",
+  "kelas": "Artillery",
+  "info": "Kelas bisa berubah mengikuti update permainan."
+ },
+ {
+  "nama": "Sprout",
+  "rarity": "Mythic",
+  "kelas": "Controller",
+  "info": "Kelas bisa berubah mengikuti update permainan."
+ },
+ {
+  "nama": "Byron",
+  "rarity": "Mythic",
+  "kelas": "Support",
+  "info": "Kelas bisa berubah mengikuti update permainan."
+ },
+ {
+  "nama": "Squeak",
+  "rarity": "Mythic",
+  "kelas": "Controller",
+  "info": "Kelas bisa berubah mengikuti update permainan."
+ },
+ {
+  "nama": "Lou",
+  "rarity": "Mythic",
+  "kelas": "Controller",
+  "info": "Kelas bisa berubah mengikuti update permainan."
+ },
+ {
+  "nama": "Ruffs",
+  "rarity": "Mythic",
+  "kelas": "Support",
+  "info": "Kelas bisa berubah mengikuti update permainan."
+ },
+ {
+  "nama": "Buzz",
+  "rarity": "Mythic",
+  "kelas": "Tank",
+  "info": "Kelas bisa berubah mengikuti update permainan."
+ },
+ {
+  "nama": "Fang",
+  "rarity": "Mythic",
+  "kelas": "Assassin",
+  "info": "Kelas bisa berubah mengikuti update permainan."
+ },
+ {
+  "nama": "Spike",
+  "rarity": "Legendary",
+  "kelas": "Damage Dealer",
+  "info": "Kelas bisa berubah mengikuti update permainan."
+ },
+ {
+  "nama": "Crow",
+  "rarity": "Legendary",
+  "kelas": "Assassin",
+  "info": "Kelas bisa berubah mengikuti update permainan."
+ },
+ {
+  "nama": "Leon",
+  "rarity": "Legendary",
+  "kelas": "Assassin",
+  "info": "Kelas bisa berubah mengikuti update permainan."
+ },
+ {
+  "nama": "Sandy",
+  "rarity": "Legendary",
+  "kelas": "Controller",
+  "info": "Kelas bisa berubah mengikuti update permainan."
+ },
+ {
+  "nama": "Amber",
+  "rarity": "Legendary",
+  "kelas": "Controller",
+  "info": "Kelas bisa berubah mengikuti update permainan."
+ },
+ {
+  "nama": "Meg",
+  "rarity": "Legendary",
+  "kelas": "Damage Dealer",
+  "info": "Kelas bisa berubah mengikuti update permainan."
+ },
+ {
+  "nama": "Surge",
+  "rarity": "Legendary",
+  "kelas": "Damage Dealer",
+  "info": "Kelas bisa berubah mengikuti update permainan."
+ },
+ {
+  "nama": "Chester",
+  "rarity": "Legendary",
+  "kelas": "Damage Dealer",
+  "info": "Kelas bisa berubah mengikuti update permainan."
+ },
+ {
+  "nama": "Cordelius",
+  "rarity": "Legendary",
+  "kelas": "Assassin",
+  "info": "Kelas bisa berubah mengikuti update permainan."
+ },
+ {
+  "nama": "Kit",
+  "rarity": "Legendary",
+  "kelas": "Support",
+  "info": "Kelas bisa berubah mengikuti update permainan."
+ },
+ {
+  "nama": "Draco",
+  "rarity": "Legendary",
+  "kelas": "Tank",
+  "info": "Kelas bisa berubah mengikuti update permainan."
+ }
+]

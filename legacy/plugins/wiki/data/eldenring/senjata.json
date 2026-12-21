@@ -1,0 +1,56 @@
+[
+ {
+  "nama": "Uchigatana",
+  "tipe": "Katana",
+  "skill": "Quickstep",
+  "info": "Katana serbaguna yang mudah dikuasai."
+ },
+ {
+  "nama": "Moonveil",
+  "tipe": "Katana",
+  "skill": "Transient Moonlight",
+  "info": "Memberi damage sihir dengan jangkauan jauh."
+ },
+ {
+  "nama": "Rivers of Blood",
+  "tipe": "Katana",
+  "skill": "Corpse Piler",
+  "info": "Katana yang memanfaatkan pendarahan."
+ },
+ {
+  "nama": "Hand of Malenia",
+  "tipe": "Katana",
+  "skill": "Waterfowl Dance",
+  "info": "Katana yang memulihkan HP saat menyerang."
+ },
+ {
+  "nama": "Blasphemous Blade",
+  "tipe": "Greatsword",
+  "skill": "Taker's Flames",
+  "info": "Pedang besar yang mengambil HP saat serangan skill."
+ },
+ {
+  "nama": "Dark Moon Greatsword",
+  "tipe": "Greatsword",
+  "skill": "Moonlight Greatsword",
+  "info": "Pedang besar bergaya sihir."
+ },
+ {
+  "nama": "Sacred Relic Sword",
+  "tipe": "Greatsword",
+  "skill": "Wave of Gold",
+  "info": "Pedang besar bertema Golden Order."
+ },
+ {
+  "nama": "Claymore",
+  "tipe": "Greatsword",
+  "skill": "Lion's Claw",
+  "info": "Pedang besar yang mudah ditemukan dan seimbang."
+ },
+ {
+  "nama": "Bloodhound's Fang",
+  "tipe": "Curved Greatsword",
+  "skill": "Bloodhound's Finesse",
+  "info": "Pedang melengkung dengan serangan cepat."
+ }
+]

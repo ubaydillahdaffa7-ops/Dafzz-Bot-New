@@ -1,0 +1,347 @@
+[
+ {
+  "nama": "Flare Gun",
+  "tipe": "Pistol",
+  "info": "Senjata cadangan untuk looting awal dan situasi darurat jarak dekat."
+ },
+ {
+  "nama": "R45",
+  "tipe": "Pistol",
+  "info": "Senjata cadangan untuk looting awal dan situasi darurat jarak dekat."
+ },
+ {
+  "nama": "Desert Eagle",
+  "tipe": "Pistol",
+  "info": "Senjata cadangan untuk looting awal dan situasi darurat jarak dekat."
+ },
+ {
+  "nama": "Skorpion",
+  "tipe": "Pistol",
+  "info": "Senjata cadangan untuk looting awal dan situasi darurat jarak dekat."
+ },
+ {
+  "nama": "R1895",
+  "tipe": "Pistol",
+  "info": "Senjata cadangan untuk looting awal dan situasi darurat jarak dekat."
+ },
+ {
+  "nama": "P92",
+  "tipe": "Pistol",
+  "info": "Senjata cadangan untuk looting awal dan situasi darurat jarak dekat."
+ },
+ {
+  "nama": "P18C",
+  "tipe": "Pistol",
+  "info": "Senjata cadangan untuk looting awal dan situasi darurat jarak dekat."
+ },
+ {
+  "nama": "P1911",
+  "tipe": "Pistol",
+  "info": "Senjata cadangan untuk looting awal dan situasi darurat jarak dekat."
+ },
+ {
+  "nama": "Sawed-Off",
+  "tipe": "Pistol",
+  "info": "Senjata cadangan untuk looting awal dan situasi darurat jarak dekat."
+ },
+ {
+  "nama": "Pan",
+  "tipe": "Melee",
+  "info": "Pilihan terakhir saat tidak punya senjata atau kehabisan peluru. Senyap untuk eliminasi jarak dekat."
+ },
+ {
+  "nama": "Machete",
+  "tipe": "Melee",
+  "info": "Pilihan terakhir saat tidak punya senjata atau kehabisan peluru. Senyap untuk eliminasi jarak dekat."
+ },
+ {
+  "nama": "Combat Knife",
+  "tipe": "Melee",
+  "info": "Pilihan terakhir saat tidak punya senjata atau kehabisan peluru. Senyap untuk eliminasi jarak dekat."
+ },
+ {
+  "nama": "Thompson",
+  "tipe": "SMG",
+  "info": "Fire rate cepat dan recoil mudah dikontrol. Andal untuk baku tembak jarak dekat dan bergerak lincah.",
+  "amunisi": ".45 ACP"
+ },
+ {
+  "nama": "UMP45",
+  "tipe": "SMG",
+  "info": "Fire rate cepat dan recoil mudah dikontrol. Andal untuk baku tembak jarak dekat dan bergerak lincah.",
+  "amunisi": ".45 ACP"
+ },
+ {
+  "nama": "PP-19 Bizon",
+  "tipe": "SMG",
+  "info": "Fire rate cepat dan recoil mudah dikontrol. Andal untuk baku tembak jarak dekat dan bergerak lincah.",
+  "amunisi": "9mm"
+ },
+ {
+  "nama": "MP5K",
+  "tipe": "SMG",
+  "info": "Fire rate cepat dan recoil mudah dikontrol. Andal untuk baku tembak jarak dekat dan bergerak lincah.",
+  "amunisi": "9mm"
+ },
+ {
+  "nama": "P90",
+  "tipe": "SMG",
+  "info": "Fire rate cepat dan recoil mudah dikontrol. Andal untuk baku tembak jarak dekat dan bergerak lincah."
+ },
+ {
+  "nama": "UZI",
+  "tipe": "SMG",
+  "info": "Fire rate cepat dan recoil mudah dikontrol. Andal untuk baku tembak jarak dekat dan bergerak lincah.",
+  "amunisi": "9mm"
+ },
+ {
+  "nama": "Vector",
+  "tipe": "SMG",
+  "info": "Fire rate cepat dan recoil mudah dikontrol. Andal untuk baku tembak jarak dekat dan bergerak lincah.",
+  "amunisi": "9mm"
+ },
+ {
+  "nama": "M416",
+  "tipe": "AR",
+  "info": "Paling seimbang dan serbaguna. Damage, akurasi, dan fire rate bagus untuk jarak dekat sampai menengah.",
+  "amunisi": "5.56mm"
+ },
+ {
+  "nama": "G36C",
+  "tipe": "AR",
+  "info": "Paling seimbang dan serbaguna. Damage, akurasi, dan fire rate bagus untuk jarak dekat sampai menengah.",
+  "amunisi": "5.56mm"
+ },
+ {
+  "nama": "SCAR-L",
+  "tipe": "AR",
+  "info": "Paling seimbang dan serbaguna. Damage, akurasi, dan fire rate bagus untuk jarak dekat sampai menengah.",
+  "amunisi": "5.56mm"
+ },
+ {
+  "nama": "QBZ",
+  "tipe": "AR",
+  "info": "Paling seimbang dan serbaguna. Damage, akurasi, dan fire rate bagus untuk jarak dekat sampai menengah.",
+  "amunisi": "5.56mm"
+ },
+ {
+  "nama": "AKM",
+  "tipe": "AR",
+  "info": "Paling seimbang dan serbaguna. Damage, akurasi, dan fire rate bagus untuk jarak dekat sampai menengah.",
+  "amunisi": "7.62mm"
+ },
+ {
+  "nama": "Honey Badger",
+  "tipe": "AR",
+  "info": "Paling seimbang dan serbaguna. Damage, akurasi, dan fire rate bagus untuk jarak dekat sampai menengah."
+ },
+ {
+  "nama": "AUG",
+  "tipe": "AR",
+  "info": "Paling seimbang dan serbaguna. Damage, akurasi, dan fire rate bagus untuk jarak dekat sampai menengah.",
+  "amunisi": "5.56mm"
+ },
+ {
+  "nama": "M16A4",
+  "tipe": "AR",
+  "info": "Paling seimbang dan serbaguna. Damage, akurasi, dan fire rate bagus untuk jarak dekat sampai menengah.",
+  "amunisi": "5.56mm"
+ },
+ {
+  "nama": "Groza",
+  "tipe": "AR",
+  "info": "Paling seimbang dan serbaguna. Damage, akurasi, dan fire rate bagus untuk jarak dekat sampai menengah.",
+  "amunisi": "7.62mm"
+ },
+ {
+  "nama": "MK47 Mutant",
+  "tipe": "AR",
+  "info": "Paling seimbang dan serbaguna. Damage, akurasi, dan fire rate bagus untuk jarak dekat sampai menengah.",
+  "amunisi": "7.62mm"
+ },
+ {
+  "nama": "FAMAS",
+  "tipe": "AR",
+  "info": "Paling seimbang dan serbaguna. Damage, akurasi, dan fire rate bagus untuk jarak dekat sampai menengah.",
+  "amunisi": "5.56mm"
+ },
+ {
+  "nama": "Beryl M762",
+  "tipe": "AR",
+  "info": "Paling seimbang dan serbaguna. Damage, akurasi, dan fire rate bagus untuk jarak dekat sampai menengah.",
+  "amunisi": "7.62mm"
+ },
+ {
+  "nama": "ACE32",
+  "tipe": "AR",
+  "info": "Paling seimbang dan serbaguna. Damage, akurasi, dan fire rate bagus untuk jarak dekat sampai menengah."
+ },
+ {
+  "nama": "MG3",
+  "tipe": "LMG",
+  "info": "Kapasitas peluru besar untuk tembakan beruntun. Cocok untuk bertahan atau fight squad.",
+  "amunisi": "7.62mm"
+ },
+ {
+  "nama": "DP-28",
+  "tipe": "LMG",
+  "info": "Kapasitas peluru besar untuk tembakan beruntun. Cocok untuk bertahan atau fight squad.",
+  "amunisi": "7.62mm"
+ },
+ {
+  "nama": "M249",
+  "tipe": "LMG",
+  "info": "Kapasitas peluru besar untuk tembakan beruntun. Cocok untuk bertahan atau fight squad.",
+  "amunisi": "5.56mm"
+ },
+ {
+  "nama": "Win94",
+  "tipe": "DMR",
+  "info": "Semi-otomatis dengan damage per tembakan lebih besar untuk jarak menengah sampai jauh."
+ },
+ {
+  "nama": "MK12",
+  "tipe": "DMR",
+  "info": "Semi-otomatis dengan damage per tembakan lebih besar untuk jarak menengah sampai jauh.",
+  "amunisi": "5.56mm"
+ },
+ {
+  "nama": "Mini14",
+  "tipe": "DMR",
+  "info": "Semi-otomatis dengan damage per tembakan lebih besar untuk jarak menengah sampai jauh.",
+  "amunisi": "5.56mm"
+ },
+ {
+  "nama": "VSS",
+  "tipe": "DMR",
+  "info": "Semi-otomatis dengan damage per tembakan lebih besar untuk jarak menengah sampai jauh.",
+  "amunisi": "9mm"
+ },
+ {
+  "nama": "QBU",
+  "tipe": "DMR",
+  "info": "Semi-otomatis dengan damage per tembakan lebih besar untuk jarak menengah sampai jauh.",
+  "amunisi": "5.56mm"
+ },
+ {
+  "nama": "SLR",
+  "tipe": "DMR",
+  "info": "Semi-otomatis dengan damage per tembakan lebih besar untuk jarak menengah sampai jauh.",
+  "amunisi": "7.62mm"
+ },
+ {
+  "nama": "SKS",
+  "tipe": "DMR",
+  "info": "Semi-otomatis dengan damage per tembakan lebih besar untuk jarak menengah sampai jauh.",
+  "amunisi": "7.62mm"
+ },
+ {
+  "nama": "AWM",
+  "tipe": "Sniper",
+  "info": "Untuk headshot jarak jauh dan eliminasi sekali tembak. Kapasitas peluru terbatas dan reload lambat.",
+  "amunisi": ".300 Magnum"
+ },
+ {
+  "nama": "Mosin-Nagant",
+  "tipe": "Sniper",
+  "info": "Untuk headshot jarak jauh dan eliminasi sekali tembak. Kapasitas peluru terbatas dan reload lambat.",
+  "amunisi": "7.62mm"
+ },
+ {
+  "nama": "Kar98k",
+  "tipe": "Sniper",
+  "info": "Untuk headshot jarak jauh dan eliminasi sekali tembak. Kapasitas peluru terbatas dan reload lambat.",
+  "amunisi": "7.62mm"
+ },
+ {
+  "nama": "M24",
+  "tipe": "Sniper",
+  "info": "Untuk headshot jarak jauh dan eliminasi sekali tembak. Kapasitas peluru terbatas dan reload lambat.",
+  "amunisi": "7.62mm"
+ },
+ {
+  "nama": "AMR",
+  "tipe": "Sniper",
+  "info": "Untuk headshot jarak jauh dan eliminasi sekali tembak. Kapasitas peluru terbatas dan reload lambat."
+ },
+ {
+  "nama": "S12K",
+  "tipe": "Shotgun",
+  "info": "Dominan di jarak dekat seperti dalam bangunan dan area perkotaan. Bisa menjatuhkan lawan dengan cepat."
+ },
+ {
+  "nama": "M1014",
+  "tipe": "Shotgun",
+  "info": "Dominan di jarak dekat seperti dalam bangunan dan area perkotaan. Bisa menjatuhkan lawan dengan cepat."
+ },
+ {
+  "nama": "S686",
+  "tipe": "Shotgun",
+  "info": "Dominan di jarak dekat seperti dalam bangunan dan area perkotaan. Bisa menjatuhkan lawan dengan cepat."
+ },
+ {
+  "nama": "DBS",
+  "tipe": "Shotgun",
+  "info": "Dominan di jarak dekat seperti dalam bangunan dan area perkotaan. Bisa menjatuhkan lawan dengan cepat."
+ },
+ {
+  "nama": "S1897",
+  "tipe": "Shotgun",
+  "info": "Dominan di jarak dekat seperti dalam bangunan dan area perkotaan. Bisa menjatuhkan lawan dengan cepat."
+ },
+ {
+  "nama": "NS2000",
+  "tipe": "Shotgun",
+  "info": "Dominan di jarak dekat seperti dalam bangunan dan area perkotaan. Bisa menjatuhkan lawan dengan cepat."
+ },
+ {
+  "nama": "MK14",
+  "tipe": "DMR",
+  "info": "DMR dengan damage sangat tinggi, bisa dipakai full-auto dari airdrop."
+ },
+ {
+  "nama": "M417",
+  "tipe": "DMR",
+  "info": "DMR dengan damage tinggi dan recoil rendah."
+ },
+ {
+  "nama": "JS9",
+  "tipe": "SMG",
+  "info": "SMG dengan laju tembak cepat, muncul di map Livik dan Nusa."
+ },
+ {
+  "nama": "Lynx AMR",
+  "tipe": "Sniper",
+  "info": "Sniper berkaliber besar dengan damage sangat tinggi dari airdrop."
+ },
+ {
+  "nama": "O12",
+  "tipe": "Shotgun",
+  "info": "Shotgun dengan damage besar dan laju tembak cepat di jarak dekat."
+ },
+ {
+  "nama": "Crossbow",
+  "tipe": "Lainnya",
+  "info": "Busur silang dengan damage tinggi dan hampir tanpa suara."
+ },
+ {
+  "nama": "Frag Grenade",
+  "tipe": "Lempar",
+  "info": "Granat pecah dengan damage area."
+ },
+ {
+  "nama": "Smoke Grenade",
+  "tipe": "Lempar",
+  "info": "Granat asap untuk menutup pandangan musuh."
+ },
+ {
+  "nama": "Stun Grenade",
+  "tipe": "Lempar",
+  "info": "Granat kilat yang membutakan dan memekakkan musuh sesaat."
+ },
+ {
+  "nama": "Molotov",
+  "tipe": "Lempar",
+  "info": "Bom bakar yang membuat api sesaat di area."
+ }
+]

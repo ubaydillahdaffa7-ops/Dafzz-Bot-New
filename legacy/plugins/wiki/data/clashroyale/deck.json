@@ -1,0 +1,68 @@
+[
+ {
+  "nama": "Hog Cycle",
+  "gaya": "Cycle cepat",
+  "inti": "Hog Rider, Ice Spirit, Skeletons",
+  "info": "Menyerang berkali-kali dengan kartu murah."
+ },
+ {
+  "nama": "Log Bait",
+  "gaya": "Bait",
+  "inti": "Goblin Barrel, Princess, The Log",
+  "info": "Memaksa lawan menggunakan spell lalu menekan dengan kartu lain."
+ },
+ {
+  "nama": "Golem Beatdown",
+  "gaya": "Beatdown",
+  "inti": "Golem, Night Witch, Baby Dragon",
+  "info": "Bangun push besar dengan tank mahal."
+ },
+ {
+  "nama": "Lava Loon",
+  "gaya": "Beatdown udara",
+  "inti": "Lava Hound, Balloon, Minions",
+  "info": "Mengandalkan serangan udara dari tank udara."
+ },
+ {
+  "nama": "Royal Giant",
+  "gaya": "Tanking jarak jauh",
+  "inti": "Royal Giant, Fisherman, Hunter",
+  "info": "Menyerang menara dari seberang sungai."
+ },
+ {
+  "nama": "X-Bow Siege",
+  "gaya": "Siege",
+  "inti": "X-Bow, Tesla, Ice Spirit",
+  "info": "Mengunci menara dari tempat aman."
+ },
+ {
+  "nama": "Mortar Siege",
+  "gaya": "Siege",
+  "inti": "Mortar, Cannon, Skeletons",
+  "info": "Memancing lawan menyerang pertahanan."
+ },
+ {
+  "nama": "Miner Poison",
+  "gaya": "Kontrol",
+  "inti": "Miner, Poison, Wall Breakers",
+  "info": "Chip damage terus-menerus ke menara."
+ },
+ {
+  "nama": "Graveyard",
+  "gaya": "Kontrol",
+  "inti": "Graveyard, Poison, Baby Dragon",
+  "info": "Menekan menara dengan spell dan dukungan."
+ },
+ {
+  "nama": "P.E.K.K.A Bridge Spam",
+  "gaya": "Aggro",
+  "inti": "P.E.K.K.A, Battle Ram, Bandit",
+  "info": "Tekanan cepat dari jembatan."
+ },
+ {
+  "nama": "Mega Knight",
+  "gaya": "Kontrol",
+  "inti": "Mega Knight, Miner, Poison",
+  "info": "Kontrol area dengan pasukan kuat."
+ }
+]

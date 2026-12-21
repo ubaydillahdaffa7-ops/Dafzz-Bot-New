@@ -1,0 +1,191 @@
+[
+ {
+  "nama": "Amiya",
+  "bintang": 5,
+  "kelas": "Caster",
+  "faksi": "Rhodes Island",
+  "info": "Pemimpin Rhodes Island yang mengandalkan Arts damage. Operator awal yang ikonik."
+ },
+ {
+  "nama": "Kal'tsit",
+  "bintang": 6,
+  "kelas": "Medic",
+  "faksi": "Rhodes Island",
+  "info": "Dokter senior Rhodes Island dengan heal kuat dan unit pendamping Mon3tr."
+ },
+ {
+  "nama": "SilverAsh",
+  "bintang": 6,
+  "kelas": "Guard",
+  "faksi": "Kjerag",
+  "info": "Guard serangan area jarak dekat dengan damage tinggi, pemimpin Karlan Trade."
+ },
+ {
+  "nama": "Exusiai",
+  "bintang": 6,
+  "kelas": "Sniper",
+  "faksi": "Penguin Logistics",
+  "info": "Sniper bertempo cepat dengan tembakan beruntun, damage fisik tinggi."
+ },
+ {
+  "nama": "Eyjafjalla",
+  "bintang": 6,
+  "kelas": "Caster",
+  "faksi": "Rhodes Island",
+  "info": "Caster Arts damage kuat dengan buff ATK untuk dirinya sendiri."
+ },
+ {
+  "nama": "Ch'en",
+  "bintang": 6,
+  "kelas": "Guard",
+  "faksi": "Lungmen",
+  "info": "Guard dari Lungmen Guard Department dengan serangan beruntun yang cepat."
+ },
+ {
+  "nama": "Saria",
+  "bintang": 6,
+  "kelas": "Defender",
+  "faksi": "Rhodes Island",
+  "info": "Defender tahan banting yang juga bisa memulihkan HP sekutu di sekitarnya."
+ },
+ {
+  "nama": "Mudrock",
+  "bintang": 6,
+  "kelas": "Defender",
+  "faksi": "Rhodes Island",
+  "info": "Defender dengan damage fisik besar sambil menahan serangan musuh."
+ },
+ {
+  "nama": "Hoshiguma",
+  "bintang": 6,
+  "kelas": "Defender",
+  "faksi": "Rhodes Island",
+  "info": "Defender berjenis Oni dengan pertahanan sangat tinggi, penjaga garis depan."
+ },
+ {
+  "nama": "Blaze",
+  "bintang": 6,
+  "kelas": "Guard",
+  "faksi": "Rhodes Island",
+  "info": "Guard bergergaji mesin dengan damage besar dan jangkauan serangan yang luas."
+ },
+ {
+  "nama": "Surtr",
+  "bintang": 6,
+  "kelas": "Guard",
+  "faksi": "Rhodes Island",
+  "info": "Guard bersenjata pedang api yang memberi Arts damage besar dalam jangka pendek."
+ },
+ {
+  "nama": "Skadi",
+  "bintang": 6,
+  "kelas": "Guard",
+  "faksi": "Abyssal Hunters",
+  "info": "Guard dari Abyssal Hunters dengan damage tinggi dan kemampuan menyedot HP."
+ },
+ {
+  "nama": "Specter",
+  "bintang": 6,
+  "kelas": "Guard",
+  "faksi": "Abyssal Hunters",
+  "info": "Guard dengan daya tahan tinggi dan serangan yang menghasilkan damage besar."
+ },
+ {
+  "nama": "Angelina",
+  "bintang": 6,
+  "kelas": "Supporter",
+  "faksi": "Rhodes Island",
+  "info": "Supporter yang melambatkan musuh dan memberi buff ke sekutu."
+ },
+ {
+  "nama": "Shining",
+  "bintang": 6,
+  "kelas": "Medic",
+  "faksi": "Kjerag",
+  "info": "Medic yang memberi perisai dan heal kuat untuk menahan damage besar."
+ },
+ {
+  "nama": "Ifrit",
+  "bintang": 6,
+  "kelas": "Caster",
+  "faksi": "Rhodes Island",
+  "info": "Caster Arts damage area dengan kemampuan melemahkan resistensi musuh."
+ },
+ {
+  "nama": "Texas",
+  "bintang": 5,
+  "kelas": "Vanguard",
+  "faksi": "Penguin Logistics",
+  "info": "Vanguard yang menghasilkan DP dengan cepat dan unggul di awal pertarungan."
+ },
+ {
+  "nama": "Nearl",
+  "bintang": 5,
+  "kelas": "Defender",
+  "faksi": "Kjerag",
+  "info": "Defender tangguh yang juga bisa memulihkan HP sekutu."
+ },
+ {
+  "nama": "Ptilopsis",
+  "bintang": 5,
+  "kelas": "Medic",
+  "faksi": "Rhodes Island",
+  "info": "Medic dengan heal area untuk banyak sekutu sekaligus."
+ },
+ {
+  "nama": "Silence",
+  "bintang": 5,
+  "kelas": "Medic",
+  "faksi": "Rhodes Island",
+  "info": "Medic pemulih HP yang juga mampu menyerang dari jarak jauh."
+ },
+ {
+  "nama": "Ceobe",
+  "bintang": 5,
+  "kelas": "Caster",
+  "faksi": "Rhodes Island",
+  "info": "Caster Arts damage dengan jangkauan area yang efektif melawan banyak musuh."
+ },
+ {
+  "nama": "Dusk",
+  "bintang": 6,
+  "kelas": "Caster",
+  "faksi": "Yan",
+  "info": "Caster dengan banyak unit tambahan yang membantu memberi Arts damage."
+ },
+ {
+  "nama": "Ling",
+  "bintang": 6,
+  "kelas": "Supporter",
+  "faksi": "Yan",
+  "info": "Supporter dengan unit panggilan naga dan kemampuan buff/summon."
+ },
+ {
+  "nama": "Nian",
+  "bintang": 6,
+  "kelas": "Defender",
+  "faksi": "Yan",
+  "info": "Defender dengan perisai besar dan kemampuan mengurangi damage tim."
+ },
+ {
+  "nama": "Mostima",
+  "bintang": 6,
+  "kelas": "Caster",
+  "faksi": "Laterano",
+  "info": "Caster dengan kemampuan mengendalikan waktu serangan dan skill kuat."
+ },
+ {
+  "nama": "Rosmontis",
+  "bintang": 6,
+  "kelas": "Caster",
+  "faksi": "Rhodes Island",
+  "info": "Caster dengan senjata melayang dan damage besar dari jarak menengah."
+ },
+ {
+  "nama": "Chongyue",
+  "bintang": 6,
+  "kelas": "Guard",
+  "faksi": "Yan",
+  "info": "Guard dengan jangkauan luas dan damage besar pada banyak musuh."
+ }
+]

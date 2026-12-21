@@ -1,0 +1,530 @@
+[
+ {
+  "nama": "A Patroa",
+  "jenis": "Pasif",
+  "skill": "-",
+  "role": "Hybrid",
+  "meta": "Rendah",
+  "info": "Karakter pasif bergaya hybrid, cocok untuk pemain yang suka main fleksibel."
+ },
+ {
+  "nama": "A124",
+  "jenis": "Pasif",
+  "skill": "Thrill of Battle",
+  "role": "Support",
+  "meta": "Sedang",
+  "info": "Mengubah EP menjadi HP sehingga bisa memulihkan darah tanpa medkit."
+ },
+ {
+  "nama": "Alok",
+  "jenis": "Aktif",
+  "skill": "Drop the Beat",
+  "role": "Support",
+  "meta": "Tinggi",
+  "info": "Membuat aura yang menambah kecepatan gerak dan memulihkan HP di sekitarnya."
+ },
+ {
+  "nama": "Alvaro",
+  "jenis": "Pasif",
+  "skill": "Split Blitz",
+  "role": "Support",
+  "meta": "Sedang",
+  "info": "Pasif yang memperkuat kemampuan bertarung tim, cocok untuk support."
+ },
+ {
+  "nama": "Andrew",
+  "jenis": "Pasif",
+  "skill": "Wolf Pack",
+  "role": "Survival",
+  "meta": "Rendah",
+  "info": "Menambah pertahanan dari rompi dan helm sehingga lebih tahan banting."
+ },
+ {
+  "nama": "Antonio",
+  "jenis": "Pasif",
+  "skill": "Gangster's Spirit",
+  "role": "Rush",
+  "meta": "Rendah",
+  "info": "Menambah HP dasar sehingga bisa bertahan lebih lama di awal pertandingan."
+ },
+ {
+  "nama": "Caroline",
+  "jenis": "Pasif",
+  "skill": "Agility",
+  "role": "Rush",
+  "meta": "Rendah",
+  "info": "Menambah kecepatan gerak saat membawa shotgun."
+ },
+ {
+  "nama": "Chrono",
+  "jenis": "Aktif",
+  "skill": "Time Turner",
+  "role": "Support",
+  "meta": "Sedang-Tinggi",
+  "info": "Membuat medan pelindung yang menahan damage musuh dan menambah kecepatan gerak."
+ },
+ {
+  "nama": "Clu",
+  "jenis": "Aktif",
+  "skill": "Tracing Steps",
+  "role": "Sniper",
+  "meta": "Sedang-Tinggi",
+  "info": "Melacak musuh di sekitar sehingga lokasi lawan terlihat sesaat."
+ },
+ {
+  "nama": "D-bee",
+  "jenis": "Pasif",
+  "skill": "Bullet Beats",
+  "role": "Rush",
+  "meta": "Sedang-Tinggi",
+  "info": "Menambah akurasi dan kecepatan gerak saat bergerak dan menembak."
+ },
+ {
+  "nama": "Dasha",
+  "jenis": "Pasif",
+  "skill": "Partying On",
+  "role": "Rush",
+  "meta": "Tinggi",
+  "info": "Mengurangi efek recoil dan penalti jatuh sehingga tembakan lebih stabil."
+ },
+ {
+  "nama": "Dimitri",
+  "jenis": "Aktif",
+  "skill": "Healing Heartbeat",
+  "role": "Support",
+  "meta": "Sedang-Tinggi",
+  "info": "Membuat area penyembuhan dan menghidupkan kembali rekan tim jatuh di dalam area."
+ },
+ {
+  "nama": "Ford",
+  "jenis": "Pasif",
+  "skill": "Iron Will",
+  "role": "Survival",
+  "meta": "Tinggi",
+  "info": "Menambah ketahanan saat HP rendah dan pemulihan lebih baik."
+ },
+ {
+  "nama": "Hayato Yagami",
+  "jenis": "Pasif",
+  "skill": "Art of Blades",
+  "role": "Hybrid",
+  "meta": "Sedang-Tinggi",
+  "info": "Menambah penetrasi armor dan damage saat HP berkurang."
+ },
+ {
+  "nama": "Homer",
+  "jenis": "Aktif",
+  "skill": "Senses Shockwave",
+  "role": "Hybrid",
+  "meta": "Sedang-Tinggi",
+  "info": "Memindai area dan memberi efek perlambat pada musuh yang terdeteksi."
+ },
+ {
+  "nama": "Ignis",
+  "jenis": "Aktif",
+  "skill": "Flame Mirage",
+  "role": "Rush",
+  "meta": "Sedang-Tinggi",
+  "info": "Memanggil bayangan api untuk mengacaukan dan menyerang musuh."
+ },
+ {
+  "nama": "Iris",
+  "jenis": "Aktif",
+  "skill": "Wall Brawl",
+  "role": "Sniper",
+  "meta": "Tinggi",
+  "info": "Memberi bonus kekuatan dari Gloo Wall dan memperkuat posisi bertahan."
+ },
+ {
+  "nama": "J.Biebs",
+  "jenis": "Pasif",
+  "skill": "Silent Sentinel",
+  "role": "Support",
+  "meta": "Sedang-Tinggi",
+  "info": "Memberi pengaruh pada pertahanan tim dan pengamatan area sekitar."
+ },
+ {
+  "nama": "Jai",
+  "jenis": "Pasif",
+  "skill": "Raging Reload",
+  "role": "Hybrid",
+  "meta": "Sedang",
+  "info": "Mempercepat reload dan memberi bonus saat bertarung jarak dekat."
+ },
+ {
+  "nama": "Joseph",
+  "jenis": "Pasif",
+  "skill": "Silver Spoon",
+  "role": "Rush",
+  "meta": "Tinggi",
+  "info": "Menambah kecepatan gerak dan efektivitas saat bertarung agresif."
+ },
+ {
+  "nama": "Jota",
+  "jenis": "Pasif",
+  "skill": "Sustained Raids",
+  "role": "Rush",
+  "meta": "Tinggi",
+  "info": "Memulihkan HP setelah menjatuhkan musuh dengan senjata tertentu."
+ },
+ {
+  "nama": "K",
+  "jenis": "Aktif",
+  "skill": "Master of All",
+  "role": "Support",
+  "meta": "Tinggi",
+  "info": "Bisa berganti mode untuk memulihkan EP atau menambah damage senjata."
+ },
+ {
+  "nama": "Kairos",
+  "jenis": "Pasif",
+  "skill": "Defense Breaker",
+  "role": "Hybrid",
+  "meta": "Sedang",
+  "info": "Menambah damage terhadap musuh berlapis pertahanan."
+ },
+ {
+  "nama": "Kapella",
+  "jenis": "Aktif",
+  "skill": "Remedy Rounds",
+  "role": "Support",
+  "meta": "Sedang-Tinggi",
+  "info": "Menambah efek penyembuhan pada tim dan mengurangi penurunan penyembuhan."
+ },
+ {
+  "nama": "Kassie",
+  "jenis": "Aktif",
+  "skill": "Electro Therapy",
+  "role": "Support",
+  "meta": "Sedang-Tinggi",
+  "info": "Memberi pemulihan dan efek lewat aliran listrik pada tim."
+ },
+ {
+  "nama": "Kelly",
+  "jenis": "Pasif",
+  "skill": "Deadly Velocity",
+  "role": "Rush",
+  "meta": "Tinggi",
+  "info": "Menambah kecepatan lari dan sprint sehingga unggul dalam rotasi."
+ },
+ {
+  "nama": "Kenta",
+  "jenis": "Aktif",
+  "skill": "Swordsman's Wrath",
+  "role": "Kontrol",
+  "meta": "Rendah",
+  "info": "Memberi pertahanan dan damage pada pertarungan jarak dekat."
+ },
+ {
+  "nama": "Kla",
+  "jenis": "Pasif",
+  "skill": "Muay Thai",
+  "role": "Survival",
+  "meta": "Rendah",
+  "info": "Menambah damage tangan kosong dan serangan jarak dekat."
+ },
+ {
+  "nama": "Koda",
+  "jenis": "Aktif",
+  "skill": "Aurora Vision",
+  "role": "Hybrid",
+  "meta": "Sedang",
+  "info": "Memberi penglihatan dan efek pada pertarungan lewat bantuan visual."
+ },
+ {
+  "nama": "Laura",
+  "jenis": "Pasif",
+  "skill": "Sharp Shooter",
+  "role": "Sniper",
+  "meta": "Tinggi",
+  "info": "Menambah akurasi saat membidik dengan scope."
+ },
+ {
+  "nama": "Leon",
+  "jenis": "Pasif",
+  "skill": "Buzzer Beater",
+  "role": "Survival",
+  "meta": "Sedang-Tinggi",
+  "info": "Memberi pemulihan HP setelah menjatuhkan musuh."
+ },
+ {
+  "nama": "Lila",
+  "jenis": "Pasif",
+  "skill": "Gloo Strike",
+  "role": "Hybrid",
+  "meta": "Sedang",
+  "info": "Memberi bonus damage dan pengaruh pada Gloo Wall."
+ },
+ {
+  "nama": "Luna",
+  "jenis": "Pasif",
+  "skill": "Fight-or-Flight",
+  "role": "Rush",
+  "meta": "Sedang-Tinggi",
+  "info": "Memberi bonus saat bertarung maupun kabur, tergantung situasi."
+ },
+ {
+  "nama": "Luqueta",
+  "jenis": "Pasif",
+  "skill": "Hat Trick",
+  "role": "Kontrol",
+  "meta": "Sedang",
+  "info": "Menambah HP maksimal setelah menjatuhkan musuh."
+ },
+ {
+  "nama": "Maro",
+  "jenis": "Pasif",
+  "skill": "Falcon Fervor",
+  "role": "Sniper",
+  "meta": "Sedang-Tinggi",
+  "info": "Menambah damage pada musuh yang jauh."
+ },
+ {
+  "nama": "Maxim",
+  "jenis": "Pasif",
+  "skill": "Gluttony",
+  "role": "Support",
+  "meta": "Tinggi",
+  "info": "Mempercepat pemakaian makanan dan item penyembuhan."
+ },
+ {
+  "nama": "Miguel",
+  "jenis": "Pasif",
+  "skill": "Crazy Slayer",
+  "role": "Rush",
+  "meta": "Sedang-Tinggi",
+  "info": "Memberi EP setelah menjatuhkan musuh."
+ },
+ {
+  "nama": "Misha",
+  "jenis": "Pasif",
+  "skill": "Afterburner",
+  "role": "Survival",
+  "meta": "Sedang",
+  "info": "Menambah kecepatan berkendara dan pengaruh pada kendaraan."
+ },
+ {
+  "nama": "Moco",
+  "jenis": "Aktif",
+  "skill": "Enigma's Eye",
+  "role": "Support",
+  "meta": "Tinggi",
+  "info": "Menandai musuh yang terkena tembakan sehingga lokasi terlihat oleh tim."
+ },
+ {
+  "nama": "Morse",
+  "jenis": "Aktif",
+  "skill": "Stealth Bytes",
+  "role": "Kontrol",
+  "meta": "Sedang",
+  "info": "Memberi keuntungan taktis lewat perangkat pengintai."
+ },
+ {
+  "nama": "Nairi",
+  "jenis": "Pasif",
+  "skill": "Ice Iron",
+  "role": "Kontrol",
+  "meta": "Sedang",
+  "info": "Memulihkan durabilitas Gloo Wall saat dipakai."
+ },
+ {
+  "nama": "Nero",
+  "jenis": "Aktif",
+  "skill": "Cryo Mind",
+  "role": "Hybrid",
+  "meta": "Tinggi",
+  "info": "Memberi efek pendingin dan keunggulan dalam adu tembak."
+ },
+ {
+  "nama": "Nikita",
+  "jenis": "Pasif",
+  "skill": "Firearms Expert",
+  "role": "Rush",
+  "meta": "Sedang",
+  "info": "Mempercepat reload SMG dan menambah akurasi senjata tersebut."
+ },
+ {
+  "nama": "Notora",
+  "jenis": "Pasif",
+  "skill": "Racer's Blessing",
+  "role": "Survival",
+  "meta": "Rendah",
+  "info": "Memberi bonus saat memakai kendaraan roda dua."
+ },
+ {
+  "nama": "Olivia",
+  "jenis": "Aktif",
+  "skill": "Healing Touch",
+  "role": "Support",
+  "meta": "Sedang",
+  "info": "Memulihkan HP rekan tim yang dibangkitkan atau dibantu."
+ },
+ {
+  "nama": "Orion",
+  "jenis": "Aktif",
+  "skill": "Crimson Crush",
+  "role": "Rush",
+  "meta": "Tinggi",
+  "info": "Menyerap sebagian damage dari musuh untuk menambah HP."
+ },
+ {
+  "nama": "Oscar",
+  "jenis": "Aktif",
+  "skill": "Valiant Dash",
+  "role": "Rush",
+  "meta": "Sedang-Tinggi",
+  "info": "Berlari ke depan, bisa menghancurkan hingga tiga Gloo Wall, damage 25 dan dorongan jika mengenai musuh."
+ },
+ {
+  "nama": "Otho",
+  "jenis": "Pasif",
+  "skill": "Memory Mist",
+  "role": "Kontrol",
+  "meta": "Sedang",
+  "info": "Memberi pengaruh pada kesadaran musuh setelah membunuh."
+ },
+ {
+  "nama": "Paloma",
+  "jenis": "Pasif",
+  "skill": "Shatterburst",
+  "role": "Rush",
+  "meta": "Sedang",
+  "info": "Menambah kapasitas peluru AR dan mengurangi pemakaian."
+ },
+ {
+  "nama": "Rafael",
+  "jenis": "Pasif",
+  "skill": "Dead Silent",
+  "role": "Sniper",
+  "meta": "Sedang-Tinggi",
+  "info": "Menghilangkan suara tembak sniper dan memberi damage ekstra pada target yang tidak sadar."
+ },
+ {
+  "nama": "Ray",
+  "jenis": "Aktif",
+  "skill": "Bond of Eclipse",
+  "role": "Hybrid",
+  "meta": "Tinggi",
+  "info": "Karakter terbaru di daftar, memakai skill aktif hybrid dengan ikatan bayangan."
+ },
+ {
+  "nama": "Rin",
+  "jenis": "Pasif",
+  "skill": "Gale of Kunai",
+  "role": "Hybrid",
+  "meta": "Sedang",
+  "info": "Memberi bonus pada serangan cepat dan pergerakan lincah."
+ },
+ {
+  "nama": "Ryden",
+  "jenis": "Aktif",
+  "skill": "Spider Trap",
+  "role": "Hybrid",
+  "meta": "Sedang-Tinggi",
+  "info": "Menembakkan laba-laba lurus ke depan yang menjebak musuh, tidak mengejar otomatis."
+ },
+ {
+  "nama": "Santino",
+  "jenis": "Aktif",
+  "skill": "Shape Splitter",
+  "role": "Survival",
+  "meta": "Sedang",
+  "info": "Menciptakan bayangan pengecoh untuk menyesatkan musuh."
+ },
+ {
+  "nama": "Shani",
+  "jenis": "Pasif",
+  "skill": "Gear Recycle",
+  "role": "Survival",
+  "meta": "Sedang",
+  "info": "Memulihkan durabilitas armor setelah bertarung."
+ },
+ {
+  "nama": "Shirou",
+  "jenis": "Pasif",
+  "skill": "Damage Delivered",
+  "role": "Support",
+  "meta": "Sedang-Tinggi",
+  "info": "Memberi tanda pada musuh yang menyerangnya sehingga tercatat dan terlihat."
+ },
+ {
+  "nama": "Skyler",
+  "jenis": "Aktif",
+  "skill": "Riptide Rhythm",
+  "role": "Support",
+  "meta": "Tinggi",
+  "info": "Menghancurkan Gloo Wall lewat gelombang suara dan memulihkan HP."
+ },
+ {
+  "nama": "Sonia",
+  "jenis": "Aktif",
+  "skill": "Nano Lifeshield",
+  "role": "Rush",
+  "meta": "Rendah",
+  "info": "Mengubah sebagian damage menjadi perisai pelindung saat bertarung."
+ },
+ {
+  "nama": "Steffie",
+  "jenis": "Aktif",
+  "skill": "Graffiti's Blessing",
+  "role": "Kontrol",
+  "meta": "Rendah",
+  "info": "Membuat graffiti yang memberi efek pada area dan mengurangi damage."
+ },
+ {
+  "nama": "Suzy",
+  "jenis": "Pasif",
+  "skill": "Money Mark",
+  "role": "Kontrol",
+  "meta": "Sedang",
+  "info": "Memberi tanda pada musuh yang diserang dan pengaruh pada drop loot."
+ },
+ {
+  "nama": "Tatsuya",
+  "jenis": "Aktif",
+  "skill": "Rebel Rush",
+  "role": "Rush",
+  "meta": "Tinggi",
+  "info": "Menambah kecepatan dan serangan menerjang untuk agresif jarak dekat."
+ },
+ {
+  "nama": "Thiva",
+  "jenis": "Aktif",
+  "skill": "Vital Vibes",
+  "role": "Support",
+  "meta": "Tinggi",
+  "info": "Memberi pemulihan dan dukungan tim lewat getaran area."
+ },
+ {
+  "nama": "Wolfrahh",
+  "jenis": "Pasif",
+  "skill": "Limelight",
+  "role": "Rush",
+  "meta": "Tinggi",
+  "info": "Menambah damage dan mengurangi damage dari musuh saat jadi sasaran."
+ },
+ {
+  "nama": "Wukong",
+  "jenis": "Aktif",
+  "skill": "Camouflage",
+  "role": "Survival",
+  "meta": "Rendah",
+  "info": "Berubah menjadi semak sehingga sulit terdeteksi."
+ },
+ {
+  "nama": "Xayne",
+  "jenis": "Aktif",
+  "skill": "Xtreme Encounter",
+  "role": "Kontrol",
+  "meta": "Sedang",
+  "info": "Meningkatkan damage dan ketahanan sesaat saat berhadapan langsung."
+ },
+ {
+  "nama": "Frey",
+  "jenis": "Pasif",
+  "skill": "Crescendo Shield",
+  "role": "Hybrid",
+  "meta": "Belum dirilis",
+  "info": "[Advance Server, belum resmi] Tiap menembak musuh memberi pengurangan damage yang menumpuk dan reset beberapa detik setelah keluar dari pertarungan. Angka belum final."
+ }
+]

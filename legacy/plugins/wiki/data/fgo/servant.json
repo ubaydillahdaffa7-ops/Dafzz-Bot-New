@@ -1,0 +1,122 @@
+[
+ {
+  "nama": "Artoria Pendragon",
+  "bintang": 5,
+  "kelas": "Saber",
+  "info": "Raja Arthur, ksatria legendaris Inggris dengan pedang suci Excalibur."
+ },
+ {
+  "nama": "Mordred",
+  "bintang": 4,
+  "kelas": "Saber",
+  "info": "Ksatria Meja Bundar yang agresif dan penuh semangat, putri Arthur."
+ },
+ {
+  "nama": "Nero Claudius",
+  "bintang": 4,
+  "kelas": "Saber",
+  "info": "Kaisar Romawi yang teatrikal dan percaya diri."
+ },
+ {
+  "nama": "Okita Souji",
+  "bintang": 5,
+  "kelas": "Saber",
+  "info": "Pendekar Shinsengumi yang gesit dengan serangan cepat."
+ },
+ {
+  "nama": "Musashi Miyamoto",
+  "bintang": 5,
+  "kelas": "Saber",
+  "info": "Pendekar pedang Jepang legendaris dengan teknik dua pedang."
+ },
+ {
+  "nama": "Gilgamesh",
+  "bintang": 5,
+  "kelas": "Archer",
+  "info": "Raja pahlawan pertama dengan gudang harta tak terbatas."
+ },
+ {
+  "nama": "Emiya",
+  "bintang": 3,
+  "kelas": "Archer",
+  "info": "Archer penembak jitu yang membuat senjata lewat proyeksi."
+ },
+ {
+  "nama": "Cu Chulainn",
+  "bintang": 3,
+  "kelas": "Lancer",
+  "info": "Pahlawan Irlandia dengan tombak yang selalu mengenai sasaran."
+ },
+ {
+  "nama": "Scathach",
+  "bintang": 5,
+  "kelas": "Lancer",
+  "info": "Ratu Negeri Bayangan yang dikenal sebagai guru para pahlawan."
+ },
+ {
+  "nama": "Medusa",
+  "bintang": 4,
+  "kelas": "Rider",
+  "info": "Monster mitologi Yunani yang berubah menjadi Servant bertempur dengan rantai."
+ },
+ {
+  "nama": "Ozymandias",
+  "bintang": 5,
+  "kelas": "Rider",
+  "info": "Firaun Ramses II yang megah dan percaya diri."
+ },
+ {
+  "nama": "Tamamo no Mae",
+  "bintang": 4,
+  "kelas": "Caster",
+  "info": "Rubah ekor sembilan dengan sihir dan kemampuan dukung."
+ },
+ {
+  "nama": "Merlin",
+  "bintang": 5,
+  "kelas": "Caster",
+  "info": "Penyihir legendaris dengan buff tim yang sangat kuat."
+ },
+ {
+  "nama": "Jack the Ripper",
+  "bintang": 4,
+  "kelas": "Assassin",
+  "info": "Pembunuh berantai legendaris dengan serangan cepat dan kritikal."
+ },
+ {
+  "nama": "Herakles",
+  "bintang": 4,
+  "kelas": "Berserker",
+  "info": "Pahlawan Yunani dengan tubuh tahan banting dan kekuatan besar."
+ },
+ {
+  "nama": "Lancelot",
+  "bintang": 4,
+  "kelas": "Berserker",
+  "info": "Ksatria Meja Bundar yang kehilangan akal namun sangat kuat."
+ },
+ {
+  "nama": "Kiyohime",
+  "bintang": 3,
+  "kelas": "Berserker",
+  "info": "Servant bernuansa api dengan cinta yang berlebihan."
+ },
+ {
+  "nama": "Jeanne d'Arc",
+  "bintang": 4,
+  "kelas": "Ruler",
+  "info": "Pahlawan Prancis yang menjadi pemimpin tim dengan buff dan pertahanan."
+ },
+ {
+  "nama": "Jeanne d'Arc (Alter)",
+  "bintang": 4,
+  "kelas": "Avenger",
+  "info": "Versi gelap Jeanne dengan dendam dan serangan penuh api hitam."
+ },
+ {
+  "nama": "Mash Kyrielight",
+  "bintang": 4,
+  "kelas": "Shielder",
+  "info": "Servant utama pendamping Master dengan perisai kuat."
+ }
+]

@@ -1,0 +1,212 @@
+[
+ {
+  "nama": "Barbarian",
+  "tipe": "Elixir",
+  "gerak": "Darat",
+  "target": "Terdekat",
+  "info": "Prajurit jarak dekat dasar, murah dan cepat dilatih."
+ },
+ {
+  "nama": "Archer",
+  "tipe": "Elixir",
+  "gerak": "Darat",
+  "target": "Apa saja (udara & darat)",
+  "info": "Penembak jarak jauh dengan HP rendah."
+ },
+ {
+  "nama": "Giant",
+  "tipe": "Elixir",
+  "gerak": "Darat",
+  "target": "Pertahanan",
+  "info": "Tank penyerap serangan pertahanan."
+ },
+ {
+  "nama": "Goblin",
+  "tipe": "Elixir",
+  "gerak": "Darat",
+  "target": "Sumber daya",
+  "info": "Cepat dan mengincar gold, elixir, dan dark elixir."
+ },
+ {
+  "nama": "Wall Breaker",
+  "tipe": "Elixir",
+  "gerak": "Darat",
+  "target": "Tembok",
+  "info": "Meledakkan tembok untuk membuka jalan."
+ },
+ {
+  "nama": "Balloon",
+  "tipe": "Elixir",
+  "gerak": "Udara",
+  "target": "Pertahanan",
+  "info": "Menjatuhkan bom ke pertahanan."
+ },
+ {
+  "nama": "Wizard",
+  "tipe": "Elixir",
+  "gerak": "Darat",
+  "target": "Apa saja",
+  "info": "Penyihir jarak jauh berdamage tinggi namun rapuh."
+ },
+ {
+  "nama": "Healer",
+  "tipe": "Elixir",
+  "gerak": "Udara",
+  "target": "Tidak menyerang",
+  "info": "Menyembuhkan pasukan darat."
+ },
+ {
+  "nama": "Dragon",
+  "tipe": "Elixir",
+  "gerak": "Udara",
+  "target": "Apa saja",
+  "info": "Naga dengan semburan api area."
+ },
+ {
+  "nama": "P.E.K.K.A",
+  "tipe": "Elixir",
+  "gerak": "Darat",
+  "target": "Terdekat",
+  "info": "Ksatria lapis baja berdamage sangat besar."
+ },
+ {
+  "nama": "Baby Dragon",
+  "tipe": "Elixir",
+  "gerak": "Udara",
+  "target": "Apa saja",
+  "info": "Naga kecil yang mengamuk saat tidak ada pasukan lain di dekatnya."
+ },
+ {
+  "nama": "Miner",
+  "tipe": "Elixir",
+  "gerak": "Darat",
+  "target": "Terdekat",
+  "info": "Menembus tanah dan muncul di dekat target."
+ },
+ {
+  "nama": "Electro Dragon",
+  "tipe": "Elixir",
+  "gerak": "Udara",
+  "target": "Apa saja",
+  "info": "Rantai petir yang mengenai beberapa target."
+ },
+ {
+  "nama": "Yeti",
+  "tipe": "Elixir",
+  "gerak": "Darat",
+  "target": "Terdekat",
+  "info": "Melahirkan Yetimite saat bertempur."
+ },
+ {
+  "nama": "Dragon Rider",
+  "tipe": "Elixir",
+  "gerak": "Udara",
+  "target": "Pertahanan",
+  "info": "Penunggang naga yang menjatuhkan bom."
+ },
+ {
+  "nama": "Electro Titan",
+  "tipe": "Elixir",
+  "gerak": "Darat",
+  "target": "Terdekat",
+  "info": "Raksasa listrik dengan serangan petir area."
+ },
+ {
+  "nama": "Root Rider",
+  "tipe": "Elixir",
+  "gerak": "Darat",
+  "target": "Pertahanan",
+  "info": "Penunggang akar dengan HP tinggi, merusak bangunan."
+ },
+ {
+  "nama": "Thrower",
+  "tipe": "Elixir",
+  "gerak": "Darat",
+  "target": "Apa saja",
+  "info": "Pelempar jarak jauh berdamage besar."
+ },
+ {
+  "nama": "Minion",
+  "tipe": "Dark Elixir",
+  "gerak": "Udara",
+  "target": "Apa saja",
+  "info": "Makhluk terbang kecil yang murah dan cepat."
+ },
+ {
+  "nama": "Hog Rider",
+  "tipe": "Dark Elixir",
+  "gerak": "Darat",
+  "target": "Pertahanan",
+  "info": "Melompati tembok menuju pertahanan."
+ },
+ {
+  "nama": "Valkyrie",
+  "tipe": "Dark Elixir",
+  "gerak": "Darat",
+  "target": "Terdekat",
+  "info": "Kapak berputar mengenai area."
+ },
+ {
+  "nama": "Golem",
+  "tipe": "Dark Elixir",
+  "gerak": "Darat",
+  "target": "Pertahanan",
+  "info": "Tank raksasa yang pecah menjadi Golemite."
+ },
+ {
+  "nama": "Witch",
+  "tipe": "Dark Elixir",
+  "gerak": "Darat",
+  "target": "Apa saja",
+  "info": "Memanggil Skeleton untuk membantu menyerang."
+ },
+ {
+  "nama": "Lava Hound",
+  "tipe": "Dark Elixir",
+  "gerak": "Udara",
+  "target": "Pertahanan",
+  "info": "Tank udara yang pecah menjadi Lava Pup."
+ },
+ {
+  "nama": "Bowler",
+  "tipe": "Dark Elixir",
+  "gerak": "Darat",
+  "target": "Apa saja",
+  "info": "Melempar batu besar yang memantul."
+ },
+ {
+  "nama": "Ice Golem",
+  "tipe": "Dark Elixir",
+  "gerak": "Darat",
+  "target": "Pertahanan",
+  "info": "Tank yang memperlambat pertahanan."
+ },
+ {
+  "nama": "Headhunter",
+  "tipe": "Dark Elixir",
+  "gerak": "Darat",
+  "target": "Apa saja",
+  "info": "Memburu Hero dan Pahlawan musuh."
+ },
+ {
+  "nama": "Apprentice Warden",
+  "tipe": "Dark Elixir",
+  "gerak": "Udara",
+  "target": "Apa saja",
+  "info": "Melayang dan melindungi pasukan sekitar."
+ },
+ {
+  "nama": "Druid",
+  "tipe": "Dark Elixir",
+  "gerak": "Darat",
+  "target": "Apa saja",
+  "info": "Penyembuh dan penyerang jarak menengah."
+ },
+ {
+  "nama": "Furnace",
+  "tipe": "Dark Elixir",
+  "gerak": "Darat",
+  "target": "Apa saja",
+  "info": "Memanggil unit api."
+ }
+]

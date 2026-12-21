@@ -1,0 +1,182 @@
+[
+ {
+  "nama": "Normal",
+  "kuat": "-",
+  "lemah": "Rock, Steel",
+  "tak_efek": "Ghost",
+  "lemah_terhadap": "Fighting",
+  "tahan_terhadap": "-",
+  "kebal_terhadap": "Ghost",
+  "info": "Tipe Normal: serangan Normal efektif ganda ke tipe yang tercantum di 'Menyerang kuat', dan Pokemon bertipe Normal menerima damage ganda dari tipe di 'Lemah terhadap'."
+ },
+ {
+  "nama": "Fire",
+  "kuat": "Grass, Ice, Bug, Steel",
+  "lemah": "Fire, Water, Rock, Dragon",
+  "tak_efek": "-",
+  "lemah_terhadap": "Water, Ground, Rock",
+  "tahan_terhadap": "Fire, Grass, Ice, Bug, Steel, Fairy",
+  "kebal_terhadap": "-",
+  "info": "Tipe Fire: serangan Fire efektif ganda ke tipe yang tercantum di 'Menyerang kuat', dan Pokemon bertipe Fire menerima damage ganda dari tipe di 'Lemah terhadap'."
+ },
+ {
+  "nama": "Water",
+  "kuat": "Fire, Ground, Rock",
+  "lemah": "Water, Grass, Dragon",
+  "tak_efek": "-",
+  "lemah_terhadap": "Electric, Grass",
+  "tahan_terhadap": "Fire, Water, Ice, Steel",
+  "kebal_terhadap": "-",
+  "info": "Tipe Water: serangan Water efektif ganda ke tipe yang tercantum di 'Menyerang kuat', dan Pokemon bertipe Water menerima damage ganda dari tipe di 'Lemah terhadap'."
+ },
+ {
+  "nama": "Electric",
+  "kuat": "Water, Flying",
+  "lemah": "Electric, Grass, Dragon",
+  "tak_efek": "Ground",
+  "lemah_terhadap": "Ground",
+  "tahan_terhadap": "Electric, Flying, Steel",
+  "kebal_terhadap": "-",
+  "info": "Tipe Electric: serangan Electric efektif ganda ke tipe yang tercantum di 'Menyerang kuat', dan Pokemon bertipe Electric menerima damage ganda dari tipe di 'Lemah terhadap'."
+ },
+ {
+  "nama": "Grass",
+  "kuat": "Water, Ground, Rock",
+  "lemah": "Fire, Grass, Poison, Flying, Bug, Dragon, Steel",
+  "tak_efek": "-",
+  "lemah_terhadap": "Fire, Ice, Poison, Flying, Bug",
+  "tahan_terhadap": "Water, Electric, Grass, Ground",
+  "kebal_terhadap": "-",
+  "info": "Tipe Grass: serangan Grass efektif ganda ke tipe yang tercantum di 'Menyerang kuat', dan Pokemon bertipe Grass menerima damage ganda dari tipe di 'Lemah terhadap'."
+ },
+ {
+  "nama": "Ice",
+  "kuat": "Grass, Ground, Flying, Dragon",
+  "lemah": "Fire, Water, Ice, Steel",
+  "tak_efek": "-",
+  "lemah_terhadap": "Fire, Fighting, Rock, Steel",
+  "tahan_terhadap": "Ice",
+  "kebal_terhadap": "-",
+  "info": "Tipe Ice: serangan Ice efektif ganda ke tipe yang tercantum di 'Menyerang kuat', dan Pokemon bertipe Ice menerima damage ganda dari tipe di 'Lemah terhadap'."
+ },
+ {
+  "nama": "Fighting",
+  "kuat": "Normal, Ice, Rock, Dark, Steel",
+  "lemah": "Poison, Flying, Psychic, Bug, Fairy",
+  "tak_efek": "Ghost",
+  "lemah_terhadap": "Flying, Psychic, Fairy",
+  "tahan_terhadap": "Bug, Rock, Dark",
+  "kebal_terhadap": "-",
+  "info": "Tipe Fighting: serangan Fighting efektif ganda ke tipe yang tercantum di 'Menyerang kuat', dan Pokemon bertipe Fighting menerima damage ganda dari tipe di 'Lemah terhadap'."
+ },
+ {
+  "nama": "Poison",
+  "kuat": "Grass, Fairy",
+  "lemah": "Poison, Ground, Rock, Ghost",
+  "tak_efek": "Steel",
+  "lemah_terhadap": "Ground, Psychic",
+  "tahan_terhadap": "Grass, Fighting, Poison, Bug, Fairy",
+  "kebal_terhadap": "-",
+  "info": "Tipe Poison: serangan Poison efektif ganda ke tipe yang tercantum di 'Menyerang kuat', dan Pokemon bertipe Poison menerima damage ganda dari tipe di 'Lemah terhadap'."
+ },
+ {
+  "nama": "Ground",
+  "kuat": "Fire, Electric, Poison, Rock, Steel",
+  "lemah": "Grass, Bug",
+  "tak_efek": "Flying",
+  "lemah_terhadap": "Water, Grass, Ice",
+  "tahan_terhadap": "Poison, Rock",
+  "kebal_terhadap": "Electric",
+  "info": "Tipe Ground: serangan Ground efektif ganda ke tipe yang tercantum di 'Menyerang kuat', dan Pokemon bertipe Ground menerima damage ganda dari tipe di 'Lemah terhadap'."
+ },
+ {
+  "nama": "Flying",
+  "kuat": "Grass, Fighting, Bug",
+  "lemah": "Electric, Rock, Steel",
+  "tak_efek": "-",
+  "lemah_terhadap": "Electric, Ice, Rock",
+  "tahan_terhadap": "Grass, Fighting, Bug",
+  "kebal_terhadap": "Ground",
+  "info": "Tipe Flying: serangan Flying efektif ganda ke tipe yang tercantum di 'Menyerang kuat', dan Pokemon bertipe Flying menerima damage ganda dari tipe di 'Lemah terhadap'."
+ },
+ {
+  "nama": "Psychic",
+  "kuat": "Fighting, Poison",
+  "lemah": "Psychic, Steel",
+  "tak_efek": "Dark",
+  "lemah_terhadap": "Bug, Ghost, Dark",
+  "tahan_terhadap": "Fighting, Psychic",
+  "kebal_terhadap": "-",
+  "info": "Tipe Psychic: serangan Psychic efektif ganda ke tipe yang tercantum di 'Menyerang kuat', dan Pokemon bertipe Psychic menerima damage ganda dari tipe di 'Lemah terhadap'."
+ },
+ {
+  "nama": "Bug",
+  "kuat": "Grass, Psychic, Dark",
+  "lemah": "Fire, Fighting, Poison, Flying, Ghost, Steel, Fairy",
+  "tak_efek": "-",
+  "lemah_terhadap": "Fire, Flying, Rock",
+  "tahan_terhadap": "Grass, Fighting, Ground",
+  "kebal_terhadap": "-",
+  "info": "Tipe Bug: serangan Bug efektif ganda ke tipe yang tercantum di 'Menyerang kuat', dan Pokemon bertipe Bug menerima damage ganda dari tipe di 'Lemah terhadap'."
+ },
+ {
+  "nama": "Rock",
+  "kuat": "Fire, Ice, Flying, Bug",
+  "lemah": "Fighting, Ground, Steel",
+  "tak_efek": "-",
+  "lemah_terhadap": "Water, Grass, Fighting, Ground, Steel",
+  "tahan_terhadap": "Normal, Fire, Poison, Flying",
+  "kebal_terhadap": "-",
+  "info": "Tipe Rock: serangan Rock efektif ganda ke tipe yang tercantum di 'Menyerang kuat', dan Pokemon bertipe Rock menerima damage ganda dari tipe di 'Lemah terhadap'."
+ },
+ {
+  "nama": "Ghost",
+  "kuat": "Psychic, Ghost",
+  "lemah": "Dark",
+  "tak_efek": "Normal",
+  "lemah_terhadap": "Ghost, Dark",
+  "tahan_terhadap": "Poison, Bug",
+  "kebal_terhadap": "Normal, Fighting",
+  "info": "Tipe Ghost: serangan Ghost efektif ganda ke tipe yang tercantum di 'Menyerang kuat', dan Pokemon bertipe Ghost menerima damage ganda dari tipe di 'Lemah terhadap'."
+ },
+ {
+  "nama": "Dragon",
+  "kuat": "Dragon",
+  "lemah": "Steel",
+  "tak_efek": "Fairy",
+  "lemah_terhadap": "Ice, Dragon, Fairy",
+  "tahan_terhadap": "Fire, Water, Electric, Grass",
+  "kebal_terhadap": "-",
+  "info": "Tipe Dragon: serangan Dragon efektif ganda ke tipe yang tercantum di 'Menyerang kuat', dan Pokemon bertipe Dragon menerima damage ganda dari tipe di 'Lemah terhadap'."
+ },
+ {
+  "nama": "Dark",
+  "kuat": "Psychic, Ghost",
+  "lemah": "Fighting, Dark, Fairy",
+  "tak_efek": "-",
+  "lemah_terhadap": "Fighting, Bug, Fairy",
+  "tahan_terhadap": "Ghost, Dark",
+  "kebal_terhadap": "Psychic",
+  "info": "Tipe Dark: serangan Dark efektif ganda ke tipe yang tercantum di 'Menyerang kuat', dan Pokemon bertipe Dark menerima damage ganda dari tipe di 'Lemah terhadap'."
+ },
+ {
+  "nama": "Steel",
+  "kuat": "Ice, Rock, Fairy",
+  "lemah": "Fire, Water, Electric, Steel",
+  "tak_efek": "-",
+  "lemah_terhadap": "Fire, Fighting, Ground",
+  "tahan_terhadap": "Normal, Grass, Ice, Flying, Psychic, Bug, Rock, Dragon, Steel, Fairy",
+  "kebal_terhadap": "Poison",
+  "info": "Tipe Steel: serangan Steel efektif ganda ke tipe yang tercantum di 'Menyerang kuat', dan Pokemon bertipe Steel menerima damage ganda dari tipe di 'Lemah terhadap'."
+ },
+ {
+  "nama": "Fairy",
+  "kuat": "Fighting, Dragon, Dark",
+  "lemah": "Fire, Poison, Steel",
+  "tak_efek": "-",
+  "lemah_terhadap": "Poison, Steel",
+  "tahan_terhadap": "Fighting, Bug, Dark",
+  "kebal_terhadap": "Dragon",
+  "info": "Tipe Fairy: serangan Fairy efektif ganda ke tipe yang tercantum di 'Menyerang kuat', dan Pokemon bertipe Fairy menerima damage ganda dari tipe di 'Lemah terhadap'."
+ }
+]

@@ -1,0 +1,307 @@
+[
+ {
+  "nama": "Blade of Despair",
+  "tipe": "Attack",
+  "info": "Damage fisik sangat besar, ekstra damage pada musuh dengan HP rendah."
+ },
+ {
+  "nama": "Blade of the Heptaseas",
+  "tipe": "Attack",
+  "info": "Damage fisik dan penetrasi besar, efek ekstra pada serangan dasar."
+ },
+ {
+  "nama": "Windtalker",
+  "tipe": "Attack",
+  "info": "Kecepatan serang tinggi, serangan dasar menimbulkan petir ke musuh terdekat."
+ },
+ {
+  "nama": "Haas's Claws",
+  "tipe": "Attack",
+  "info": "Damage fisik dan lifesteal besar, bagus untuk hero dengan sustain."
+ },
+ {
+  "nama": "Hunter Strike",
+  "tipe": "Attack",
+  "info": "Damage dan penetrasi fisik, efek tambahan setelah serangan dasar."
+ },
+ {
+  "nama": "Berserker's Fury",
+  "tipe": "Attack",
+  "info": "Menambah damage fisik dan critical chance, damage besar jika kena."
+ },
+ {
+  "nama": "Endless Battle",
+  "tipe": "Attack",
+  "info": "Damage dan lifesteal setelah skill, memberi serangan berikutnya lebih kuat."
+ },
+ {
+  "nama": "Golden Staff",
+  "tipe": "Attack",
+  "info": "Kecepatan serang tinggi dan efek perlambat pada serangan dasar."
+ },
+ {
+  "nama": "Malefic Roar",
+  "tipe": "Attack",
+  "info": "Penetrasi fisik besar, efektif melawan musuh dengan armor tinggi."
+ },
+ {
+  "nama": "Scarlet Phantom",
+  "tipe": "Attack",
+  "info": "Kecepatan serang dan critical, cocok untuk marksman agresif."
+ },
+ {
+  "nama": "Demon Hunter Sword",
+  "tipe": "Attack",
+  "info": "Damage fisik dan persentase HP musuh pada serangan dasar."
+ },
+ {
+  "nama": "War Axe",
+  "tipe": "Attack",
+  "info": "Damage fisik, lifesteal, dan efek saat memakai skill."
+ },
+ {
+  "nama": "Sea Halberd",
+  "tipe": "Attack",
+  "info": "Damage fisik dan pengurangan penyembuhan musuh pada serangan."
+ },
+ {
+  "nama": "Corrosion Scythe",
+  "tipe": "Attack",
+  "info": "Kecepatan serang dan perlambat musuh pada serangan dasar."
+ },
+ {
+  "nama": "Great Dragon Spear",
+  "tipe": "Attack",
+  "info": "Menambah damage fisik dan kecepatan serang, serta efek penambah damage."
+ },
+ {
+  "nama": "Javelin",
+  "tipe": "Attack",
+  "info": "Damage fisik dan penetrasi, serangan pertama dapat menurunkan pertahanan."
+ },
+ {
+  "nama": "Sky Piercer",
+  "tipe": "Attack",
+  "info": "Serangan dasar menembus armor dan menambah jangkauan damage."
+ },
+ {
+  "nama": "Rose Gold Meteor",
+  "tipe": "Defense",
+  "info": "Perisai pelindung sementara setelah menerima damage besar."
+ },
+ {
+  "nama": "Athena's Shield",
+  "tipe": "Defense",
+  "info": "Pertahanan sihir dan perisai yang menahan damage sihir."
+ },
+ {
+  "nama": "Antique Cuirass",
+  "tipe": "Defense",
+  "info": "Pertahanan fisik dan melemahkan serangan musuh."
+ },
+ {
+  "nama": "Brute Force Breastplate",
+  "tipe": "Defense",
+  "info": "Pertahanan fisik dan kecepatan serang tambahan."
+ },
+ {
+  "nama": "Cursed Helmet",
+  "tipe": "Defense",
+  "info": "HP besar dan damage area terbakar pada musuh sekitar."
+ },
+ {
+  "nama": "Dominance Ice",
+  "tipe": "Defense",
+  "info": "Mengurangi kecepatan serang dan pemulihan musuh di dekat."
+ },
+ {
+  "nama": "Oracle",
+  "tipe": "Defense",
+  "info": "Menambah efek heal dan perisai pada diri dan tim."
+ },
+ {
+  "nama": "Radiant Armor",
+  "tipe": "Defense",
+  "info": "Pertahanan sihir dan mengurangi damage sihir."
+ },
+ {
+  "nama": "Immortality",
+  "tipe": "Defense",
+  "info": "Revive satu kali setelah mati dengan HP sebagian."
+ },
+ {
+  "nama": "Guardian Helmet",
+  "tipe": "Defense",
+  "info": "HP besar dan regenerasi HP serta pengaruh pada damage."
+ },
+ {
+  "nama": "Thunder Belt",
+  "tipe": "Defense",
+  "info": "Pertahanan tinggi dan damage listrik pada musuh di sekitar."
+ },
+ {
+  "nama": "Twilight Armor",
+  "tipe": "Defense",
+  "info": "HP besar dan damage berbasis HP maksimal."
+ },
+ {
+  "nama": "Blade Armor",
+  "tipe": "Defense",
+  "info": "Memantulkan sebagian damage fisik ke penyerang."
+ },
+ {
+  "nama": "Queen's Wings",
+  "tipe": "Defense",
+  "info": "Pertahanan dan lifesteal, mengurangi damage dari musuh."
+ },
+ {
+  "nama": "Wind of Nature",
+  "tipe": "Defense",
+  "info": "Kebal damage fisik sesaat saat skill aktif."
+ },
+ {
+  "nama": "Holy Crystal",
+  "tipe": "Magic",
+  "info": "Damage sihir sangat besar, bagus untuk mage burst."
+ },
+ {
+  "nama": "Glowing Wand",
+  "tipe": "Magic",
+  "info": "Damage sihir dan membakar musuh dengan damage berkelanjutan."
+ },
+ {
+  "nama": "Genius Wand",
+  "tipe": "Magic",
+  "info": "Penetrasi sihir dan damage sihir tinggi."
+ },
+ {
+  "nama": "Lightning Truncheon",
+  "tipe": "Magic",
+  "info": "Damage sihir dan efek petir pada skill."
+ },
+ {
+  "nama": "Divine Glaive",
+  "tipe": "Magic",
+  "info": "Penetrasi sihir tinggi, bagus melawan musuh bermagic resist."
+ },
+ {
+  "nama": "Concentrated Energy",
+  "tipe": "Magic",
+  "info": "Damage sihir dan pemulihan HP dari damage skill."
+ },
+ {
+  "nama": "Clock of Destiny",
+  "tipe": "Magic",
+  "info": "Damage sihir, HP, mana, dan akumulasi stack sepanjang game."
+ },
+ {
+  "nama": "Fleeting Time",
+  "tipe": "Magic",
+  "info": "Damage sihir dan pengurangan cooldown skill."
+ },
+ {
+  "nama": "Winter Truncheon",
+  "tipe": "Magic",
+  "info": "Damage sihir dan pertahanan, efek perisai dan perlambat."
+ },
+ {
+  "nama": "Ice Queen Wand",
+  "tipe": "Magic",
+  "info": "Damage sihir dan membekukan musuh dengan efek perlambat."
+ },
+ {
+  "nama": "Blood Wings",
+  "tipe": "Magic",
+  "info": "Damage sihir dan perisai tambahan serta bonus HP."
+ },
+ {
+  "nama": "Feather of Heaven",
+  "tipe": "Magic",
+  "info": "Damage sihir dan kecepatan gerak serta efek perlambat."
+ },
+ {
+  "nama": "Enchanted Talisman",
+  "tipe": "Magic",
+  "info": "Damage sihir, cooldown, dan regenerasi mana."
+ },
+ {
+  "nama": "Necklace of Durance",
+  "tipe": "Magic",
+  "info": "Mengurangi penyembuhan musuh dan menambah damage sihir."
+ },
+ {
+  "nama": "Calamity Reaper",
+  "tipe": "Magic",
+  "info": "Damage sihir dan efek kecepatan gerak setelah skill."
+ },
+ {
+  "nama": "Starlium Scythe",
+  "tipe": "Magic",
+  "info": "Damage sihir dan efek tambahan setelah memakai skill."
+ },
+ {
+  "nama": "Warrior Boots",
+  "tipe": "Movement",
+  "info": "Sepatu dengan pertahanan fisik tambahan."
+ },
+ {
+  "nama": "Tough Boots",
+  "tipe": "Movement",
+  "info": "Sepatu yang mengurangi durasi crowd control."
+ },
+ {
+  "nama": "Magic Shoes",
+  "tipe": "Movement",
+  "info": "Sepatu yang mengurangi cooldown skill."
+ },
+ {
+  "nama": "Rapid Boots",
+  "tipe": "Movement",
+  "info": "Sepatu dengan kecepatan serang tambahan."
+ },
+ {
+  "nama": "Arcane Boots",
+  "tipe": "Movement",
+  "info": "Sepatu dengan penetrasi sihir tambahan."
+ },
+ {
+  "nama": "Demon Shoes",
+  "tipe": "Movement",
+  "info": "Sepatu yang memberi regenerasi mana dan kecepatan gerak."
+ },
+ {
+  "nama": "Dire Hit",
+  "tipe": "Roam",
+  "info": "Item roam, memberi damage dan efek tambahan pada musuh."
+ },
+ {
+  "nama": "Encourage",
+  "tipe": "Roam",
+  "info": "Item roam, memperkuat tim dengan buff di area sekitar."
+ },
+ {
+  "nama": "Flask of the Oasis",
+  "tipe": "Roam",
+  "info": "Item roam, memberi pemulihan area dan pengaruh pada tim."
+ },
+ {
+  "nama": "Conceal",
+  "tipe": "Jungle",
+  "info": "Item jungle, meningkatkan kecepatan clear dan efek pada monster."
+ },
+ {
+  "nama": "Bloodlust Axe",
+  "tipe": "Jungle",
+  "info": "Item jungle, damage fisik dan lifesteal lebih besar dari monster."
+ },
+ {
+  "nama": "Ice Hunter Caster",
+  "tipe": "Jungle",
+  "info": "Item jungle sihir, mempercepat farming dan memberi damage tambahan."
+ },
+ {
+  "nama": "Flame Hunter Caster",
+  "tipe": "Jungle",
+  "info": "Item jungle, damage tambahan ke monster dan bonus saat clear."
+ }
+]

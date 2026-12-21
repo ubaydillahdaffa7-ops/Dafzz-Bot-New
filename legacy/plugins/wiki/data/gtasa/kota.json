@@ -1,0 +1,42 @@
+[
+ {
+  "nama": "Los Santos",
+  "tipe": "Kota",
+  "info": "Kota di kawasan selatan berbasis Los Angeles, tempat cerita dimulai."
+ },
+ {
+  "nama": "San Fierro",
+  "tipe": "Kota",
+  "info": "Kota berbasis San Francisco dengan banyak tanjakan."
+ },
+ {
+  "nama": "Las Venturas",
+  "tipe": "Kota",
+  "info": "Kota gurun berbasis Las Vegas dengan kasino."
+ },
+ {
+  "nama": "Red County",
+  "tipe": "Wilayah",
+  "info": "Wilayah pedesaan dekat Los Santos."
+ },
+ {
+  "nama": "Flint County",
+  "tipe": "Wilayah",
+  "info": "Wilayah pedesaan di antara Los Santos dan San Fierro."
+ },
+ {
+  "nama": "Whetstone",
+  "tipe": "Wilayah",
+  "info": "Wilayah pedesaan dekat San Fierro."
+ },
+ {
+  "nama": "Bone County",
+  "tipe": "Wilayah",
+  "info": "Wilayah gurun yang mengelilingi Las Venturas."
+ },
+ {
+  "nama": "Tierra Robada",
+  "tipe": "Wilayah",
+  "info": "Wilayah gurun dekat San Fierro."
+ }
+]

@@ -1,0 +1,182 @@
+[
+ {
+  "nama": "Wayward Compass",
+  "notch": 1,
+  "efek": "Menampilkan posisi pemain di peta."
+ },
+ {
+  "nama": "Gathering Swarm",
+  "notch": 1,
+  "efek": "Mengumpulkan Geo di sekitar secara otomatis."
+ },
+ {
+  "nama": "Stalwart Shell",
+  "notch": 2,
+  "efek": "Memperpanjang waktu invulnerability setelah terkena damage."
+ },
+ {
+  "nama": "Soul Catcher",
+  "notch": 2,
+  "efek": "Menambah Soul yang didapat dari serangan."
+ },
+ {
+  "nama": "Shaman Stone",
+  "notch": 3,
+  "efek": "Meningkatkan kekuatan spell."
+ },
+ {
+  "nama": "Soul Eater",
+  "notch": 4,
+  "efek": "Menambah jumlah Soul yang didapat dari serangan."
+ },
+ {
+  "nama": "Dashmaster",
+  "notch": 2,
+  "efek": "Mempercepat cooldown dash dan memungkinkan dash ke bawah."
+ },
+ {
+  "nama": "Sprintmaster",
+  "notch": 1,
+  "efek": "Mempercepat lari."
+ },
+ {
+  "nama": "Grubsong",
+  "notch": 1,
+  "efek": "Memberi Soul saat terkena damage."
+ },
+ {
+  "nama": "Grimmchild",
+  "notch": 2,
+  "efek": "Memanggil Grimmchild yang menembakkan api."
+ },
+ {
+  "nama": "Quick Slash",
+  "notch": 3,
+  "efek": "Mempercepat serangan Nail."
+ },
+ {
+  "nama": "Spell Twister",
+  "notch": 2,
+  "efek": "Mengurangi biaya Soul spell."
+ },
+ {
+  "nama": "Longnail",
+  "notch": 2,
+  "efek": "Memperpanjang jangkauan Nail."
+ },
+ {
+  "nama": "Mark of Pride",
+  "notch": 3,
+  "efek": "Memperluas jangkauan Nail lebih jauh lagi."
+ },
+ {
+  "nama": "Fury of the Fallen",
+  "notch": 2,
+  "efek": "Menambah damage Nail saat HP tinggal satu Mask."
+ },
+ {
+  "nama": "Thorns of Agony",
+  "notch": 1,
+  "efek": "Menyerang musuh di sekitar saat Focus."
+ },
+ {
+  "nama": "Baldur Shell",
+  "notch": 2,
+  "efek": "Menahan serangan saat Focus."
+ },
+ {
+  "nama": "Flukenest",
+  "notch": 3,
+  "efek": "Mengubah Vengeful Spirit menjadi Fluke."
+ },
+ {
+  "nama": "Defender's Crest",
+  "notch": 1,
+  "efek": "Meninggalkan awan beracun di sekitar."
+ },
+ {
+  "nama": "Glowing Womb",
+  "notch": 2,
+  "efek": "Memanggil Hatchling yang menyerang musuh."
+ },
+ {
+  "nama": "Quick Focus",
+  "notch": 3,
+  "efek": "Mempercepat Focus."
+ },
+ {
+  "nama": "Deep Focus",
+  "notch": 4,
+  "efek": "Memperbesar efek Focus namun lebih lambat."
+ },
+ {
+  "nama": "Lifeblood Heart",
+  "notch": 2,
+  "efek": "Memberi Lifeblood Mask secara perlahan."
+ },
+ {
+  "nama": "Lifeblood Core",
+  "notch": 3,
+  "efek": "Memberi Lifeblood Mask lebih banyak."
+ },
+ {
+  "nama": "Joni's Blessing",
+  "notch": 4,
+  "efek": "Mengubah semua HP menjadi Lifeblood dan menambah HP."
+ },
+ {
+  "nama": "Heavy Blow",
+  "notch": 2,
+  "efek": "Menambah knockback pada musuh."
+ },
+ {
+  "nama": "Steady Body",
+  "notch": 1,
+  "efek": "Mencegah terdorong saat menyerang."
+ },
+ {
+  "nama": "Weaversong",
+  "notch": 2,
+  "efek": "Memanggil Weaver yang membantu menyerang."
+ },
+ {
+  "nama": "Sharp Shadow",
+  "notch": 2,
+  "efek": "Menyerang musuh saat Shadow Dash."
+ },
+ {
+  "nama": "Hiveblood",
+  "notch": 4,
+  "efek": "Memulihkan HP secara perlahan."
+ },
+ {
+  "nama": "Dream Wielder",
+  "notch": 1,
+  "efek": "Mempercepat pengisian Soul dari Dream Nail."
+ },
+ {
+  "nama": "Spore Shroom",
+  "notch": 1,
+  "efek": "Mengeluarkan awan spora saat Focus."
+ },
+ {
+  "nama": "Nailmaster's Glory",
+  "notch": 1,
+  "efek": "Mempercepat Nail Art."
+ },
+ {
+  "nama": "Kingsoul",
+  "notch": 5,
+  "efek": "Menggabungkan dua Kingsoul untuk efek Void Heart."
+ },
+ {
+  "nama": "Carefree Melody",
+  "notch": 1,
+  "efek": "Peluang menahan damage tanpa terkena."
+ },
+ {
+  "nama": "Shape of Unn",
+  "notch": 2,
+  "efek": "Mengubah bentuk menjadi Unn saat Focus."
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "nama": "The Skeld",
+  "tipe": "Pesawat luar angkasa",
+  "info": "Map pertama dan paling klasik, berupa kapal luar angkasa dengan banyak ventilasi."
+ },
+ {
+  "nama": "MIRA HQ",
+  "tipe": "Markas",
+  "info": "Markas berbentuk gedung tinggi dengan sistem pintu dan vent yang terhubung."
+ },
+ {
+  "nama": "Polus",
+  "tipe": "Stasiun planet",
+  "info": "Stasiun penelitian di planet es dengan area luar dan dalam."
+ },
+ {
+  "nama": "The Airship",
+  "tipe": "Pesawat",
+  "info": "Map terbesar dengan banyak ruangan, tangga, dan jalur berbeda untuk spawn dan task."
+ },
+ {
+  "nama": "The Fungle",
+  "tipe": "Hutan",
+  "info": "Map hutan tropis dengan banyak pohon, sungai, dan area tersembunyi."
+ },
+ {
+  "nama": "Dleks",
+  "tipe": "Pesawat luar angkasa",
+  "info": "Versi cermin The Skeld dengan tata letak dibalik, dipakai sebagai mode khusus."
+ }
+]

@@ -1,0 +1,98 @@
+[
+ {
+  "nama": "Marth",
+  "game": "Shadow Dragon / Mystery of the Emblem",
+  "peran": "Lord",
+  "info": "Pangeran Altea pemegang Falchion."
+ },
+ {
+  "nama": "Roy",
+  "game": "The Binding Blade",
+  "peran": "Lord",
+  "info": "Pewaris Pherae, menggunakan Binding Blade."
+ },
+ {
+  "nama": "Ike",
+  "game": "Path of Radiance / Radiant Dawn",
+  "peran": "Lord",
+  "info": "Pemimpin Greil Mercenaries dengan Ragnell."
+ },
+ {
+  "nama": "Chrom",
+  "game": "Awakening",
+  "peran": "Lord",
+  "info": "Pangeran Ylisse dengan Falchion."
+ },
+ {
+  "nama": "Lucina",
+  "game": "Awakening",
+  "peran": "Lord",
+  "info": "Putri Chrom dari masa depan."
+ },
+ {
+  "nama": "Corrin",
+  "game": "Fates",
+  "peran": "Lord",
+  "info": "Pangeran/Putri yang memilih antara Hoshido dan Nohr."
+ },
+ {
+  "nama": "Byleth",
+  "game": "Three Houses",
+  "peran": "Professor / Mercenary",
+  "info": "Protagonis dengan kekuatan Sothis."
+ },
+ {
+  "nama": "Edelgard",
+  "game": "Three Houses",
+  "peran": "Lord",
+  "info": "Pemimpin Black Eagles dan Kaisar Adrestia."
+ },
+ {
+  "nama": "Dimitri",
+  "game": "Three Houses",
+  "peran": "Lord",
+  "info": "Pemimpin Blue Lions dari Faerghus."
+ },
+ {
+  "nama": "Claude",
+  "game": "Three Houses",
+  "peran": "Lord",
+  "info": "Pemimpin Golden Deer dari Almyra."
+ },
+ {
+  "nama": "Alm",
+  "game": "Echoes: Shadows of Valentia",
+  "peran": "Lord",
+  "info": "Prajurit muda dari Zofia."
+ },
+ {
+  "nama": "Celica",
+  "game": "Echoes: Shadows of Valentia",
+  "peran": "Priestess / Lord",
+  "info": "Putri Zofia dan pemimpin Rigel."
+ },
+ {
+  "nama": "Lyn",
+  "game": "Blazing Blade",
+  "peran": "Lord",
+  "info": "Putri Caelin dari Sacae."
+ },
+ {
+  "nama": "Eliwood",
+  "game": "Blazing Blade",
+  "peran": "Lord",
+  "info": "Pewaris Pherae."
+ },
+ {
+  "nama": "Hector",
+  "game": "Blazing Blade",
+  "peran": "Lord",
+  "info": "Pewaris Ostia."
+ },
+ {
+  "nama": "Sigurd",
+  "game": "Genealogy of the Holy War",
+  "peran": "Lord",
+  "info": "Bangsawan Chalphy yang menjadi pemimpin."
+ }
+]

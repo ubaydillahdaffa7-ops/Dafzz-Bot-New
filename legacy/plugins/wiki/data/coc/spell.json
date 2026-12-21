@@ -1,0 +1,82 @@
+[
+ {
+  "nama": "Lightning",
+  "tipe": "Elixir",
+  "info": "Menyambar bangunan dengan petir besar."
+ },
+ {
+  "nama": "Healing",
+  "tipe": "Elixir",
+  "info": "Area penyembuhan untuk pasukan."
+ },
+ {
+  "nama": "Rage",
+  "tipe": "Elixir",
+  "info": "Meningkatkan damage dan kecepatan pasukan di area."
+ },
+ {
+  "nama": "Jump",
+  "tipe": "Elixir",
+  "info": "Memungkinkan pasukan melompati tembok."
+ },
+ {
+  "nama": "Freeze",
+  "tipe": "Elixir",
+  "info": "Membekukan pertahanan dan pasukan musuh sementara."
+ },
+ {
+  "nama": "Clone",
+  "tipe": "Elixir",
+  "info": "Menggandakan pasukan di area."
+ },
+ {
+  "nama": "Invisibility",
+  "tipe": "Elixir",
+  "info": "Membuat pasukan tidak terlihat sementara."
+ },
+ {
+  "nama": "Recall",
+  "tipe": "Elixir",
+  "info": "Menarik pasukan ke titik yang ditentukan."
+ },
+ {
+  "nama": "Revive",
+  "tipe": "Elixir",
+  "info": "Menghidupkan kembali pasukan yang tewas satu kali."
+ },
+ {
+  "nama": "Poison",
+  "tipe": "Dark Elixir",
+  "info": "Memberi damage per waktu dan memperlambat musuh."
+ },
+ {
+  "nama": "Earthquake",
+  "tipe": "Dark Elixir",
+  "info": "Merusak bangunan dan tembok berdasarkan persen HP."
+ },
+ {
+  "nama": "Haste",
+  "tipe": "Dark Elixir",
+  "info": "Mempercepat pasukan di area."
+ },
+ {
+  "nama": "Skeleton",
+  "tipe": "Dark Elixir",
+  "info": "Memanggil Skeleton."
+ },
+ {
+  "nama": "Bat",
+  "tipe": "Dark Elixir",
+  "info": "Memanggil kelelawar."
+ },
+ {
+  "nama": "Overgrowth",
+  "tipe": "Dark Elixir",
+  "info": "Membuat pertahanan musuh tertahan oleh akar."
+ },
+ {
+  "nama": "Ice Block",
+  "tipe": "Dark Elixir",
+  "info": "Membekukan area dengan blok es."
+ }
+]

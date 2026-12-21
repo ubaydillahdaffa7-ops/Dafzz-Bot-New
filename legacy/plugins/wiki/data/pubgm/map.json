@@ -1,0 +1,50 @@
+[
+ {
+  "nama": "Erangel",
+  "ukuran": "8x8 km",
+  "mode": "Solo / Duo / Squad",
+  "info": "Peta klasik paling seimbang dengan kota besar seperti Pochinki, Georgopol, dan School. Dibuat ulang dengan zona tempur baru di versi 4.4."
+ },
+ {
+  "nama": "Miramar",
+  "ukuran": "8x8 km",
+  "mode": "Solo / Duo / Squad",
+  "info": "Peta gurun luas dengan banyak medan terbuka, cocok untuk sniper dan kendaraan."
+ },
+ {
+  "nama": "Sanhok",
+  "ukuran": "4x4 km",
+  "mode": "Solo / Duo / Squad",
+  "info": "Peta hutan tropis Asia Tenggara berukuran kecil dengan pertarungan cepat."
+ },
+ {
+  "nama": "Vikendi",
+  "ukuran": "6x6 km",
+  "mode": "Solo / Duo / Squad",
+  "info": "Peta bersalju dengan kota dan pegunungan, kendaraan snowmobile."
+ },
+ {
+  "nama": "Livik",
+  "ukuran": "2x2 km",
+  "mode": "Solo / Duo / Squad",
+  "info": "Peta kecil dan cepat khusus mobile, dirombak dengan zona tempur baru di versi 4.4."
+ },
+ {
+  "nama": "Nusa",
+  "ukuran": "1x1 km",
+  "mode": "Solo / Duo",
+  "info": "Peta sangat kecil dengan pertarungan cepat, ada zipline dan sistem recall."
+ },
+ {
+  "nama": "Rondo",
+  "ukuran": "8x8 km",
+  "mode": "Solo / Duo / Squad",
+  "info": "Peta urban futuristik dengan gedung tinggi dan jalan lebar, dirilis Maret 2025."
+ },
+ {
+  "nama": "Karakin",
+  "ukuran": "2x2 km",
+  "mode": "Solo / Duo / Squad",
+  "info": "Peta gurun kecil dengan dinding yang bisa dihancurkan dan pertarungan sangat intens."
+ }
+]

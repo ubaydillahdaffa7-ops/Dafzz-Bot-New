@@ -1,0 +1,174 @@
+[
+ {
+  "nama": "Overgrow",
+  "info": "Meningkatkan serangan Grass saat HP rendah."
+ },
+ {
+  "nama": "Blaze",
+  "info": "Meningkatkan serangan Fire saat HP rendah."
+ },
+ {
+  "nama": "Torrent",
+  "info": "Meningkatkan serangan Water saat HP rendah."
+ },
+ {
+  "nama": "Static",
+  "info": "Peluang melumpuhkan lawan yang menyerang secara kontak."
+ },
+ {
+  "nama": "Intimidate",
+  "info": "Menurunkan Attack lawan saat masuk ke pertarungan."
+ },
+ {
+  "nama": "Levitate",
+  "info": "Kebal terhadap serangan Ground."
+ },
+ {
+  "nama": "Sturdy",
+  "info": "Tidak bisa dikalahkan dengan satu serangan saat HP penuh."
+ },
+ {
+  "nama": "Pressure",
+  "info": "Menguras PP lebih banyak dari lawan saat diserang."
+ },
+ {
+  "nama": "Inner Focus",
+  "info": "Mencegah flinch."
+ },
+ {
+  "nama": "Synchronize",
+  "info": "Menularkan kondisi seperti paralisis atau racun ke lawan."
+ },
+ {
+  "nama": "Cute Charm",
+  "info": "Peluang membuat lawan jatuh cinta saat terkena serangan kontak."
+ },
+ {
+  "nama": "Swift Swim",
+  "info": "Menggandakan Speed saat hujan."
+ },
+ {
+  "nama": "Chlorophyll",
+  "info": "Menggandakan Speed saat cuaca cerah."
+ },
+ {
+  "nama": "Huge Power",
+  "info": "Menggandakan Attack."
+ },
+ {
+  "nama": "Magic Guard",
+  "info": "Tidak terkena damage tidak langsung seperti racun atau cuaca."
+ },
+ {
+  "nama": "Technician",
+  "info": "Menguatkan serangan dengan power rendah."
+ },
+ {
+  "nama": "Adaptability",
+  "info": "Meningkatkan bonus STAB."
+ },
+ {
+  "nama": "Water Absorb",
+  "info": "Memulihkan HP saat terkena serangan Water."
+ },
+ {
+  "nama": "Volt Absorb",
+  "info": "Memulihkan HP saat terkena serangan Electric."
+ },
+ {
+  "nama": "Flash Fire",
+  "info": "Kebal terhadap Fire dan menguatkan serangan Fire."
+ },
+ {
+  "nama": "Lightning Rod",
+  "info": "Mengalihkan serangan Electric dan menaikkan Sp. Atk."
+ },
+ {
+  "nama": "Mold Breaker",
+  "info": "Mengabaikan kemampuan lawan saat menyerang."
+ },
+ {
+  "nama": "Moxie",
+  "info": "Menaikkan Attack setiap kali mengalahkan lawan."
+ },
+ {
+  "nama": "Multiscale",
+  "info": "Mengurangi damage saat HP penuh."
+ },
+ {
+  "nama": "Regenerator",
+  "info": "Memulihkan HP saat ditarik keluar."
+ },
+ {
+  "nama": "Prankster",
+  "info": "Memberi prioritas pada move status."
+ },
+ {
+  "nama": "Protean",
+  "info": "Mengubah tipe sesuai move yang digunakan."
+ },
+ {
+  "nama": "Speed Boost",
+  "info": "Menaikkan Speed tiap giliran."
+ },
+ {
+  "nama": "Poison Point",
+  "info": "Peluang meracuni lawan yang menyerang secara kontak."
+ },
+ {
+  "nama": "Wonder Guard",
+  "info": "Hanya terkena serangan super efektif."
+ },
+ {
+  "nama": "Drizzle",
+  "info": "Memanggil hujan saat masuk."
+ },
+ {
+  "nama": "Drought",
+  "info": "Memanggil cuaca cerah saat masuk."
+ },
+ {
+  "nama": "Sand Stream",
+  "info": "Memanggil badai pasir saat masuk."
+ },
+ {
+  "nama": "Snow Warning",
+  "info": "Memanggil salju saat masuk."
+ },
+ {
+  "nama": "Natural Cure",
+  "info": "Menyembuhkan kondisi status saat ditarik keluar."
+ },
+ {
+  "nama": "Serene Grace",
+  "info": "Menggandakan peluang efek tambahan move."
+ },
+ {
+  "nama": "Sheer Force",
+  "info": "Menguatkan move dengan efek tambahan namun menghilangkan efek tersebut."
+ },
+ {
+  "nama": "Guts",
+  "info": "Menaikkan Attack saat terkena status."
+ },
+ {
+  "nama": "Marvel Scale",
+  "info": "Menaikkan Defense saat terkena status."
+ },
+ {
+  "nama": "Thick Fat",
+  "info": "Mengurangi damage dari Fire dan Ice."
+ },
+ {
+  "nama": "Unaware",
+  "info": "Mengabaikan perubahan stat lawan."
+ },
+ {
+  "nama": "Clear Body",
+  "info": "Mencegah penurunan stat oleh lawan."
+ },
+ {
+  "nama": "Poison Heal",
+  "info": "Memulihkan HP saat keracunan."
+ }
+]

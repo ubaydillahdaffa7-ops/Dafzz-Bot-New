@@ -1,0 +1,52 @@
+[
+ {
+  "nama": "Team Deathmatch",
+  "tipe": "Multiplayer",
+  "info": "Dua tim saling bunuh, tim dengan kill terbanyak menang."
+ },
+ {
+  "nama": "Domination",
+  "tipe": "Multiplayer",
+  "info": "Rebut dan pertahankan titik-titik untuk mengumpulkan skor."
+ },
+ {
+  "nama": "Hardpoint",
+  "tipe": "Multiplayer",
+  "info": "Rebut satu titik yang berpindah lokasi secara berkala."
+ },
+ {
+  "nama": "Search & Destroy",
+  "tipe": "Multiplayer",
+  "info": "Satu nyawa per ronde, satu tim memasang bom dan tim lain menjinakkan."
+ },
+ {
+  "nama": "Kill Confirmed",
+  "tipe": "Multiplayer",
+  "info": "Ambil dog tag musuh yang kamu bunuh untuk mengonfirmasi kill."
+ },
+ {
+  "nama": "Frontline",
+  "tipe": "Multiplayer",
+  "info": "Dua tim muncul di sisi berlawanan, fokus bertarung di tengah peta."
+ },
+ {
+  "nama": "Free For All",
+  "tipe": "Multiplayer",
+  "info": "Semua melawan semua, pemain dengan skor tertinggi menang."
+ },
+ {
+  "nama": "Gunfight",
+  "tipe": "Multiplayer",
+  "info": "Duel kecil 2v2 dengan loadout yang sama untuk semua pemain."
+ },
+ {
+  "nama": "Control",
+  "tipe": "Multiplayer",
+  "info": "Tim bergantian menyerang dan bertahan di titik, dengan jumlah respawn terbatas."
+ },
+ {
+  "nama": "Battle Royale",
+  "tipe": "BR",
+  "info": "Mode bertahan hidup banyak pemain di peta besar sampai tersisa satu tim atau pemain."
+ }
+]

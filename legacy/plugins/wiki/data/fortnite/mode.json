@@ -1,0 +1,37 @@
+[
+ {
+  "nama": "Battle Royale",
+  "tipe": "Utama",
+  "info": "Mode klasik 100 pemain, bertahan sampai jadi yang terakhir."
+ },
+ {
+  "nama": "Zero Build",
+  "tipe": "Utama",
+  "info": "Battle Royale tanpa membangun, fokus ke tembak-menembak dan posisi."
+ },
+ {
+  "nama": "Creative",
+  "tipe": "Sandbox",
+  "info": "Bangun pulau dan permainan sendiri, atau mainkan buatan orang lain."
+ },
+ {
+  "nama": "Save the World",
+  "tipe": "PvE",
+  "info": "Mode co-op melawan monster dengan misi dan crafting."
+ },
+ {
+  "nama": "LEGO Fortnite",
+  "tipe": "Survival",
+  "info": "Survival dan crafting bergaya LEGO."
+ },
+ {
+  "nama": "Fortnite Festival",
+  "tipe": "Musik",
+  "info": "Mode ritme dengan lagu populer."
+ },
+ {
+  "nama": "Rocket Racing",
+  "tipe": "Balap",
+  "info": "Mode balap mobil roket."
+ }
+]

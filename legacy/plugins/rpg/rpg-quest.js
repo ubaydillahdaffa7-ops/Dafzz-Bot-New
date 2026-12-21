@@ -1,0 +1,70 @@
+// DAFZZ BOT
+import { rbRun, rbRegister } from '../../lib/dinomd-shim.mjs'
+import { adapt } from '../../lib/dinomd-shim.mjs'
+
+const feature = async ({ rbG, rbLib }) => {
+  let handler = async (m, { conn }) => {
+  let user = global.db.data.users[m.sender]
+  let e = global.rpg.emoticon
+  if (!user.lastquest) user.lastquest = 0
+
+  let cooldown = 86400000
+  let now = Date.now()
+
+  if (now - user.lastquest < cooldown) {
+  let sisa = cooldown - (now - user.lastquest)
+  let h = Math.floor(sisa / 3600000)
+  let mnt = Math.floor(sisa % 3600000 / 60000)
+
+  return conn.reply(m.chat,`Quest sudah diambil\nCoba lagi ${h} jam ${mnt} menit`,global.fstatus)
+  }
+
+  let exp = Math.floor(Math.random()*5000)+2000
+  let money = Math.floor(Math.random()*80000)+20000
+  let diamond = Math.floor(Math.random()*2)
+
+  user.exp += exp
+  user.money += money
+  user.diamond += diamond
+
+  user.lastquest = now
+
+  let text = `
+*${(global.namebot || 'BOT').toUpperCase()} RPG QUEST* ❀
+
+🎯 Quest berhasil diselesaikan
+
+🎁 Reward
+
+${e('exp')} Exp : +${exp}
+${e('money')} Money : +${money}
+${diamond ? `${e('diamond')} Diamond : +${diamond}` : ''}
+
+Quest berikutnya tersedia besok
+`.trim()
+
+  conn.sendMessage(m.chat,{
+  text
+  },{quoted: global.fstatus})
+  }
+
+  handler.help = ['rpg-quest']
+  handler.tags = ['rpg']
+  handler.command = ['rpg-quest']
+  handler.group = true
+
+  const rbPlugin = adapt(handler, { category: 'rpg' })
+  rbPlugin.native = true
+  return rbPlugin
+}
+
+rbRegister("rpg/rpg-quest", feature)
+
+let handler = (m, ctx) => rbRun("rpg/rpg-quest", m, ctx)
+
+handler.command = ['rpg-quest']
+handler.help = ['rpg-quest']
+handler.tags = ['rpg']
+handler.group = true
+
+export default handler

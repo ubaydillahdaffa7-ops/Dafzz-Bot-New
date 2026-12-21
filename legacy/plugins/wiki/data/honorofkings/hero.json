@@ -1,0 +1,458 @@
+[
+ {
+  "nama": "Angela",
+  "role": "Mage",
+  "lane": "Mid Lane",
+  "info": "Mage burst jarak jauh, termasuk hero terkuat di meta S15."
+ },
+ {
+  "nama": "Daji",
+  "role": "Mage",
+  "lane": "Mid Lane",
+  "info": "Mage dengan crowd control dan pick kuat di jalur tengah."
+ },
+ {
+  "nama": "Wang Zhaojun",
+  "role": "Mage",
+  "lane": "Mid Lane",
+  "info": "Mage es dengan kontrol area dan burst."
+ },
+ {
+  "nama": "Wang Wei",
+  "role": "Mage",
+  "lane": "Mid Lane",
+  "info": "Mage pengendali kabut, dirilis di server global 8 Oktober 2026 (Season 16)."
+ },
+ {
+  "nama": "Lorion",
+  "role": "Mage",
+  "lane": "Mid Lane",
+  "info": "Mage dengan kontrol orb dan burst, hero baru Season 15 dari Arena of Valor."
+ },
+ {
+  "nama": "Yixing",
+  "role": "Mage",
+  "lane": "Mid Lane",
+  "info": "Mage jalur tengah yang kuat di meta 2026."
+ },
+ {
+  "nama": "Kongming",
+  "role": "Mage",
+  "lane": "Mid Lane / Jungle",
+  "info": "Mage serbaguna yang bisa main di tengah maupun jungle."
+ },
+ {
+  "nama": "Liang",
+  "role": "Mage",
+  "lane": "Mid Lane",
+  "info": "Mage dengan damage tinggi di meta S15."
+ },
+ {
+  "nama": "Haya",
+  "role": "Mage",
+  "lane": "Mid Lane",
+  "info": "Mage yang termasuk hero baru-baru ini di global."
+ },
+ {
+  "nama": "Milady",
+  "role": "Mage",
+  "lane": "Mid Lane",
+  "info": "Mage dengan burst, masuk daftar hero terkuat versi VGVD."
+ },
+ {
+  "nama": "Garuda",
+  "role": "Mage",
+  "lane": "Mid Lane",
+  "info": "Mage dengan banyak mobilitas, tambahan terbaru di global."
+ },
+ {
+  "nama": "Da Qiao",
+  "role": "Support/Mage",
+  "lane": "Mid Lane / Roam",
+  "info": "Mage support dengan ultimate teleportasi global."
+ },
+ {
+  "nama": "Annette",
+  "role": "Support/Mage",
+  "lane": "Roam",
+  "info": "Roamer bergaya mage angin dengan slow, knockback, perisai, dan mobilitas. Hero baru S15."
+ },
+ {
+  "nama": "Cai Yan",
+  "role": "Support",
+  "lane": "Roam",
+  "info": "Support dengan kontrol area, populer di jalur roam."
+ },
+ {
+  "nama": "Yaria",
+  "role": "Support",
+  "lane": "Roam",
+  "info": "Support pelindung dan penyembuh di jalur roam."
+ },
+ {
+  "nama": "Dolia",
+  "role": "Support",
+  "lane": "Roam",
+  "info": "Support healer yang kuat melindungi tim."
+ },
+ {
+  "nama": "Lapulapu",
+  "role": "Support/Tank",
+  "lane": "Roam",
+  "info": "Support tank dari Arena of Valor dengan crowd control."
+ },
+ {
+  "nama": "Donghuang",
+  "role": "Support",
+  "lane": "Roam",
+  "info": "Roamer yang masuk tier jalur roam global."
+ },
+ {
+  "nama": "Dyadia",
+  "role": "Support",
+  "lane": "Roam",
+  "info": "Roamer yang masuk tier jalur roam global."
+ },
+ {
+  "nama": "Zhuangzi",
+  "role": "Support",
+  "lane": "Roam",
+  "info": "Roamer yang masuk tier jalur roam global."
+ },
+ {
+  "nama": "Kui",
+  "role": "Support",
+  "lane": "Roam",
+  "info": "Roamer yang masuk tier jalur roam global."
+ },
+ {
+  "nama": "Liu Shan",
+  "role": "Support",
+  "lane": "Roam",
+  "info": "Roamer yang masuk tier jalur roam global."
+ },
+ {
+  "nama": "Zhang Fei",
+  "role": "Tank",
+  "lane": "Roam",
+  "info": "Tank roamer yang membuka pertarungan."
+ },
+ {
+  "nama": "Flowborn (Mage)",
+  "role": "Mage",
+  "lane": "Mid Lane",
+  "info": "Hero kustom Flowborn dengan kelas mage."
+ },
+ {
+  "nama": "Flowborn (Marksman)",
+  "role": "Marksman",
+  "lane": "Farm Lane",
+  "info": "Hero kustom Flowborn dengan kelas marksman."
+ },
+ {
+  "nama": "Flowborn (Tank)",
+  "role": "Tank/Fighter",
+  "lane": "Clash Lane",
+  "info": "Hero kustom Flowborn dengan kelas tank."
+ },
+ {
+  "nama": "Flowborn (Assassin)",
+  "role": "Assassin",
+  "lane": "Jungle",
+  "info": "Flowborn kelas assassin untuk jungle, gratis mulai 23 September 2026 (Season 16)."
+ },
+ {
+  "nama": "Flowborn (Roamer)",
+  "role": "Support",
+  "lane": "Roam",
+  "info": "Flowborn kelas support untuk roam, gratis mulai 23 September 2026 (Season 16). Dengan ini Flowborn menutup kelima jalur."
+ },
+ {
+  "nama": "Augran",
+  "role": "Fighter",
+  "lane": "Jungle",
+  "info": "Fighter jungle terkuat di meta S15, satu-satunya S-tier jungler."
+ },
+ {
+  "nama": "Lam",
+  "role": "Assassin",
+  "lane": "Jungle",
+  "info": "Assassin jungle dengan burst dan mobilitas."
+ },
+ {
+  "nama": "Arke",
+  "role": "Assassin",
+  "lane": "Jungle",
+  "info": "Assassin jungle yang kuat di meta 2026."
+ },
+ {
+  "nama": "Feyd",
+  "role": "Fighter",
+  "lane": "Jungle",
+  "info": "Fighter jungle dengan damage besar."
+ },
+ {
+  "nama": "Wukong",
+  "role": "Assassin",
+  "lane": "Jungle",
+  "info": "Assassin jungle dengan mobilitas tinggi."
+ },
+ {
+  "nama": "Dian Wei",
+  "role": "Fighter",
+  "lane": "Jungle",
+  "info": "Fighter jungle tangguh."
+ },
+ {
+  "nama": "Musashi",
+  "role": "Fighter",
+  "lane": "Jungle",
+  "info": "Fighter jungle dengan damage tinggi."
+ },
+ {
+  "nama": "Prince of Lanling",
+  "role": "Assassin",
+  "lane": "Jungle",
+  "info": "Assassin jungle dengan burst dan penyelinap."
+ },
+ {
+  "nama": "Yango",
+  "role": "Assassin",
+  "lane": "Jungle",
+  "info": "Assassin yang termasuk hero baru di global."
+ },
+ {
+  "nama": "Zilong",
+  "role": "Fighter",
+  "lane": "Jungle",
+  "info": "Fighter jungle klasik."
+ },
+ {
+  "nama": "Sima Yi",
+  "role": "Fighter",
+  "lane": "Jungle",
+  "info": "Hero jungle yang di-rework di Season 15 (HOK Plus 2.0)."
+ },
+ {
+  "nama": "Butterfly",
+  "role": "Assassin",
+  "lane": "Jungle",
+  "info": "Hero jungle di daftar global."
+ },
+ {
+  "nama": "Ata",
+  "role": "-",
+  "lane": "Clash Lane / Jungle",
+  "info": "Hero eksklusif server global."
+ },
+ {
+  "nama": "Fatih",
+  "role": "-",
+  "lane": "Clash Lane / Jungle",
+  "info": "Hero eksklusif server global."
+ },
+ {
+  "nama": "Devara",
+  "role": "Fighter/Mage",
+  "lane": "Clash Lane",
+  "info": "Hero orisinal Season 15 dengan damage, mobilitas, dan kemampuan melintasi medan. Cocok untuk split push."
+ },
+ {
+  "nama": "Florentino",
+  "role": "Fighter",
+  "lane": "Clash Lane",
+  "info": "Duelist lincah dari Arena of Valor, hero baru Season 15."
+ },
+ {
+  "nama": "Li Xin",
+  "role": "Fighter",
+  "lane": "Clash Lane",
+  "info": "Fighter clash lane yang di-rework di Season 15."
+ },
+ {
+  "nama": "Chicha",
+  "role": "Fighter",
+  "lane": "Clash Lane",
+  "info": "Fighter clash lane yang kuat di meta."
+ },
+ {
+  "nama": "Sun Ce",
+  "role": "Fighter",
+  "lane": "Clash Lane / Jungle",
+  "info": "Fighter yang bisa main di clash lane dan jungle."
+ },
+ {
+  "nama": "Dun",
+  "role": "Tank",
+  "lane": "Clash Lane",
+  "info": "Tank clash lane yang tangguh."
+ },
+ {
+  "nama": "Arthur",
+  "role": "Tank",
+  "lane": "Clash Lane",
+  "info": "Tank durable yang menjadi inisiator pertarungan."
+ },
+ {
+  "nama": "Mi Yue",
+  "role": "-",
+  "lane": "Clash Lane",
+  "info": "Hero clash lane di server global."
+ },
+ {
+  "nama": "Dharma",
+  "role": "-",
+  "lane": "Clash Lane",
+  "info": "Hero clash lane di server global."
+ },
+ {
+  "nama": "Charlotte",
+  "role": "-",
+  "lane": "Clash Lane",
+  "info": "Hero clash lane di server global."
+ },
+ {
+  "nama": "Kaizer",
+  "role": "-",
+  "lane": "Clash Lane",
+  "info": "Hero clash lane di server global."
+ },
+ {
+  "nama": "Umbrosa",
+  "role": "Fighter",
+  "lane": "Clash Lane",
+  "info": "Fighter yang termasuk hero baru di global."
+ },
+ {
+  "nama": "Hou Yi",
+  "role": "Marksman",
+  "lane": "Farm Lane",
+  "info": "Marksman klasik dengan damage jarak jauh."
+ },
+ {
+  "nama": "Loong",
+  "role": "Marksman",
+  "lane": "Farm Lane",
+  "info": "Marksman farm lane dengan win rate tinggi di meta."
+ },
+ {
+  "nama": "Marco Polo",
+  "role": "Marksman",
+  "lane": "Farm Lane",
+  "info": "Marksman farm lane dengan damage tinggi."
+ },
+ {
+  "nama": "Lady Sun",
+  "role": "Marksman",
+  "lane": "Farm Lane",
+  "info": "Marksman farm lane yang kuat."
+ },
+ {
+  "nama": "Luban No.7",
+  "role": "Marksman",
+  "lane": "Farm Lane",
+  "info": "Marksman farm lane dengan serangan jarak jauh."
+ },
+ {
+  "nama": "Consort Yu",
+  "role": "Marksman",
+  "lane": "Farm Lane",
+  "info": "Marksman farm lane dengan serangan jarak jauh."
+ },
+ {
+  "nama": "Ao'yin",
+  "role": "Marksman",
+  "lane": "Farm Lane",
+  "info": "Marksman farm lane yang dominan di meta S15."
+ },
+ {
+  "nama": "Erin",
+  "role": "Marksman",
+  "lane": "Farm Lane",
+  "info": "Marksman farm lane di daftar global."
+ },
+ {
+  "nama": "Garo",
+  "role": "Marksman",
+  "lane": "Farm Lane",
+  "info": "Hero farm lane di daftar global."
+ },
+ {
+  "nama": "Luara",
+  "role": "-",
+  "lane": "Farm Lane",
+  "info": "Hero farm lane di daftar global."
+ },
+ {
+  "nama": "Alessio",
+  "role": "-",
+  "lane": "Farm Lane",
+  "info": "Hero farm lane di daftar global."
+ },
+ {
+  "nama": "Chano",
+  "role": "-",
+  "lane": "-",
+  "info": "Hero di daftar global Liquipedia."
+ },
+ {
+  "nama": "Diaochan",
+  "role": "Mage",
+  "lane": "Mid Lane",
+  "info": "Mage dari daftar hero global."
+ },
+ {
+  "nama": "Dr Bian",
+  "role": "Support",
+  "lane": "Roam",
+  "info": "Support healer dari daftar hero global."
+ },
+ {
+  "nama": "Gan & Mo",
+  "role": "-",
+  "lane": "-",
+  "info": "Hero dari daftar hero global."
+ },
+ {
+  "nama": "Gao",
+  "role": "-",
+  "lane": "-",
+  "info": "Hero dari daftar hero global."
+ },
+ {
+  "nama": "Gao Changgong",
+  "role": "-",
+  "lane": "-",
+  "info": "Hero dari daftar hero global."
+ },
+ {
+  "nama": "Fuzi",
+  "role": "-",
+  "lane": "-",
+  "info": "Hero dari daftar hero global."
+ },
+ {
+  "nama": "Heino",
+  "role": "-",
+  "lane": "-",
+  "info": "Hero dari daftar hero global."
+ },
+ {
+  "nama": "Lady Zhen",
+  "role": "-",
+  "lane": "-",
+  "info": "Hero dari daftar hero global."
+ },
+ {
+  "nama": "Liu Bang",
+  "role": "-",
+  "lane": "-",
+  "info": "Hero dari daftar hero global."
+ },
+ {
+  "nama": "Luna",
+  "role": "-",
+  "lane": "-",
+  "info": "Hero dari daftar hero global."
+ }
+]

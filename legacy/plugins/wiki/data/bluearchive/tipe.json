@@ -1,0 +1,99 @@
+{
+ "catatan": "Segitiga utama (200% / 50%) konsisten di banyak sumber. Angka untuk Sonic, Elastic dan Composite bisa berbeda antar sumber dan patch, jadi dicatat secara kualitatif saja.",
+ "daftar": [
+  {
+   "jenis": "serangan",
+   "nama": "Explosive",
+   "ikon": "🔴",
+   "alias": [
+    "explosion",
+    "merah"
+   ],
+   "kuat": "Light Armor (200%)",
+   "lemah": "Special Armor (50%)",
+   "info": "Umum di assault rifle, shotgun, dan peluncur roket. Pilihan utama melawan musuh berarmor Light."
+  },
+  {
+   "jenis": "serangan",
+   "nama": "Piercing",
+   "ikon": "🟡",
+   "alias": [
+    "penetration",
+    "kuning"
+   ],
+   "kuat": "Heavy Armor (200%)",
+   "lemah": "Light Armor (50%)",
+   "info": "Umum di sniper rifle dan machine gun. Pilihan utama melawan musuh berarmor Heavy."
+  },
+  {
+   "jenis": "serangan",
+   "nama": "Mystic",
+   "ikon": "🔵",
+   "alias": [
+    "biru"
+   ],
+   "kuat": "Special Armor (200%)",
+   "lemah": "Heavy Armor (50%)",
+   "info": "Umum di submachine gun dan senjata unik. Pilihan utama melawan musuh berarmor Special."
+  },
+  {
+   "jenis": "serangan",
+   "nama": "Sonic",
+   "ikon": "🟣",
+   "alias": [
+    "ungu"
+   ],
+   "kuat": "Special Armor dan Elastic Armor",
+   "lemah": "-",
+   "info": "Tipe yang lebih jarang. Menurut beberapa sumber efektif melawan Special dan Elastic, tapi angka persennya berbeda-beda tiap sumber."
+  },
+  {
+   "jenis": "armor",
+   "nama": "Light",
+   "ikon": "🔴",
+   "alias": [
+    "light armor",
+    "ringan"
+   ],
+   "kuat": "Tahan Piercing (50%)",
+   "lemah": "Explosive (200%)",
+   "info": "Armor ringan. Cocok dihadapi tim Explosive."
+  },
+  {
+   "jenis": "armor",
+   "nama": "Heavy",
+   "ikon": "🟡",
+   "alias": [
+    "heavy armor",
+    "berat"
+   ],
+   "kuat": "Tahan Mystic (50%)",
+   "lemah": "Piercing (200%)",
+   "info": "Armor berat. Cocok dihadapi tim Piercing."
+  },
+  {
+   "jenis": "armor",
+   "nama": "Special",
+   "ikon": "🔵",
+   "alias": [
+    "special armor",
+    "spesial"
+   ],
+   "kuat": "Tahan Explosive (50%)",
+   "lemah": "Mystic (200%)",
+   "info": "Armor khusus. Cocok dihadapi tim Mystic."
+  },
+  {
+   "jenis": "armor",
+   "nama": "Elastic",
+   "ikon": "🟣",
+   "alias": [
+    "elastic armor",
+    "elastis"
+   ],
+   "kuat": "Tahan Explosive",
+   "lemah": "Sonic",
+   "info": "Armor elastis. Netral terhadap Piercing dan Mystic menurut sumber yang ada."
+  }
+ ]
+}

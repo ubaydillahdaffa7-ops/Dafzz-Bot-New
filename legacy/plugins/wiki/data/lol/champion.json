@@ -1,0 +1,242 @@
+[
+ {
+  "nama": "Ahri",
+  "gelar": "the Nine-Tailed Fox",
+  "role": "Mage",
+  "lane": "Mid"
+ },
+ {
+  "nama": "Garen",
+  "gelar": "The Might of Demacia",
+  "role": "Fighter",
+  "lane": "Top"
+ },
+ {
+  "nama": "Ashe",
+  "gelar": "the Frost Archer",
+  "role": "Marksman",
+  "lane": "Bot"
+ },
+ {
+  "nama": "Lux",
+  "gelar": "the Lady of Luminosity",
+  "role": "Mage",
+  "lane": "Mid / Support"
+ },
+ {
+  "nama": "Yasuo",
+  "gelar": "the Unforgiven",
+  "role": "Fighter",
+  "lane": "Mid / Top"
+ },
+ {
+  "nama": "Zed",
+  "gelar": "the Master of Shadows",
+  "role": "Assassin",
+  "lane": "Mid"
+ },
+ {
+  "nama": "Jinx",
+  "gelar": "the Loose Cannon",
+  "role": "Marksman",
+  "lane": "Bot"
+ },
+ {
+  "nama": "Thresh",
+  "gelar": "the Chain Warden",
+  "role": "Support",
+  "lane": "Support"
+ },
+ {
+  "nama": "Lee Sin",
+  "gelar": "the Blind Monk",
+  "role": "Fighter",
+  "lane": "Jungle"
+ },
+ {
+  "nama": "Teemo",
+  "gelar": "the Swift Scout",
+  "role": "Marksman",
+  "lane": "Top"
+ },
+ {
+  "nama": "Annie",
+  "gelar": "the Dark Child",
+  "role": "Mage",
+  "lane": "Mid / Support"
+ },
+ {
+  "nama": "Darius",
+  "gelar": "the Hand of Noxus",
+  "role": "Fighter",
+  "lane": "Top"
+ },
+ {
+  "nama": "Ezreal",
+  "gelar": "the Prodigal Explorer",
+  "role": "Marksman",
+  "lane": "Bot"
+ },
+ {
+  "nama": "Katarina",
+  "gelar": "the Sinister Blade",
+  "role": "Assassin",
+  "lane": "Mid"
+ },
+ {
+  "nama": "Leona",
+  "gelar": "the Radiant Dawn",
+  "role": "Tank",
+  "lane": "Support"
+ },
+ {
+  "nama": "Morgana",
+  "gelar": "Fallen",
+  "role": "Mage",
+  "lane": "Support"
+ },
+ {
+  "nama": "Nasus",
+  "gelar": "the Curator of the Sands",
+  "role": "Fighter",
+  "lane": "Top"
+ },
+ {
+  "nama": "Vayne",
+  "gelar": "the Night Hunter",
+  "role": "Marksman",
+  "lane": "Bot"
+ },
+ {
+  "nama": "Jhin",
+  "gelar": "the Virtuoso",
+  "role": "Marksman",
+  "lane": "Bot"
+ },
+ {
+  "nama": "Caitlyn",
+  "gelar": "the Sheriff of Piltover",
+  "role": "Marksman",
+  "lane": "Bot"
+ },
+ {
+  "nama": "Master Yi",
+  "gelar": "the Wuju Bladesman",
+  "role": "Assassin",
+  "lane": "Jungle"
+ },
+ {
+  "nama": "Blitzcrank",
+  "gelar": "the Great Steam Golem",
+  "role": "Tank",
+  "lane": "Support"
+ },
+ {
+  "nama": "Kai'Sa",
+  "gelar": "Daughter of the Void",
+  "role": "Marksman",
+  "lane": "Bot"
+ },
+ {
+  "nama": "Akali",
+  "gelar": "the Rogue Assassin",
+  "role": "Assassin",
+  "lane": "Mid / Top"
+ },
+ {
+  "nama": "Riven",
+  "gelar": "the Exile",
+  "role": "Fighter",
+  "lane": "Top"
+ },
+ {
+  "nama": "Fiora",
+  "gelar": "the Grand Duelist",
+  "role": "Fighter",
+  "lane": "Top"
+ },
+ {
+  "nama": "Irelia",
+  "gelar": "the Blade Dancer",
+  "role": "Fighter",
+  "lane": "Top / Mid"
+ },
+ {
+  "nama": "Sett",
+  "gelar": "the Boss",
+  "role": "Fighter",
+  "lane": "Top"
+ },
+ {
+  "nama": "Yone",
+  "gelar": "the Unforgotten",
+  "role": "Fighter",
+  "lane": "Mid / Top"
+ },
+ {
+  "nama": "Viego",
+  "gelar": "the Ruined King",
+  "role": "Assassin",
+  "lane": "Jungle"
+ },
+ {
+  "nama": "LeBlanc",
+  "gelar": "the Deceiver",
+  "role": "Assassin",
+  "lane": "Mid"
+ },
+ {
+  "nama": "Syndra",
+  "gelar": "the Dark Sovereign",
+  "role": "Mage",
+  "lane": "Mid"
+ },
+ {
+  "nama": "Orianna",
+  "gelar": "the Lady of Clockwork",
+  "role": "Mage",
+  "lane": "Mid"
+ },
+ {
+  "nama": "Amumu",
+  "gelar": "the Sad Mummy",
+  "role": "Tank",
+  "lane": "Jungle"
+ },
+ {
+  "nama": "Malphite",
+  "gelar": "Shard of the Monolith",
+  "role": "Tank",
+  "lane": "Top"
+ },
+ {
+  "nama": "Veigar",
+  "gelar": "the Tiny Master of Evil",
+  "role": "Mage",
+  "lane": "Mid"
+ },
+ {
+  "nama": "Sona",
+  "gelar": "Maven of the Strings",
+  "role": "Support",
+  "lane": "Support"
+ },
+ {
+  "nama": "Soraka",
+  "gelar": "the Starchild",
+  "role": "Support",
+  "lane": "Support"
+ },
+ {
+  "nama": "Miss Fortune",
+  "gelar": "the Bounty Hunter",
+  "role": "Marksman",
+  "lane": "Bot"
+ },
+ {
+  "nama": "Renekton",
+  "gelar": "the Butcher of the Sands",
+  "role": "Fighter",
+  "lane": "Top"
+ }
+]

@@ -1,0 +1,102 @@
+[
+ {
+  "nama": "Fix Wiring",
+  "tipe": "Umum",
+  "info": "Hubungkan kabel sesuai warna di panel."
+ },
+ {
+  "nama": "Swipe Card",
+  "tipe": "Umum",
+  "info": "Geser kartu dengan kecepatan yang tepat."
+ },
+ {
+  "nama": "Download Data",
+  "tipe": "Panjang",
+  "info": "Unduh data dari satu ruangan lalu unggah di ruangan lain."
+ },
+ {
+  "nama": "Upload Data",
+  "tipe": "Panjang",
+  "info": "Mengunggah data setelah selesai mengunduh di ruangan lain."
+ },
+ {
+  "nama": "Empty Garbage",
+  "tipe": "Panjang",
+  "info": "Menarik tuas untuk mengosongkan sampah."
+ },
+ {
+  "nama": "Fuel Engines",
+  "tipe": "Panjang",
+  "info": "Isi bahan bakar mesin di dua tempat berbeda."
+ },
+ {
+  "nama": "Clear Asteroids",
+  "tipe": "Pendek",
+  "info": "Tembak asteroid dengan senjata di ruang senjata."
+ },
+ {
+  "nama": "Align Engine Output",
+  "tipe": "Pendek",
+  "info": "Atur keselarasan mesin."
+ },
+ {
+  "nama": "Submit Scan",
+  "tipe": "Pendek",
+  "info": "Berdiri di medbay sampai pemindaian selesai."
+ },
+ {
+  "nama": "Prime Shields",
+  "tipe": "Pendek",
+  "info": "Aktifkan tombol pelindung yang menyala."
+ },
+ {
+  "nama": "Inspect Sample",
+  "tipe": "Panjang",
+  "info": "Periksa sampel dan pilih yang berbeda."
+ },
+ {
+  "nama": "Divert Power",
+  "tipe": "Pendek",
+  "info": "Alihkan listrik dari panel utama ke ruangan tujuan."
+ },
+ {
+  "nama": "Unlock Manifolds",
+  "tipe": "Pendek",
+  "info": "Tekan angka berurutan dari 1 sampai 10."
+ },
+ {
+  "nama": "Start Reactor",
+  "tipe": "Panjang",
+  "info": "Ikuti urutan pola untuk menyalakan reaktor."
+ },
+ {
+  "nama": "Chart Course",
+  "tipe": "Pendek",
+  "info": "Gambar rute di peta navigasi."
+ },
+ {
+  "nama": "Stabilize Steering",
+  "tipe": "Pendek",
+  "info": "Arahkan kemudi agar bidikan tepat di tengah."
+ },
+ {
+  "nama": "Clean O2 Filter",
+  "tipe": "Pendek",
+  "info": "Bersihkan filter oksigen dari daun."
+ },
+ {
+  "nama": "Calibrate Distributor",
+  "tipe": "Pendek",
+  "info": "Seimbangkan tiga distributor listrik."
+ },
+ {
+  "nama": "Empty Chute",
+  "tipe": "Pendek",
+  "info": "Tarik tuas untuk mengosongkan saluran sampah."
+ },
+ {
+  "nama": "Fix Weather Node",
+  "tipe": "Pendek",
+  "info": "Perbaiki node cuaca di Polus."
+ }
+]

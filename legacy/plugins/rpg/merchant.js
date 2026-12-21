@@ -1,0 +1,173 @@
+// rpg/merchant — satu file: metadata + kode fitur (gabungan dari engine3/plugins/rpg/merchant.js)
+const __vx = require("../../lib/adapter/e3.js")
+const __meta = {
+  "name": "merchant",
+  "command": ["tokoku"],
+  "category": "rpg",
+  "desc": "Jual beli item ke NPC merchant",
+  "usage": ".merchant <buy/sell> <item> <qty>",
+  "owner": false,
+  "group": false,
+  "private": false,
+  "premium": false,
+  "admin": false,
+  "botAdmin": false,
+  "cooldown": 5,
+  "energi": 0,
+  "needs": {
+    "apikeys": [],
+    "scrapers": [],
+    "assets": []
+  }
+}
+const __vdir = require('path').join(__dirname, "../../lib/ext/plugins/rpg").split('\\').join('/')
+module.exports = __vx.plugin("rpg/merchant", __meta, async function () {
+  const __dirname = __vdir, __filename = __vdir + '/merchant.js'
+  const __vxExports = {};
+  const { getDatabase } = require("../../lib/ext/src/lib/dinomd-database.js");
+  const pluginConfig = {
+    name: "merchant",
+    alias: ["npc", "toko", "tokoku"],
+    category: "rpg",
+    description: "Jual beli item ke NPC merchant",
+    usage: ".merchant <buy/sell> <item> <qty>",
+    example: ".merchant buy potion 5",
+    isOwner: false,
+    isPremium: false,
+    isGroup: false,
+    isPrivate: false,
+    cooldown: 5,
+    energi: 0,
+    isEnabled: true,
+  };
+  
+  const SHOP_ITEMS = {
+    potion: { name: "[lab] Potion", buyPrice: 100, sellPrice: 50, desc: "Pulihkan 50 HP" },
+    manapotion: { name: "<3 Mana Potion", buyPrice: 150, sellPrice: 75, desc: "Pulihkan 50 Mana" },
+    antidote: { name: "[obat] Antidote", buyPrice: 80, sellPrice: 40, desc: "Sembuhkan racun" },
+    bread: { name: "[roti] Roti", buyPrice: 30, sellPrice: 15, desc: "Pulihkan 10 stamina" },
+    energydrink: { name: "[cepat] Energy Drink", buyPrice: 200, sellPrice: 100, desc: "Pulihkan 50 stamina" },
+    pickaxe: { name: "[tambang] Beliung", buyPrice: 500, sellPrice: 250, desc: "Untuk mining" },
+    fishingrod: { name: "[memancing] Joran", buyPrice: 400, sellPrice: 200, desc: "Untuk memancing" },
+    wood: { name: "[kayu] Kayu", buyPrice: 50, sellPrice: 25, desc: "Material dasar" },
+    iron: { name: "[baut] Besi", buyPrice: 80, sellPrice: 40, desc: "Material logam" },
+    leather: { name: "[benang] Kulit", buyPrice: 60, sellPrice: 30, desc: "Material armor" },
+    string: { name: "[benang] Benang", buyPrice: 40, sellPrice: 20, desc: "Material busur" },
+    herb: { name: "[daun] Herba", buyPrice: 70, sellPrice: 35, desc: "Bahan alchemy" },
+    gold: { name: "$ Emas", buyPrice: 500, sellPrice: 250, desc: "Material langka" },
+    diamond: { name: "[premium] Berlian", buyPrice: 2000, sellPrice: 1000, desc: "Material mewah" },
+  };
+  
+  function handler(m) {
+    const db = getDatabase();
+    const user = db.getUser(m.sender);
+  
+    if (!user.inventory) user.inventory = {};
+  
+    const args = m.args || [];
+    const action = args[0]?.toLowerCase();
+    const itemKey = args[1]?.toLowerCase();
+    const qty = Math.max(1, parseInt(args[2]) || 1);
+  
+    if (!action || !["buy", "sell", "list"].includes(action)) {
+      let txt = `[aktivitas] *ᴍᴇʀᴄʜᴀɴᴛ sʜᴏᴘ*\n\n`;
+      txt += `> Selamat datang di toko!\n\n`;
+      txt += `*[doc] *ᴄᴏᴍᴍᴀɴᴅ:*
+  \n`;
+      txt += `> ${m.prefix}merchant list\n`;
+      txt += `> ${m.prefix}merchant buy <item> <qty>\n`;
+      txt += `> ${m.prefix}merchant sell <item> <qty>\n`;
+      txt += `\n\n`;
+      txt += `$ *Balance:* ${(user.koin || 0).toLocaleString()}`;
+      return m.reply(txt);
+    }
+  
+    if (action === "list") {
+      let txt = `[aktivitas] *ᴅᴀꜰᴛᴀʀ ɪᴛᴇᴍ*\n\n`;
+      txt += `*[box] *sʜᴏᴘ:*
+  \n`;
+  
+      for (const [key, item] of Object.entries(SHOP_ITEMS)) {
+        txt += `> ${item.name}\n`;
+        txt += `> $ Beli: ${item.buyPrice.toLocaleString()}\n`;
+        txt += `> $ Jual: ${item.sellPrice.toLocaleString()}\n`;
+        txt += `> [txt] ${item.desc}\n`;
+        txt += `> → \`${key}\`\n`;
+        txt += `> \n`;
+      }
+      txt += ``;
+  
+      return m.reply(txt);
+    }
+  
+    if (action === "buy") {
+      if (!itemKey) {
+        return m.reply(`✕ Tentukan item!\n\n> Contoh: \`${m.prefix}merchant buy potion 5\``);
+      }
+  
+      const item = SHOP_ITEMS[itemKey];
+      if (!item) {
+        return m.reply(`✕ Item tidak ditemukan!\n\n> Ketik \`${m.prefix}merchant list\` untuk melihat daftar.`);
+      }
+  
+      const totalCost = item.buyPrice * qty;
+      if ((user.koin || 0) < totalCost) {
+        return m.reply(`✕ *ʙᴀʟᴀɴᴄᴇ ᴋᴜʀᴀɴɢ*\n\n` + `> Harga: ${totalCost.toLocaleString()}\n` + `> Balance: ${(user.koin || 0).toLocaleString()}`);
+      }
+  
+      user.koin -= totalCost;
+      user.inventory[itemKey] = (user.inventory[itemKey] || 0) + qty;
+      db.save();
+  
+      return m.reply(
+        `✓ *ᴘᴇᴍʙᴇʟɪᴀɴ ʙᴇʀʜᴀsɪʟ*\n\n` +
+          `*[keranjang] *ᴅᴇᴛᴀɪʟ:*
+  \n` +
+          `> [box] Item: *${item.name}*\n` +
+          `> [grafik] Qty: *${qty}*\n` +
+          `> $ Total: *-${totalCost.toLocaleString()}*\n` +
+          `> $ Sisa: *${user.koin.toLocaleString()}*\n` +
+          ``,
+      );
+    }
+  
+    if (action === "sell") {
+      if (!itemKey) {
+        return m.reply(`✕ Tentukan item!\n\n> Contoh: \`${m.prefix}merchant sell iron 10\``);
+      }
+  
+      const item = SHOP_ITEMS[itemKey];
+      if (!item) {
+        return m.reply(`✕ Item tidak bisa dijual ke merchant!`);
+      }
+  
+      const have = user.inventory[itemKey] || 0;
+      if (have < qty) {
+        return m.reply(`✕ *ɪᴛᴇᴍ ᴋᴜʀᴀɴɢ*\n\n` + `> Punya: ${have}\n` + `> Mau jual: ${qty}`);
+      }
+  
+      const totalEarn = item.sellPrice * qty;
+      user.koin = (user.koin || 0) + totalEarn;
+      user.inventory[itemKey] -= qty;
+      if (user.inventory[itemKey] <= 0) delete user.inventory[itemKey];
+      db.save();
+  
+      return m.reply(
+        `✓ *ᴘᴇɴᴊᴜᴀʟᴀɴ ʙᴇʀʜᴀsɪʟ*\n\n` +
+          `*$ *ᴅᴇᴛᴀɪʟ:*
+  \n` +
+          `> [box] Item: *${item.name}*\n` +
+          `> [grafik] Qty: *${qty}*\n` +
+          `> $ Total: *+${totalEarn.toLocaleString()}*\n` +
+          `> $ Balance: *${user.koin.toLocaleString()}*\n` +
+          ``,
+      );
+    }
+  }
+  
+  
+  
+  Object.defineProperty(__vxExports, "config", { enumerable: true, get: () => pluginConfig });
+  Object.defineProperty(__vxExports, "handler", { enumerable: true, get: () => handler });
+  return __vxExports
+})

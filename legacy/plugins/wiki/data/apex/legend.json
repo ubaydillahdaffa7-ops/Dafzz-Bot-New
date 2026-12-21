@@ -1,0 +1,158 @@
+[
+ {
+  "nama": "Bloodhound",
+  "kelas": "Recon",
+  "taktis": "Eyes in the Dark",
+  "ultimate": "Beast of the Hunt"
+ },
+ {
+  "nama": "Gibraltar",
+  "kelas": "Support",
+  "taktis": "Gun Shield",
+  "ultimate": "Defensive Bombardment"
+ },
+ {
+  "nama": "Lifeline",
+  "kelas": "Support",
+  "taktis": "D.O.C. Heal Drone",
+  "ultimate": "Care Package"
+ },
+ {
+  "nama": "Pathfinder",
+  "kelas": "Skirmisher",
+  "taktis": "Grappling Hook",
+  "ultimate": "Zipline Gun"
+ },
+ {
+  "nama": "Wraith",
+  "kelas": "Skirmisher",
+  "taktis": "Into the Void",
+  "ultimate": "Dimensional Rift"
+ },
+ {
+  "nama": "Bangalore",
+  "kelas": "Assault",
+  "taktis": "Smoke Launcher",
+  "ultimate": "Rolling Thunder"
+ },
+ {
+  "nama": "Caustic",
+  "kelas": "Controller",
+  "taktis": "Nox Gas Trap",
+  "ultimate": "Nox Gas Grenade"
+ },
+ {
+  "nama": "Mirage",
+  "kelas": "Skirmisher",
+  "taktis": "Psyche Out",
+  "ultimate": "Life of the Party"
+ },
+ {
+  "nama": "Octane",
+  "kelas": "Skirmisher",
+  "taktis": "Stim",
+  "ultimate": "Launch Pad"
+ },
+ {
+  "nama": "Wattson",
+  "kelas": "Controller",
+  "taktis": "Perimeter Security",
+  "ultimate": "Interception Pylon"
+ },
+ {
+  "nama": "Crypto",
+  "kelas": "Recon",
+  "taktis": "Surveillance Drone",
+  "ultimate": "EMP"
+ },
+ {
+  "nama": "Revenant",
+  "kelas": "Skirmisher",
+  "taktis": "Silence",
+  "ultimate": "Death Totem"
+ },
+ {
+  "nama": "Loba",
+  "kelas": "Support",
+  "taktis": "Burglar's Best Friend",
+  "ultimate": "Black Market Boutique"
+ },
+ {
+  "nama": "Rampart",
+  "kelas": "Controller",
+  "taktis": "Amped Cover",
+  "ultimate": "Emplaced Minigun \"Sheila\""
+ },
+ {
+  "nama": "Horizon",
+  "kelas": "Skirmisher",
+  "taktis": "Spacewalk",
+  "ultimate": "Black Hole"
+ },
+ {
+  "nama": "Fuse",
+  "kelas": "Assault",
+  "taktis": "Knuckle Cluster",
+  "ultimate": "The Motherlode"
+ },
+ {
+  "nama": "Valkyrie",
+  "kelas": "Skirmisher",
+  "taktis": "Missile Swarm",
+  "ultimate": "Skyward Dive"
+ },
+ {
+  "nama": "Seer",
+  "kelas": "Recon",
+  "taktis": "Focus of Attention",
+  "ultimate": "Exhibit"
+ },
+ {
+  "nama": "Ash",
+  "kelas": "Assault",
+  "taktis": "Arc Snare",
+  "ultimate": "Phase Breach"
+ },
+ {
+  "nama": "Mad Maggie",
+  "kelas": "Assault",
+  "taktis": "Riot Drill",
+  "ultimate": "Wrecking Ball"
+ },
+ {
+  "nama": "Newcastle",
+  "kelas": "Support",
+  "taktis": "Mobile Shield",
+  "ultimate": "Castle Wall"
+ },
+ {
+  "nama": "Vantage",
+  "kelas": "Recon",
+  "taktis": "Echo Relocation",
+  "ultimate": "Sniper's Mark"
+ },
+ {
+  "nama": "Catalyst",
+  "kelas": "Controller",
+  "taktis": "Piercing Spikes",
+  "ultimate": "Dark Veil"
+ },
+ {
+  "nama": "Ballistic",
+  "kelas": "Support",
+  "taktis": "Whistler",
+  "ultimate": "Tempest"
+ },
+ {
+  "nama": "Conduit",
+  "kelas": "Support",
+  "taktis": "Radiant Transfer",
+  "ultimate": "Energy Barricade"
+ },
+ {
+  "nama": "Alter",
+  "kelas": "Support",
+  "taktis": "Void Passage",
+  "ultimate": "Nexus"
+ }
+]

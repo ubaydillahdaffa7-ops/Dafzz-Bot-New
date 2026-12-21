@@ -1,0 +1,92 @@
+[
+ {
+  "nama": "Margit, the Fell Omen",
+  "lokasi": "Stormveil Castle (Limgrave)",
+  "info": "Boss pertama yang wajib dilewati untuk membuka Stormveil."
+ },
+ {
+  "nama": "Godrick the Grafted",
+  "lokasi": "Stormveil Castle",
+  "info": "Penguasa Stormveil dan Demigod pertama."
+ },
+ {
+  "nama": "Rennala, Queen of the Full Moon",
+  "lokasi": "Raya Lucaria Academy",
+  "info": "Penguasa Raya Lucaria."
+ },
+ {
+  "nama": "Starscourge Radahn",
+  "lokasi": "Caelid",
+  "info": "Boss festival dengan bantuan roh dan NPC."
+ },
+ {
+  "nama": "Rykard, Lord of Blasphemy",
+  "lokasi": "Volcano Manor",
+  "info": "Dikenal dengan perubahan fase yang unik."
+ },
+ {
+  "nama": "Morgott, the Omen King",
+  "lokasi": "Leyndell, Royal Capital",
+  "info": "Penjaga Erdtree, versi kuat dari Margit."
+ },
+ {
+  "nama": "Mohg, Lord of Blood",
+  "lokasi": "Mohgwyn Palace",
+  "info": "Boss opsional dengan serangan darah."
+ },
+ {
+  "nama": "Malenia, Blade of Miquella",
+  "lokasi": "Miquella's Haligtree",
+  "info": "Boss opsional dengan serangan Waterfowl Dance."
+ },
+ {
+  "nama": "Godfrey, First Elden Lord / Hoarah Loux",
+  "lokasi": "Leyndell, Ashen Capital",
+  "info": "Dua fase: Godfrey lalu Hoarah Loux."
+ },
+ {
+  "nama": "Radagon of the Golden Order / Elden Beast",
+  "lokasi": "Elden Throne",
+  "info": "Boss terakhir dua fase."
+ },
+ {
+  "nama": "Fire Giant",
+  "lokasi": "Mountaintops of the Giants",
+  "info": "Raksasa api dengan serangan besar."
+ },
+ {
+  "nama": "Maliketh, the Black Blade",
+  "lokasi": "Crumbling Farum Azula",
+  "info": "Penjaga Rune of Death dengan serangan cepat."
+ },
+ {
+  "nama": "Astel, Naturalborn of the Void",
+  "lokasi": "Grand Cloister (Lake of Rot)",
+  "info": "Boss opsional dengan serangan kosmik."
+ },
+ {
+  "nama": "Dragonlord Placidusax",
+  "lokasi": "Crumbling Farum Azula",
+  "info": "Boss naga opsional yang sangat sulit."
+ },
+ {
+  "nama": "Lichdragon Fortissax",
+  "lokasi": "Deeproot Depths",
+  "info": "Boss naga opsional dengan serangan petir."
+ },
+ {
+  "nama": "Messmer the Impaler",
+  "lokasi": "Shadow Keep (Shadow of the Erdtree)",
+  "info": "Boss utama DLC dengan serangan api dan tombak."
+ },
+ {
+  "nama": "Bayle the Dread",
+  "lokasi": "Jagged Peak (Shadow of the Erdtree)",
+  "info": "Boss naga api di DLC."
+ },
+ {
+  "nama": "Promised Consort Radahn",
+  "lokasi": "Enir-Ilim (Shadow of the Erdtree)",
+  "info": "Boss terakhir DLC."
+ }
+]

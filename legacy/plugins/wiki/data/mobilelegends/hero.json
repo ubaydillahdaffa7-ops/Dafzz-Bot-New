@@ -1,0 +1,933 @@
+[
+ {
+  "no": 1,
+  "nama": "Miya",
+  "role": "Marksman",
+  "lane": "Gold Lane",
+  "info": "Marksman dasar yang bisa menghilang dari target dan menembak banyak panah sekaligus."
+ },
+ {
+  "no": 2,
+  "nama": "Balmond",
+  "role": "Fighter",
+  "lane": "EXP Lane",
+  "info": "Fighter berdarah dingin dengan damage area besar dan pemulihan HP dari kill."
+ },
+ {
+  "no": 3,
+  "nama": "Saber",
+  "role": "Assassin",
+  "lane": "Jungle",
+  "info": "Assassin yang menarget satu hero dengan ultimate mematikan untuk membunuh incaran."
+ },
+ {
+  "no": 4,
+  "nama": "Alice",
+  "role": "Mage/Tank",
+  "lane": "Mid Lane",
+  "info": "Mage tangguh yang memulihkan HP dan mana dari darah musuh."
+ },
+ {
+  "no": 5,
+  "nama": "Nana",
+  "role": "Mage",
+  "lane": "Roam",
+  "info": "Mage dengan skill pengubah musuh jadi hewan dan jaring pengunci."
+ },
+ {
+  "no": 6,
+  "nama": "Tigreal",
+  "role": "Tank",
+  "lane": "Roam",
+  "info": "Tank inisiator dengan ultimate yang menarik dan melempar banyak musuh."
+ },
+ {
+  "no": 7,
+  "nama": "Alucard",
+  "role": "Fighter",
+  "lane": "EXP Lane",
+  "info": "Fighter pemburu iblis dengan lifesteal tinggi dan mobilitas lumayan."
+ },
+ {
+  "no": 8,
+  "nama": "Karina",
+  "role": "Assassin",
+  "lane": "Jungle",
+  "info": "Assassin burst dengan reset skill setiap kali membunuh."
+ },
+ {
+  "no": 9,
+  "nama": "Akai",
+  "role": "Tank",
+  "lane": "Roam",
+  "info": "Tank panda yang menggulung dan mengunci musuh dengan crowd control."
+ },
+ {
+  "no": 10,
+  "nama": "Franco",
+  "role": "Tank",
+  "lane": "Roam",
+  "info": "Tank pengait yang menarik satu musuh dan mengunci dengan crowd control."
+ },
+ {
+  "no": 11,
+  "nama": "Bane",
+  "role": "Fighter",
+  "lane": "EXP Lane",
+  "info": "Fighter pasukan bajak laut dengan meriam dan damage area."
+ },
+ {
+  "no": 12,
+  "nama": "Bruno",
+  "role": "Marksman",
+  "lane": "Gold Lane",
+  "info": "Marksman fisik dengan damage cepat dan bola yang memantul."
+ },
+ {
+  "no": 13,
+  "nama": "Clint",
+  "role": "Marksman",
+  "lane": "Gold Lane",
+  "info": "Marksman dengan mobilitas dan damage beruntun, kuat lewat kombo skill."
+ },
+ {
+  "no": 14,
+  "nama": "Rafaela",
+  "role": "Support",
+  "lane": "Roam",
+  "info": "Support healer dengan perlambat musuh dan penyembuhan area."
+ },
+ {
+  "no": 15,
+  "nama": "Eudora",
+  "role": "Mage",
+  "lane": "Mid Lane",
+  "info": "Mage burst petir yang menyetrum dan mengunci musuh sesaat."
+ },
+ {
+  "no": 16,
+  "nama": "Zilong",
+  "role": "Fighter",
+  "lane": "EXP Lane",
+  "info": "Fighter tombak dengan serangan cepat dan kemampuan mengejar target."
+ },
+ {
+  "no": 17,
+  "nama": "Fanny",
+  "role": "Assassin",
+  "lane": "Jungle",
+  "info": "Assassin dengan kabel pengait yang butuh skill tinggi dan mobilitas ekstrem."
+ },
+ {
+  "no": 18,
+  "nama": "Layla",
+  "role": "Marksman",
+  "lane": "Gold Lane",
+  "info": "Marksman jarak jauh yang makin kuat jika target semakin jauh."
+ },
+ {
+  "no": 19,
+  "nama": "Minotaur",
+  "role": "Tank",
+  "lane": "Roam",
+  "info": "Tank dengan damage kuat dan crowd control saat serang berantai."
+ },
+ {
+  "no": 20,
+  "nama": "Lolita",
+  "role": "Tank",
+  "lane": "Roam",
+  "info": "Tank pelindung dengan perisai besar yang menahan serangan dari depan."
+ },
+ {
+  "no": 21,
+  "nama": "Hayabusa",
+  "role": "Assassin",
+  "lane": "Jungle",
+  "info": "Assassin ninja dengan bayangan dan damage tinggi pada banyak target."
+ },
+ {
+  "no": 22,
+  "nama": "Freya",
+  "role": "Fighter",
+  "lane": "EXP Lane",
+  "info": "Fighter valkyrie yang kuat saat energi penuh dan mode Battle Fury."
+ },
+ {
+  "no": 23,
+  "nama": "Gord",
+  "role": "Mage",
+  "lane": "Mid Lane",
+  "info": "Mage dengan damage jarak jauh dan area kunci."
+ },
+ {
+  "no": 24,
+  "nama": "Natalia",
+  "role": "Assassin",
+  "lane": "Jungle",
+  "info": "Assassin siluman yang bisa menyerang tanpa terlihat dan membungkam musuh."
+ },
+ {
+  "no": 25,
+  "nama": "Kagura",
+  "role": "Mage",
+  "lane": "Mid Lane",
+  "info": "Mage payung yang membutuhkan kombo dan penguasaan payung."
+ },
+ {
+  "no": 26,
+  "nama": "Chou",
+  "role": "Fighter",
+  "lane": "EXP Lane",
+  "info": "Fighter kung fu dengan crowd control cepat dan mobilitas."
+ },
+ {
+  "no": 27,
+  "nama": "Sun",
+  "role": "Fighter",
+  "lane": "EXP Lane",
+  "info": "Raja kera dengan klon dan damage berantai."
+ },
+ {
+  "no": 28,
+  "nama": "Alpha",
+  "role": "Fighter",
+  "lane": "EXP Lane",
+  "info": "Fighter dengan pemulihan HP dan bantuan drone robot."
+ },
+ {
+  "no": 29,
+  "nama": "Ruby",
+  "role": "Fighter",
+  "lane": "EXP Lane",
+  "info": "Fighter berkait yang menarik musuh dan tahan lama."
+ },
+ {
+  "no": 30,
+  "nama": "Yi Sun-shin",
+  "role": "Marksman",
+  "lane": "Jungle",
+  "info": "Marksman jungle dengan kapal naga dan damage area besar."
+ },
+ {
+  "no": 31,
+  "nama": "Moskov",
+  "role": "Marksman",
+  "lane": "Gold Lane",
+  "info": "Marksman tombak dengan penetrasi tinggi dan mobilitas."
+ },
+ {
+  "no": 32,
+  "nama": "Johnson",
+  "role": "Tank",
+  "lane": "Roam",
+  "info": "Tank mobil dengan ultimate menabrak dan membawa musuh."
+ },
+ {
+  "no": 33,
+  "nama": "Cyclops",
+  "role": "Mage",
+  "lane": "Mid Lane",
+  "info": "Mage kosmik dengan bola gravitasi dan damage jarak jauh."
+ },
+ {
+  "no": 34,
+  "nama": "Estes",
+  "role": "Support",
+  "lane": "Roam",
+  "info": "Support healer yang menyembuhkan HP satu tim secara terus-menerus."
+ },
+ {
+  "no": 35,
+  "nama": "Hilda",
+  "role": "Fighter",
+  "lane": "EXP Lane",
+  "info": "Fighter tangguh dengan darah banyak dan skill pertahanan."
+ },
+ {
+  "no": 36,
+  "nama": "Aurora",
+  "role": "Mage",
+  "lane": "Mid Lane",
+  "info": "Mage es dengan crowd control membekukan musuh."
+ },
+ {
+  "no": 37,
+  "nama": "Lapu-Lapu",
+  "role": "Fighter",
+  "lane": "EXP Lane",
+  "info": "Fighter pedang dengan penguatan setelah mengenai musuh."
+ },
+ {
+  "no": 38,
+  "nama": "Vexana",
+  "role": "Mage",
+  "lane": "Mid Lane",
+  "info": "Mage hantu dengan pasukan zombie dan crowd control area."
+ },
+ {
+  "no": 39,
+  "nama": "Roger",
+  "role": "Fighter",
+  "lane": "Jungle",
+  "info": "Fighter dengan dua bentuk, manusia dan serigala, yang bisa tukar situasi."
+ },
+ {
+  "no": 40,
+  "nama": "Karrie",
+  "role": "Marksman",
+  "lane": "Gold Lane",
+  "info": "Marksman yang menghajar HP musuh dengan damage persentase tinggi."
+ },
+ {
+  "no": 41,
+  "nama": "Gatotkaca",
+  "role": "Tank",
+  "lane": "Roam",
+  "info": "Tank besi yang mengunci musuh dengan crowd control dan tahan banting."
+ },
+ {
+  "no": 42,
+  "nama": "Harley",
+  "role": "Assassin",
+  "lane": "Mid Lane",
+  "info": "Assassin penyihir dengan burst dan mobilitas lewat skill kartu."
+ },
+ {
+  "no": 43,
+  "nama": "Irithel",
+  "role": "Marksman",
+  "lane": "Gold Lane",
+  "info": "Marksman dengan panah sakit dan perlambat musuh."
+ },
+ {
+  "no": 44,
+  "nama": "Grock",
+  "role": "Tank",
+  "lane": "Roam",
+  "info": "Tank batu dengan perisai besar dan pengaruh dinding di arena."
+ },
+ {
+  "no": 45,
+  "nama": "Argus",
+  "role": "Fighter",
+  "lane": "EXP Lane",
+  "info": "Fighter malaikat gelap yang tahan mati sesaat dan damage kuat."
+ },
+ {
+  "no": 46,
+  "nama": "Odette",
+  "role": "Mage",
+  "lane": "Mid Lane",
+  "info": "Mage dengan crowd control area dan damage besar."
+ },
+ {
+  "no": 47,
+  "nama": "Lancelot",
+  "role": "Assassin",
+  "lane": "Jungle",
+  "info": "Assassin dengan mobilitas tinggi dan kebal serangan sesaat saat skill."
+ },
+ {
+  "no": 48,
+  "nama": "Diggie",
+  "role": "Support",
+  "lane": "Roam",
+  "info": "Support pengatur waktu yang kebal crowd control dan menyelamatkan tim."
+ },
+ {
+  "no": 49,
+  "nama": "Hylos",
+  "role": "Tank",
+  "lane": "Roam",
+  "info": "Tank dengan darah besar dan pertahanan kuat jika diserang."
+ },
+ {
+  "no": 50,
+  "nama": "Zhask",
+  "role": "Mage",
+  "lane": "Mid Lane",
+  "info": "Mage dengan banyak bayangan dan damage area besar."
+ },
+ {
+  "no": 51,
+  "nama": "Helcurt",
+  "role": "Assassin",
+  "lane": "Jungle",
+  "info": "Assassin pembungkam dengan pengaruh cahaya dan damage besar."
+ },
+ {
+  "no": 52,
+  "nama": "Pharsa",
+  "role": "Mage",
+  "lane": "Mid Lane",
+  "info": "Mage burung hantu dengan damage jangkauan ekstra jauh."
+ },
+ {
+  "no": 53,
+  "nama": "Lesley",
+  "role": "Marksman",
+  "lane": "Gold Lane",
+  "info": "Marksman penembak jitu dengan damage satu tembakan yang tinggi."
+ },
+ {
+  "no": 54,
+  "nama": "Jawhead",
+  "role": "Fighter",
+  "lane": "EXP Lane",
+  "info": "Fighter pelempar yang melempar musuh dan membuat banyak crowd control."
+ },
+ {
+  "no": 55,
+  "nama": "Angela",
+  "role": "Support",
+  "lane": "Roam",
+  "info": "Support yang menempel pada tim dan memberi pemulihan serta perlindungan."
+ },
+ {
+  "no": 56,
+  "nama": "Gusion",
+  "role": "Assassin",
+  "lane": "Jungle",
+  "info": "Assassin dengan belati yang bisa kombo dan reset untuk burst."
+ },
+ {
+  "no": 57,
+  "nama": "Valir",
+  "role": "Mage",
+  "lane": "Mid Lane",
+  "info": "Mage api dengan dorongan dan perlambat musuh."
+ },
+ {
+  "no": 58,
+  "nama": "Martis",
+  "role": "Fighter",
+  "lane": "EXP Lane",
+  "info": "Fighter dengan kontrol crowd dan tahan kontrol sesaat saat ultimate."
+ },
+ {
+  "no": 59,
+  "nama": "Uranus",
+  "role": "Tank",
+  "lane": "EXP Lane",
+  "info": "Tank dengan pemulihan HP otomatis dan tahan lama."
+ },
+ {
+  "no": 60,
+  "nama": "Hanabi",
+  "role": "Marksman",
+  "lane": "Gold Lane",
+  "info": "Marksman ninja dengan serangan cepat dan kemampuan perlambatan."
+ },
+ {
+  "no": 61,
+  "nama": "Chang'e",
+  "role": "Mage",
+  "lane": "Mid Lane",
+  "info": "Mage dengan damage area dan crowd control serta mobilitas."
+ },
+ {
+  "no": 62,
+  "nama": "Kaja",
+  "role": "Support",
+  "lane": "Roam",
+  "info": "Support yang menarik musuh ke tim dan mengunci dengan crowd control."
+ },
+ {
+  "no": 63,
+  "nama": "Selena",
+  "role": "Assassin",
+  "lane": "Jungle",
+  "info": "Assassin dengan bentuk kucing dan kemampuan menarget musuh."
+ },
+ {
+  "no": 64,
+  "nama": "Aldous",
+  "role": "Fighter",
+  "lane": "EXP Lane",
+  "info": "Fighter yang makin kuat lewat penumpukan skill bernilai."
+ },
+ {
+  "no": 65,
+  "nama": "Claude",
+  "role": "Marksman",
+  "lane": "Gold Lane",
+  "info": "Marksman dengan klon, damage kuat saat mode serangan bersama."
+ },
+ {
+  "no": 66,
+  "nama": "Vale",
+  "role": "Mage",
+  "lane": "Mid Lane",
+  "info": "Mage angin dengan crowd control dan damage jarak jauh."
+ },
+ {
+  "no": 67,
+  "nama": "Leomord",
+  "role": "Fighter",
+  "lane": "Jungle",
+  "info": "Fighter berkuda dengan mobilitas dan damage lewat hantu."
+ },
+ {
+  "no": 68,
+  "nama": "Lunox",
+  "role": "Mage",
+  "lane": "Mid Lane",
+  "info": "Mage dengan dua bentuk, gelap dan terang, dan kombo cepat."
+ },
+ {
+  "no": 69,
+  "nama": "Hanzo",
+  "role": "Assassin",
+  "lane": "Jungle",
+  "info": "Assassin ninja dengan bentuk bayangan dan damage kuat."
+ },
+ {
+  "no": 70,
+  "nama": "Belerick",
+  "role": "Tank",
+  "lane": "Roam",
+  "info": "Tank pohon dengan pertahanan tinggi dan crowd control area."
+ },
+ {
+  "no": 71,
+  "nama": "Kimmy",
+  "role": "Marksman",
+  "lane": "Gold Lane",
+  "info": "Marksman bersenjata laser dengan serangan jarak jauh sambil bergerak."
+ },
+ {
+  "no": 72,
+  "nama": "Thamuz",
+  "role": "Fighter",
+  "lane": "EXP Lane",
+  "info": "Fighter dengan cakar lava dan mobilitas lewat skill tarik."
+ },
+ {
+  "no": 73,
+  "nama": "Harith",
+  "role": "Mage",
+  "lane": "Mid Lane",
+  "info": "Mage dengan mobilitas tinggi dan damage dari mode pertarungan."
+ },
+ {
+  "no": 74,
+  "nama": "Minsitthar",
+  "role": "Fighter",
+  "lane": "EXP Lane",
+  "info": "Fighter dengan pertahanan tinggi dan kemampuan menarik musuh."
+ },
+ {
+  "no": 75,
+  "nama": "Kadita",
+  "role": "Mage",
+  "lane": "Mid Lane",
+  "info": "Mage putri duyung dengan damage area dan pengaruh air."
+ },
+ {
+  "no": 76,
+  "nama": "Faramis",
+  "role": "Mage",
+  "lane": "Mid Lane",
+  "info": "Mage pemanggil arwah dengan kebangkitan area dan pemulihan."
+ },
+ {
+  "no": 77,
+  "nama": "Badang",
+  "role": "Fighter",
+  "lane": "EXP Lane",
+  "info": "Fighter dengan damage area dan knockback besar."
+ },
+ {
+  "no": 78,
+  "nama": "Khufra",
+  "role": "Tank",
+  "lane": "Roam",
+  "info": "Tank yang mengurung musuh dan membuat mereka tidak bisa melarikan diri."
+ },
+ {
+  "no": 79,
+  "nama": "Granger",
+  "role": "Marksman",
+  "lane": "Gold Lane",
+  "info": "Marksman peluru dan burst tinggi dalam jarak jauh."
+ },
+ {
+  "no": 80,
+  "nama": "Guinevere",
+  "role": "Fighter",
+  "lane": "EXP Lane",
+  "info": "Fighter dengan crowd control berantai dan kekuatan ultimate besar."
+ },
+ {
+  "no": 81,
+  "nama": "Esmeralda",
+  "role": "Mage",
+  "lane": "EXP Lane",
+  "info": "Mage tangguh yang menyerap damage dan memulihkan HP."
+ },
+ {
+  "no": 82,
+  "nama": "Terizla",
+  "role": "Fighter",
+  "lane": "EXP Lane",
+  "info": "Fighter dengan pertahanan baja dan damage persentase HP musuh."
+ },
+ {
+  "no": 83,
+  "nama": "X.Borg",
+  "role": "Fighter",
+  "lane": "EXP Lane",
+  "info": "Fighter robot dengan damage bakar dan mode panas."
+ },
+ {
+  "no": 84,
+  "nama": "Ling",
+  "role": "Assassin",
+  "lane": "Jungle",
+  "info": "Assassin tembok dengan mobilitas vertikal tinggi dan damage cepat."
+ },
+ {
+  "no": 85,
+  "nama": "Dyrroth",
+  "role": "Fighter",
+  "lane": "EXP Lane",
+  "info": "Fighter pelahap darah dengan serangan berat dan lifesteal."
+ },
+ {
+  "no": 86,
+  "nama": "Lylia",
+  "role": "Mage",
+  "lane": "Mid Lane",
+  "info": "Mage dengan serangan jarak jauh dan kemampuan tembus kunci."
+ },
+ {
+  "no": 87,
+  "nama": "Baxia",
+  "role": "Tank",
+  "lane": "Roam",
+  "info": "Tank kura-kura yang membuat penurunan pemulihan musuh."
+ },
+ {
+  "no": 88,
+  "nama": "Masha",
+  "role": "Fighter",
+  "lane": "EXP Lane",
+  "info": "Fighter yang makin kuat saat HP rendah dan sangat tangguh."
+ },
+ {
+  "no": 89,
+  "nama": "Wanwan",
+  "role": "Marksman",
+  "lane": "Gold Lane",
+  "info": "Marksman dengan panah fokus dan kecepatan serang tinggi."
+ },
+ {
+  "no": 90,
+  "nama": "Silvanna",
+  "role": "Fighter",
+  "lane": "EXP Lane",
+  "info": "Fighter tombak dengan crowd control dan mobilitas lewat skill."
+ },
+ {
+  "no": 91,
+  "nama": "Cecilion",
+  "role": "Mage",
+  "lane": "Mid Lane",
+  "info": "Mage vampir dengan damage besar dan penumpukan lewat skill."
+ },
+ {
+  "no": 92,
+  "nama": "Carmilla",
+  "role": "Support",
+  "lane": "Roam",
+  "info": "Support dengan crowd control area dan damage dari darah."
+ },
+ {
+  "no": 93,
+  "nama": "Atlas",
+  "role": "Tank",
+  "lane": "Roam",
+  "info": "Tank pengikat dengan kemampuan menarik dan crowd control besar."
+ },
+ {
+  "no": 94,
+  "nama": "Popol and Kupa",
+  "role": "Marksman",
+  "lane": "Gold Lane",
+  "info": "Marksman duo serigala dengan jebakan dan damage cepat."
+ },
+ {
+  "no": 95,
+  "nama": "Yu Zhong",
+  "role": "Fighter",
+  "lane": "EXP Lane",
+  "info": "Fighter naga hitam dengan damage besar dan tahan lama."
+ },
+ {
+  "no": 96,
+  "nama": "Luo Yi",
+  "role": "Mage",
+  "lane": "Mid Lane",
+  "info": "Mage yin yang dengan crowd control dan damage area."
+ },
+ {
+  "no": 97,
+  "nama": "Benedetta",
+  "role": "Assassin",
+  "lane": "EXP Lane",
+  "info": "Assassin pedang dengan mobilitas tinggi dan damage satu arah."
+ },
+ {
+  "no": 98,
+  "nama": "Khaleed",
+  "role": "Fighter",
+  "lane": "EXP Lane",
+  "info": "Fighter pasir yang menahan damage dan menyerang cepat."
+ },
+ {
+  "no": 99,
+  "nama": "Barats",
+  "role": "Tank",
+  "lane": "EXP Lane",
+  "info": "Tank besar dengan damage dari gerakan dan tahan lama."
+ },
+ {
+  "no": 100,
+  "nama": "Brody",
+  "role": "Marksman",
+  "lane": "Gold Lane",
+  "info": "Marksman fisik yang bisa menahan musuh dan bersenjata ganda."
+ },
+ {
+  "no": 101,
+  "nama": "Yve",
+  "role": "Mage",
+  "lane": "Mid Lane",
+  "info": "Mage kosmik dengan damage area dan mobilitas."
+ },
+ {
+  "no": 102,
+  "nama": "Mathilda",
+  "role": "Support",
+  "lane": "Roam",
+  "info": "Support yang bisa tarik teman, memperkuat, dan menghajar."
+ },
+ {
+  "no": 103,
+  "nama": "Paquito",
+  "role": "Fighter",
+  "lane": "EXP Lane",
+  "info": "Fighter petarung dengan kombo cepat dan damage tinggi."
+ },
+ {
+  "no": 104,
+  "nama": "Gloo",
+  "role": "Tank",
+  "lane": "Roam",
+  "info": "Tank lendir yang membelah diri dan menahan lawan."
+ },
+ {
+  "no": 105,
+  "nama": "Beatrix",
+  "role": "Marksman",
+  "lane": "Gold Lane",
+  "info": "Marksman dengan empat senjata yang bisa ditukar sesuai situasi."
+ },
+ {
+  "no": 106,
+  "nama": "Phoveus",
+  "role": "Fighter",
+  "lane": "EXP Lane",
+  "info": "Fighter dengan kontrol area dan tahan banting."
+ },
+ {
+  "no": 107,
+  "nama": "Natan",
+  "role": "Marksman",
+  "lane": "Gold Lane",
+  "info": "Marksman sihir dengan serangan campuran dan crowd control."
+ },
+ {
+  "no": 108,
+  "nama": "Aulus",
+  "role": "Fighter",
+  "lane": "EXP Lane",
+  "info": "Fighter dengan serangan kombo dan pemulihan dari musuh."
+ },
+ {
+  "no": 109,
+  "nama": "Aamon",
+  "role": "Assassin",
+  "lane": "Jungle",
+  "info": "Assassin siluman dengan burst besar dan mobilitas serangan mendadak."
+ },
+ {
+  "no": 110,
+  "nama": "Valentina",
+  "role": "Mage",
+  "lane": "Mid Lane",
+  "info": "Mage yang meniru ultimate musuh dan menyalin kekuatan."
+ },
+ {
+  "no": 111,
+  "nama": "Edith",
+  "role": "Tank",
+  "lane": "Roam",
+  "info": "Tank dengan dua mode, tank dan marksman, dan mobilitas tinggi."
+ },
+ {
+  "no": 112,
+  "nama": "Floryn",
+  "role": "Support",
+  "lane": "Roam",
+  "info": "Support healer yang menyembuhkan HP tim dari jarak jauh."
+ },
+ {
+  "no": 113,
+  "nama": "Yin",
+  "role": "Fighter",
+  "lane": "EXP Lane",
+  "info": "Fighter dengan mobilitas dan kemampuan mengunci satu musuh."
+ },
+ {
+  "no": 114,
+  "nama": "Melissa",
+  "role": "Marksman",
+  "lane": "Gold Lane",
+  "info": "Marksman dengan boneka pendamping dan serangan jarak jauh."
+ },
+ {
+  "no": 115,
+  "nama": "Xavier",
+  "role": "Mage",
+  "lane": "Mid Lane",
+  "info": "Mage dengan serangan bintang dan jangkauan jauh."
+ },
+ {
+  "no": 116,
+  "nama": "Julian",
+  "role": "Fighter",
+  "lane": "EXP Lane",
+  "info": "Fighter dengan kombo cepat dan burst tinggi lewat ganda."
+ },
+ {
+  "no": 117,
+  "nama": "Fredrinn",
+  "role": "Fighter",
+  "lane": "EXP Lane",
+  "info": "Fighter penjaga hutan dengan damage persentase dan pemulihan dari kill."
+ },
+ {
+  "no": 118,
+  "nama": "Joy",
+  "role": "Assassin",
+  "lane": "Jungle",
+  "info": "Assassin dengan mobilitas tinggi dan burst dari gerakan cepat."
+ },
+ {
+  "no": 119,
+  "nama": "Novaria",
+  "role": "Mage",
+  "lane": "Mid Lane",
+  "info": "Mage dengan damage area dan jarak jauh serta pengawasan bintang."
+ },
+ {
+  "no": 120,
+  "nama": "Arlott",
+  "role": "Fighter",
+  "lane": "EXP Lane",
+  "info": "Fighter dengan mobilitas dan kekuatan berlipat saat dikombo."
+ },
+ {
+  "no": 121,
+  "nama": "Ixia",
+  "role": "Marksman",
+  "lane": "Gold Lane",
+  "info": "Marksman dengan serangan jarak jauh dan kemampuan menarget."
+ },
+ {
+  "no": 122,
+  "nama": "Nolan",
+  "role": "Assassin",
+  "lane": "Jungle",
+  "info": "Assassin dengan mobilitas dan serangan cepat dari belakang."
+ },
+ {
+  "no": 123,
+  "nama": "Cici",
+  "role": "Fighter",
+  "lane": "EXP Lane",
+  "info": "Fighter pesta dengan mobilitas dan damage berlapis."
+ },
+ {
+  "no": 124,
+  "nama": "Chip",
+  "role": "Support",
+  "lane": "Roam",
+  "info": "Support pengiriman yang membuka jalur teleportasi untuk tim."
+ },
+ {
+  "no": 125,
+  "nama": "Zhuxin",
+  "role": "Mage",
+  "lane": "Mid Lane",
+  "info": "Mage dengan crowd control area dan damage kuat."
+ },
+ {
+  "no": 126,
+  "nama": "Suyou",
+  "role": "Fighter",
+  "lane": "Jungle",
+  "info": "Fighter dan assassin dengan mobilitas dan penumpukan damage."
+ },
+ {
+  "no": 127,
+  "nama": "Lukas",
+  "role": "Fighter",
+  "lane": "EXP Lane",
+  "info": "Fighter dengan serangan fisik besar dan pertahanan kuat."
+ },
+ {
+  "no": 128,
+  "nama": "Kalea",
+  "role": "Support",
+  "lane": "Roam",
+  "info": "Support fighter dengan pemulihan dan pelindung dari jarak dekat."
+ },
+ {
+  "no": 129,
+  "nama": "Zetian",
+  "role": "Mage",
+  "lane": "Mid Lane",
+  "info": "Mage dengan damage area besar dan kontrol medan tempur."
+ },
+ {
+  "no": 130,
+  "nama": "Obsidia",
+  "role": "Marksman",
+  "lane": "Gold Lane",
+  "info": "Marksman energi gelap; Bone Shards bertumpuk membuat serangan dasar kena ekstra kali."
+ },
+ {
+  "no": 131,
+  "nama": "Sora",
+  "role": "Fighter",
+  "lane": "EXP Lane",
+  "info": "Fighter dan assassin dengan mobilitas dan burst tinggi."
+ },
+ {
+  "no": 132,
+  "nama": "Marcel",
+  "role": "Support",
+  "lane": "Roam",
+  "info": "Support fotografer jiwa dengan crowd control dan bantuan tim (dirilis 11 Maret 2026)."
+ },
+ {
+  "no": 133,
+  "nama": "Hirara",
+  "role": "Assassin",
+  "lane": "Jungle",
+  "info": "Assassin jungle terbaru dengan dua senjata, kombo seret, dan kebal CC sesaat (dirilis 17 Juni 2026)."
+ }
+]

@@ -1,0 +1,258 @@
+[
+ {
+  "nama": "Tackle",
+  "tipe": "Normal",
+  "kategori": "Physical",
+  "power": 40,
+  "akurasi": 100,
+  "pp": 35
+ },
+ {
+  "nama": "Quick Attack",
+  "tipe": "Normal",
+  "kategori": "Physical",
+  "power": 40,
+  "akurasi": 100,
+  "pp": 30
+ },
+ {
+  "nama": "Hyper Beam",
+  "tipe": "Normal",
+  "kategori": "Special",
+  "power": 150,
+  "akurasi": 90,
+  "pp": 5
+ },
+ {
+  "nama": "Thunderbolt",
+  "tipe": "Electric",
+  "kategori": "Special",
+  "power": 90,
+  "akurasi": 100,
+  "pp": 15
+ },
+ {
+  "nama": "Thunder",
+  "tipe": "Electric",
+  "kategori": "Special",
+  "power": 110,
+  "akurasi": 70,
+  "pp": 10
+ },
+ {
+  "nama": "Flamethrower",
+  "tipe": "Fire",
+  "kategori": "Special",
+  "power": 90,
+  "akurasi": 100,
+  "pp": 15
+ },
+ {
+  "nama": "Fire Blast",
+  "tipe": "Fire",
+  "kategori": "Special",
+  "power": 110,
+  "akurasi": 85,
+  "pp": 5
+ },
+ {
+  "nama": "Surf",
+  "tipe": "Water",
+  "kategori": "Special",
+  "power": 90,
+  "akurasi": 100,
+  "pp": 15
+ },
+ {
+  "nama": "Hydro Pump",
+  "tipe": "Water",
+  "kategori": "Special",
+  "power": 110,
+  "akurasi": 80,
+  "pp": 5
+ },
+ {
+  "nama": "Ice Beam",
+  "tipe": "Ice",
+  "kategori": "Special",
+  "power": 90,
+  "akurasi": 100,
+  "pp": 10
+ },
+ {
+  "nama": "Blizzard",
+  "tipe": "Ice",
+  "kategori": "Special",
+  "power": 110,
+  "akurasi": 70,
+  "pp": 5
+ },
+ {
+  "nama": "Earthquake",
+  "tipe": "Ground",
+  "kategori": "Physical",
+  "power": 100,
+  "akurasi": 100,
+  "pp": 10
+ },
+ {
+  "nama": "Psychic",
+  "tipe": "Psychic",
+  "kategori": "Special",
+  "power": 90,
+  "akurasi": 100,
+  "pp": 10
+ },
+ {
+  "nama": "Shadow Ball",
+  "tipe": "Ghost",
+  "kategori": "Special",
+  "power": 80,
+  "akurasi": 100,
+  "pp": 15
+ },
+ {
+  "nama": "Shadow Claw",
+  "tipe": "Ghost",
+  "kategori": "Physical",
+  "power": 70,
+  "akurasi": 100,
+  "pp": 15
+ },
+ {
+  "nama": "Close Combat",
+  "tipe": "Fighting",
+  "kategori": "Physical",
+  "power": 120,
+  "akurasi": 100,
+  "pp": 5
+ },
+ {
+  "nama": "Dragon Claw",
+  "tipe": "Dragon",
+  "kategori": "Physical",
+  "power": 80,
+  "akurasi": 100,
+  "pp": 15
+ },
+ {
+  "nama": "Dragon Pulse",
+  "tipe": "Dragon",
+  "kategori": "Special",
+  "power": 85,
+  "akurasi": 100,
+  "pp": 10
+ },
+ {
+  "nama": "Draco Meteor",
+  "tipe": "Dragon",
+  "kategori": "Special",
+  "power": 130,
+  "akurasi": 90,
+  "pp": 5
+ },
+ {
+  "nama": "Outrage",
+  "tipe": "Dragon",
+  "kategori": "Physical",
+  "power": 120,
+  "akurasi": 100,
+  "pp": 10
+ },
+ {
+  "nama": "Flash Cannon",
+  "tipe": "Steel",
+  "kategori": "Special",
+  "power": 80,
+  "akurasi": 100,
+  "pp": 10
+ },
+ {
+  "nama": "Iron Head",
+  "tipe": "Steel",
+  "kategori": "Physical",
+  "power": 80,
+  "akurasi": 100,
+  "pp": 15
+ },
+ {
+  "nama": "Solar Beam",
+  "tipe": "Grass",
+  "kategori": "Special",
+  "power": 120,
+  "akurasi": 100,
+  "pp": 10
+ },
+ {
+  "nama": "Giga Drain",
+  "tipe": "Grass",
+  "kategori": "Special",
+  "power": 75,
+  "akurasi": 100,
+  "pp": 10
+ },
+ {
+  "nama": "Energy Ball",
+  "tipe": "Grass",
+  "kategori": "Special",
+  "power": 90,
+  "akurasi": 100,
+  "pp": 10
+ },
+ {
+  "nama": "Stone Edge",
+  "tipe": "Rock",
+  "kategori": "Physical",
+  "power": 100,
+  "akurasi": 80,
+  "pp": 5
+ },
+ {
+  "nama": "Dark Pulse",
+  "tipe": "Dark",
+  "kategori": "Special",
+  "power": 80,
+  "akurasi": 100,
+  "pp": 15
+ },
+ {
+  "nama": "Moonblast",
+  "tipe": "Fairy",
+  "kategori": "Special",
+  "power": 95,
+  "akurasi": 100,
+  "pp": 15
+ },
+ {
+  "nama": "Play Rough",
+  "tipe": "Fairy",
+  "kategori": "Physical",
+  "power": 90,
+  "akurasi": 90,
+  "pp": 10
+ },
+ {
+  "nama": "U-turn",
+  "tipe": "Bug",
+  "kategori": "Physical",
+  "power": 70,
+  "akurasi": 100,
+  "pp": 20
+ },
+ {
+  "nama": "Brave Bird",
+  "tipe": "Flying",
+  "kategori": "Physical",
+  "power": 120,
+  "akurasi": 100,
+  "pp": 15
+ },
+ {
+  "nama": "Sludge Bomb",
+  "tipe": "Poison",
+  "kategori": "Special",
+  "power": 90,
+  "akurasi": 100,
+  "pp": 10
+ }
+]

@@ -1,0 +1,37 @@
+[
+ {
+  "nama": "Purifier",
+  "tipe": "Operator Skill",
+  "info": "Semburan api jarak dekat untuk membakar musuh."
+ },
+ {
+  "nama": "War Machine",
+  "tipe": "Operator Skill",
+  "info": "Peluncur granat untuk serangan area."
+ },
+ {
+  "nama": "Gravity Spark",
+  "tipe": "Operator Skill",
+  "info": "Senjata yang menarik dan menyetrum musuh."
+ },
+ {
+  "nama": "Sparrow",
+  "tipe": "Operator Skill",
+  "info": "Panah peledak yang bisa menahan musuh di area."
+ },
+ {
+  "nama": "Ballistic Shield",
+  "tipe": "Operator Skill",
+  "info": "Perisai yang melindungi dari tembakan depan."
+ },
+ {
+  "nama": "Annihilator",
+  "tipe": "Operator Skill",
+  "info": "Pistol berdamage besar dengan sedikit peluru."
+ },
+ {
+  "nama": "Stim Shot",
+  "tipe": "Operator Skill",
+  "info": "Suntikan untuk memulihkan HP dengan cepat."
+ }
+]
