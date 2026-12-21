@@ -171,37 +171,6 @@ export default [
     run: ({ m }) => m.reply(`◷ *ʀᴜɴᴛɪᴍᴇ*\n\nBot aktif selama *${runtime(process.uptime())}*`)
   },
   {
-    name: 'owner',
-    alias: ['creator'],
-    category: 'main',
-    desc: 'Kartu profil developer + kontak owner',
-    run: async ({ sock, m, sendButtons }) => {
-      const num = config.owner[0]
-      const photoUrl = 'https://docku.web.id/69036696953e.png'
-      const caption = [
-        '╭━━━〔 ᴅᴇᴠᴇʟᴏᴘᴇʀ 〕━━━╮',
-        `┃ ɴᴀᴍᴀ : ${config.ownerName}`,
-        `┃ ʙᴏᴛ  : ${config.botName}`,
-        '┃ ʀᴏʟᴇ : Creator & Developer',
-        '┃ ꜱᴛᴀᴛᴜꜱ : Official',
-        '╰━━━━━━━━━━━━━━━━━━╯',
-        '',
-        'Terima kasih sudah menggunakan DAFZZ BOT.',
-        `Saluran resmi: ${config.channel.link}`
-      ].join('\n')
-      try {
-        const photo = await getBuffer(photoUrl, { timeout: 15000 })
-        await sock.sendMessage(m.chat, { image: photo, caption }, { quoted: m.raw })
-      } catch {
-        await m.reply(caption)
-      }
-      const buttons = [button.url('◈ Chat Owner', `https://wa.me/${num}`), button.reply('☰ Menu', `${config.prefix[0]}menu`)]
-      if (config.links.channel) buttons.push(button.url('◈ Saluran', config.links.channel))
-      buttons.push(button.url('Telegram', config.links.telegram), button.url('Instagram', config.links.instagram))
-      await sendButtons({ text: `> ♔ *${smallCaps('owner bot')}*\n\n▸ *Nama* : ${config.ownerName}\n▸ *Nomor* : +${num}\n\n_Hubungi owner untuk kerja sama atau laporan bug._`, buttons })
-    }
-  },
-  {
     name: 'script',
     alias: ['sc', 'info'],
     category: 'main',
