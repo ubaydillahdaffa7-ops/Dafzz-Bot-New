@@ -54,7 +54,7 @@ export default [
         return sendStylePicker(sock, m, { current: cur, options: MENU_STYLES, title: 'menu style', prefixCmd: `${config.prefix[0]}setmenu` })
       }
       const st = resolveMenuStyle(args[0])
-      if (!st) return m.reply(`Versi tidak valid! Gunakan ${MENU_STYLES.map((s) => s.id).join(', ')}.\nKetik ${config.prefix[0]}setmenu tanpa argumen untuk memilih lewat tombol.`)
+      if (!st) return m.reply(`Versi tidak valid! Gunakan ${MENU_STYLES.map((s) => s.id).join(', ')}.\nKetik ${config.prefix[0]}setmenu tanpa argumen untuk melihat pilihan dalam bentuk teks.`)
       setMenuStyle(st.id)
       let photo = false
       const src = m.type === 'imageMessage' ? m : m.quoted?.type === 'imageMessage' ? m.quoted : null
