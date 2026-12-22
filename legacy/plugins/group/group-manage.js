@@ -16,14 +16,14 @@ const __vdir = require('path').join(__dirname, "../../lib/ext/plugins/group").sp
 module.exports = __vx.plugin("group/group-manage", __meta, async function () {
   const __dirname = __vdir, __filename = __vdir + '/group-manage.js'
   const __vxExports = {};
-  const handler = async (m, { text, participants, groupMetadata, command }) => {
+  const handler = async (m, { conn, text, participants, groupMetadata, command }) => {
    const target = m.quoted ? m.quoted.sender : m.mentionedJid && m.mentionedJid[0] ? m.mentionedJid[0] : text ? text.replace(/[^0-9]/g, '') + '@s.whatsapp.net' : null;
   
    const cmd = ['add', 'kick', 'promote', 'demote'];
   
    if (cmd.includes(command) && !target) return m.reply('Reply/tag siapa yang ingin di proses.');
   
-   const inGc = participants.some((v) => v.jid == target || v.id === target || v.phoneNumber === target);
+   const groupParticipants = Array.isArray(participants) ? participants : (groupMetadata?.participants || []);\n   const inGc = groupParticipants.some((v) => v.jid == target || v.id === target || v.phoneNumber === target);
   
    switch (command) {
     case 'add':
@@ -51,31 +51,31 @@ module.exports = __vx.plugin("group/group-manage", __meta, async function () {
   
     case 'kick':
      if (!inGc) return m.reply('User tidak ada dalam grup.');
-     conn.groupParticipantsUpdate(m.chat, [target], 'remove');
-     m.reply(`Berhasil kick: @${target.split('@')[0]}`);
+     await conn.groupParticipantsUpdate(m.chat, [target], 'remove');
+     await m.reply(`Berhasil kick: @${target.split('@')[0]}`);
      break;
   
     case 'promote':
      if (!inGc) return m.reply('User tidak berada dalam grup!');
-     conn.groupParticipantsUpdate(m.chat, [target], 'promote');
-     m.reply(`Promote: @${target.split('@')[0]}`);
+     await conn.groupParticipantsUpdate(m.chat, [target], 'promote');
+     await m.reply(`Promote: @${target.split('@')[0]}`);
      break;
   
     case 'demote':
      if (!inGc) return m.reply('User tidak berada dalam grup!');
-     conn.groupParticipantsUpdate(m.chat, [target], 'demote');
-     m.reply(`Demote: @${target.split('@')[0]}`);
+     await conn.groupParticipantsUpdate(m.chat, [target], 'demote');
+     await m.reply(`Demote: @${target.split('@')[0]}`);
      break;
   
     // ✓ FIXED SECTION
     case 'opengc':
      await conn.groupSettingUpdate(m.chat, 'not_announcement');
-     m.reply('Grup berhasil dibuka (semua member bisa chat).');
+     await m.reply('Grup berhasil dibuka (semua member bisa chat).');
      break;
   
     case 'closegc':
      await conn.groupSettingUpdate(m.chat, 'announcement');
-     m.reply('Grup berhasil ditutup (hanya admin yang bisa chat).');
+     await m.reply('Grup berhasil ditutup (hanya admin yang bisa chat).');
      break;
   
     default:
