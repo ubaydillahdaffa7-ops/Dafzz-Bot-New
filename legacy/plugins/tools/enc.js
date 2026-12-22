@@ -1,7 +1,7 @@
 // tools/enc — satu file: metadata + kode fitur (gabungan dari engine2/plugins/tools/enc.js)
 const __vx = require("../../lib/adapter/e2.js")
 const __meta = {
-  "command": ["obfuscate","encrypt"],
+  "command": ["obfuscate","encrypt","enc"],
   "category": "tools",
   "owner": false,
   "group": false,
@@ -16,26 +16,49 @@ module.exports = __vx.plugin("tools/enc", __meta, async function () {
   const __vxExports = {};
   const JavaScriptObfuscator = __vxDef(require("javascript-obfuscator"));
   
-  let handler = async (m, {
-      args
-  }) => {
+  let handler = async (m, { args = [] }) => {
+      const modes = ["low", "high"];
+      const usage = "Reply kode JavaScript yang ingin di-obfuscate, lalu ketik salah satu:\\n.obfuscate low\\n.obfuscate high";
+      const source = String(m.quoted?.text || "").trim();
+      if (!source) return m.reply(usage);
+
+      const type = String(args[0] || "").toLowerCase();
+      if (!modes.includes(type)) return m.reply(usage);
+      if (source.length > 50000) return m.reply("✕ Kode terlalu panjang. Batas maksimal 50.000 karakter.");
+
       try {
-          const modes = ["low", "high"]
-          const usage = "Reply Codenyanya!!!\n\n*Example:*\n.obfuscate high"
-          if (!m.quoted) return m.reply(usage)
-          const type = args.shift().toLowerCase()
-          if (!modes.includes(type)) return m.reply(usage)
-          const message = type === "high" ? await Encrypt(m.quoted.text) : await Decrypt(m.quoted.text)
-          if (args.length >= 2) {
-              const texts = args.slice(1).join(" ")
-              const response = type === "high" ? await Encrypt(texts) : await Decrypt(texts)
-              return m.reply(response)
-          }
-  
-          return m.reply(message)
-  
+          const options = type === "high"
+              ? {
+                  compact: true,
+                  controlFlowFlattening: true,
+                  controlFlowFlatteningThreshold: 0.75,
+                  numbersToExpressions: true,
+                  simplify: true,
+                  stringArray: true,
+                  stringArrayShuffle: true,
+                  stringArrayThreshold: 0.75,
+                  splitStrings: true,
+                  splitStringsChunkLength: 5,
+                  sourceMap: false
+              }
+              : {
+                  compact: true,
+                  controlFlowFlattening: false,
+                  deadCodeInjection: false,
+                  numbersToExpressions: true,
+                  simplify: true,
+                  stringArray: true,
+                  stringArrayShuffle: true,
+                  stringArrayThreshold: 0.25,
+                  splitStrings: false,
+                  sourceMap: false
+              };
+
+          const output = JavaScriptObfuscator.obfuscate(source, options).getObfuscatedCode();
+          if (!output) throw new Error("Hasil obfuscation kosong.");
+          return m.reply(output);
       } catch (e) {
-          await m.reply(eror)
+          return m.reply(`✕ Gagal melakukan obfuscation: ${e?.message || e}`);
       }
   }
   handler.help = ['encrypt']
@@ -61,14 +84,6 @@ module.exports = __vx.plugin("tools/enc", __meta, async function () {
       return obfuscationResult.getObfuscatedCode()
   }
   
-  async function Decrypt(encryptedCode) {
-      const decryptedCode = JavaScriptObfuscator.obfuscate(encryptedCode, {
-          compact: false,
-          controlFlowFlattening: true,
-      }).getObfuscatedCode()
-  
-      return decryptedCode
-  }
   Object.defineProperty(__vxExports, "default", { enumerable: true, get: () => __vxDefault });
   return __vxExports
 })
