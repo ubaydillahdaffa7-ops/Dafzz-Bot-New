@@ -49,93 +49,105 @@ module.exports = __vx.plugin("group/cekonline", __meta, async function () {
   }
   
   async function handler(m, { sock }) {
-      m.react('[cari]')
-      
+      if (!m.isGroup && !String(m.chat || "").endsWith("@g.us")) {
+          return m.reply("Perintah ini hanya dapat digunakan di dalam grup.");
+      }
+
+      m.react('[cari]');
+      let presenceHandler;
+      let listening = false;
+
       try {
-          const groupMetadata = m.groupMetadata
-          const participants = m.groupMembers
-          
-          if (participants.length === 0) {
-              m.react('✕')
-              return m.reply(`✕ *ɢᴀɢᴀʟ*\n\n> Tidak bisa mendapatkan data member grup`)
+          // Jangan bergantung pada properti adapter yang bisa tidak terisi.
+          const groupMetadata = m.groupMetadata || await sock.groupMetadata(m.chat);
+          const participants = Array.isArray(m.groupMembers) && m.groupMembers.length
+              ? m.groupMembers
+              : (Array.isArray(groupMetadata?.participants) ? groupMetadata.participants : []);
+
+          if (!participants.length) {
+              m.react('✕');
+              return m.reply("Gagal membaca daftar anggota grup. Coba lagi setelah bot memuat metadata grup.");
           }
-          
-          await m.reply(`[cari] *ᴍᴇɴᴄᴀʀɪ ᴍᴇᴍʙᴇʀ ᴏɴʟɪɴᴇ...*\n\n> Menunggu response dari ${participants.length} member\n> Estimasi: 5-10 detik`)
-          
-          const presences = {}
-          
-          const presenceHandler = (update) => {
-              if (update.id === m.chat && update.presences) {
-                  for (const [jid, presence] of Object.entries(update.presences)) {
-                      if (presence.lastKnownPresence === 'available' || 
-                          presence.lastKnownPresence === 'composing' || 
-                          presence.lastKnownPresence === 'recording') {
-                          presences[jid] = presence.lastKnownPresence
-                      }
+
+          const memberIds = participants
+              .map(p => typeof p === "string" ? p : p?.id || p?.jid)
+              .filter(id => typeof id === "string" && id.includes("@"));
+
+          if (!memberIds.length) {
+              m.react('✕');
+              return m.reply("Data anggota grup tidak valid atau belum tersedia.");
+          }
+
+          await m.reply(`[cari] *ᴍᴇɴᴄᴀʀɪ ᴍᴇᴍʙᴇʀ ᴏɴʟɪɴᴇ...*\n\n> Memeriksa ${memberIds.length} anggota grup\n> Mohon tunggu sebentar.`);
+
+          const presences = Object.create(null);
+          presenceHandler = (update) => {
+              if (update?.id !== m.chat || !update.presences) return;
+              for (const [jid, presence] of Object.entries(update.presences)) {
+                  const state = presence?.lastKnownPresence;
+                  if (state === "available" || state === "composing" || state === "recording") {
+                      presences[jid] = state;
                   }
               }
+          };
+
+          sock.ev.on("presence.update", presenceHandler);
+          listening = true;
+
+          // Subscribe bertahap agar grup besar tidak membanjiri socket.
+          const batchSize = 10;
+          for (let i = 0; i < memberIds.length; i += batchSize) {
+              const batch = memberIds.slice(i, i + batchSize);
+              await Promise.all(batch.map(jid =>
+                  Promise.resolve(sock.presenceSubscribe(jid)).catch(() => null)
+              ));
+              if (i + batchSize < memberIds.length) {
+                  await new Promise(resolve => setTimeout(resolve, 350));
+              }
           }
-          
-          sock.ev.on('presence.update', presenceHandler)
-          
-          const batchSize = 10
-          for (let i = 0; i < participants.length; i += batchSize) {
-              const batch = participants.slice(i, i + batchSize)
-              await Promise.all(batch.map(p => 
-                  sock.presenceSubscribe(p.id).catch(() => {})
-              ))
-              await new Promise(resolve => setTimeout(resolve, 500))
-          }
-          
-          await new Promise(resolve => setTimeout(resolve, 5000))
-          
-          sock.ev.off('presence.update', presenceHandler)
-          
-          const onlineMembers = Object.keys(presences)
-          const mentions = onlineMembers
-          
-          let text = `[grafik] *ᴄᴇᴋ ᴏɴʟɪɴᴇ*\n\n`
-          text += `╭┈┈⬡「 [doc] *ɪɴꜰᴏ ɢʀᴜᴘ* 」\n`
-          text += `┃ [group] ɴᴀᴍᴀ: *${groupMetadata.subject}*\n`
-          text += `┃ [user] ᴛᴏᴛᴀʟ: \`${participants.length}\` member\n`
-          text += `┃ [hijau] ᴏɴʟɪɴᴇ: \`${onlineMembers.length}\` member\n`
-          text += `╰┈┈⬡\n\n`
-          
-          if (onlineMembers.length === 0) {
-              text += `> _Tidak ada member yang terdeteksi online_\n`
-              text += `> _Pastikan member telah membuka WA_`
+
+          await new Promise(resolve => setTimeout(resolve, 5000));
+
+          const onlineMembers = Object.keys(presences);
+          let output = `[grafik] *ᴄᴇᴋ ᴏɴʟɪɴᴇ*\n\n`;
+          output += `╭┈┈⬡「 [doc] *ɪɴꜰᴏ ɢʀᴜᴘ* 」\n`;
+          output += `┃ [group] ɴᴀᴍᴀ: *${groupMetadata?.subject || "Grup"}*\n`;
+          output += `┃ [user] ᴛᴏᴛᴀʟ: \`${memberIds.length}\` member\n`;
+          output += `┃ [hijau] ᴏɴʟɪɴᴇ: \`${onlineMembers.length}\` member\n`;
+          output += `╰┈┈⬡\n\n`;
+
+          if (!onlineMembers.length) {
+              output += "> Tidak ada anggota yang terdeteksi online selama pemeriksaan.\n";
+              output += "> Status online WhatsApp tidak selalu dibagikan ke bot.";
           } else {
-              text += `╭┈┈⬡「 [hijau] *ᴍᴇᴍʙᴇʀ ᴏɴʟɪɴᴇ* 」\n`
-              
-              let count = 0
-              for (const jid of onlineMembers) {
-                  if (count >= 50) {
-                      text += `┃ ... dan ${onlineMembers.length - 50} member lainnya\n`
-                      break
-                  }
-                  const number = jid.split('@')[0]
-                  const participant = participants.find(p => p.id === jid)
-                  const isAdmin = participant?.admin === 'admin' || participant?.admin === 'superadmin'
-                  const adminBadge = isAdmin ? ' [owner]' : ''
-                  
-                  let statusIcon = '[hijau]'
-                  if (presences[jid] === 'composing') statusIcon = '[PC]'
-                  if (presences[jid] === 'recording') statusIcon = '[mic]'
-                  
-                  text += `┃ ${statusIcon} @${number}${adminBadge}\n`
-                  count++
+              output += `╭┈┈⬡「 [hijau] *ᴍᴇᴍʙᴇʀ ᴏɴʟɪɴᴇ* 」\n`;
+              for (const jid of onlineMembers.slice(0, 50)) {
+                  const participant = participants.find(p => (typeof p === "string" ? p : p?.id || p?.jid) === jid);
+                  const isAdmin = participant?.admin === "admin" || participant?.admin === "superadmin";
+                  const status = presences[jid] === "composing" ? "[PC]"
+                      : presences[jid] === "recording" ? "[mic]" : "[hijau]";
+                  output += `┃ ${status} @${jid.split("@")[0]}${isAdmin ? " [admin]" : ""}\n`;
               }
-              
-              text += `╰┈┈⬡\n\n`
-              text += `> [hijau] Online | [PC] Mengetik | [mic] Rekam Audio`
+              if (onlineMembers.length > 50) {
+                  output += `┃ ... dan ${onlineMembers.length - 50} anggota lainnya\n`;
+              }
+              output += `╰┈┈⬡\n\n> [hijau] Online | [PC] Mengetik | [mic] Merekam audio`;
           }
-          
-          m.react('✓')
-          await m.reply(text, { mentions: mentions })
-          
+
+          m.react('✓');
+          await m.reply(output, { mentions: onlineMembers });
       } catch (error) {
-          m.react('[nuklir]')
-          m.reply(te(m.prefix, m.command, m.pushName))
+          console.error("[cekonline] gagal:", {
+              name: error?.name || "Error",
+              message: String(error?.message || error).slice(0, 240),
+              chat: m.chat
+          });
+          m.react('[nuklir]');
+          return m.reply("Gagal memeriksa status anggota grup. Pastikan bot masih terhubung, lalu coba lagi. Detail error sudah dicatat di log bot.");
+      } finally {
+          if (listening && presenceHandler) {
+              sock.ev.off("presence.update", presenceHandler);
+          }
       }
   }
   
