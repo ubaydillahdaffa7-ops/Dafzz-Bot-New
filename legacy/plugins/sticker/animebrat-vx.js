@@ -1,4 +1,4 @@
-// sticker/animebrat — generator lokal berbasis aset anime + Canvas
+// sticker/animebrat — generator lokal berbasis aset anime + Jimp (tanpa native Canvas)
 const __vx = require("../../lib/adapter/e3.js")
 const __meta = {
   "name": "bratanime",
@@ -16,14 +16,14 @@ const __meta = {
   "energi": 1,
   "needs": { "apikeys": [], "scrapers": [], "assets": [] }
 }
-const __vdir = require('path').join(__dirname, "../../lib/ext/plugins/sticker").split('\\').join('/')
+const __vdir = require('path').join(__dirname, "../../lib/ext/plugins/sticker").split('\\\\').join('/')
 module.exports = __vx.plugin("sticker/animebrat", __meta, async function () {
   const __dirname = __vdir, __filename = __vdir + '/animebrat.js'
   const __vxDef = (m) => (m && m.__esModule ? m.default : m);
   const __vxExports = {};
   const fs = require("node:fs");
   const path = require("node:path");
-  const { createCanvas, loadImage, GlobalFonts } = require("@napi-rs/canvas");
+  const Jimp = __vxDef(require("jimp"));
   const config = __vxDef(require("../../lib/ext/config.e3.js"));
 
   const pluginConfig = {
@@ -43,11 +43,6 @@ module.exports = __vx.plugin("sticker/animebrat", __meta, async function () {
   };
 
   const ASSET_DIR = path.resolve(__dirname, '../../../../assets/brat');
-  const FONT_PATH = path.join(ASSET_DIR, 'classic-impact.ttf');
-  const CANVAS_MAX = 512;
-  let fontRegistered = false;
-
-  // Koordinat area kertas dinyatakan sebagai rasio terhadap ukuran gambar asli.
   const TEMPLATES = [
     { file: 'bratanime.jpeg', paper: { x: .193, y: .449, w: .622, h: .368 } },
     { file: 'bratchika.jpeg', paper: { x: .163, y: .532, w: .575, h: .405 } },
@@ -58,107 +53,85 @@ module.exports = __vx.plugin("sticker/animebrat", __meta, async function () {
     { file: 'bratumaru.jpeg', paper: { x: .166, y: .468, w: .548, h: .350 } }
   ];
 
-  function wrapLine(ctx, value, maxWidth) {
-    const words = value.split(/\\s+/).filter(Boolean);
+  const FONT_OPTIONS = [
+    Jimp.FONT_SANS_64_BLACK,
+    Jimp.FONT_SANS_32_BLACK,
+    Jimp.FONT_SANS_16_BLACK,
+    Jimp.FONT_SANS_8_BLACK
+  ];
+
+  function wrapText(font, text, maxWidth) {
+    const words = text.split(/\\s+/).filter(Boolean);
     const lines = [];
     let line = '';
     for (const word of words) {
       const candidate = line ? line + ' ' + word : word;
-      if (ctx.measureText(candidate).width <= maxWidth) {
+      if (Jimp.measureText(font, candidate) <= maxWidth) {
         line = candidate;
-        continue;
-      }
-      if (line) lines.push(line);
-      if (ctx.measureText(word).width <= maxWidth) {
-        line = word;
-        continue;
-      }
-      let part = '';
-      for (const char of [...word]) {
-        if (part && ctx.measureText(part + char).width > maxWidth) {
-          lines.push(part);
-          part = char;
+      } else {
+        if (line) lines.push(line);
+        if (Jimp.measureText(font, word) <= maxWidth) {
+          line = word;
         } else {
-          part += char;
+          let part = '';
+          for (const char of [...word]) {
+            if (part && Jimp.measureText(font, part + char) > maxWidth) {
+              lines.push(part);
+              part = char;
+            } else {
+              part += char;
+            }
+          }
+          line = part;
         }
       }
-      line = part;
     }
     if (line) lines.push(line);
     return lines;
   }
 
-  function drawPaperText(ctx, text, paper) {
-    const padX = paper.w * 0.065;
-    const padY = paper.h * 0.09;
-    const x = paper.x + padX;
-    const y = paper.y + padY;
-    const width = paper.w - padX * 2;
-    const height = paper.h - padY * 2;
-    let chosen = null;
+  async function createAnimeBratSticker(text) {
+    const available = TEMPLATES.filter(item => fs.existsSync(path.join(ASSET_DIR, item.file)));
+    if (!available.length) throw new Error('Aset gambar anime di legacy/assets/brat tidak ditemukan');
 
-    for (let size = Math.min(58, height * 0.34); size >= 13; size -= 1) {
-      ctx.font = 'bold ' + Math.floor(size) + 'px BratAnime, Impact, sans-serif';
-      const lines = wrapLine(ctx, text, width);
-      const lineHeight = size * 1.13;
-      if (lines.length <= 7 && lines.length * lineHeight <= height) {
-        chosen = { size, lines, lineHeight };
+    const selected = available[Math.floor(Math.random() * available.length)];
+    const image = await Jimp.read(path.join(ASSET_DIR, selected.file));
+    const paper = {
+      x: Math.round(selected.paper.x * image.bitmap.width),
+      y: Math.round(selected.paper.y * image.bitmap.height),
+      w: Math.round(selected.paper.w * image.bitmap.width),
+      h: Math.round(selected.paper.h * image.bitmap.height)
+    };
+    const paddingX = Math.max(8, Math.round(paper.w * 0.065));
+    const paddingY = Math.max(8, Math.round(paper.h * 0.09));
+    const maxWidth = paper.w - paddingX * 2;
+    const maxHeight = paper.h - paddingY * 2;
+
+    let fitted = null;
+    for (const fontPath of FONT_OPTIONS) {
+      const font = await Jimp.loadFont(fontPath);
+      const lines = wrapText(font, text, maxWidth);
+      const lineHeight = font.common.lineHeight || 64;
+      if (lines.length <= 7 && lines.length * lineHeight <= maxHeight) {
+        fitted = { font, lines, lineHeight };
         break;
       }
     }
-
-    if (!chosen) {
-      const size = 13;
-      ctx.font = 'bold ' + size + 'px BratAnime, Impact, sans-serif';
-      const lines = wrapLine(ctx, text, width).slice(0, 7);
-      chosen = { size, lines, lineHeight: size * 1.13 };
+    if (!fitted) {
+      const font = await Jimp.loadFont(Jimp.FONT_SANS_8_BLACK);
+      fitted = { font, lines: wrapText(font, text, maxWidth).slice(0, 7), lineHeight: font.common.lineHeight || 8 };
     }
 
-    const totalHeight = chosen.lines.length * chosen.lineHeight;
-    const startY = y + (height - totalHeight) / 2 + chosen.lineHeight / 2;
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(x, y, width, height);
-    ctx.clip();
-    ctx.font = 'bold ' + Math.floor(chosen.size) + 'px BratAnime, Impact, sans-serif';
-    ctx.fillStyle = '#171717';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.lineJoin = 'round';
-    chosen.lines.forEach((line, index) => {
-      ctx.fillText(line, paper.x + paper.w / 2, startY + index * chosen.lineHeight);
-    });
-    ctx.restore();
-  }
-
-  async function createAnimeBratSticker(text) {
-    if (!fontRegistered && fs.existsSync(FONT_PATH)) {
-      GlobalFonts.register(fs.readFileSync(FONT_PATH), 'BratAnime');
-      fontRegistered = true;
+    const totalHeight = fitted.lines.length * fitted.lineHeight;
+    let y = paper.y + Math.max(0, (paper.h - totalHeight) / 2);
+    for (const line of fitted.lines) {
+      const lineWidth = Jimp.measureText(fitted.font, line);
+      const x = paper.x + Math.max(0, (paper.w - lineWidth) / 2);
+      image.print(fitted.font, x, y, line);
+      y += fitted.lineHeight;
     }
 
-    const available = TEMPLATES.filter(item => fs.existsSync(path.join(ASSET_DIR, item.file)));
-    if (!available.length) {
-      throw new Error('Aset gambar anime di legacy/assets/brat tidak ditemukan');
-    }
-
-    const selected = available[Math.floor(Math.random() * available.length)];
-    const image = await loadImage(path.join(ASSET_DIR, selected.file));
-    const scale = CANVAS_MAX / Math.max(image.width, image.height);
-    const width = Math.max(1, Math.round(image.width * scale));
-    const height = Math.max(1, Math.round(image.height * scale));
-    const canvas = createCanvas(width, height);
-    const ctx = canvas.getContext('2d');
-
-    ctx.drawImage(image, 0, 0, width, height);
-    drawPaperText(ctx, text, {
-      x: selected.paper.x * width,
-      y: selected.paper.y * height,
-      w: selected.paper.w * width,
-      h: selected.paper.h * height
-    });
-
-    return canvas.encode('png');
+    return await image.getBufferAsync(Jimp.MIME_PNG);
   }
 
   async function handler(m, { sock }) {
@@ -182,7 +155,7 @@ module.exports = __vx.plugin("sticker/animebrat", __meta, async function () {
       globalThis.__dinomdCatch?.(error);
       console.error('[animebrat] Gagal membuat stiker lokal:', error);
       m.react('[nuklir]');
-      return m.reply('Gagal membuat stiker Anime Brat lokal. Periksa aset gambar dan dukungan Canvas.\\n> ' + String(error.message || error).slice(0, 180));
+      return m.reply('Gagal membuat stiker Anime Brat lokal. Periksa aset gambar dan dukungan Jimp.\\n> ' + String(error.message || error).slice(0, 180));
     }
   }
 
