@@ -26,10 +26,12 @@ module.exports = __vx.plugin("vxnew/downloader/savett", __meta, async function (
       
       await m.react('[wait]').catch(() => {})
       try {
-          let apiKey = global.apikey?.vxapi
-          let url = `${global.web}/api/downloader/savett?apikey=${apiKey}&url=${encodeURIComponent(text.trim())}`
-          let res = await fetch(url)
-          let json = await res.json()
+          const apiKey = global.apikey?.vxapi
+          if (!global.web || !apiKey) throw new Error('Konfigurasi API SaveTT belum tersedia.')
+          const url = `${String(global.web).replace(/\/$/, '')}/api/downloader/savett?apikey=${encodeURIComponent(apiKey)}&url=${encodeURIComponent(text.trim())}`
+          const res = await fetch(url, { signal: AbortSignal.timeout(45000) })
+          if (!res.ok) throw new Error(`API SaveTT HTTP ${res.status}`)
+          const json = await res.json()
           
           if (!json.status || !json.result) throw new Error(json.error || 'Gagal memproses video SaveTT')
           
@@ -44,7 +46,8 @@ module.exports = __vx.plugin("vxnew/downloader/savett", __meta, async function (
               `✦ *Request by:* ${m.pushName || 'User'}`
           
           if (resData.type === 'slide' || (resData.images && resData.images.length > 0)) {
-              let images = resData.images || []
+              let images = Array.isArray(resData.images) ? resData.images.filter(value => { try { return new URL(value).protocol === 'https:' } catch { return false } }).slice(0, 10) : []
+              if (!images.length) throw new Error('URL foto slide tidak tersedia atau tidak valid.')
               await m.reply(`[img] Menemukan *${images.length}* foto slide, sedang mengirim...`)
               for (let i = 0; i < images.length; i++) {
                   await conn.sendMessage(m.chat, {
@@ -65,6 +68,7 @@ module.exports = __vx.plugin("vxnew/downloader/savett", __meta, async function (
           
           let videoUrl = resData.nowm || resData.video || resData.download_url || resData.url
           if (!videoUrl) throw new Error('Link video tidak ditemukan')
+          try { if (new URL(videoUrl).protocol !== 'https:') throw new Error() } catch { throw new Error('URL video tidak valid atau tidak aman.') }
           
           await conn.sendMessage(m.chat, {
               video: { url: videoUrl },
