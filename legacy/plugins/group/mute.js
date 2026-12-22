@@ -13,7 +13,7 @@ const __meta = {
   "private": false,
   "premium": false,
   "admin": true,
-  "botAdmin": false,
+  "botAdmin": true,
   "cooldown": 5,
   "energi": 0,
   "needs": {
@@ -39,20 +39,20 @@ module.exports = __vx.plugin("group/mute", __meta, async function () {
       isGroup: true,
       isPrivate: false,
       isAdmin: true,
-      isBotAdmin: false,
+      isBotAdmin: true,
       cooldown: 5,
       energi: 0,
       isEnabled: true
   }
   
-  function handler(m, { sock }) {
+  async function handler(m, { sock }) {
       const db = getDatabase()
       const group = db.getGroup(m.chat) || {}
-      const groupName = m.groupMetadata.subject
+      const groupName = m.groupMetadata?.subject || 'grup ini'
   
       if (group.mute) return m.reply('✕ Grup sudah dalam keadaan mute.')
   
-      db.setGroup(m.chat, { ...group, mute: true })
+      await sock.groupSettingUpdate(m.chat, 'announcement')\n      db.setGroup(m.chat, { ...group, mute: true })
       m.reply(`✓ Grup *${groupName}* berhasil di-mute oleh @${m.sender.split('@')[0]}\n\nHanya admin yang bisa mengirim pesan.\nKetik *${m.prefix}unmute* untuk membuka kembali.`, { mentions: [m.sender] })
   }
   
