@@ -188,31 +188,76 @@ module.exports = __vx.plugin("asupan/asupantiktok", __meta, async function () {
       const caption = video.text || video.title || `Video TikTok @${video.authorHandle || query}`;
 
       try {
-        // Unduh langsung dari CDN TikTok agar tidak melewati downloader stream
-        // milik sendMedia yang gagal membaca URL CDN tertentu.
-        const mediaResponse = await fetch(video.mediaUrls[0], {
-          headers: {
-            "user-agent": "Mozilla/5.0 (Linux; Android 10) AppleWebKit/537.36 Chrome/120.0.0.0 Mobile Safari/537.36",
-            "referer": "https://www.tiktok.com/",
-            "accept": "video/mp4,video/*;q=0.9,*/*;q=0.8",
-          },
-          signal: AbortSignal.timeout(60000),
-        });
-
-        if (!mediaResponse.ok) {
-          throw new Error(`TikTok CDN HTTP ${mediaResponse.status}`);
-        }
-
-        const contentLength = Number(mediaResponse.headers.get("content-length") || 0);
+        // Unduh media dengan batas ukuran agar penggunaan RAM tetap terkendali.
         const maxVideoBytes = 50 * 1024 * 1024;
-        if (contentLength > maxVideoBytes) {
-          throw new Error(`Ukuran video terlalu besar (${Math.ceil(contentLength / 1024 / 1024)} MB)`);
-        }
+        const downloadVideo = async (mediaUrl) => {
+          const mediaResponse = await fetch(mediaUrl, {
+            headers: {
+              "user-agent": "Mozilla/5.0 (Linux; Android 10) AppleWebKit/537.36 Chrome/120.0.0.0 Mobile Safari/537.36",
+              "referer": "https://www.tiktok.com/",
+              "accept": "video/mp4,video/*;q=0.9,*/*;q=0.8",
+            },
+            signal: AbortSignal.timeout(60000),
+          });
+          if (!mediaResponse.ok) throw new Error(`TikTok CDN HTTP ${mediaResponse.status}`);
+          const contentLength = Number(mediaResponse.headers.get("content-length") || 0);
+          if (contentLength > maxVideoBytes) {
+            throw new Error(`Ukuran video terlalu besar (${Math.ceil(contentLength / 1024 / 1024)} MB)`);
+          }
+          const buffer = Buffer.from(await mediaResponse.arrayBuffer());
+          if (!buffer.length) throw new Error("TikTok CDN mengirim video kosong");
+          if (buffer.length > maxVideoBytes) {
+            throw new Error(`Ukuran video melebihi batas 50 MB (${Math.ceil(buffer.length / 1024 / 1024)} MB)`);
+          }
+          return buffer;
+        };
 
-        const videoBuffer = Buffer.from(await mediaResponse.arrayBuffer());
-        if (!videoBuffer.length) throw new Error("TikTok CDN mengirim video kosong");
-        if (videoBuffer.length > maxVideoBytes) {
-          throw new Error(`Ukuran video melebihi batas 50 MB (${Math.ceil(videoBuffer.length / 1024 / 1024)} MB)`);
+        let videoBuffer;
+        try {
+          videoBuffer = await downloadVideo(video.mediaUrls[0]);
+        } catch (downloadError) {
+          // On 403, ask TrueScrape for fresh metadata for this exact public post.
+          // This is one additional API call (normally 1 credit); it does not bypass TikTok access controls.
+          const isTikTok403 = /^TikTok CDN HTTP 403$/.test(String(downloadError.message || ""));
+          let refreshedMediaUrl = null;
+          const postUrl = video.url;
+          let validPostUrl = false;
+          try {
+            const parsedPostUrl = new URL(postUrl);
+            validPostUrl = ["www.tiktok.com", "m.tiktok.com", "tiktok.com"].includes(parsedPostUrl.hostname) && parsedPostUrl.pathname.includes("/video/");
+          } catch {}
+
+          if (isTikTok403 && validPostUrl) {
+            try {
+              const detailApiUrl = new URL("https://api.truescrape.com/v1/tiktok/video");
+              detailApiUrl.searchParams.set("url", postUrl);
+              const detailResponse = await fetch(detailApiUrl, {
+                headers: { "x-api-key": apiKey },
+                signal: AbortSignal.timeout(30000),
+              });
+              const detailData = await detailResponse.json().catch(() => null);
+              const refreshedUrls = detailData?.success !== false ? detailData?.data?.mediaUrls : null;
+              refreshedMediaUrl = Array.isArray(refreshedUrls)
+                ? refreshedUrls.find((url) => typeof url === "string" && /^https:\/\//i.test(url))
+                : null;
+              console.info("[asupantiktok] CDN URL refresh:", {
+                status: detailResponse.status,
+                hasFreshMediaUrl: Boolean(refreshedMediaUrl),
+              });
+            } catch (refreshError) {
+              console.warn("[asupantiktok] CDN URL refresh failed:", {
+                code: refreshError.code || refreshError.name || null,
+                message: String(refreshError.message || "Unknown error").slice(0, 120),
+              });
+            }
+          }
+
+          if (refreshedMediaUrl) {
+            // Retry once with the newly returned URL; if TikTok still returns 403, use link fallback.
+            videoBuffer = await downloadVideo(refreshedMediaUrl);
+          } else {
+            throw downloadError;
+          }
         }
 
         await sock.sendMessage(m.chat, {
