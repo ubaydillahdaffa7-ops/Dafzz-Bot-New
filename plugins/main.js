@@ -5,52 +5,25 @@ import fs from 'fs'
 import os from 'os'
 import path from 'path'
 import config from '../config.js'
-import { button } from '../lib/button.js'
 import { registry } from '../lib/plugins.js'
 import { renderMenu, MENU_STYLES, MENU_STYLE_NAMES, getMenuStyle, setMenuStyle, resolveMenuStyle, setMenuImage, getMenuImage } from '../lib/menu.js'
 import { REPLY_STYLES, getReplyStyle, setReplyStyle } from '../lib/reply.js'
 import { getBuffer } from '../lib/myfunc.js'
-import { loadImage } from '../lib/button.js'
 import { head, foot } from '../lib/style.js'
 import { runtime, formatBytes, smallCaps, baileysVersion, getResources, botCpuPercent } from '../lib/myfunc.js'
 
-const mbuilder = async () => import(new URL('../legacy/library/baileys-mbuilder/index.js', import.meta.url).href)
-
-/** Picker gaya (daftar pilihan) — sama seperti sendStylePickerA2UI sc lama */
+/** Daftar gaya dalam teks biasa; tidak mengirim tombol interaktif. */
 async function sendStylePicker(sock, m, { current, options, title, prefixCmd }) {
-  const up = title.toUpperCase()
-  const { ButtonV2 } = await mbuilder()
-  const btn = new ButtonV2(sock)
-  const d = new Date(Date.now() + 7 * 3600 * 1000)
-  const jam = [d.getUTCHours(), d.getUTCMinutes(), d.getUTCSeconds()].map((v) => String(v).padStart(2, '0')).join(' : ')
-  let thumb = null
-  try {
-    thumb = await loadImage(getMenuImage())
-  } catch {}
-  btn.loadFrom({
-    buttonsMessage: {
-      locationMessage: { degreesLatitude: 0, degreesLongitude: 0, name: config.botName, address: jam, jpegThumbnail: thumb },
-      contentText: `\`⌜ sᴇᴛ ${up} ⌟\`\n> ◦ ʙᴏᴛ : ${config.botName}\n> ◦ sᴀᴀᴛ ɪɴɪ : *${current}*\n> ◦ ᴘɪʟɪʜ ${up} ᴅɪ ʙᴀᴡᴀʜ :`,
-      footerText: `Bot: ${config.botName} | © ${new Date().getFullYear()}`,
-      buttons: [
-        {
-          buttonId: 'select_style',
-          buttonText: { displayText: `☰ Pilih ${title}` },
-          nativeFlowInfo: {
-            name: 'single_select',
-            paramsJson: JSON.stringify({
-              title: `Pilih ${title}`,
-              sections: [{ title: `Saat ini: ${current}`, rows: options.map((o) => ({ title: o.title, description: o.desc || `➜ ${config.botName}`, id: `${prefixCmd} ${o.id}` })) }]
-            })
-          },
-          type: 1
-        }
-      ],
-      headerType: 6,
-      contextInfo: { mentionedJid: [m.sender] }
-    }
-  })
-  await btn.send(m.chat)
+  const lines = [
+    `╭┈┈⬡「 *PENGATURAN ${title.toUpperCase()}* 」`,
+    `┃ ✧ Aktif: ${current}`,
+    '┃',
+    ...options.map((o) => `┃ ✧ ${o.id} — ${o.title}: ${prefixCmd} ${o.id}`),
+    '╰┈┈┈┈┈┈┈┈⬡',
+    '',
+    'Kirim perintah sesuai versi yang ingin dipakai.'
+  ]
+  return m.reply(lines.join('\\n'))
 }
 
 export default [
@@ -119,7 +92,7 @@ export default [
     alias: ['speed'],
     category: 'main',
     desc: 'Cek kecepatan respon & spesifikasi panel',
-    run: async ({ sock, m, sendButtons }) => {
+    run: async ({ m }) => {
       const recvLatency = Math.max(0, Date.now() - m.timestamp * 1000)
       const t0 = Date.now()
       await m.react('◈')
@@ -157,10 +130,7 @@ export default [
         .filter((l) => l !== null)
         .join('\n')
 
-      await sendButtons({
-        text,
-        buttons: [button.reply('↻ Ping Lagi', `${config.prefix[0]}ping`), button.reply('☰ Menu', `${config.prefix[0]}menu`)]
-      })
+      return m.reply(`${text}\\n\\nKetik ${config.prefix[0]}ping untuk memeriksa kembali atau ${config.prefix[0]}menu untuk membuka menu.`)
     }
   },
   {
@@ -175,14 +145,16 @@ export default [
     alias: ['sc', 'info'],
     category: 'main',
     desc: 'Informasi script bot',
-    run: async ({ sendButtons }) => {
-      const buttons = [button.reply('☰ Menu', `${config.prefix[0]}menu`)]
-      if (config.links.source) buttons.unshift(button.url('⌘ Source', config.links.source))
-      if (config.links.channel) buttons.push(button.url('◈ Saluran', config.links.channel))
-      if (config.links.group) buttons.push(button.url('◉ Grup', config.links.group))
-      buttons.push(button.url('Telegram', config.links.telegram), button.url('Instagram', config.links.instagram))
-      await sendButtons({
-        text: [
+    run: async ({ m }) => {
+      const links = [
+        ['Source', config.links.source],
+        ['Saluran', config.links.channel],
+        ['Grup', config.links.group],
+        ['Telegram', config.links.telegram],
+        ['Instagram', config.links.instagram]
+      ].filter(([, url]) => url)
+      return m.reply([
+
           `> ▣ *${smallCaps('script info')}*`,
           '',
           `▸ *Nama* : ${config.botName}`,
@@ -191,10 +163,11 @@ export default [
           `▸ *Plugin* : ${registry.list.length} command`,
           '▸ *Login* : Pairing Code',
           '',
-          '_Modular • Anti-crash • Pterodactyl ready_'
-        ].join('\n'),
-        buttons
-      })
+          '_Modular • Anti-crash • Pterodactyl ready_',
+          '',
+          ...links.map(([label, url]) => `▸ ${label}: ${url}`),
+          `▸ Menu: ${config.prefix[0]}menu`
+        ].join('\\n'))
     }
   }
 ]
