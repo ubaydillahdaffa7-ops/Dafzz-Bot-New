@@ -143,6 +143,8 @@ module.exports = __vx.plugin("group/groupsecurity", __meta, async function () {
   
       db.setGroup(m.chat, {
           groupSecurity: false,
+          antilink: 'off',
+          antilinkMode: 'remove',
           antilinkKick: 'off',
           antiflood: false,
           antiphising: 'off',
