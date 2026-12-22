@@ -143,7 +143,7 @@ const config = {
   // ── 9. KUNCI API & KREDENSIAL ───────────────────────────
   // 9a. Kunci API fitur tambahan. Contoh: apiKeys: { firefly: 'xxx', cuki: 'xxx' }
   //     Fitur yang butuh kunci akan memberi tahu nama kuncinya saat dipakai.
-  apiKeys: {},
+  apiKeys: { truescrape: env.TRUESCRAPE_API_KEY || '' },
 
   // 9b. Dibaca plugin lama sebagai global.* (lihat lib/legacy.js). Ganti dengan milikmu sendiri.
   credentials: {
