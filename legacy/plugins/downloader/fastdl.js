@@ -26,10 +26,12 @@ module.exports = __vx.plugin("vxnew/downloader/fastdl", __meta, async function (
       
       await m.react('[wait]').catch(() => {})
       try {
-          let apiKey = global.apikey?.vxapi
-          let url = `${global.web}/api/downloader/fastdl?apikey=${apiKey}&url=${encodeURIComponent(text.trim())}`
-          let res = await fetch(url)
-          let json = await res.json()
+          const apiKey = global.apikey?.vxapi
+          if (!global.web || !apiKey) throw new Error('Konfigurasi API FastDL belum tersedia.')
+          const url = `${String(global.web).replace(/\/$/, '')}/api/downloader/fastdl?apikey=${encodeURIComponent(apiKey)}&url=${encodeURIComponent(text.trim())}`
+          const res = await fetch(url, { signal: AbortSignal.timeout(45000) })
+          if (!res.ok) throw new Error(`API FastDL HTTP ${res.status}`)
+          const json = await res.json()
           
           if (!json.status || !json.result) throw new Error(json.error || 'Gagal mengambil media Instagram FastDL')
           
@@ -40,6 +42,9 @@ module.exports = __vx.plugin("vxnew/downloader/fastdl", __meta, async function (
               let item = medias[i]
               let mediaUrl = typeof item === 'string' ? item : (item.url || item.download_url || item.download)
               if (!mediaUrl) continue
+              let parsedMedia
+              try { parsedMedia = new URL(mediaUrl) } catch { continue }
+              if (parsedMedia.protocol !== 'https:') continue
               
               let isVideo = /\.(mp4|mov|avi|webm)($|\?)/i.test(mediaUrl) || item.type === 'video'
               let caption = `[cepat] *${global.botname || 'BOT'} - FASTDL INSTAGRAM*` + (medias.length > 1 ? ` (${i + 1}/${medias.length})` : '') + '\n\n' +
