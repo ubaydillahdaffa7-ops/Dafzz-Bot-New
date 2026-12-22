@@ -131,7 +131,7 @@ const config = {
   call: {
     callNumber: env.CALL_NUMBER || env.PAIRING_NUMBER || '', // nomor akun call (628xxx); kosong = isi saat .paircall
     callStopCode: '000000',          // kode untuk .stopcall <kode> (ISI TERSERAH LU MAU BERAPA AJA)
-    AUTO_PAIR: '1',                  // '1' = minta kode pairing otomatis saat start (tampil di console)
+    AUTO_PAIR: '0',                  // '1' = minta kode pairing otomatis saat start (tampil di console)
     CALL_AUDIO_RATE: 16000,          // 16000 = jernih & ringan (24000/48000 bisa bikin suara robot di CPU lemah)
     CALL_MAX_ACCOUNTS: 5,
     CALL_AUTH_DIR: './database/call/playcall', // cache + playlist call
