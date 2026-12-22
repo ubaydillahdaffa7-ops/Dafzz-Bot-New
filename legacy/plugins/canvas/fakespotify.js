@@ -218,7 +218,10 @@ export async function renderSpotify(o = {}) {
     return { buffer: canvas.toBuffer('image/png'), width: W, height: H }
 }
 
-let handler = async (m, { sock, text, reply, prefix, command }) => {
+let handler = async (m, { conn, sock, text, reply, prefix, command }) => {
+    const client = conn || sock || global.conn
+    const sendReply = typeof reply === 'function' ? reply : (typeof m.reply === 'function' ? m.reply.bind(m) : null)
+    if (!client || typeof client.sendMessage !== 'function') return sendReply?.('Koneksi WhatsApp belum siap.')
     const q = m.quoted ? m.quoted : m
     const mime = (q.msg || q).mimetype || q.mtype || ''
     let cover = null
@@ -231,7 +234,7 @@ let handler = async (m, { sock, text, reply, prefix, command }) => {
     if (/\bplay$/i.test(raw)) { isPlaying = true; raw = raw.replace(/\s*\|?\s*play$/i, '') }
 
     if (!raw && !cover) {
-        return reply(
+        return sendReply(
             `♫ *FAKE SPOTIFY*\n\n` +
             `Kirim atau balas *gambar* (jadi cover) dengan caption:\n` +
             `${prefix + command} judul|artis|playlist|durasi|waktu|jam|baterai\n\n` +
@@ -241,6 +244,12 @@ let handler = async (m, { sock, text, reply, prefix, command }) => {
     }
 
     const [title, artist, playlistTitle, duration, currentTime, clock, battery] = raw.split('|').map(s => s.trim())
+    const validDuration = value => !value || /^(?:[0-5]?\d):[0-5]\d$|^\d{1,3}$/.test(value)
+    const validClock = value => !value || /^(?:[01]?\d|2[0-3])[.:][0-5]\d$/.test(value)
+    if (!validDuration(duration) || !validDuration(currentTime)) return sendReply?.('✕ Format durasi tidak valid. Gunakan MM:SS atau angka detik.')
+    if (!validClock(clock)) return sendReply?.('✕ Format jam tidak valid. Gunakan HH.MM atau HH:MM.')
+    if (battery && (!/^\d{1,3}%?$/.test(battery) || Number(battery.replace('%', '')) > 100)) return sendReply?.('✕ Baterai harus bernilai 0–100%.')
+    if ([title, artist, playlistTitle].some(value => value && value.length > 100)) return sendReply?.('✕ Judul, artis, dan playlist maksimal 100 karakter.')
     const o = { cover, isPlaying }
     if (title) o.title = title
     if (artist) o.artist = artist
@@ -252,10 +261,10 @@ let handler = async (m, { sock, text, reply, prefix, command }) => {
 
     try {
         const r = await renderSpotify(o)
-        return sock.sendMessage(m.chat, { image: r.buffer, caption: `♫ ${o.title || 'Bersenja Gurau'} — ${o.artist || 'Raim Laode'}` }, { quoted: m })
+        return client.sendMessage(m.chat, { image: r.buffer, caption: `♫ ${o.title || 'Bersenja Gurau'} — ${o.artist || 'Raim Laode'}` }, { quoted: m })
     } catch (e) {
         console.error('[fakespotify]', e)
-        return reply(`✕ Gagal membuat gambar: ${e.message || e}`)
+        return sendReply(`✕ Gagal membuat gambar: ${e.message || e}`)
     }
 }
 
