@@ -23,7 +23,7 @@ async function sendStylePicker(sock, m, { current, options, title, prefixCmd }) 
     '',
     'Kirim perintah sesuai versi yang ingin dipakai.'
   ]
-  return m.reply(lines.join('\\n'))
+  return m.reply(lines.join('\n'))
 }
 
 export default [
@@ -130,7 +130,7 @@ export default [
         .filter((l) => l !== null)
         .join('\n')
 
-      return m.reply(`${text}\\n\\nKetik ${config.prefix[0]}ping untuk memeriksa kembali atau ${config.prefix[0]}menu untuk membuka menu.`)
+      return m.reply(`${text}\n\nKetik ${config.prefix[0]}ping untuk memeriksa kembali atau ${config.prefix[0]}menu untuk membuka menu.`)
     }
   },
   {
@@ -167,7 +167,7 @@ export default [
           '',
           ...links.map(([label, url]) => `▸ ${label}: ${url}`),
           `▸ Menu: ${config.prefix[0]}menu`
-        ].join('\\n'))
+        ].join('\n'))
     }
   }
 ]
