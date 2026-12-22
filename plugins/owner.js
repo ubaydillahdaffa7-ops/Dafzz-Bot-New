@@ -60,14 +60,18 @@ export default [
       } catch {}
       const caption = [
         '╭━━━〔 ᴅᴇᴠᴇʟᴏᴘᴇʀ 〕━━━╮',
-        `┃ ɴᴀᴍᴀ : ${config.ownerName}`,
-        `┃ ʙᴏᴛ  : ${config.botName}`,
-        '┃ ʀᴏʟᴇ : Creator & Developer',
+        '┃ ɴᴀᴍᴀ   : 𓆩 ᖽᐸɪղᘜ ༒ ᙃᴀ̷𝖿ᴢᴢ 𓆪',
+        '┃ ʙᴏᴛ    : 𓆩 ᙃᴀ̷𝖿ᴢᴢ ༒ ᏴϴͲ 𓆪',
+        '┃ ʀᴏʟᴇ   : Creator & Developer',
         '┃ ꜱᴛᴀᴛᴜꜱ : Official',
+        '┃ ɴᴏᴍᴏʀ  : t.me/6285743029234',
         '╰━━━━━━━━━━━━━━━━━━╯',
         '',
-        'Terima kasih sudah menggunakan DAFZZ BOT.',
-        `Saluran resmi: ${config.channel.link}`
+        '╭━━━〔 ᴄʜᴀɴɴᴇʟ ʀᴇꜱᴍɪ 〕━━━╮',
+        '┃ ✧ DAFZZ BOT — Official Channel',
+        '┃ ✧ https://whatsapp.com/channel/0029Vb93ACfISTkOOZTWHD0Z',
+        '╰━━━━━━━━━━━━━━━━━━╯',
+        '> Dukung Owner Terus Yaa  >_'
       ].join('\n')
       if (photo) {
         await sock.sendMessage(m.chat, { image: photo, caption }, { quoted: m.raw })
