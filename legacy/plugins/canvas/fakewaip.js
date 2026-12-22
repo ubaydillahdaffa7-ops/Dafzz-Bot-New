@@ -91,6 +91,8 @@ let handler = async (m, { conn, sock, text, command, prefix, Reply }) => {
         if (!namaKedua) namaKedua = 'adetyaholic'
 
         namaKedua = namaKedua.replace(/^@/, '')
+        if (name.length > 60 || namaKedua.length > 40) throw new Error('Nama maksimal 60 karakter dan nama kedua maksimal 40 karakter.')
+        if (customJam && !/^(?:[01]?\d|2[0-3])[.:][0-5]\d$/.test(customJam)) throw new Error('Format jam tidak valid. Gunakan HH.MM atau HH:MM.')
 
         const jamOtomatis = customJam || getJakartaTime()
 
@@ -98,12 +100,10 @@ let handler = async (m, { conn, sock, text, command, prefix, Reply }) => {
             await client.sendMessage(m.chat, { react: { text: "◌", key: m.key } }).catch(() => {})
         }
 
-        const apiKey = global.api?.dinomd?.key || global.api?.clutch?.key || 'diezyaiapikeybaru'
-        const candidateBases = [
-            'http://127.0.0.1:3000',
-            'http://127.0.0.1:4000',
-            (global.api?.dinomd?.url || 'https://api-diezy.clutch.ai.id').replace(/\/$/, '')
-        ]
+        const apiKey = global.api?.dinomd?.key || global.api?.clutch?.key || ''
+        const apiBase = String(global.api?.dinomd?.url || 'https://api-diezy.clutch.ai.id').replace(/\/$/, '')
+        if (!apiKey) throw new Error('API key Canvas belum dikonfigurasi. Isi DINOMD_API_KEY pada environment server.')
+        const candidateBases = [apiBase]
 
         let imageBuffer = null
         let lastErr = null
@@ -141,6 +141,7 @@ let handler = async (m, { conn, sock, text, command, prefix, Reply }) => {
             throw new Error(lastErr?.message || 'Gagal generate Fake WA iPhone dari server API.')
         }
 
+        if (!client || typeof client.sendMessage !== 'function') throw new Error('Koneksi WhatsApp tidak tersedia.')
         await client.sendMessage(m.chat, { 
             image: imageBuffer,
             caption: `\`⌜ ꜰᴀᴋᴇ ᴡᴀ ɪᴘʜᴏɴᴇ • ᴄᴀɴᴠᴀꜱ ⌟\`\n> ◦ *Nama:* ${name}\n> ◦ *Nama Kedua:* @${namaKedua}\n> ◦ *Jam:* ${jamOtomatis} WIB`
