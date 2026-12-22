@@ -115,7 +115,7 @@ module.exports = __vx.plugin("asupan/asupantiktok", __meta, async function () {
     const query = rawHandle
       .replace(/^@/, "")
       .split("tiktok.com/@").pop()
-      .split(/[/?\\s]/)[0];
+      .split(/[/?\s]/)[0];
 
     if (!query) return m.reply("Masukkan username TikTok yang valid.");
     m.react("[jam]");
@@ -139,13 +139,13 @@ module.exports = __vx.plugin("asupan/asupantiktok", __meta, async function () {
             item?.type === "video" &&
             Array.isArray(item.mediaUrls) &&
             typeof item.mediaUrls[0] === "string" &&
-            /^https?:\\/\\//i.test(item.mediaUrls[0].trim())
+            /^https?:\/\//i.test(item.mediaUrls[0].trim())
           )
         : [];
 
       if (!videos.length) {
         m.react("✕");
-        return m.reply(`[bendera] *Video Tidak Ditemukan*\\n\\n> Username: @${query}\\n> Akun mungkin tidak memiliki video publik.`);
+        return m.reply(`[bendera] *Video Tidak Ditemukan*\n\n> Username: @${query}\n> Akun mungkin tidak memiliki video publik.`);
       }
 
       const video = videos[Math.floor(Math.random() * videos.length)];
