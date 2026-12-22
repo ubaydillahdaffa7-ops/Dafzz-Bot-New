@@ -1157,18 +1157,15 @@ module.exports = __vx.plugin("game/tictactoe", __meta, async function () {
   </body>
   </html>`;
   
-    const aiRich = new AIRich(sock)
-      .addSubmessage({
-        messageType: 2,
-        messageText: "Fiora Sylvie",
+    // addSubmessage() memerlukan section yang sudah ada pada AIRich.
+    // Untuk HTML game, kirim section HTML secara langsung tanpa submessage terpisah.
+    const aiRich = new AIRich(sock).addSection(
+      AIRich.newLayout("Single", {
+        __typename: "GenAIaeacdsnwHtmlPrimitive",
+        payload: htmlCode,
+        trusted_sources: ["nixel.dev"],
       })
-      .addSection(
-        AIRich.newLayout("Single", {
-          __typename: "GenAIaeacdsnwHtmlPrimitive",
-          payload: htmlCode,
-          trusted_sources: ["nixel.dev"],
-        })
-      );
+    );
   
     return aiRich.send(m.chat, {
       quoted: m,
