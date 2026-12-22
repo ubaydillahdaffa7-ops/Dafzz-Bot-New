@@ -186,10 +186,39 @@ module.exports = __vx.plugin("asupan/asupantiktok", __meta, async function () {
       const caption = video.text || video.title || `Video TikTok @${video.authorHandle || query}`;
 
       try {
-        await sock.sendMedia(m.chat, video.mediaUrls[0], caption, m, {
-          type: "video",
-          contextInfo: saluranCtx(),
+        // Unduh langsung dari CDN TikTok agar tidak melewati downloader stream
+        // milik sendMedia yang gagal membaca URL CDN tertentu.
+        const mediaResponse = await fetch(video.mediaUrls[0], {
+          headers: {
+            "user-agent": "Mozilla/5.0 (Linux; Android 10) AppleWebKit/537.36 Chrome/120.0.0.0 Mobile Safari/537.36",
+            "referer": "https://www.tiktok.com/",
+            "accept": "video/mp4,video/*;q=0.9,*/*;q=0.8",
+          },
+          signal: AbortSignal.timeout(60000),
         });
+
+        if (!mediaResponse.ok) {
+          throw new Error(`TikTok CDN HTTP ${mediaResponse.status}`);
+        }
+
+        const contentLength = Number(mediaResponse.headers.get("content-length") || 0);
+        const maxVideoBytes = 50 * 1024 * 1024;
+        if (contentLength > maxVideoBytes) {
+          throw new Error(`Ukuran video terlalu besar (${Math.ceil(contentLength / 1024 / 1024)} MB)`);
+        }
+
+        const videoBuffer = Buffer.from(await mediaResponse.arrayBuffer());
+        if (!videoBuffer.length) throw new Error("TikTok CDN mengirim video kosong");
+        if (videoBuffer.length > maxVideoBytes) {
+          throw new Error(`Ukuran video melebihi batas 50 MB (${Math.ceil(videoBuffer.length / 1024 / 1024)} MB)`);
+        }
+
+        await sock.sendMessage(m.chat, {
+          video: videoBuffer,
+          mimetype: "video/mp4",
+          caption,
+          contextInfo: saluranCtx(),
+        }, { quoted: m });
         m.react("✓");
       } catch (error) {
         console.error("[asupantiktok] WhatsApp media send failed:", {
@@ -197,7 +226,7 @@ module.exports = __vx.plugin("asupan/asupantiktok", __meta, async function () {
           message: String(error.message || "Unknown error").slice(0, 240),
         });
         m.react("✕");
-        return m.reply("Video berhasil ditemukan dari TrueScrape, tetapi gagal dikirim oleh WhatsApp. Periksa log Termux.");
+        return m.reply("Video ditemukan, tetapi gagal diunduh dari CDN TikTok atau dikirim ke WhatsApp. Periksa log Termux.");
       }
     } catch (error) {
       console.error("[asupantiktok] unexpected handler error:", {
