@@ -127,11 +127,27 @@ module.exports = __vx.plugin("asupan/asupantiktok", __meta, async function () {
         return m.reply("API key TrueScrape belum dikonfigurasi. Isi TRUESCRAPE_API_KEY di file .env lalu restart bot.");
       }
 
-      const response = await axios.get("https://api.truescrape.com/v1/tiktok/user-videos", {
-        params: { handle: query, cache_max_age: "7d" },
-        headers: { "x-api-key": apiKey },
-        timeout: 30000,
-      });
+      let response;
+      try {
+        response = await axios.get("https://api.truescrape.com/v1/tiktok/user-videos", {
+          params: { handle: query, cache_max_age: "7d" },
+          headers: { "x-api-key": apiKey },
+          timeout: 30000,
+        });
+      } catch (error) {
+        const status = error.response?.status;
+        const apiMessage = error.response?.data?.message || error.response?.data?.error;
+        console.error("[asupantiktok] TrueScrape request failed:", {
+          status: status || null,
+          code: error.code || null,
+          message: String(apiMessage || error.message || "Unknown error").slice(0, 240),
+        });
+        m.react("✕");
+        if (status === 401 || status === 403) return m.reply("API key TrueScrape ditolak. Periksa key di .env.");
+        if (status === 429) return m.reply("Batas penggunaan TrueScrape tercapai. Coba lagi nanti.");
+        if (status) return m.reply(`TrueScrape membalas HTTP ${status}. Periksa log Termux untuk detail.`);
+        return m.reply(`Koneksi ke TrueScrape gagal (${error.code || "NETWORK_ERROR"}). Periksa koneksi dan log Termux.`);
+      }
 
       const items = response.data?.success === false ? [] : response.data?.data?.items;
       const videos = Array.isArray(items)
@@ -151,21 +167,27 @@ module.exports = __vx.plugin("asupan/asupantiktok", __meta, async function () {
       const video = videos[Math.floor(Math.random() * videos.length)];
       const caption = video.text || video.title || `Video TikTok @${video.authorHandle || query}`;
 
-      await sock.sendMedia(m.chat, video.mediaUrls[0], caption, m, {
-        type: "video",
-        contextInfo: saluranCtx(),
-      });
-      m.react("✓");
+      try {
+        await sock.sendMedia(m.chat, video.mediaUrls[0], caption, m, {
+          type: "video",
+          contextInfo: saluranCtx(),
+        });
+        m.react("✓");
+      } catch (error) {
+        console.error("[asupantiktok] WhatsApp media send failed:", {
+          code: error.code || null,
+          message: String(error.message || "Unknown error").slice(0, 240),
+        });
+        m.react("✕");
+        return m.reply("Video berhasil ditemukan dari TrueScrape, tetapi gagal dikirim oleh WhatsApp. Periksa log Termux.");
+      }
     } catch (error) {
+      console.error("[asupantiktok] unexpected handler error:", {
+        code: error.code || null,
+        message: String(error.message || "Unknown error").slice(0, 240),
+      });
       m.react("✕");
-      const status = error.response?.status;
-      if (status === 401 || status === 403) {
-        return m.reply("API key TrueScrape ditolak. Periksa TRUESCRAPE_API_KEY di .env.");
-      }
-      if (status === 429) {
-        return m.reply("Batas penggunaan TrueScrape tercapai. Coba lagi nanti.");
-      }
-      return m.reply(`Gagal mengambil video TikTok @${query}. Layanan TrueScrape sedang bermasalah atau tidak merespons.`);
+      return m.reply("Terjadi error internal pada fitur asupan TikTok. Periksa log Termux.");
     }
   }
   
