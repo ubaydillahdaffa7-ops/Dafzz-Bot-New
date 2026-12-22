@@ -3,6 +3,8 @@
 // prefix • cooldown • permission • antilink • eksekusi plugin
 // ═══════════════════════════════════════════════════════════
 import config from './config.js'
+import fs from 'fs'
+import path from 'path'
 import log from './lib/logger.js'
 import { registry } from './lib/plugins.js'
 import { sendButtons } from './lib/button.js'
@@ -11,6 +13,17 @@ import { smsg, getGroupMeta, getAdminInfo, number, sentIds } from './lib/myfunc.
 import db from './lib/database.js'
 
 const cooldowns = new Map() // num -> { last, warned }
+
+// Mode only-admin per grup disimpan oleh plugin onlyadmingc.
+function isGroupOnlyAdminEnabled(chat) {
+  try {
+    const file = path.join(config.legacy?.dir || process.cwd(), 'database', 'onlyadmin_gc.json')
+    const data = JSON.parse(fs.readFileSync(file, 'utf8'))
+    return data?.[chat] === 'on'
+  } catch {
+    return false
+  }
+}
 setInterval(() => {
   const now = Date.now()
   for (const [k, v] of cooldowns) if (now - v.last > 60000) cooldowns.delete(k)
@@ -108,6 +121,12 @@ export default async function handler(sock, raw) {
 
   if (user.banned && !isOwner) return
   if (config.autoRead) sock.readMessages([m.key]).catch(() => {})
+
+  // Terapkan .onlyadmingc on ke semua command dan hook grup.
+  if (m.isGroup && !hasAdminAccess && isGroupOnlyAdminEnabled(m.chat)) {
+    if (parsed) await m.reply('◈ *Akses bot dibatasi untuk admin grup.*')
+    return
+  }
 
   // ── Antilink ──────────────────────────────────────────────
   if (m.isGroup && !m.fromMe && !isAdmin && !isOwner && m.text && LINK_REGEX.test(m.text)) {
