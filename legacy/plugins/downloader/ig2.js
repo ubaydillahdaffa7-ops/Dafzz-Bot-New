@@ -92,8 +92,8 @@ module.exports = __vx.plugin("downloader/ig2", __meta, async function () {
       if (!mediaItems.length) throw new Error('Postingan tidak memiliki media yang dapat diunduh.')
 
       const caption = String(content.text || content.title || '').trim()
-      const author = content.author?.username ? `@\\${content.author.username}` : ''
-      const finalCaption = [caption, author].filter(Boolean).join('\\n\\n') || '[dl] Instagram Downloader'
+      const author = content.author?.username ? `@${content.author.username}` : ''
+      const finalCaption = [caption, author].filter(Boolean).join('\n\n') || '[dl] Instagram Downloader'
       const maxItems = Math.min(mediaItems.length, 10)
       let sent = 0
 
@@ -126,7 +126,7 @@ module.exports = __vx.plugin("downloader/ig2", __meta, async function () {
         const { buffer, contentType } = await getFileBuffer(downloadUrl)
         const isImage = type === 'image' || contentType.startsWith('image/')
         const mediaCaption = maxItems > 1
-          ? `${finalCaption}\\n\\n(${index + 1}/${maxItems})`
+          ? `${finalCaption}\n\n(${index + 1}/${maxItems})`
           : finalCaption
 
         if (isImage) {
@@ -148,7 +148,7 @@ module.exports = __vx.plugin("downloader/ig2", __meta, async function () {
       if (!sent) throw new Error('Tidak ada file media yang berhasil diproses.')
     } catch (error) {
       console.error('IGramAPI Instagram Downloader Error:', error)
-      await m.reply(`✕ *Gagal mengunduh Instagram*\\n\\nPenyebab: ${error.message || 'Terjadi kesalahan pada API.'}`)
+      await m.reply(`✕ *Gagal mengunduh Instagram*\n\nPenyebab: ${error.message || 'Terjadi kesalahan pada API.'}`)
     }
   }
 
