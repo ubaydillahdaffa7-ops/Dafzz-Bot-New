@@ -41,10 +41,32 @@ async function askAI(prompt) {
     return String(out).trim()
   }
 
-  // Pollinations API baru: dicoba tanpa kredensial sesuai permintaan pengguna.
-  // Dokumentasi saat ini mensyaratkan secret key; bila ditolak, coba endpoint
-  // teks lama sebagai fallback agar instalasi lama yang masih dilayani tetap berfungsi.
+  // Pollinations memakai secret key dari .env melalui Authorization Bearer.
   const modernUrl = `${ai.pollinationsBaseUrl.replace(/\/$/, '')}/chat/completions`
+  if (ai.pollinationsApiKey) {
+    const res = await fetch(modernUrl, {
+      method: 'POST',
+      signal: AbortSignal.timeout(60000),
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${ai.pollinationsApiKey}`
+      },
+      body: JSON.stringify({
+        model: ai.pollinationsModel,
+        messages: [
+          { role: 'system', content: ai.system },
+          { role: 'user', content: prompt }
+        ]
+      })
+    })
+    if (!res.ok) throw new Error(`Pollinations API gagal (${res.status}): ${await readApiError(res)}`)
+    const json = await res.json()
+    const out = json.choices?.[0]?.message?.content
+    if (!out) throw new Error('Pollinations API tidak mengirim jawaban.')
+    return String(out).trim()
+  }
+
+  // Kompatibilitas lama tanpa key: coba endpoint baru lalu endpoint teks klasik.
   let modern
   let modernError
   try {
