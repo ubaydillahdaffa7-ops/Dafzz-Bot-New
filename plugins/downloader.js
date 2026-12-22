@@ -8,14 +8,31 @@ import { fetchJson, isUrl } from '../lib/myfunc.js'
 
 const p = () => config.prefix[0]
 
+function normalizeTikTokUrl(input) {
+  let parsed
+  try { parsed = new URL(String(input || '').trim()) } catch { throw new Error('Link TikTok tidak valid.') }
+  const host = parsed.hostname.toLowerCase().replace(/^www\./, '')
+  if (!['tiktok.com', 'm.tiktok.com', 'vt.tiktok.com', 'vm.tiktok.com'].includes(host) && !host.endsWith('.tiktok.com')) {
+    throw new Error('Gunakan tautan dari domain resmi TikTok.')
+  }
+  if (parsed.protocol !== 'https:') throw new Error('Link TikTok harus menggunakan HTTPS.')
+  return parsed.toString()
+}
+
 async function tikwm(url) {
-  const api = `${config.apis.tikwm}?url=${encodeURIComponent(url)}&hd=1`
+  const safeUrl = normalizeTikTokUrl(url)
+  const api = `${config.apis.tikwm}?url=${encodeURIComponent(safeUrl)}&hd=1`
   const json = await fetchJson(api, { timeout: 30000 })
   if (json.code !== 0 || !json.data) throw new Error(json.msg || 'Video tidak ditemukan / link tidak valid')
   return json.data
 }
 
-const abs = (u) => (u && u.startsWith('/') ? `https://www.tikwm.com${u}` : u)
+const abs = (u) => {
+  if (typeof u !== 'string' || !u.trim()) return null
+  const resolved = new URL(u, 'https://www.tikwm.com/')
+  if (resolved.protocol !== 'https:') throw new Error('URL media tidak aman.')
+  return resolved.toString()
+}
 
 export default [
   {
@@ -40,16 +57,19 @@ export default [
       ].join('\n')
 
       if (Array.isArray(d.images) && d.images.length) {
-        // Slideshow foto
-        for (const img of d.images.slice(0, 10)) {
-          await sock.sendMessage(m.chat, { image: { url: abs(img) } }, { quoted: m.raw })
+        const images = d.images.slice(0, 10).map(abs).filter(Boolean)
+        if (!images.length) throw new Error('Tautan foto TikTok tidak tersedia.')
+        for (const img of images) {
+          await sock.sendMessage(m.chat, { image: { url: img } }, { quoted: m.raw })
         }
         await m.reply(caption)
       } else {
-        await sock.sendMessage(m.chat, { video: { url: abs(d.hdplay || d.play) }, caption }, { quoted: m.raw })
+        const videoUrl = abs(d.hdplay || d.play)
+        if (!videoUrl) throw new Error('Tautan video TikTok tidak tersedia.')
+        await sock.sendMessage(m.chat, { video: { url: videoUrl }, caption }, { quoted: m.raw })
       }
 
-      if (d.music) {
+      if (d.music && typeof d.music === 'string') {
         await sendButtons({
           text: '♫ _Mau audionya juga?_',
           buttons: [button.reply('♫ Ambil Audio', `${p()}tiktokmp3 ${text}`)]
@@ -69,9 +89,11 @@ export default [
       await m.reply(config.msg.wait)
       const d = await tikwm(text)
       if (!d.music) throw new Error('Audio tidak tersedia')
+      const audioUrl = abs(d.music)
+      if (!audioUrl) throw new Error('Tautan audio tidak tersedia.')
       await sock.sendMessage(
         m.chat,
-        { audio: { url: abs(d.music) }, mimetype: 'audio/mpeg', fileName: `${(d.music_info?.title || 'tiktok').slice(0, 60)}.mp3` },
+        { audio: { url: audioUrl }, mimetype: 'audio/mpeg', fileName: `${(d.music_info?.title || 'tiktok').slice(0, 60)}.mp3` },
         { quoted: m.raw }
       )
     }
