@@ -1,10 +1,10 @@
-// sticker/animebrat — satu file: metadata + kode fitur
+// sticker/animebrat — generator lokal berbasis aset anime + Canvas
 const __vx = require("../../lib/adapter/e3.js")
 const __meta = {
   "name": "bratanime",
   "command": ["animebrat"],
   "category": "sticker",
-  "desc": "Membuat sticker brat anime",
+  "desc": "Membuat sticker anime brat secara lokal",
   "usage": ".animebrat <text>",
   "owner": false,
   "group": false,
@@ -21,13 +21,16 @@ module.exports = __vx.plugin("sticker/animebrat", __meta, async function () {
   const __dirname = __vdir, __filename = __vdir + '/animebrat.js'
   const __vxDef = (m) => (m && m.__esModule ? m.default : m);
   const __vxExports = {};
-  const axios = __vxDef(require("axios"));
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const { createCanvas, loadImage, GlobalFonts } = require("@napi-rs/canvas");
   const config = __vxDef(require("../../lib/ext/config.e3.js"));
+
   const pluginConfig = {
     name: 'bratanime',
     alias: ['animebrat'],
     category: 'sticker',
-    description: 'Membuat sticker brat anime',
+    description: 'Membuat sticker brat anime secara lokal',
     usage: '.animebrat <text>',
     example: '.animebrat Hai semua',
     isOwner: false,
@@ -37,81 +40,150 @@ module.exports = __vx.plugin("sticker/animebrat", __meta, async function () {
     cooldown: 10,
     energi: 1,
     isEnabled: true
+  };
+
+  const ASSET_DIR = path.resolve(__dirname, '../../../../assets/brat');
+  const FONT_PATH = path.join(ASSET_DIR, 'classic-impact.ttf');
+  const CANVAS_MAX = 512;
+  let fontRegistered = false;
+
+  // Koordinat area kertas dinyatakan sebagai rasio terhadap ukuran gambar asli.
+  const TEMPLATES = [
+    { file: 'bratanime.jpeg', paper: { x: .193, y: .449, w: .622, h: .368 } },
+    { file: 'bratchika.jpeg', paper: { x: .163, y: .532, w: .575, h: .405 } },
+    { file: 'bratkobato.jpeg', paper: { x: .433, y: .430, w: .500, h: .338 } },
+    { file: 'bratmenhera.jpeg', paper: { x: .289, y: .025, w: .456, h: .326 } },
+    { file: 'bratnezuko.jpeg', paper: { x: .118, y: .449, w: .733, h: .376 } },
+    { file: 'bratruromiya.jpeg', paper: { x: .201, y: .520, w: .318, h: .300 } },
+    { file: 'bratumaru.jpeg', paper: { x: .166, y: .468, w: .548, h: .350 } }
+  ];
+
+  function wrapLine(ctx, value, maxWidth) {
+    const words = value.split(/\\s+/).filter(Boolean);
+    const lines = [];
+    let line = '';
+    for (const word of words) {
+      const candidate = line ? line + ' ' + word : word;
+      if (ctx.measureText(candidate).width <= maxWidth) {
+        line = candidate;
+        continue;
+      }
+      if (line) lines.push(line);
+      if (ctx.measureText(word).width <= maxWidth) {
+        line = word;
+        continue;
+      }
+      let part = '';
+      for (const char of [...word]) {
+        if (part && ctx.measureText(part + char).width > maxWidth) {
+          lines.push(part);
+          part = char;
+        } else {
+          part += char;
+        }
+      }
+      line = part;
+    }
+    if (line) lines.push(line);
+    return lines;
+  }
+
+  function drawPaperText(ctx, text, paper) {
+    const padX = paper.w * 0.065;
+    const padY = paper.h * 0.09;
+    const x = paper.x + padX;
+    const y = paper.y + padY;
+    const width = paper.w - padX * 2;
+    const height = paper.h - padY * 2;
+    let chosen = null;
+
+    for (let size = Math.min(58, height * 0.34); size >= 13; size -= 1) {
+      ctx.font = 'bold ' + Math.floor(size) + 'px BratAnime, Impact, sans-serif';
+      const lines = wrapLine(ctx, text, width);
+      const lineHeight = size * 1.13;
+      if (lines.length <= 7 && lines.length * lineHeight <= height) {
+        chosen = { size, lines, lineHeight };
+        break;
+      }
+    }
+
+    if (!chosen) {
+      const size = 13;
+      ctx.font = 'bold ' + size + 'px BratAnime, Impact, sans-serif';
+      const lines = wrapLine(ctx, text, width).slice(0, 7);
+      chosen = { size, lines, lineHeight: size * 1.13 };
+    }
+
+    const totalHeight = chosen.lines.length * chosen.lineHeight;
+    const startY = y + (height - totalHeight) / 2 + chosen.lineHeight / 2;
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(x, y, width, height);
+    ctx.clip();
+    ctx.font = 'bold ' + Math.floor(chosen.size) + 'px BratAnime, Impact, sans-serif';
+    ctx.fillStyle = '#171717';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.lineJoin = 'round';
+    chosen.lines.forEach((line, index) => {
+      ctx.fillText(line, paper.x + paper.w / 2, startY + index * chosen.lineHeight);
+    });
+    ctx.restore();
+  }
+
+  async function createAnimeBratSticker(text) {
+    if (!fontRegistered && fs.existsSync(FONT_PATH)) {
+      GlobalFonts.register(fs.readFileSync(FONT_PATH), 'BratAnime');
+      fontRegistered = true;
+    }
+
+    const available = TEMPLATES.filter(item => fs.existsSync(path.join(ASSET_DIR, item.file)));
+    if (!available.length) {
+      throw new Error('Aset gambar anime di legacy/assets/brat tidak ditemukan');
+    }
+
+    const selected = available[Math.floor(Math.random() * available.length)];
+    const image = await loadImage(path.join(ASSET_DIR, selected.file));
+    const scale = CANVAS_MAX / Math.max(image.width, image.height);
+    const width = Math.max(1, Math.round(image.width * scale));
+    const height = Math.max(1, Math.round(image.height * scale));
+    const canvas = createCanvas(width, height);
+    const ctx = canvas.getContext('2d');
+
+    ctx.drawImage(image, 0, 0, width, height);
+    drawPaperText(ctx, text, {
+      x: selected.paper.x * width,
+      y: selected.paper.y * height,
+      w: selected.paper.w * width,
+      h: selected.paper.h * height
+    });
+
+    return canvas.encode('png');
   }
 
   async function handler(m, { sock }) {
     const text = (m.args || []).join(' ').trim();
     if (!text) {
-      return m.reply(`[img] *ʙʀᴀᴛ ᴀɴɪᴍᴇ sᴛɪᴄᴋᴇʀ*\\n\\n> Masukkan teks\\n\\n\`Contoh: ${m.prefix}animebrat Hai semua\``);
+      return m.reply(`[img] *ʙʀᴀᴛ ᴀɴɪᴍᴇ sᴛɪᴄᴋᴇʀ*\\n\\n> Masukkan teks\\n\\n\x60Contoh: ${m.prefix}animebrat Hai semua\x60`);
+    }
+    if (text.length > 180) {
+      return m.reply('Teks terlalu panjang. Maksimal 180 karakter agar muat di kertas.');
     }
 
     m.react('[jam]');
     try {
-      const encodedText = encodeURIComponent(text);
-      const endpoints = [
-        {
-          name: 'NexRay',
-          url: `https://api.nexray.web.id/maker/bratanime?text=${encodedText}`,
-          timeout: 7000
-        },
-        {
-          name: 'TheresaV',
-          url: `https://api.theresav.biz.id/maker/bratanime?text=${encodedText}&apikey=JpLZ3`,
-          timeout: 5000
-        },
-        {
-          name: 'Cuki',
-          url: `https://api.cuki.biz.id/api/canvas/brat/bratnime-vermeil?text=${encodedText}&apikey=cuki-x`,
-          timeout: 7000
-        }
-      ];
-
-      let stickerBuffer = null;
-      const endpointErrors = [];
-      for (const endpoint of endpoints) {
-        try {
-          const response = await axios.get(endpoint.url, {
-            responseType: 'arraybuffer',
-            timeout: endpoint.timeout,
-            maxContentLength: 15 * 1024 * 1024,
-            validateStatus: status => status >= 200 && status < 300
-          });
-          const contentType = String(response.headers?.['content-type'] || '').toLowerCase();
-          const buffer = Buffer.from(response.data || []);
-          if (!buffer.length || !contentType.startsWith('image/')) {
-            throw new Error('Respons bukan gambar (' + (contentType || 'content-type tidak diketahui') + ')');
-          }
-          stickerBuffer = buffer;
-          break;
-        } catch (error) {
-          const detail = endpoint.name + ': ' + (error.response?.status || error.code || error.message);
-          endpointErrors.push(detail);
-          console.warn('[animebrat] ' + detail);
-        }
-      }
-
-      if (!stickerBuffer) {
-        throw new Error('Semua endpoint gagal: ' + endpointErrors.join(' | '));
-      }
-
+      const stickerBuffer = await createAnimeBratSticker(text);
       await sock.sendImageAsSticker(m.chat, stickerBuffer, m, {
-        packname: config.sticker.packname,
-        author: config.sticker.author
+        packname: config.sticker?.packname || 'DAFZZ BOT',
+        author: config.sticker?.author || 'Anime Brat'
       });
       m.react('✓');
     } catch (error) {
       globalThis.__dinomdCatch?.(error);
-      console.error('[animebrat] Gagal membuat stiker:', error);
+      console.error('[animebrat] Gagal membuat stiker lokal:', error);
       m.react('[nuklir]');
-      return m.reply(
-        'Gagal membuat stiker Anime Brat. API: ' +
-        (endpointErrorsSafe(error) || String(error.message || 'layanan tidak merespons')).slice(0, 220)
-      );
+      return m.reply('Gagal membuat stiker Anime Brat lokal. Periksa aset gambar dan dukungan Canvas.\\n> ' + String(error.message || error).slice(0, 180));
     }
-  }
-
-  function endpointErrorsSafe(error) {
-    return error?.message || '';
   }
 
   Object.defineProperty(__vxExports, "config", { enumerable: true, get: () => pluginConfig });
