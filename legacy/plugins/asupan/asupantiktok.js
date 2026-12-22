@@ -130,7 +130,9 @@ module.exports = __vx.plugin("asupan/asupantiktok", __meta, async function () {
       try {
         const apiUrl = new URL("https://api.truescrape.com/v1/tiktok/user-videos");
         apiUrl.searchParams.set("handle", query);
-        apiUrl.searchParams.set("cache_max_age", "7d");
+        // Jangan gunakan cache panjang: mediaUrls TikTok berupa signed CDN URL
+        // yang dapat kedaluwarsa meskipun metadata video masih valid.
+        // Tanpa cache_max_age, TrueScrape mengambil data terbaru.
 
         const apiResponse = await fetch(apiUrl, {
           headers: { "x-api-key": apiKey },
