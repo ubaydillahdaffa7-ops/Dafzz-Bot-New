@@ -3,7 +3,7 @@
 // Pollinations API baru dicoba lebih dulu; endpoint lama dipakai sebagai fallback kompatibilitas.
 // ═══════════════════════════════════════════════════════════
 import config from '../config.js'
-import { fetchJson, getBuffer } from '../lib/myfunc.js'
+import { getBuffer } from '../lib/myfunc.js'
 
 async function readApiError(res) {
   const raw = await res.text().catch(() => '')
