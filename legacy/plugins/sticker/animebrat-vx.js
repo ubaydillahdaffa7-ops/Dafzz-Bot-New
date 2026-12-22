@@ -44,7 +44,7 @@ module.exports = __vx.plugin("sticker/animebrat", __meta, async function () {
   function wrapText(ctx, value, maxWidth) {
     const lines = [];
     let line = '';
-    for (const word of value.split(/\\s+/)) {
+    for (const word of value.split(/\s+/)) {
       const next = line ? line + ' ' + word : word;
       if (ctx.measureText(next).width <= maxWidth) {
         line = next;
