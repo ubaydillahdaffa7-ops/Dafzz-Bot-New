@@ -856,49 +856,42 @@ module.exports = __vx.plugin("game/tictactoe", __meta, async function () {
   
   function strategicMove(){
   
-    const center =
-      Math.floor(board.length / 2);
+    // Pilih salah satu petak tengah yang sebenarnya, termasuk papan genap.
+    const middle = Math.floor(size / 2);
+    const centerPositions = size % 2 === 0
+      ? [
+          (middle - 1) * size + (middle - 1),
+          (middle - 1) * size + middle,
+          middle * size + (middle - 1),
+          middle * size + middle
+        ]
+      : [middle * size + middle];
   
-    if(board[center] === ""){
-      return center;
+    const availableCenters = centerPositions.filter(
+      i => board[i] === ""
+    );
+  
+    if(availableCenters.length){
+      return availableCenters[
+        Math.floor(Math.random() * availableCenters.length)
+      ];
     }
   
-    const positions = [];
+    const positions = [
+      0,
+      size - 1,
+      size * (size - 1),
+      size * size - 1
+    ];
   
-    if(size === 3){
-  
-      positions.push(
-        0,
-        2,
-        6,
-        8
-      );
-  
-    }else{
-  
-      positions.push(
-        0,
-        size - 1,
-        size * (size - 1),
-        size * size - 1
-      );
-  
-    }
-  
-    const available =
-      positions.filter(
-        i => board[i] === ""
-      );
+    const available = positions.filter(
+      i => board[i] === ""
+    );
   
     if(available.length){
-  
       return available[
-        Math.floor(
-          Math.random() *
-          available.length
-        )
+        Math.floor(Math.random() * available.length)
       ];
-  
     }
   
     return randomMove();
