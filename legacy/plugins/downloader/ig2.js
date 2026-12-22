@@ -53,9 +53,18 @@ module.exports = __vx.plugin("downloader/ig2", __meta, async function () {
           )
   
           if (!response.ok) {
-              throw new Error(`API HTTP ${response.status}`)
+              const errorBody = await response.text().catch(() => '')
+              let detail = errorBody
+              try {
+                  const parsedError = JSON.parse(errorBody)
+                  detail = parsedError.message || parsedError.detail || parsedError.error || errorBody
+                  if (typeof detail !== 'string') detail = JSON.stringify(detail)
+              } catch {}
+              detail = String(detail || 'Tidak ada detail dari server API').slice(0, 500)
+              console.error('IG Downloader API response:', response.status, detail)
+              throw new Error(`API HTTP ${response.status}: ${detail}`)
           }
-  
+
           const data = await response.json()
   
           if (!data.success) {
