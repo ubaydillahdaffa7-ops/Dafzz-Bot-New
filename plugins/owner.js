@@ -53,10 +53,10 @@ export default [
     category: 'info',
     desc: 'Kartu profil developer DAFZZ BOT',
     run: async ({ sock, m }) => {
-      const photoUrl = 'https://docku.web.id/69036696953e.png'
+      const photoPath = path.join(config.root, 'owner.jpg')
       let photo = null
       try {
-        photo = await getBuffer(photoUrl, { timeout: 15000 })
+        if (fs.existsSync(photoPath)) photo = fs.readFileSync(photoPath)
       } catch {}
       const caption = [
         '╭━━━〔 ᴅᴇᴠᴇʟᴏᴘᴇʀ 〕━━━╮',
