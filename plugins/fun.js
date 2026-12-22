@@ -1,7 +1,7 @@
 // ═══════════════════════════════════════════════════════════
 // plugins/fun.js • qc, brat (stiker teks) + game kecil
 // ═══════════════════════════════════════════════════════════
-import sharp from 'sharp'
+import Jimp from 'jimp'
 import config from '../config.js'
 import { createSticker } from '../lib/sticker.js'
 import { getBuffer, pickRandom } from '../lib/myfunc.js'
@@ -10,14 +10,10 @@ import log from '../lib/logger.js'
 const p = () => config.prefix[0]
 
 // ── Brat: coba API dulu, fallback render lokal ──────────────
-function escapeXml(s) {
-  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
-}
-
 function wrapText(text, maxChars) {
   const lines = []
   let line = ''
-  for (const word of text.split(/\s+/)) {
+  for (const word of String(text || '').split(/\\s+/)) {
     if ((line + ' ' + word).trim().length > maxChars && line) {
       lines.push(line)
       line = word
@@ -30,22 +26,24 @@ function wrapText(text, maxChars) {
 async function bratLocal(text) {
   const size = 512
   const pad = 28
-  let font = 140
-  let lines = []
-  for (; font >= 28; font -= 6) {
-    const maxChars = Math.floor((size - pad * 2) / (font * 0.5))
-    lines = wrapText(text, Math.max(maxChars, 1))
-    const longest = Math.max(...lines.map((l) => l.length))
-    if (lines.length * font * 1.1 <= size - pad * 2 && longest * font * 0.52 <= size - pad * 2) break
+  const font = await Jimp.loadFont(Jimp.FONT_SANS_32_BLACK)
+  const charWidth = Math.max(1, Jimp.measureText(font, 'M'))
+  const maxChars = Math.max(1, Math.floor((size - pad * 2) / charWidth))
+  const lines = wrapText(text, maxChars).slice(0, 16)
+  const lineHeight = Math.max(32, Jimp.measureTextHeight(font, 'Ag'))
+  const gap = 5
+  const totalHeight = lines.length * lineHeight + Math.max(0, lines.length - 1) * gap
+  const image = await Jimp.create(size, size, 0x8acf00ff)
+  let y = Math.max(pad, Math.floor((size - totalHeight) / 2))
+
+  for (const line of lines) {
+    const width = Jimp.measureText(font, line)
+    image.print(font, Math.max(pad, Math.floor((size - width) / 2)), y, line)
+    y += lineHeight + gap
   }
-  const tspans = lines
-    .map((l, i) => `<text x="${pad}" y="${pad + font * 0.9 + i * font * 1.1}">${escapeXml(l)}</text>`)
-    .join('')
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}">
-    <rect width="100%" height="100%" fill="#8ACF00"/>
-    <g font-family="Arial Narrow, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="${font}" fill="#000">${tspans}</g>
-  </svg>`
-  return sharp(Buffer.from(svg)).blur(1.2).png().toBuffer()
+
+  image.blur(1)
+  return image.getBufferAsync(Jimp.MIME_PNG)
 }
 
 async function makeBrat(text) {
@@ -53,8 +51,8 @@ async function makeBrat(text) {
   for (const base of config.apis.brat) {
     try {
       const buf = await getBuffer(base + t, { timeout: 20000 })
-      await sharp(buf).metadata() // pastikan benar-benar gambar
-      return buf
+      const image = await Jimp.read(buf)
+      return image.getBufferAsync(Jimp.MIME_PNG)
     } catch (e) {
       log.warn(`API brat gagal (${base}): ${e.message}`)
     }
