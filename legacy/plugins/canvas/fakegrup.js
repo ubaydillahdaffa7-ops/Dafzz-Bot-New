@@ -117,84 +117,13 @@ let handler = async (m, { conn, sock, text, command, prefix, isGroup, groupMetad
     let meta = null
     let targetGroupId = null
 
-    if (isGc) {
-        targetGroupId = m.chat
-        try {
-            meta = groupMetadata || (typeof client.groupMetadata === 'function' ? await client.groupMetadata(m.chat).catch(() => null) : null)
-        } catch (_) {}
-    } else {
-        try {
-            const botJsonPath = path.join(process.cwd(), 'database/bot.json')
-            let botData = null
-            if (fs.existsSync(botJsonPath)) {
-                try {
-                    botData = JSON.parse(fs.readFileSync(botJsonPath, 'utf8'))
-                } catch (_) {}
-            }
-
-            const matchedGroups = []
-
-            if (botData?.groups) {
-                for (const [gid, gdata] of Object.entries(botData.groups)) {
-                    const uKeys = Object.keys(gdata.users || {})
-                    const found = uKeys.some(u => {
-                        const unum = u.split('@')[0].split(':')[0].replace(/\D/g, '')
-                        return (unum && unum === senderClean) || u === m.sender
-                    })
-                    if (found) {
-                        const msgCount = gdata.users?.[m.sender]?.messages || 0
-                        matchedGroups.push({ gid, msgCount, userCount: uKeys.length })
-                    }
-                }
-            }
-
-            if (global.db?.data?.groups) {
-                for (const [gid, gdata] of Object.entries(global.db.data.groups)) {
-                    if (matchedGroups.some(x => x.gid === gid)) continue
-                    const uKeys = Object.keys(gdata.users || {})
-                    const found = uKeys.some(u => {
-                        const unum = u.split('@')[0].split(':')[0].replace(/\D/g, '')
-                        return (unum && unum === senderClean) || u === m.sender
-                    })
-                    if (found) {
-                        matchedGroups.push({ gid, msgCount: gdata.users?.[m.sender]?.messages || 0, userCount: uKeys.length })
-                    }
-                }
-            }
-
-            if (matchedGroups.length === 0 && typeof client.groupFetchAllParticipating === 'function') {
-                const allParticipating = await client.groupFetchAllParticipating().catch(() => ({}))
-                for (const [gid, gmeta] of Object.entries(allParticipating || {})) {
-                    const hasUser = (gmeta.participants || []).some(p => {
-                        const pNum = String(p.phoneNumber || p.jid || p.id || '').split('@')[0].split(':')[0].replace(/\D/g, '')
-                        return (pNum && pNum === senderClean) || p.id === m.sender || p.jid === m.sender || p.lid === m.sender
-                    })
-                    if (hasUser) {
-                        matchedGroups.push({ gid, msgCount: 1, userCount: gmeta.participants?.length || 0, meta: gmeta })
-                    }
-                }
-            }
-
-            matchedGroups.sort((a, b) => (b.msgCount || 0) - (a.msgCount || 0) || (b.userCount || 0) - (a.userCount || 0))
-
-            if (matchedGroups.length > 0) {
-                targetGroupId = matchedGroups[0].gid
-                if (matchedGroups[0].meta) meta = matchedGroups[0].meta
-            } else {
-                if (botData?.groups) {
-                    const sorted = Object.entries(botData.groups)
-                        .map(([gid, g]) => ({ gid, count: Object.keys(g.users || {}).length }))
-                        .sort((a, b) => b.count - a.count)
-                    if (sorted.length > 0) targetGroupId = sorted[0].gid
-                }
-            }
-
-            if (targetGroupId && !meta && typeof client.groupMetadata === 'function') {
-                meta = await client.groupMetadata(targetGroupId).catch(() => null)
-            }
-        } catch (e) {
-            console.error('[fakegrup] Gagal resolve grup lokal bersama:', e.message)
-        }
+    targetGroupId = m.chat
+    try {
+        meta = groupMetadata || (typeof client.groupMetadata === 'function'
+            ? await client.groupMetadata(m.chat).catch(() => null)
+            : null)
+    } catch (e) {
+        console.error('[fakegrup] Gagal membaca metadata grup:', e.message)
     }
 
     if (!avatarBase64 && targetGroupId && typeof client.profilePictureUrl === 'function') {
