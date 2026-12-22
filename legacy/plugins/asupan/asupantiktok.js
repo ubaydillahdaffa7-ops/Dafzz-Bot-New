@@ -19,9 +19,7 @@ const __meta = {
   "cooldown": 15,
   "energi": 2,
   "needs": {
-    "apikeys": [
-      "neoxr"
-    ],
+    "apikeys": [],
     "scrapers": [],
     "assets": []
   }
@@ -32,8 +30,6 @@ module.exports = __vx.plugin("asupan/asupantiktok", __meta, async function () {
   const __vxDef = (m) => (m && m.__esModule ? m.default : m);
   const __vxExports = {};
   const axios = __vxDef(require("axios"));
-  const config = __vxDef(require("../../lib/ext/config.e3.js"));
-  const { f } = require("../../lib/ext/src/lib/dinomd-http.js");
   const { saluranCtx } = require("../../lib/ext/src/lib/dinomd-context.js");
   const pluginConfig = {
     name: "asupantiktok",
@@ -114,34 +110,60 @@ module.exports = __vx.plugin("asupan/asupantiktok", __meta, async function () {
   ];
   
   async function handler(m, { sock }) {
-    const query =
-      m.text?.trim() || usernames[Math.floor(Math.random() * usernames.length)];
-  
+    const input = m.text?.trim() || "";
+    const query = (input || usernames[Math.floor(Math.random() * usernames.length)])
+      .replace(/^@/, "")
+      .replace(/^https?:\\/\\/(www\\.)?tiktok\\.com\\/@/, "")
+      .split(/[/?\\s]/)[0];
+
     m.react("[jam]");
-  
+
     try {
-      const { data } = await f(
-        `https://api.neoxr.eu/api/asupan?username=${query}&apikey=${config.APIkey.neoxr}`,
-      );
-  
-      if (!data) {
+      const apiKey = process.env.TRUESCRAPE_API_KEY;
+      if (!apiKey) {
         m.react("✕");
-        return m.reply(`[bendera] *Username Tidak Ditemukan*\n\n> Username: ${query}`);
+        return m.reply("API key TrueScrape belum dikonfigurasi. Tambahkan TRUESCRAPE_API_KEY pada environment bot.");
       }
-  
-      const video = data;
-  
-      m.react("✓");
-  
-      const videoUrl = video.video.url;
-  
-      await sock.sendMedia(m.chat, videoUrl, `${video.caption}`, m, {
+
+      const response = await axios.get("https://api.truescrape.com/v1/tiktok/user-videos", {
+        params: { handle: query, cache_max_age: "7d" },
+        headers: { "x-api-key": apiKey },
+        timeout: 30000,
+      });
+
+      const items = response.data?.data?.items;
+      const videos = Array.isArray(items)
+        ? items.filter((item) =>
+            item?.type === "video" &&
+            Array.isArray(item.mediaUrls) &&
+            typeof item.mediaUrls[0] === "string" &&
+            item.mediaUrls[0].trim()
+          )
+        : [];
+
+      if (!videos.length) {
+        m.react("✕");
+        return m.reply(`[bendera] *Video Tidak Ditemukan*\\n\\n> Username: @${query}\\n> Akun mungkin tidak memiliki video publik.`);
+      }
+
+      const video = videos[Math.floor(Math.random() * videos.length)];
+      const caption = video.text || video.title || `Video TikTok @${video.authorHandle || query}`;
+
+      await sock.sendMedia(m.chat, video.mediaUrls[0], caption, m, {
         type: "video",
         contextInfo: saluranCtx(),
       });
+      m.react("✓");
     } catch (error) {
       m.react("✕");
-      m.reply(`[bendera] *Username Tidak Ditemukan*\n\n> Username: ${query}`);
+      const status = error.response?.status;
+      if (status === 401 || status === 403) {
+        return m.reply("API key TrueScrape ditolak. Periksa TRUESCRAPE_API_KEY pada environment bot.");
+      }
+      if (status === 429) {
+        return m.reply("Batas penggunaan TrueScrape tercapai. Coba lagi nanti.");
+      }
+      return m.reply(`Gagal mengambil video TikTok @${query}. Layanan TrueScrape sedang bermasalah atau tidak merespons.`);
     }
   }
   
