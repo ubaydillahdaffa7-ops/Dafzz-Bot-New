@@ -38,8 +38,15 @@ function formatIndoPhone(num) {
 }
 
 let handler = async (m, { conn, sock, text, command, prefix, isGroup, groupMetadata, participants }) => {
-    const client = conn || sock || dinomd || global.conn
+    const client = conn || sock || global.conn
     const isGc = Boolean(isGroup || m.isGroup || (m.chat && m.chat.endsWith('@g.us')))
+
+    if (!client || typeof client.sendMessage !== 'function') {
+        return m.reply('Koneksi bot belum siap. Coba lagi setelah bot terhubung.')
+    }
+    if (!isGc) {
+        return m.reply('Perintah .fakegrup hanya dapat digunakan di dalam grup agar data anggota tidak diambil dari grup lain.')
+    }
 
     const q = m.quoted ? m.quoted : m
     const mime = (q.msg || q).mimetype || q.mtype || ''
@@ -88,6 +95,15 @@ let handler = async (m, { conn, sock, text, command, prefix, isGroup, groupMetad
     }
     if (!jam) {
         return m.reply(formatHelp('Jam/waktu wajib diisi (contoh: 14.30 atau 14:30).'))
+    }
+    if (!/^\d{1,5}$/.test(member) || Number(member) < 1 || Number(member) > 99999) {
+        return m.reply(formatHelp('Jumlah anggota harus berupa angka 1–99999.'))
+    }
+    if (!/^(?:[01]?\d|2[0-3])[.:][0-5]\d$/.test(jam)) {
+        return m.reply(formatHelp('Format jam tidak valid. Gunakan HH.MM atau HH:MM.'))
+    }
+    if (nama.length > 80 || desc.length > 300) {
+        return m.reply(formatHelp('Nama maksimal 80 karakter dan deskripsi maksimal 300 karakter.'))
     }
 
     const senderClean = String(m.sender || '').split('@')[0].split(':')[0].replace(/\D/g, '')
@@ -336,11 +352,10 @@ let handler = async (m, { conn, sock, text, command, prefix, isGroup, groupMetad
         if (localPic) userAvatar = localPic
     }
 
-    const apiKey = global.api?.dinomd?.key || global.api.dinomd.key || 'diezyaiapikeybaru'
-    const candidateBases = [
-        'http://127.0.0.1:3000',
-        (global.api?.dinomd?.url || 'https://api-diezy.clutch.ai.id').replace(/\/$/, '')
-    ]
+    const apiKey = global.api?.dinomd?.key || ''
+    const apiBase = String(global.api?.dinomd?.url || '').replace(/\/$/, '')
+    if (!apiKey || !apiBase) throw new Error('Konfigurasi DINOMD_API_KEY atau DINOMD_API_URL belum tersedia.')
+    const candidateBases = [apiBase]
 
     let imageBuffer = null
     let lastErr = null
