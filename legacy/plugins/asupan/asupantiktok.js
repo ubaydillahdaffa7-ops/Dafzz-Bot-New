@@ -19,7 +19,7 @@ const __meta = {
   "cooldown": 15,
   "energi": 2,
   "needs": {
-    "apikeys": [],
+    "apikeys": ["truescrape"],
     "scrapers": [],
     "assets": []
   }
@@ -109,21 +109,22 @@ module.exports = __vx.plugin("asupan/asupantiktok", __meta, async function () {
     "senpai_cj7",
   ];
   
-  async function handler(m, { sock }) {
-    const input = m.text?.trim() || "";
-    const rawQuery = input || usernames[Math.floor(Math.random() * usernames.length)];
-    const query = rawQuery
+  async function handler(m, { sock, args = [], text = "" }) {
+    const rawQuery = (Array.isArray(args) ? args.join(" ") : String(text || "")).trim();
+    const rawHandle = rawQuery || usernames[Math.floor(Math.random() * usernames.length)];
+    const query = rawHandle
       .replace(/^@/, "")
       .split("tiktok.com/@").pop()
-      .split(/[/? ]/)[0];
+      .split(/[/?\\s]/)[0];
 
+    if (!query) return m.reply("Masukkan username TikTok yang valid.");
     m.react("[jam]");
 
     try {
       const apiKey = process.env.TRUESCRAPE_API_KEY;
       if (!apiKey) {
         m.react("✕");
-        return m.reply("API key TrueScrape belum dikonfigurasi. Tambahkan TRUESCRAPE_API_KEY pada environment bot.");
+        return m.reply("API key TrueScrape belum dikonfigurasi. Isi TRUESCRAPE_API_KEY di file .env lalu restart bot.");
       }
 
       const response = await axios.get("https://api.truescrape.com/v1/tiktok/user-videos", {
@@ -132,13 +133,13 @@ module.exports = __vx.plugin("asupan/asupantiktok", __meta, async function () {
         timeout: 30000,
       });
 
-      const items = response.data?.data?.items;
+      const items = response.data?.success === false ? [] : response.data?.data?.items;
       const videos = Array.isArray(items)
         ? items.filter((item) =>
             item?.type === "video" &&
             Array.isArray(item.mediaUrls) &&
             typeof item.mediaUrls[0] === "string" &&
-            item.mediaUrls[0].trim()
+            /^https?:\\/\\//i.test(item.mediaUrls[0].trim())
           )
         : [];
 
@@ -159,7 +160,7 @@ module.exports = __vx.plugin("asupan/asupantiktok", __meta, async function () {
       m.react("✕");
       const status = error.response?.status;
       if (status === 401 || status === 403) {
-        return m.reply("API key TrueScrape ditolak. Periksa TRUESCRAPE_API_KEY pada environment bot.");
+        return m.reply("API key TrueScrape ditolak. Periksa TRUESCRAPE_API_KEY di .env.");
       }
       if (status === 429) {
         return m.reply("Batas penggunaan TrueScrape tercapai. Coba lagi nanti.");
