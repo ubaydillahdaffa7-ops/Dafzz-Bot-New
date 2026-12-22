@@ -1,6 +1,6 @@
 // ═══════════════════════════════════════════════════════════
 // plugins/ai.js • .ai (chat) dan .imagine (gambar)
-// Pollinations API baru dicoba lebih dulu; endpoint lama dipakai sebagai fallback kompatibilitas.
+// Pollinations memakai secret key dari .env; provider OpenAI-compatible tetap tersedia sebagai alternatif.
 // ═══════════════════════════════════════════════════════════
 import config from '../config.js'
 import { getBuffer } from '../lib/myfunc.js'
@@ -21,7 +21,7 @@ async function askAI(prompt) {
   const ai = config.ai
 
   // Mode API key tetap kompatibel dengan OpenAI dan provider lain.
-  if (ai.apiKey) {
+  if (ai.apiKey && !ai.pollinationsApiKey) {
     const res = await fetch(`${ai.baseUrl.replace(/\/$/, '')}/chat/completions`, {
       method: 'POST',
       signal: AbortSignal.timeout(60000),
