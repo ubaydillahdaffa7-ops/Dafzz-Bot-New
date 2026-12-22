@@ -91,9 +91,10 @@ const config = {
   },
 
   // ── 7. AI & API BAWAAN ──────────────────────────────────
-  // .ai: API kompatibel OpenAI jika AI_API_KEY diisi; tanpa key mencoba Pollinations baru lalu fallback lama.
+  // .ai: AI_API_KEY/provider compat; Pollinations memakai POLLINATIONS_API_KEY.
   ai: {
     apiKey: env.AI_API_KEY || '',
+    pollinationsApiKey: env.POLLINATIONS_API_KEY || '',
     baseUrl: env.AI_BASE_URL || 'https://api.openai.com/v1',
     model: env.AI_MODEL || 'gpt-4o-mini',
     pollinationsBaseUrl: env.POLLINATIONS_BASE_URL || 'https://gen.pollinations.ai/v1',
