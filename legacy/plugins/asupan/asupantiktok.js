@@ -199,11 +199,11 @@ module.exports = __vx.plugin("asupan/asupantiktok", __meta, async function () {
         "│     " + videoLink,
         "│",
         "│  ◈ ʙɪᴏ ᴠɪᴅᴇᴏ :",
-        "│     " + String(caption).replace(/\\s+/g, " ").slice(0, 500),
+        "│     " + String(caption).replace(/\s+/g, " ").slice(0, 500),
         ...(problem ? ["│", "│  ◈ ᴍᴀꜱᴀʟᴀʜ :", "│     " + problem] : []),
         "│",
         "╰──────────────────────╯",
-      ].join("\\n");
+      ].join("\n");
 
       try {
         // Unduh media dengan batas ukuran agar penggunaan RAM tetap terkendali.
