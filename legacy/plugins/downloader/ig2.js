@@ -73,7 +73,7 @@ module.exports = __vx.plugin("downloader/ig2", __meta, async function () {
       )
     }
 
-    if (!/^https?:\\/\\/(www\\.)?instagram\\.com\\//i.test(url)) {
+    if (!/^https?:\/\/(www\.)?instagram\.com\//i.test(url)) {
       return m.reply('✕ Link Instagram tidak valid.')
     }
 
