@@ -20,7 +20,7 @@ module.exports = __vx.plugin("downloader/ig2", __meta, async function () {
   // Command: .ig
   
   const API_URL = 'https://all-media-downloader-api.onrender.com'
-  const API_KEY = 'm41nul'
+  const API_KEY = process.env.INSTAGRAM_DOWNLOADER_API_KEY || global.api?.instagram?.key || ''
   
   let handler = async (m, { conn, args }) => {
       const url = args[0]
@@ -37,6 +37,7 @@ module.exports = __vx.plugin("downloader/ig2", __meta, async function () {
           return m.reply('✕ Link Instagram tidak valid.')
       }
   
+      if (!API_KEY) return m.reply('✕ API Instagram belum dikonfigurasi di environment server.')
       await m.reply('[wait] Sedang mengunduh media Instagram...')
   
       try {
@@ -46,7 +47,8 @@ module.exports = __vx.plugin("downloader/ig2", __meta, async function () {
                   headers: {
                       'x-api-key': API_KEY,
                       'Accept': 'application/json'
-                  }
+                  },
+                  signal: AbortSignal.timeout(30000)
               }
           )
   
@@ -77,23 +79,23 @@ module.exports = __vx.plugin("downloader/ig2", __meta, async function () {
               data.data?.video_url ||
               data.data?.image_url
   
-          if (!mediaUrl) {
-              throw new Error('URL media tidak ditemukan dari API.')
-          }
+          if (!mediaUrl) throw new Error('URL media tidak ditemukan dari API.')
+          const parsedMediaUrl = new URL(mediaUrl)
+          if (!['https:', 'http:'].includes(parsedMediaUrl.protocol)) throw new Error('Protokol URL media tidak valid.')
   
-          const mediaResponse = await fetch(mediaUrl, {
-              headers: {
-                  'User-Agent': 'Mozilla/5.0'
-              }
+          const mediaResponse = await fetch(parsedMediaUrl, {
+              headers: { 'User-Agent': 'Mozilla/5.0' },
+              signal: AbortSignal.timeout(60000)
           })
   
           if (!mediaResponse.ok) {
               throw new Error('Gagal mengambil file Instagram.')
           }
   
-          const buffer = Buffer.from(
-              await mediaResponse.arrayBuffer()
-          )
+          const declaredSize = Number(mediaResponse.headers.get('content-length') || 0)
+          if (declaredSize > 80 * 1024 * 1024) throw new Error('Ukuran media melebihi batas 80 MB.')
+          const buffer = Buffer.from(await mediaResponse.arrayBuffer())
+          if (buffer.length > 80 * 1024 * 1024) throw new Error('Ukuran media melebihi batas 80 MB.')
   
           if (!buffer.length) {
               throw new Error('File media kosong.')
