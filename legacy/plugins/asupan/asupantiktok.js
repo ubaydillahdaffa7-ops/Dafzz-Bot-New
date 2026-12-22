@@ -223,12 +223,33 @@ module.exports = __vx.plugin("asupan/asupantiktok", __meta, async function () {
         }, { quoted: m });
         m.react("✓");
       } catch (error) {
-        console.error("[asupantiktok] WhatsApp media send failed:", {
+        const errorMessage = String(error.message || "Unknown error");
+        console.error("[asupantiktok] Media download/send failed:", {
           code: error.code || null,
-          message: String(error.message || "Unknown error").slice(0, 240),
+          stage: errorMessage.startsWith("TikTok CDN HTTP ") ? "tiktok-cdn-download" : "whatsapp-send-or-media",
+          status: errorMessage.match(/TikTok CDN HTTP (\d{3})/)?.[1] || null,
+          message: errorMessage.slice(0, 180),
         });
+
+        // If TikTok rejects direct CDN access, send the public post link instead.
+        if (/TikTok CDN HTTP 403/.test(errorMessage) && /^https:\/\/www\.tiktok\.com\//i.test(video.url || "")) {
+          try {
+            await sock.sendMessage(m.chat, {
+              text: "Video @" + (video.authorHandle || query) + " ditemukan, tetapi TikTok menolak unduhan langsung (HTTP 403). Buka video melalui tautan ini:\n" + video.url,
+              contextInfo: saluranCtx(),
+            }, { quoted: m });
+            m.react("✓");
+            return;
+          } catch (fallbackError) {
+            console.error("[asupantiktok] TikTok link fallback failed:", {
+              code: fallbackError.code || null,
+              message: String(fallbackError.message || "Unknown error").slice(0, 180),
+            });
+          }
+        }
+
         m.react("✕");
-        return m.reply("Video ditemukan, tetapi gagal diunduh dari CDN TikTok atau dikirim ke WhatsApp. Periksa log Termux.");
+        return m.reply("Video ditemukan, tetapi gagal diunduh atau dikirim. Jika CDN TikTok menolak akses, tautan video mungkin perlu dibuka langsung di TikTok.");
       }
     } catch (error) {
       console.error("[asupantiktok] unexpected handler error:", {
