@@ -45,37 +45,42 @@ async function askAI(prompt) {
   // Dokumentasi saat ini mensyaratkan secret key; bila ditolak, coba endpoint
   // teks lama sebagai fallback agar instalasi lama yang masih dilayani tetap berfungsi.
   const modernUrl = `${ai.pollinationsBaseUrl.replace(/\/$/, '')}/chat/completions`
-  const modern = await fetch(modernUrl, {
-    method: 'POST',
-    signal: AbortSignal.timeout(60000),
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      model: ai.pollinationsModel,
-      messages: [
-        { role: 'system', content: ai.system },
-        { role: 'user', content: prompt }
-      ]
+  let modern
+  let modernError
+  try {
+    modern = await fetch(modernUrl, {
+      method: 'POST',
+      signal: AbortSignal.timeout(60000),
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: ai.pollinationsModel,
+        messages: [
+          { role: 'system', content: ai.system },
+          { role: 'user', content: prompt }
+        ]
+      })
     })
-  })
 
-  if (modern.ok) {
-    const json = await modern.json()
-    const out = json.choices?.[0]?.message?.content
-    if (out) return String(out).trim()
-    throw new Error('Pollinations API baru tidak mengirim jawaban.')
+    if (modern.ok) {
+      const json = await modern.json()
+      const out = json.choices?.[0]?.message?.content
+      if (out) return String(out).trim()
+      throw new Error('Pollinations API baru tidak mengirim jawaban.')
+    }
+    modernError = await readApiError(modern)
+  } catch (error) {
+    modernError = error.message
   }
-
-  const modernError = await readApiError(modern)
   const legacyUrl = `${ai.textUrl}${encodeURIComponent(prompt)}?system=${encodeURIComponent(ai.system)}`
   let legacy
   try {
     legacy = await fetch(legacyUrl, { signal: AbortSignal.timeout(60000) })
   } catch (error) {
-    throw new Error(`Pollinations API baru menolak akses (${modern.status}: ${modernError}); fallback lama gagal: ${error.message}. API teks terbaru memerlukan API key.`)
+    throw new Error(`Pollinations API baru menolak akses (${modern?.status || 'koneksi'}: ${modernError}); fallback lama gagal: ${error.message}. API teks terbaru memerlukan API key.`)
   }
   if (!legacy.ok) {
     const legacyError = await readApiError(legacy)
-    throw new Error(`Pollinations tidak dapat diakses. API baru: HTTP ${modern.status} (${modernError}); endpoint lama: HTTP ${legacy.status} (${legacyError}). API teks terbaru memerlukan API key.`)
+    throw new Error(`Pollinations tidak dapat diakses. API baru: HTTP ${modern?.status || 'koneksi'} (${modernError}); endpoint lama: HTTP ${legacy.status} (${legacyError}). API teks terbaru memerlukan API key.`)
   }
   return (await legacy.text()).trim()
 }
