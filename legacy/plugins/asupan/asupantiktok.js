@@ -298,7 +298,7 @@ module.exports = __vx.plugin("asupan/asupantiktok", __meta, async function () {
         if (/TikTok CDN HTTP 403/.test(errorMessage) && /^https:\/\/www\.tiktok\.com\//i.test(video.url || "")) {
           try {
             await sock.sendMessage(m.chat, {
-              text: buildVideoCaption("TikTok menolak unduhan langsung (HTTP 403). Video tidak dapat dilampirkan; buka tautan di atas."),
+              text: buildVideoCaption("TikTok menolak unduhan langsung (HTTP 403). Video tidak dapat dilampirkan; buka tautan di atas. Untuk mengunduh, kirim .tiktok " + videoLink),
               contextInfo: saluranCtx(),
             }, { quoted: m });
             m.react("✓");
@@ -312,7 +312,7 @@ module.exports = __vx.plugin("asupan/asupantiktok", __meta, async function () {
         }
 
         m.react("✕");
-        return m.reply("Video ditemukan, tetapi gagal diunduh atau dikirim. Jika CDN TikTok menolak akses, tautan video mungkin perlu dibuka langsung di TikTok.");
+        return m.reply("Video ditemukan, tetapi gagal dilampirkan. Coba unduh manual dengan perintah:\n.tiktok " + videoLink);
       }
     } catch (error) {
       console.error("[asupantiktok] unexpected handler error:", {
