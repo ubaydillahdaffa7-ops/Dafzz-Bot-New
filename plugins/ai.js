@@ -119,7 +119,7 @@ export default [
       const prompt = text || m.quoted?.text
       await m.react('◈')
       const answer = await askAI(prompt)
-      await m.reply(`> ◈ *ᴅɪɴᴏ ᴀɪ*\n\n${answer}`)
+      await m.reply(`> ◈ *𓆩 ᙃᴀ̷𝖿ᴢᴢ ༒ ᏴϴͲ 𓆪*\n\n${answer}`)
     }
   },
   {
