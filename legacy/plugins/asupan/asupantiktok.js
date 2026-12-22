@@ -111,10 +111,11 @@ module.exports = __vx.plugin("asupan/asupantiktok", __meta, async function () {
   
   async function handler(m, { sock }) {
     const input = m.text?.trim() || "";
-    const query = (input || usernames[Math.floor(Math.random() * usernames.length)])
+    const rawQuery = input || usernames[Math.floor(Math.random() * usernames.length)];
+    const query = rawQuery
       .replace(/^@/, "")
-      .replace(/^https?:\\/\\/(www\\.)?tiktok\\.com\\/@/, "")
-      .split(/[/?\\s]/)[0];
+      .split("tiktok.com/@").pop()
+      .split(/[/? ]/)[0];
 
     m.react("[jam]");
 
