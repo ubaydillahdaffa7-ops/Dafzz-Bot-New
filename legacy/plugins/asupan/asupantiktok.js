@@ -200,7 +200,19 @@ module.exports = __vx.plugin("asupan/asupantiktok", __meta, async function () {
         "│",
         "│  ◈ ʙɪᴏ ᴠɪᴅᴇᴏ :",
         "│     " + String(caption).replace(/\s+/g, " ").slice(0, 500),
-        ...(problem ? ["│", "│  ◈ ᴍᴀꜱᴀʟᴀʜ :", "│     " + problem] : []),
+        ...(problem ? [
+          "│",
+          "│  ◈ ꜱᴛᴀᴛᴜꜱ :",
+          "│     Video ditemukan, tapi gagal dikirim",
+          "│     karena TikTok menolak unduhan",
+          "│     (HTTP 403).",
+          "│",
+          "│  ◈ ᴄᴀʀᴀ ᴍᴇɴɢᴜɴᴅᴜʜ :",
+          "│     Coba lagi pakai perintah .tiktok",
+          "│",
+          "│  ◈ ᴄᴏɴᴛᴏʜ :",
+          "│     .tiktok " + videoLink,
+        ] : []),
         "│",
         "╰──────────────────────╯",
       ].join("\n");
@@ -298,7 +310,7 @@ module.exports = __vx.plugin("asupan/asupantiktok", __meta, async function () {
         if (/TikTok CDN HTTP 403/.test(errorMessage) && /^https:\/\/www\.tiktok\.com\//i.test(video.url || "")) {
           try {
             await sock.sendMessage(m.chat, {
-              text: buildVideoCaption("TikTok menolak unduhan langsung (HTTP 403). Video tidak dapat dilampirkan; buka tautan di atas. Untuk mengunduh, kirim .tiktok " + videoLink),
+              text: buildVideoCaption("HTTP 403"),
               contextInfo: saluranCtx(),
             }, { quoted: m });
             m.react("✓");
