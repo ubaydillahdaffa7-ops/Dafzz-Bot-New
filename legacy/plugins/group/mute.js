@@ -3,6 +3,7 @@ const __vx = require("../../lib/adapter/e3.js")
 const __meta = {
   "name": "mute",
   "command": [
+    "mute",
     "bisukan"
   ],
   "category": "group",
