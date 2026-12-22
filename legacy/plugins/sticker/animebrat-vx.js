@@ -58,6 +58,11 @@ module.exports = __vx.plugin("sticker/animebrat", __meta, async function () {
           name: 'TheresaV',
           url: `https://api.theresav.biz.id/maker/bratanime?text=${encodedText}&apikey=JpLZ3`,
           timeout: 5000
+        },
+        {
+          name: 'Cuki',
+          url: `https://api.cuki.biz.id/api/canvas/brat/bratnime-vermeil?text=${encodedText}&apikey=cuki-x`,
+          timeout: 7000
         }
       ];
 
@@ -86,8 +91,7 @@ module.exports = __vx.plugin("sticker/animebrat", __meta, async function () {
       }
 
       if (!stickerBuffer) {
-        console.warn('[animebrat] API eksternal gagal, mencoba renderer lokal.');
-        stickerBuffer = await makeLocalAnimeSticker(text);
+        throw new Error('Semua endpoint gagal: ' + endpointErrors.join(' | '));
       }
 
       await sock.sendImageAsSticker(m.chat, stickerBuffer, m, {
