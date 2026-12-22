@@ -3,6 +3,7 @@ const __vx = require("../../lib/adapter/e7.js")
 const __meta = {
   "name": "antivirtex",
   "command": [
+    "antivirtex",
     "antivirtexgc",
     "antivtxt",
     "antitxtv"
