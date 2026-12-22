@@ -24,7 +24,7 @@ module.exports = __vx.plugin("sticker/animebrat", __meta, async function () {
   const fs = require("node:fs");
   const path = require("node:path");
   const Jimp = __vxDef(require("jimp"));
-  const { Sticker, StickerTypes } = __vxDef(require("wa-sticker-formatter"));
+  const sharp = __vxDef(require("sharp"));
   const config = __vxDef(require("../../lib/ext/config.e3.js"));
 
   const pluginConfig = {
@@ -147,20 +147,16 @@ module.exports = __vx.plugin("sticker/animebrat", __meta, async function () {
     m.react('[jam]');
     try {
       const imageBuffer = await createAnimeBratSticker(text);
-      const sticker = new Sticker(imageBuffer, {
-        pack: config.sticker?.packname || 'DAFZZ BOT',
-        author: config.sticker?.author || 'Anime Brat',
-        type: StickerTypes.FULL,
-        quality: 80
-      });
-      const webpBuffer = await sticker.toBuffer();
+      const webpBuffer = await sharp(imageBuffer)
+        .webp({ quality: 80 })
+        .toBuffer();
       await sock.sendMessage(m.chat, { sticker: webpBuffer }, { quoted: m });
       m.react('✓');
     } catch (error) {
       globalThis.__dinomdCatch?.(error);
       console.error('[animebrat] Gagal membuat stiker lokal:', error);
       m.react('[nuklir]');
-      return m.reply('Gagal membuat stiker Anime Brat lokal. Periksa aset gambar dan dukungan Jimp.\\n> ' + String(error.message || error).slice(0, 180));
+      return m.reply('Gagal membuat stiker Anime Brat lokal. Periksa aset gambar dan dukungan konversi WebP.\\n> ' + String(error.message || error).slice(0, 180));
     }
   }
 
