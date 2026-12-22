@@ -54,15 +54,55 @@ module.exports = __vx.plugin("sticker/animebrat", __meta, async function () {
       m.react('[jam]')
       
       try {
-          const url = `https://api.nexray.web.id/maker/bratanime?text=${encodeURIComponent(text)}`
-          await sock.sendImageAsSticker(m.chat, url, m, {
+          const encodedText = encodeURIComponent(text)
+          const endpoints = [
+              {
+                  name: 'NexRay',
+                  url: `https://api.nexray.web.id/maker/bratanime?text=${encodedText}`
+              },
+              {
+                  name: 'TheresaV',
+                  url: `https://api.theresav.biz.id/maker/bratanime?text=${encodedText}&apikey=JpLZ3`
+              }
+          ]
+
+          let stickerBuffer = null
+          const endpointErrors = []
+
+          for (const endpoint of endpoints) {
+              try {
+                  const response = await axios.get(endpoint.url, {
+                      responseType: 'arraybuffer',
+                      timeout: 20000,
+                      maxContentLength: 15 * 1024 * 1024,
+                      validateStatus: (status) => status >= 200 && status < 300
+                  })
+                  const contentType = String(response.headers?.['content-type'] || '').toLowerCase()
+                  const buffer = Buffer.from(response.data || [])
+                  if (!buffer.length || (contentType && !contentType.includes('image'))) {
+                      throw new Error(`Respons bukan gambar (content-type: ${contentType || 'tidak diketahui'})`)
+                  }
+                  stickerBuffer = buffer
+                  break
+              } catch (endpointError) {
+                  endpointErrors.push(`${endpoint.name}: ${endpointError.response?.status || endpointError.code || endpointError.message}`)
+                  console.warn('[animebrat] Endpoint gagal:', endpointErrors[endpointErrors.length - 1])
+              }
+          }
+
+          if (!stickerBuffer) {
+              throw new Error(`Semua layanan Brat Anime gagal. ${endpointErrors.join(' | ')}`)
+          }
+
+          await sock.sendImageAsSticker(m.chat, stickerBuffer, m, {
               packname: config.sticker.packname,
               author: config.sticker.author
           })
           m.react('✓')
       } catch (error) { globalThis.__dinomdCatch?.(error);
+          console.error('[animebrat] Gagal membuat stiker:', error)
           m.react('[nuklir]')
-          m.reply(te(m.prefix, m.command, m.pushName))
+          return m.reply(`Gagal membuat stiker Anime Brat. ${String(error.message || 'Layanan tidak merespons').slice(0, 220)}`)
       }
   }
   
