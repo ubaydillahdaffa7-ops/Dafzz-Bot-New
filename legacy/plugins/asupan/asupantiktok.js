@@ -186,6 +186,24 @@ module.exports = __vx.plugin("asupan/asupantiktok", __meta, async function () {
 
       const video = videos[Math.floor(Math.random() * videos.length)];
       const caption = video.text || video.title || `Video TikTok @${video.authorHandle || query}`;
+      const videoLink = typeof video.url === "string" && /^https:\/\/(www\.)?tiktok\.com\//i.test(video.url)
+        ? video.url
+        : "https://www.tiktok.com/@" + (video.authorHandle || query);
+      const buildVideoCaption = (problem = "") => [
+        "╭───「 ᴛɪᴋᴛᴏᴋ ᴠɪᴅᴇᴏ 」───╮",
+        "│",
+        "│  ◈ ᴀᴋᴜɴ ᴛɪᴋᴛᴏᴋ :",
+        "│     @" + (video.authorHandle || query),
+        "│",
+        "│  ◈ ʟɪɴᴋ ᴠɪᴅᴇᴏ :",
+        "│     " + videoLink,
+        "│",
+        "│  ◈ ʙɪᴏ ᴠɪᴅᴇᴏ :",
+        "│     " + String(caption).replace(/\\s+/g, " ").slice(0, 500),
+        ...(problem ? ["│", "│  ◈ ᴍᴀꜱᴀʟᴀʜ :", "│     " + problem] : []),
+        "│",
+        "╰──────────────────────╯",
+      ].join("\\n");
 
       try {
         // Unduh media dengan batas ukuran agar penggunaan RAM tetap terkendali.
@@ -263,7 +281,7 @@ module.exports = __vx.plugin("asupan/asupantiktok", __meta, async function () {
         await sock.sendMessage(m.chat, {
           video: videoBuffer,
           mimetype: "video/mp4",
-          caption,
+          caption: buildVideoCaption(),
           contextInfo: saluranCtx(),
         }, { quoted: m });
         m.react("✓");
@@ -280,7 +298,7 @@ module.exports = __vx.plugin("asupan/asupantiktok", __meta, async function () {
         if (/TikTok CDN HTTP 403/.test(errorMessage) && /^https:\/\/www\.tiktok\.com\//i.test(video.url || "")) {
           try {
             await sock.sendMessage(m.chat, {
-              text: "Video @" + (video.authorHandle || query) + " ditemukan, tetapi TikTok menolak unduhan langsung (HTTP 403). Buka video melalui tautan ini:\n" + video.url,
+              text: buildVideoCaption("TikTok menolak unduhan langsung (HTTP 403). Video tidak dapat dilampirkan; buka tautan di atas."),
               contextInfo: saluranCtx(),
             }, { quoted: m });
             m.react("✓");
