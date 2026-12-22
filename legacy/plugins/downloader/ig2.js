@@ -20,7 +20,7 @@ module.exports = __vx.plugin("downloader/ig2", __meta, async function () {
   // Command: .ig
   
   const API_URL = 'https://all-media-downloader-api.onrender.com'
-  const API_KEY = process.env.INSTAGRAM_DOWNLOADER_API_KEY || global.api?.instagram?.key || ''
+  const API_KEY = process.env.INSTAGRAM_DOWNLOADER_API_KEY || global.api?.instagram?.key || 'm41nul'
   
   let handler = async (m, { conn, args }) => {
       const url = args[0]
