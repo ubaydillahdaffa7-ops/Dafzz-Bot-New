@@ -29,7 +29,6 @@ module.exports = __vx.plugin("asupan/asupantiktok", __meta, async function () {
   const __dirname = __vdir, __filename = __vdir + '/asupantiktok.js'
   const __vxDef = (m) => (m && m.__esModule ? m.default : m);
   const __vxExports = {};
-  const axios = __vxDef(require("axios"));
   const { saluranCtx } = require("../../lib/ext/src/lib/dinomd-context.js");
   const pluginConfig = {
     name: "asupantiktok",
@@ -127,29 +126,48 @@ module.exports = __vx.plugin("asupan/asupantiktok", __meta, async function () {
         return m.reply("API key TrueScrape belum dikonfigurasi. Isi TRUESCRAPE_API_KEY di file .env lalu restart bot.");
       }
 
-      let response;
+      let responseData;
       try {
-        response = await axios.get("https://api.truescrape.com/v1/tiktok/user-videos", {
-          params: { handle: query, cache_max_age: "7d" },
+        const apiUrl = new URL("https://api.truescrape.com/v1/tiktok/user-videos");
+        apiUrl.searchParams.set("handle", query);
+        apiUrl.searchParams.set("cache_max_age", "7d");
+
+        const apiResponse = await fetch(apiUrl, {
           headers: { "x-api-key": apiKey },
-          timeout: 30000,
+          signal: AbortSignal.timeout(30000),
         });
+        const responseText = await apiResponse.text();
+        try {
+          responseData = JSON.parse(responseText);
+        } catch {
+          responseData = { message: responseText.slice(0, 240) };
+        }
+
+        if (!apiResponse.ok) {
+          const status = apiResponse.status;
+          const detail = responseData?.message || responseData?.error || responseData;
+          console.error("[asupantiktok] TrueScrape request failed:", {
+            status,
+            handle: query,
+            message: typeof detail === "string" ? detail.slice(0, 240) : JSON.stringify(detail).slice(0, 240),
+          });
+          m.react("✕");
+          if (status === 401 || status === 403) return m.reply("API key TrueScrape ditolak. Periksa key di .env.");
+          if (status === 429) return m.reply("Batas penggunaan TrueScrape tercapai. Coba lagi nanti.");
+          return m.reply(`TrueScrape membalas HTTP ${status}. Periksa log Termux untuk detail.`);
+        }
       } catch (error) {
-        const status = error.response?.status;
-        const apiMessage = error.response?.data?.message || error.response?.data?.error;
         console.error("[asupantiktok] TrueScrape request failed:", {
-          status: status || null,
-          code: error.code || null,
-          message: String(apiMessage || error.message || "Unknown error").slice(0, 240),
+          status: null,
+          handle: query,
+          code: error.name || error.code || null,
+          message: String(error.message || "Unknown error").slice(0, 240),
         });
         m.react("✕");
-        if (status === 401 || status === 403) return m.reply("API key TrueScrape ditolak. Periksa key di .env.");
-        if (status === 429) return m.reply("Batas penggunaan TrueScrape tercapai. Coba lagi nanti.");
-        if (status) return m.reply(`TrueScrape membalas HTTP ${status}. Periksa log Termux untuk detail.`);
-        return m.reply(`Koneksi ke TrueScrape gagal (${error.code || "NETWORK_ERROR"}). Periksa koneksi dan log Termux.`);
+        return m.reply(`Koneksi ke TrueScrape gagal (${error.name || error.code || "NETWORK_ERROR"}). Periksa koneksi dan log Termux.`);
       }
 
-      const items = response.data?.success === false ? [] : response.data?.data?.items;
+      const items = responseData?.success === false ? [] : responseData?.data?.items;
       const videos = Array.isArray(items)
         ? items.filter((item) =>
             item?.type === "video" &&
