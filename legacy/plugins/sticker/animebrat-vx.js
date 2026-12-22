@@ -23,8 +23,6 @@ module.exports = __vx.plugin("sticker/animebrat", __meta, async function () {
   const __vxExports = {};
   const axios = __vxDef(require("axios"));
   const config = __vxDef(require("../../lib/ext/config.e3.js"));
-  const { createCanvas, loadImage } = require("@napi-rs/canvas");
-
   const pluginConfig = {
     name: 'bratanime',
     alias: ['animebrat'],
@@ -39,103 +37,6 @@ module.exports = __vx.plugin("sticker/animebrat", __meta, async function () {
     cooldown: 10,
     energi: 1,
     isEnabled: true
-  }
-
-  function wrapText(ctx, value, maxWidth) {
-    const lines = [];
-    let line = '';
-    for (const word of value.split(/\s+/)) {
-      const next = line ? line + ' ' + word : word;
-      if (ctx.measureText(next).width <= maxWidth) {
-        line = next;
-        continue;
-      }
-      if (line) lines.push(line);
-      line = '';
-      let part = '';
-      for (const char of word) {
-        if (ctx.measureText(part + char).width > maxWidth && part) {
-          lines.push(part);
-          part = char;
-        } else {
-          part += char;
-        }
-      }
-      line = part;
-    }
-    if (line) lines.push(line);
-    return lines;
-  }
-
-  async function makeLocalAnimeSticker(text) {
-    // Background anime yang juga dipakai fitur Brat Gura di repository.
-    const backgrounds = [
-      'https://files.catbox.moe/m9teca.jpg',
-      'https://litter.catbox.moe/akn5gg.jpg',
-      'https://put.icu/s/l9b7k5sm.png',
-      'https://c.termai.cc/i132/s2x.png'
-    ];
-    let background = null;
-    const failures = [];
-
-    for (const url of backgrounds) {
-      try {
-        const response = await axios.get(url, {
-          responseType: 'arraybuffer',
-          timeout: 4500,
-          maxContentLength: 12 * 1024 * 1024,
-          validateStatus: status => status >= 200 && status < 300
-        });
-        const type = String(response.headers?.['content-type'] || '').toLowerCase();
-        const bytes = Buffer.from(response.data || []);
-        if (!bytes.length || (type && !type.startsWith('image/'))) {
-          throw new Error('Background bukan file gambar');
-        }
-        background = await loadImage(bytes);
-        if (!background.width || !background.height) throw new Error('Dimensi gambar tidak valid');
-        break;
-      } catch (error) {
-        failures.push(error.code || error.message);
-      }
-    }
-
-    if (!background) throw new Error('Background anime lokal tidak tersedia: ' + failures.join(', '));
-
-    const width = background.width;
-    const height = background.height;
-    const canvas = createCanvas(width, height);
-    const ctx = canvas.getContext('2d');
-    ctx.drawImage(background, 0, 0, width, height);
-
-    const area = {
-      x: Math.floor(width * 0.55),
-      y: Math.floor(height * 0.08),
-      w: Math.floor(width * 0.42),
-      h: Math.floor(height * 0.80)
-    };
-    const padding = Math.max(8, Math.floor(Math.min(width, height) * 0.025));
-    let fontSize = Math.max(18, Math.floor(height * 0.12));
-    let lines = [];
-
-    while (fontSize >= 12) {
-      ctx.font = 'bold ' + fontSize + 'px Arial';
-      lines = wrapText(ctx, text, area.w - padding * 2);
-      if (lines.length * fontSize * 1.2 <= area.h - padding * 2) break;
-      fontSize -= 2;
-    }
-
-    const lineHeight = fontSize * 1.2;
-    const totalHeight = lines.length * lineHeight;
-    const startY = area.y + (area.h - totalHeight) / 2 + fontSize;
-    ctx.font = 'bold ' + fontSize + 'px Arial';
-    ctx.fillStyle = '#000000';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'alphabetic';
-    lines.forEach((line, index) => {
-      ctx.fillText(line, area.x + area.w / 2, startY + index * lineHeight);
-    });
-
-    return canvas.toBuffer('image/png');
   }
 
   async function handler(m, { sock }) {
