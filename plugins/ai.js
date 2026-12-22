@@ -1,17 +1,30 @@
 // ═══════════════════════════════════════════════════════════
 // plugins/ai.js • .ai (chat) dan .imagine (gambar)
-// Tanpa apiKey -> Pollinations (gratis). Dengan apiKey -> API kompatibel OpenAI.
+// Pollinations API baru dicoba lebih dulu; endpoint lama dipakai sebagai fallback kompatibilitas.
 // ═══════════════════════════════════════════════════════════
 import config from '../config.js'
 import { fetchJson, getBuffer } from '../lib/myfunc.js'
 
+async function readApiError(res) {
+  const raw = await res.text().catch(() => '')
+  let detail = ''
+  try {
+    const body = JSON.parse(raw)
+    detail = body.error?.message || body.message || body.error || ''
+  } catch {
+    detail = raw
+  }
+  return String(detail || `HTTP ${res.status}`).replace(/\s+/g, ' ').slice(0, 220)
+}
+
 async function askAI(prompt) {
   const ai = config.ai
 
+  // Mode API key tetap kompatibel dengan OpenAI dan provider lain.
   if (ai.apiKey) {
-    const json = await fetchJson(`${ai.baseUrl.replace(/\/$/, '')}/chat/completions`, {
+    const res = await fetch(`${ai.baseUrl.replace(/\/$/, '')}/chat/completions`, {
       method: 'POST',
-      timeout: 60000,
+      signal: AbortSignal.timeout(60000),
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${ai.apiKey}` },
       body: JSON.stringify({
         model: ai.model,
@@ -21,15 +34,50 @@ async function askAI(prompt) {
         ]
       })
     })
+    if (!res.ok) throw new Error(`API AI gagal (${res.status}): ${await readApiError(res)}`)
+    const json = await res.json()
     const out = json.choices?.[0]?.message?.content
     if (!out) throw new Error('AI tidak memberi jawaban')
-    return out.trim()
+    return String(out).trim()
   }
 
-  const url = `${ai.textUrl}${encodeURIComponent(prompt)}?system=${encodeURIComponent(ai.system)}`
-  const res = await fetch(url, { signal: AbortSignal.timeout(60000) })
-  if (!res.ok) throw new Error(`Layanan AI gratis sedang bermasalah (HTTP ${res.status}). Isi config.ai.apiKey untuk memakai API sendiri.`)
-  return (await res.text()).trim()
+  // Pollinations API baru: dicoba tanpa kredensial sesuai permintaan pengguna.
+  // Dokumentasi saat ini mensyaratkan secret key; bila ditolak, coba endpoint
+  // teks lama sebagai fallback agar instalasi lama yang masih dilayani tetap berfungsi.
+  const modernUrl = `${ai.pollinationsBaseUrl.replace(/\/$/, '')}/chat/completions`
+  const modern = await fetch(modernUrl, {
+    method: 'POST',
+    signal: AbortSignal.timeout(60000),
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      model: ai.pollinationsModel,
+      messages: [
+        { role: 'system', content: ai.system },
+        { role: 'user', content: prompt }
+      ]
+    })
+  })
+
+  if (modern.ok) {
+    const json = await modern.json()
+    const out = json.choices?.[0]?.message?.content
+    if (out) return String(out).trim()
+    throw new Error('Pollinations API baru tidak mengirim jawaban.')
+  }
+
+  const modernError = await readApiError(modern)
+  const legacyUrl = `${ai.textUrl}${encodeURIComponent(prompt)}?system=${encodeURIComponent(ai.system)}`
+  let legacy
+  try {
+    legacy = await fetch(legacyUrl, { signal: AbortSignal.timeout(60000) })
+  } catch (error) {
+    throw new Error(`Pollinations API baru menolak akses (${modern.status}: ${modernError}); fallback lama gagal: ${error.message}. API teks terbaru memerlukan API key.`)
+  }
+  if (!legacy.ok) {
+    const legacyError = await readApiError(legacy)
+    throw new Error(`Pollinations tidak dapat diakses. API baru: HTTP ${modern.status} (${modernError}); endpoint lama: HTTP ${legacy.status} (${legacyError}). API teks terbaru memerlukan API key.`)
+  }
+  return (await legacy.text()).trim()
 }
 
 export default [
