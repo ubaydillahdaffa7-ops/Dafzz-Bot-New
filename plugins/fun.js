@@ -30,10 +30,10 @@ async function bratLocal(text) {
   const charWidth = Math.max(1, Jimp.measureText(font, 'M'))
   const maxChars = Math.max(1, Math.floor((size - pad * 2) / charWidth))
   const lines = wrapText(text, maxChars).slice(0, 16)
-  const lineHeight = Math.max(32, Jimp.measureTextHeight(font, 'Ag'))
+  const lineHeight = 40
   const gap = 5
   const totalHeight = lines.length * lineHeight + Math.max(0, lines.length - 1) * gap
-  const image = await Jimp.create(size, size, 0x8acf00ff)
+  const image = new Jimp(size, size, 0x8acf00ff)
   let y = Math.max(pad, Math.floor((size - totalHeight) / 2))
 
   for (const line of lines) {
