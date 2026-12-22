@@ -91,11 +91,13 @@ const config = {
   },
 
   // ── 7. AI & API BAWAAN ──────────────────────────────────
-  // Tanpa apiKey -> Pollinations (gratis). Dengan apiKey -> API kompatibel OpenAI.
+  // .ai: API kompatibel OpenAI jika AI_API_KEY diisi; tanpa key mencoba Pollinations baru lalu fallback lama.
   ai: {
     apiKey: env.AI_API_KEY || '',
     baseUrl: env.AI_BASE_URL || 'https://api.openai.com/v1',
     model: env.AI_MODEL || 'gpt-4o-mini',
+    pollinationsBaseUrl: env.POLLINATIONS_BASE_URL || 'https://gen.pollinations.ai/v1',
+    pollinationsModel: env.POLLINATIONS_MODEL || 'openai/gpt-5.4-nano',
     system: 'Kamu adalah DAFZZ BOT, asisten WhatsApp yang ramah, ringkas, dan menjawab dalam bahasa pengguna.',
     textUrl: 'https://text.pollinations.ai/',
     imageUrl: 'https://image.pollinations.ai/prompt/'
