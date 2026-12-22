@@ -48,34 +48,19 @@ module.exports = __vx.plugin("group/antivirtex", __meta, async function () {
   
   function isVirtex(text) {
       if (!text || typeof text !== 'string') return false
-      
-      const virtexPatterns = [
-          /[\x00-\x1F\x7F]/g,
-          /[\u200B-\u200D\uFEFF]/g,
-          /[\uD800-\uDFFF]{2,}/g,
-          /[^\x20-\x7E\x0A\x0D\u0600-\u06FF\u4E00-\u9FFF\u3040-\u309F\u30A0-\u30FF]/g,
-          /(.)\1{20,}/g,
-          /.{500,}/g,
-          /[\u2000-\u200F\uFEFF\u00AD-\uFFFF]/g,
-          /[\u0300-\u036F]{5,}/g
-      ]    
-      for (const pattern of virtexPatterns) {
-          if (pattern.test(text)) return true
-      }
-      
-      let unicodeCount = 0
-      for (let i = 0; i < text.length; i++) {
-          const code = text.charCodeAt(i)
-          if (code > 0x7F && code < 0x0600) unicodeCount++
-          if (code > 0x06FF && code < 0x4E00) unicodeCount++
-          if (code > 0x9FFF && code < 0x3040) unicodeCount++
-          if (code > 0x30FF && code < 0x1100) unicodeCount++
-      }
-      if (unicodeCount > text.length * 0.7) return true
-      
-      return false
+
+      // Unicode normal (termasuk emoji dan huruf non-Latin) tidak otomatis dianggap virtex.
+      const suspiciousPatterns = [
+          /[\\x00-\\x08\\x0B\\x0C\\x0E-\\x1F\\x7F]/,
+          /[\\u200B\\u200C\\u2060\\uFEFF]{3,}/,
+          /(.)\\1{40,}/u,
+          /.{3000,}/s,
+          /\\p{M}{12,}/u
+      ]
+
+      return suspiciousPatterns.some(pattern => pattern.test(text))
   }
-  
+
   async function handler(m, { sock, db }) {
       const args = m.args || []
       const mode = args[0]?.toLowerCase()
