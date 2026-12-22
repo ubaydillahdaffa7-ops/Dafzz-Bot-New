@@ -17,18 +17,19 @@ const feature = async ({ rbG, rbLib }) => {
   }
 
   async function getToken() {
-      const res = await axios.get('https://savett.cc/en1/download')
-      return {
-          csrf: res.data.match(/name="csrf_token" value="([^"]+)"/)?.[1],
-          cookie: res.headers['set-cookie'].map(v => v.split(';')[0]).join('; ')
-      }
+      const res = await axios.get('https://savett.cc/en1/download', { timeout: 20000 })
+      const csrf = res.data.match(/name="csrf_token" value="([^"]+)"/)?.[1]
+      const cookies = res.headers['set-cookie'] || []
+      const cookie = cookies.map(v => v.split(';')[0]).join('; ')
+      if (!csrf || !cookie) throw new Error('Token sesi SaveTT tidak ditemukan.')
+      return { csrf, cookie }
   }
 
   async function fetchTikTok(url, csrf, cookie) {
       const res = await axios.post(
           'https://savett.cc/en1/download',
           `csrf_token=${encodeURIComponent(csrf)}&url=${encodeURIComponent(url)}`,
-          { headers: { ...headers, Cookie: cookie } }
+          { headers: { ...headers, Cookie: cookie }, timeout: 30000 }
       )
       return res.data
   }
@@ -129,7 +130,9 @@ const feature = async ({ rbG, rbLib }) => {
           )
       }
 
-      if (!url.match(/tiktok\.com|vt\.tiktok/i)) {
+      let parsedUrl
+      try { parsedUrl = new URL(url) } catch { return m.reply('❌ URL tidak valid. Gunakan link TikTok HTTPS.') }
+      if (parsedUrl.protocol !== 'https:' || !/(^|\.)tiktok\.com$/i.test(parsedUrl.hostname)) {
           return m.reply('❌ URL tidak valid. Gunakan link TikTok.')
       }
 
@@ -146,8 +149,12 @@ const feature = async ({ rbG, rbLib }) => {
               `⏱️ Duration: ${result.duration || '-'}`
 
           if (result.type === 'video' && result.downloads.nowm.length > 0) {
-              const videoRes = await axios.get(result.downloads.nowm[0], {
+              const videoUrl = result.downloads.nowm[0]
+              if (!/^https:\/\//i.test(videoUrl)) throw new Error('URL video tidak aman atau tidak valid')
+              const videoRes = await axios.get(videoUrl, {
                   responseType: 'arraybuffer',
+                  maxContentLength: 80 * 1024 * 1024,
+                  maxBodyLength: 80 * 1024 * 1024,
                   timeout: 60000,
                   headers: {
                       'User-Agent': 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36',
@@ -268,7 +275,7 @@ const feature = async ({ rbG, rbLib }) => {
       } catch (err) {
           console.error('[TikTokDL2] Error:', err)
           m.react('☢')
-          m.reply(te(m.prefix, m.command, m.pushName))
+          m.reply(`✕ Gagal mengunduh TikTok: ${err.message || 'Layanan downloader bermasalah.'}`)
       }
   }
 
