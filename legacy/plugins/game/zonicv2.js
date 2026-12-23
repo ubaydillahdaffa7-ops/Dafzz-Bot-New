@@ -994,12 +994,7 @@ module.exports = __vx.plugin("game/zonicv2", __meta, async function () {
     if (!m?.chat || !sock) return;
   
     try {
-      const aiRich = new AIRich(sock)
-        .addSubmessage({
-          messageType: 2,
-          messageText: "[pusaran] ZONIC V2 — SPEED ADVENTURE",
-        })
-        .addSection(
+      const aiRich = new AIRich(sock).addSection(
           AIRich.newLayout("Single", {
             __typename: "GenAIaeacdsnwHtmlPrimitive",
             payload: ZONICV2_HTML,
