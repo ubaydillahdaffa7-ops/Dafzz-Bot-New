@@ -42,6 +42,40 @@ const IGNORED_TYPES = new Set([
 
 const LINK_REGEX = /chat\.whatsapp\.com\/[A-Za-z0-9]{10,}/i
 
+const CATEGORY_REACTIONS = {
+  main: '📋', menu: '📋', ai: '🤖', game: '🎮', games: '🎮',
+  downloader: '📥', download: '📥', maker: '🎨', sticker: '🏷️',
+  tools: '🛠️', tool: '🛠️', group: '👥', owner: '👑',
+  fun: '😂', search: '🔎', anime: '🌸', ephoto: '🖼️',
+  image: '🖼️', canvas: '🖼️', convert: '🔄', cek: '🔍',
+  stalker: '🕵️', random: '🎲', quotes: '💬', primbon: '🔮',
+  premium: '💎', panel: '🖥️', vps: '🖥️', github: '🐙',
+  update: '🔄', music: '🎵', channel: '📢', jpm: '📨',
+  vercel: '▲', vscode: '💻'
+}
+
+function commandReactionEmoji(cmd, command) {
+  const category = String(cmd?.category || '').toLowerCase().replace(/\.js$/, '')
+  if (CATEGORY_REACTIONS[category]) return CATEGORY_REACTIONS[category]
+  const name = String(command || cmd?.name || '').toLowerCase()
+  if (/^(menu|allmenu|help|list)/.test(name)) return '📋'
+  if (/^(ai|gpt|chat|dinoai)/.test(name)) return '🤖'
+  if (/(game|galaga|dino|zonic|xozo)/.test(name)) return '🎮'
+  if (/(tiktok|instagram|youtube|play|download|dl)/.test(name)) return '📥'
+  if (/(sticker|brat|logo|maker|animebrat)/.test(name)) return '🎨'
+  if (/(group|gc|antilink|welcome|goodbye)/.test(name)) return '👥'
+  if (/(owner|creator|self|public)/.test(name)) return '👑'
+  return '⚙️'
+}
+
+async function reactToCommand(sock, m, emoji) {
+  try {
+    await sock.sendMessage(m.chat, { react: { text: emoji, key: m.key } })
+  } catch (e) {
+    log.warn(`Gagal mengirim reaction command: ${e?.message || e}`)
+  }
+}
+
 // ── Parse command ───────────────────────────────────────────
 function parseCommand(text, isOwner) {
   const t = text.replace(/^\s+/, '')
@@ -215,8 +249,11 @@ export default async function handler(sock, raw) {
     sendButtons: (opts) => sendButtons(sock, m.chat, opts, m)
   }
 
+  let commandSucceeded = false
+  await reactToCommand(sock, m, commandReactionEmoji(cmd, command))
   try {
     await cmd.run(ctx)
+    commandSucceeded = true
     user.commandCount++
     db.data.stats.commands++
     markDirty()
@@ -226,6 +263,7 @@ export default async function handler(sock, raw) {
     log.err(`Error di command ${command}`, e)
     await m.reply(`${config.msg.error}\n\n\`${String(e.message || e).slice(0, 300)}\``).catch(() => {})
   } finally {
+    await reactToCommand(sock, m, commandSucceeded ? '✅' : '⚠️')
     if (config.autoTyping) sock.sendPresenceUpdate('paused', m.chat).catch(() => {})
   }
 }
