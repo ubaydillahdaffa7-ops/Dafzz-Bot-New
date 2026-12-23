@@ -65,7 +65,7 @@ async function callRin({ url, emojis, apiKey }) {
 
 let handler = async (m, {
     dinomd, lena, Reply, command, text, prefix,
-    isCreator, isPremium, isRegistered, checkLimit, addLimit
+    isCreator, isRegistered
 }) => {
     const sock = dinomd || lena;
     const mess = global.mess || {};
@@ -74,10 +74,6 @@ let handler = async (m, {
     if (typeof isRegistered === 'function' && !isRegistered(m.sender) && !isCreator) {
         return Reply(mess.verifikasi || '✕ Kamu belum terdaftar.');
     }
-    if (typeof checkLimit === 'function' && checkLimit(m.sender, isPremium, isCreator)) {
-        return Reply(mess.limit || '✕ Limit kamu habis.');
-    }
-
     if (!text) {
         return Reply(
             '⌜ REACT CHANNEL ⌟\n' +
@@ -136,7 +132,6 @@ let handler = async (m, {
             'Provider: Rin API\n' +
             '© ' + botname;
 
-        if (typeof addLimit === 'function') addLimit(m.sender, isPremium, isCreator);
         try {
             await sock.sendMessage(m.chat, { text: resultText, edit: waitMsg && waitMsg.key });
         } catch {
@@ -164,6 +159,5 @@ let handler = async (m, {
 handler.command = ['rch'];
 handler.category = 'tools';
 handler.description = 'React WhatsApp Channel via Rin API';
-handler.limit = true;
 module.exports = handler;
 export default (typeof handler !== 'undefined' ? handler : (module.exports && Object.keys(module.exports).length ? module.exports : null));
