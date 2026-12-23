@@ -1,5 +1,11 @@
 // DAFZZ BOT
 import '../../lib/dinomd-shim.mjs'
+import fs from 'fs'
+import { execFile } from 'child_process'
+import { promisify } from 'util'
+import { tmpPath, removeFile } from '../../lib/myfunc.js'
+
+const runFile = promisify(execFile)
 
 const MAX_IMAGE_BYTES = 15 * 1024 * 1024
 const MAX_PIXELS = 16_000_000
@@ -52,37 +58,43 @@ async function getImageSource(m) {
 // Proses piksel secara lokal dengan Jimp agar kompatibel dengan Android/Termux.
 // Tidak memakai Sharp atau modul native libvips.
 async function makeBratImage(buffer, text) {
-    const jimpModule = await import('jimp')
-    const Jimp = jimpModule.Jimp || jimpModule.default || jimpModule
-    const image = await Jimp.read(buffer)
+    const input = tmpPath('brat-input')
+    const output = tmpPath('brat-output.jpg')
+    fs.writeFileSync(input, buffer)
 
-    if (!image.bitmap?.width || !image.bitmap?.height) {
-        throw new Error('Format foto tidak dapat dibaca.')
-    }
-    if (image.bitmap.width * image.bitmap.height > MAX_PIXELS) {
-        throw new Error('Resolusi foto terlalu besar. Maksimal 16 megapiksel.')
-    }
-
-    image.cover(OUTPUT_SIZE, OUTPUT_SIZE)
-
-    const pixels = image.bitmap.data
-    for (let i = 0; i < pixels.length; i += 4) {
-        const luminance = Math.round(
-            pixels[i] * 0.299 + pixels[i + 1] * 0.587 + pixels[i + 2] * 0.114
-        )
-        // Duotone hijau: area gelap tetap gelap, area terang menjadi hijau Brat.
-        const shade = Math.max(0, Math.min(255, Math.round(luminance * 1.08)))
-        pixels[i] = Math.round(shade * (BRAT_GREEN.r / 255) * 0.72)
-        pixels[i + 1] = Math.min(255, shade)
-        pixels[i + 2] = Math.round(shade * (BRAT_GREEN.b / 255))
-    }
-
-    if (text) {
+    try {
+        let ffmpegPath = 'ffmpeg'
         try {
+            const ffmpegModule = await import('@ffmpeg-installer/ffmpeg')
+            ffmpegPath = (ffmpegModule.default || ffmpegModule).path || ffmpegPath
+        } catch {}
+
+        // FFmpeg melakukan decode, resize, dan tint secara native; jauh lebih ringan
+        // daripada memproses jutaan piksel dengan loop JavaScript di perangkat Android.
+        await runFile(ffmpegPath, [
+            '-y', '-hide_banner', '-loglevel', 'error',
+            '-max_pixels', String(MAX_PIXELS),
+            '-i', input,
+            '-frames:v', '1',
+            '-vf',
+            "scale=1080:1080:force_original_aspect_ratio=increase,crop=1080:1080,hue=s=0,lutrgb=r='val*0.54':g='val':b=0",
+            '-q:v', '3',
+            output
+        ], { timeout: 45000, maxBuffer: 8 * 1024 * 1024 })
+
+        let result = fs.readFileSync(output)
+        if (!result.length) throw new Error('Hasil gambar kosong.')
+
+        // Jimp hanya dipakai untuk teks opsional pada hasil yang sudah kecil (1080px).
+        if (text) {
+            const jimpModule = await import('jimp')
+            const Jimp = jimpModule.Jimp || jimpModule.default || jimpModule
+            const image = await Jimp.read(result)
             const font = await Jimp.loadFont(Jimp.FONT_SANS_64_BLACK)
             const lines = wrapText(text)
             const lineHeight = 76
             const startY = 820 - ((lines.length - 1) * lineHeight) / 2
+
             for (let i = 0; i < lines.length; i++) {
                 image.print(
                     font,
@@ -97,12 +109,18 @@ async function makeBratImage(buffer, text) {
                     lineHeight
                 )
             }
-        } catch (error) {
-            throw new Error(`Gagal menambahkan teks: ${error.message}`)
+            result = await image.getBufferAsync(Jimp.MIME_JPEG)
         }
-    }
 
-    return image.getBufferAsync(Jimp.MIME_JPEG)
+        return result
+    } catch (error) {
+        if (error.killed || error.signal === 'SIGTERM') {
+            throw new Error('Proses foto melewati batas 45 detik. Coba foto dengan resolusi lebih kecil.')
+        }
+        throw error
+    } finally {
+        removeFile(input, output)
+    }
 }
 
 export default {
