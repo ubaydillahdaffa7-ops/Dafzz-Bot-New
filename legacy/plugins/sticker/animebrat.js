@@ -38,9 +38,13 @@ const TEMPLATES = [
 const FONT_OPTIONS = [
     Jimp.FONT_SANS_64_BLACK,
     Jimp.FONT_SANS_32_BLACK,
-    Jimp.FONT_SANS_16_BLACK,
-    Jimp.FONT_SANS_8_BLACK
+    Jimp.FONT_SANS_16_BLACK
 ]
+
+// Skala 1.35x membuat glyph tetap tebal dan terbaca setelah stiker
+// diperkecil WhatsApp ke ukuran tampilan standar.
+const TEXT_SCALE = 1.35
+const MAX_TEXT_LINES = 5
 
 function wrapText(font, value, maxWidth) {
     const words = value.split(/\s+/).filter(Boolean)
@@ -90,39 +94,55 @@ async function createAnimeBratImage(value) {
         w: Math.round(selected.paper.w * image.bitmap.width),
         h: Math.round(selected.paper.h * image.bitmap.height)
     }
-    const paddingX = Math.max(8, Math.round(paper.w * .065))
-    const paddingY = Math.max(8, Math.round(paper.h * .09))
+
+    // Kurangi padding agar area kertas lebih banyak dipakai untuk teks.
+    const paddingX = Math.max(5, Math.round(paper.w * .035))
+    const paddingY = Math.max(5, Math.round(paper.h * .045))
     const maxWidth = paper.w - paddingX * 2
     const maxHeight = paper.h - paddingY * 2
+    const sourceWidth = Math.max(1, Math.floor(maxWidth / TEXT_SCALE))
 
     let fitted = null
     for (const fontPath of FONT_OPTIONS) {
         const font = await Jimp.loadFont(fontPath)
-        const lines = wrapText(font, value, maxWidth)
+        const lines = wrapText(font, value, sourceWidth)
         const lineHeight = font.common.lineHeight || 64
-        if (lines.length <= 7 && lines.length * lineHeight <= maxHeight) {
-            fitted = { font, lines, lineHeight }
+        const sourceHeight = lines.length * lineHeight
+        const scaledHeight = Math.ceil(sourceHeight * TEXT_SCALE)
+
+        // Jangan mengecilkan font ke 8px atau memotong teks diam-diam.
+        if (
+            lines.length > 0 &&
+            lines.length <= MAX_TEXT_LINES &&
+            scaledHeight <= maxHeight
+        ) {
+            fitted = { font, lines, lineHeight, sourceHeight, sourceWidth, scaledHeight }
             break
         }
     }
 
     if (!fitted) {
-        const font = await Jimp.loadFont(Jimp.FONT_SANS_8_BLACK)
-        fitted = {
-            font,
-            lines: wrapText(font, value, maxWidth).slice(0, 7),
-            lineHeight: font.common.lineHeight || 8
-        }
+        throw new Error('Teks terlalu panjang untuk kertas template ini. Coba gunakan kalimat yang lebih singkat agar tulisan tetap besar dan jelas.')
     }
 
-    const totalHeight = fitted.lines.length * fitted.lineHeight
-    let y = paper.y + Math.max(0, (paper.h - totalHeight) / 2)
+    // Render pada layer transparan lalu upscale agar tulisan lebih dominan.
+    const textLayer = new Jimp(fitted.sourceWidth, fitted.sourceHeight, 0x00000000)
+    let lineY = 0
     for (const line of fitted.lines) {
         const lineWidth = Jimp.measureText(fitted.font, line)
-        const x = paper.x + Math.max(0, (paper.w - lineWidth) / 2)
-        image.print(fitted.font, x, y, line)
-        y += fitted.lineHeight
+        const lineX = Math.max(0, Math.floor((fitted.sourceWidth - lineWidth) / 2))
+        textLayer.print(fitted.font, lineX, lineY, line)
+        lineY += fitted.lineHeight
     }
+
+    textLayer.resize(
+        Math.max(1, Math.round(fitted.sourceWidth * TEXT_SCALE)),
+        fitted.scaledHeight
+    )
+
+    const x = paper.x + Math.max(0, Math.round((paper.w - textLayer.bitmap.width) / 2))
+    const y = paper.y + Math.max(0, Math.round((paper.h - textLayer.bitmap.height) / 2))
+    image.composite(textLayer, x, y)
 
     return image.getBufferAsync(Jimp.MIME_PNG)
 }
