@@ -384,8 +384,8 @@ requestAnimationFrame(function(time) {
   return aiRich.send(m.chat, { quoted: m });
 };
 
-handler.command = ['dino'];
-handler.help = ["dino"];
+handler.command = ['dino', 'dinogame', 'dinorun'];
+handler.help = ["dino", "dinogame", "dinorun"];
 handler.tags = ["game"];
 
 module.exports = handler;
