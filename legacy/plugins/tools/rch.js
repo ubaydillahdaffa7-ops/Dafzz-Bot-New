@@ -1,10 +1,7 @@
 /*
--_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-
- * © : CREATOR : DAFZZ BOT
- * © : CHANNEL : https://whatsapp.com/channel/0029VbE7ZOaBKfiAt0K1qB0b
--_-_-_-_-_-( Jangan hapus Credit )_-_-_-_-_-_-_-
-*/
-
+ * DAFZZ BOT — React WhatsApp Channel via Jaky API
+ * Keep the original creator credit above this section.
+ */
 import { createRequire } from 'module';
 import { fileURLToPath } from 'url';
 
@@ -13,21 +10,11 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
 let module = { exports: {} };
 let exports = module.exports;
-
 const axios = require('axios');
 
 let handler = async (m, {
-    dinomd,
-    lena,
-    Reply,
-    command,
-    text,
-    prefix,
-    isCreator,
-    isPremium,
-    isRegistered,
-    checkLimit,
-    addLimit
+    dinomd, lena, Reply, command, text, prefix,
+    isCreator, isPremium, isRegistered, checkLimit, addLimit
 }) => {
     const sock = dinomd || lena;
     const mess = global.mess || {};
@@ -39,164 +26,114 @@ let handler = async (m, {
     if (typeof checkLimit === 'function' && checkLimit(m.sender, isPremium, isCreator)) {
         return Reply(mess.limit || '✕ Limit kamu habis.');
     }
-
     if (!text) {
         return Reply(
-`\`⌜ ʀᴇᴀᴄᴛ ᴄʜᴀɴɴᴇʟ ᴠɪᴘ ⌟\`
-> ◦ ғᴏʀᴍᴀᴛ : ${prefix}${command} <ʟɪɴᴋ_ᴄʜᴀɴɴᴇʟ> <ᴇᴍᴏᴊɪ>
-> ◦ ᴄᴏɴᴛᴏʜ : ${prefix}${command} https://whatsapp.com/channel/0029VbE7ZOaBKfiAt0K1qB0b ,✦
-> ◦ ᴋᴇᴛᴇʀᴀɴɢᴀɴ :
-> ◦ ᴜʀʟ : Link postingan saluran WhatsApp (wajib ada ID postingan)
-> ◦ ᴇᴍᴏᴊɪ : Bisa dengan koma (,✦,♡), spasi ( ✦), atau tanpa koma
-> ◦ ʙᴀᴛᴀꜱ : Minimal 1 emoji`);
+            '⌜ REACT CHANNEL ⌟\n' +
+            'Format: ' + prefix + command + ' <link_post> <emoji>\n' +
+            'Contoh: ' + prefix + command + ' https://whatsapp.com/channel/0029Vb.../123 👍,❤️\n' +
+            'Gunakan link postingan Channel yang memiliki ID post.'
+        );
     }
 
     const parts = text.trim().split(/\s+/);
     const channelUrl = parts[0];
     const reactionInput = parts.slice(1).join(' ');
-
     if (!channelUrl || !reactionInput) {
-        return Reply(
-`\`⌜ ꜰᴏʀᴍᴀᴛ ꜱᴀʟᴀʜ ⌟\`
-> ◦ ᴛᴇʀᴅᴇᴛᴇᴋꜱɪ ɪɴᴘᴜᴛ ᴛɪᴅᴀᴋ ʟᴇɴɢᴋᴀᴘ
-> ◦ ᴜʀʟ : ${channelUrl || '-'}
-> ◦ ᴇᴍᴏᴊɪ : ${reactionInput || '-'}
-> ◦ ᴄᴏɴᴛᴏʜ : ${prefix}${command} https://whatsapp.com/channel/0029VbE7ZOaBKfiAt0K1qB0b ,✦`);
+        return Reply('⌜ FORMAT SALAH ⌟\nLink postingan dan emoji wajib diisi.');
+    }
+    if (!/^https?:\/\/(?:www\.)?whatsapp\.com\/channel\/[a-zA-Z0-9_-]+\/[0-9]+(?:\?.*)?$/i.test(channelUrl)) {
+        return Reply('⌜ URL TIDAK VALID ⌟\nKirim link postingan Channel, bukan link utama saluran.');
     }
 
-    if (!/whatsapp\.com\/channel\/[a-zA-Z0-9_-]+\/[0-9]+/i.test(channelUrl)) {
-        return Reply(
-`\`⌜ ᴜʀʟ ᴛɪᴅᴀᴋ ᴠᴀʟɪᴅ ⌟\`
-> ◦ ᴘᴇsᴀɴ : Tautannya salah. Kirim URL postingan, bukan URL channel utama.
-> ◦ ᴄᴏɴᴛᴏʜ : https://whatsapp.com/channel/0029VbE7ZOaBKfiAt0K1qB0b`);
-    }
-
-    const rawTokens = reactionInput.split(/[,\s]+/).filter(Boolean);
+    const rawTokens = reactionInput.split(/[\s,]+/).filter(Boolean);
     let formattedReaction = rawTokens.join(',');
     if (typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function') {
-        const seg = new Intl.Segmenter('en', { granularity: 'grapheme' });
-        const segList = [];
-        for (const tok of rawTokens) {
-            for (const s of seg.segment(tok)) {
-                if (s.segment.trim()) segList.push(s.segment);
+        const segmenter = new Intl.Segmenter('en', { granularity: 'grapheme' });
+        const segments = [];
+        for (const token of rawTokens) {
+            for (const item of segmenter.segment(token)) {
+                if (item.segment.trim()) segments.push(item.segment);
             }
         }
-        if (segList.length) formattedReaction = segList.join(',');
+        if (segments.length) formattedReaction = segments.join(',');
     }
-    if (!formattedReaction) {
-        return Reply(`\`⌜ ᴇᴍᴏᴊɪ ᴋᴏsᴏɴɢ ⌟\`\n> ◦ Masukkan minimal satu emoji reaksi.`);
+    if (!formattedReaction) return Reply('Emoji reaksi belum diisi.');
+
+    const apiKey = String(process.env.JAKY_API_KEY || '').trim();
+    if (!apiKey) {
+        return Reply('⌜ API KEY BELUM DIATUR ⌟\nTambahkan JAKY_API_KEY di file .env, lalu restart bot.');
     }
 
     if (typeof addLimit === 'function') addLimit(m.sender, isPremium, isCreator);
     await sock.sendMessage(m.chat, { react: { text: '◌', key: m.key } }).catch(() => {});
-
     const waitMsg = await Reply(
-`\`⌜ ʀᴇᴀᴄᴛ ᴄʜᴀɴɴᴇʟ ᴠɪᴘ ⌟\`
-> ◦ ꜱᴛᴀᴛᴜꜱ : ᴍᴇɴɢɪʀɪᴍ ᴛᴀꜱᴋ ᴋᴇ ꜱᴇʀᴠᴇʀ ᴠɪᴘ...
-> ◦ ᴜʀʟ : ${channelUrl.slice(0, 50)}${channelUrl.length > 50 ? '...' : ''}
-> ◦ ᴇᴍᴏᴊɪ : ${formattedReaction}`);
+        '⌜ REACT CHANNEL ⌟\n' +
+        'Status: Mengirim permintaan ke Jaky API...\n' +
+        'Target: ' + channelUrl.slice(0, 65) + (channelUrl.length > 65 ? '...' : '') + '\n' +
+        'Emoji: ' + formattedReaction
+    );
 
     try {
-        const yonzApiKey = process.env.YONZ_API_KEY || '';
-        const targetApiUrl = 'https://rch.yonz.cloud/api/vip/open-api/react';
+        const response = await axios.get('https://api.jaky.dev/v1/smm/whatsapp', {
+            params: {
+                action: 'react-ch',
+                url: channelUrl,
+                reactions: formattedReaction,
+                count: 1
+            },
+            headers: {
+                'x-jaky-key': apiKey,
+                'Accept': 'application/json',
+                'User-Agent': 'DAFZZ-BOT/1.0'
+            },
+            timeout: 30000
+        });
 
-        let responseData = null;
-        let lastErr = null;
-
-        try {
-            const res = await axios.get(targetApiUrl, {
-                params: {
-                    api_key: yonzApiKey,
-                    url: channelUrl,
-                    reaction: formattedReaction
-                },
-                timeout: 35000,
-                headers: {
-                    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
-                }
-            });
-            if (res.data && res.data.success === true) {
-                responseData = res.data;
-            } else if (res.data && res.data.error) {
-                throw new Error(res.data.error.message || 'API Error');
-            }
-        } catch (getErr) {
-            lastErr = getErr;
+        const data = response && response.data ? response.data : {};
+        const result = data.result && typeof data.result === 'object' ? data.result : {};
+        const success = data.status === true || data.success === true || Number(data.code) === 200;
+        if (!success) {
+            let message = result.message || data.message || data.msg || data.error || 'Jaky API menolak permintaan.';
+            if (typeof message !== 'string') message = JSON.stringify(message);
+            throw new Error(message);
         }
 
-        if (!responseData) {
-            try {
-                const res = await axios.post(`${targetApiUrl}?api_key=${encodeURIComponent(yonzApiKey)}`, {
-                    api_key: yonzApiKey,
-                    url: channelUrl,
-                    reaction: formattedReaction
-                }, {
-                    timeout: 35000,
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
-                    }
-                });
-                if (res.data && res.data.success === true) {
-                    responseData = res.data;
-                } else if (res.data && res.data.error) {
-                    throw new Error(res.data.error.message || 'API Error');
-                }
-            } catch (postErr) {
-                lastErr = postErr;
-            }
-        }
-
-        if (!responseData) {
-            const errDetail = lastErr?.response?.data?.error?.message || lastErr?.response?.data?.message || lastErr?.message || 'Gagal menghubungi server React Channel.';
-            throw new Error(errDetail);
-        }
-
-        const taskObj = responseData.task || {};
-        const vipObj = responseData.vip || {};
-        const keyId = taskObj.key_id || '-';
-        const taskStatus = taskObj.status || 'masuk antrean';
-        const remaining = vipObj.pointRemaining !== undefined ? vipObj.pointRemaining : '-';
-        const totalPoint = vipObj.pointTotal !== undefined ? vipObj.pointTotal : '-';
-        const tierName = vipObj.tierName || vipObj.packageName || 'VIP';
-        const emojiRes = taskObj.reaction_code || formattedReaction;
-
+        const detail = result.message || result.status || data.message || 'Permintaan diterima oleh Jaky API.';
+        const requestId = result.id || result.order_id || result.request_id || data.request_id || '-';
         const resultText =
-`\`⌜ ʀᴇᴀᴄᴛ ᴄʜᴀɴɴᴇʟ ᴠɪᴘ ⌟\`
-> ◦ ꜱᴛᴀᴛᴜꜱ : ✓ *${responseData.message || 'Reaction VIP API masuk antrean.'}*
-> ◦ ᴛᴀꜱᴋ ɪᴅ : \`${keyId}\`
-> ◦ ꜱᴛᴀᴛᴜꜱ ᴛᴀꜱᴋ : *${taskStatus}*
-> ◦ ᴜʀʟ : ${channelUrl}
-> ◦ ᴇᴍᴏᴊɪ : ${emojiRes}
-> ◦ ᴘᴀᴋᴇᴛ : ${tierName}
-> ◦ ꜱɪꜱᴀ ᴘᴏɪɴ : ${remaining} / ${totalPoint}
-
-> ◦ © ${botname}`;
+            '⌜ REACT CHANNEL ⌟\n' +
+            'Status: ✓ Permintaan diterima API\n' +
+            'Info: ' + String(detail).slice(0, 180) + '\n' +
+            'Request ID: ' + requestId + '\n' +
+            'Target: ' + channelUrl + '\n' +
+            'Emoji: ' + formattedReaction + '\n' +
+            'Provider: Jaky API\n\n' +
+            'Catatan: respons diterima API belum selalu berarti emoji sudah terlihat di postingan. Periksa postingan target untuk memastikan.\n' +
+            '© ' + botname;
 
         try {
-            await sock.sendMessage(m.chat, { text: resultText, edit: waitMsg?.key });
+            await sock.sendMessage(m.chat, { text: resultText, edit: waitMsg && waitMsg.key });
         } catch {
             await Reply(resultText);
         }
-
         await sock.sendMessage(m.chat, { react: { text: '✓', key: m.key } }).catch(() => {});
-
     } catch (error) {
-        console.error('[RCH ERROR]', error?.response?.data || error.message);
+        const responseData = error && error.response && error.response.data ? error.response.data : {};
+        console.error('[RCH JAKY ERROR]', responseData || error.message);
         await sock.sendMessage(m.chat, { react: { text: '✕', key: m.key } }).catch(() => {});
 
-        const errorData = error.response?.data?.error;
-        const errorMsg = errorData?.message || error.response?.data?.message || error.message || 'Gagal mengirim reaction';
-        const errType = errorData?.type ? ` [${errorData.type}]` : '';
-
+        let errorMessage = responseData.message || responseData.msg || responseData.error || error.message || 'Gagal mengirim permintaan ke Jaky API.';
+        if (typeof errorMessage !== 'string') errorMessage = JSON.stringify(errorMessage);
+        const statusCode = error && error.response && error.response.status;
+        const statusInfo = statusCode ? 'HTTP ' + statusCode + ' — ' : '';
         const errText =
-`\`⌜ ʀᴇᴀᴄᴛ ᴄʜᴀɴɴᴇʟ ɢᴀɢᴀʟ ⌟\`
-> ◦ ᴘᴇꜱᴀɴ${errType} : ${errorMsg}
-> ◦ ᴛɪᴘꜱ : Pastikan URL tautan postingan channel valid (berisi ID post di ujung link)
-> ◦ ᴄᴏɴᴛᴏʜ : https://whatsapp.com/channel/0029VbE7ZOaBKfiAt0K1qB0b`;
+            '⌜ REACT CHANNEL GAGAL ⌟\n' +
+            'Pesan: ' + statusInfo + String(errorMessage).slice(0, 240) + '\n' +
+            'Tips: Periksa JAKY_API_KEY, kuota akun, dan URL postingan Channel.\n' +
+            'Docs: https://api.jaky.dev/playground/smm/whatsapp';
 
         try {
-            await sock.sendMessage(m.chat, { text: errText, edit: waitMsg?.key });
+            await sock.sendMessage(m.chat, { text: errText, edit: waitMsg && waitMsg.key });
         } catch {
             await Reply(errText);
         }
@@ -205,9 +142,7 @@ let handler = async (m, {
 
 handler.command = ['rch'];
 handler.category = 'tools';
-handler.description = 'React channel WhatsApp VIP (multi emoji)';
+handler.description = 'React WhatsApp Channel via Jaky API';
 handler.limit = true;
-
 module.exports = handler;
-
 export default (typeof handler !== 'undefined' ? handler : (module.exports && Object.keys(module.exports).length ? module.exports : null));
