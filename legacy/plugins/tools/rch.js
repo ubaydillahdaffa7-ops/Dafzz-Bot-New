@@ -27,7 +27,7 @@ function splitEmoji(input) {
 }
 
 function parseChannelLink(value) {
-    const match = /^https?:\\/\\/(?:www\\.)?whatsapp\\.com\\/channel\\/([A-Za-z0-9_-]+)\\/(\\d+)(?:[/?#].*)?$/i.exec(String(value || '').trim());
+    const match = /^https?:\/\/(?:www\.)?whatsapp\.com\/channel\/([A-Za-z0-9_-]+)\/(\d+)(?:[/?#].*)?$/i.exec(String(value || '').trim());
     if (!match) throw new Error('Link harus berupa link postingan Channel dan memiliki ID pesan di bagian akhir.');
     return { url: String(value).trim(), channelId: match[1], messageId: match[2] };
 }
@@ -130,7 +130,7 @@ function makeReport({ target, emojis, sentCount, success, reason }) {
         statusLine,
         ...(success ? [] : ['✎ ᴋᴇᴛᴇʀᴀɴɢᴀɴ : ' + String(reason || 'Terjadi kesalahan.').slice(0, 250)]),
         '𖤐━━━━━━━━━━━━━━━━━━𖤐'
-    ].join('\\n');
+    ].join('\n');
 }
 
 async function updateStatus(sock, chat, waitMsg, text, Reply) {
@@ -157,14 +157,14 @@ let handler = async (m, {
     }
     if (!text) {
         return Reply(
-            '⌜ REACT CHANNEL ⌟\\n' +
-            'Format: ' + prefix + command + ' <link_post> <emoji>\\n' +
-            'Contoh: ' + prefix + command + ' https://whatsapp.com/channel/ID/123 ❤️\\n' +
+            '⌜ REACT CHANNEL ⌟\n' +
+            'Format: ' + prefix + command + ' <link_post> <emoji>\n' +
+            'Contoh: ' + prefix + command + ' https://whatsapp.com/channel/ID/123 ❤️\n' +
             'Maksimal 4 emoji per permintaan.'
         );
     }
 
-    const parts = text.trim().split(/\\s+/);
+    const parts = text.trim().split(/\s+/);
     const channelUrl = parts.shift();
     const emojiInput = parts.join(' ');
     if (!emojiInput) return Reply('Masukkan minimal satu emoji setelah link postingan.');
@@ -185,14 +185,14 @@ let handler = async (m, {
 
     const apiKey = String(process.env.RIN_API_KEY || '').trim();
     if (!apiKey) {
-        return Reply('⌜ API KEY BELUM DIATUR ⌟\\nTambahkan RIN_API_KEY=API_KEY_KAMU di file .env, lalu restart bot.');
+        return Reply('⌜ API KEY BELUM DIATUR ⌟\nTambahkan RIN_API_KEY=API_KEY_KAMU di file .env, lalu restart bot.');
     }
 
     await sock.sendMessage(m.chat, { react: { text: '◌', key: m.key } }).catch(() => {});
     const waitMsg = await Reply(
-        '⌜ ʀᴇᴀᴄᴛ ᴄʜᴀɴɴᴇ ⌟\\n' +
-        'Status: Mengirim permintaan ke Rin API...\\n' +
-        'Target: ' + target.channelId + '/' + target.messageId + '\\n' +
+        '⌜ ʀᴇᴀᴄᴛ ᴄʜᴀɴɴᴇ ⌟\n' +
+        'Status: Mengirim permintaan ke Rin API...\n' +
+        'Target: ' + target.channelId + '/' + target.messageId + '\n' +
         'Emoji: ' + emojis.join(' ')
     );
 
@@ -207,7 +207,7 @@ let handler = async (m, {
         ];
         const reportedSent = candidates.find(value =>
             (typeof value === 'number' && Number.isFinite(value) && value >= 0) ||
-            (typeof value === 'string' && /^\\d+$/.test(value.trim()))
+            (typeof value === 'string' && /^\d+$/.test(value.trim()))
         );
         const sentCount = reportedSent === undefined ? null : Number(reportedSent);
         const resultText = makeReport({ target, emojis, sentCount, success: true });
