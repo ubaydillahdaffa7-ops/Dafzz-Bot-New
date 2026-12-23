@@ -1,5 +1,6 @@
 // game/galaga — arcade shooter HTML mandiri, dikirim melalui AIRich.
 const __vx = require("../../lib/adapter/e4.js")
+const __vdir = require("path").join(__dirname, "../../lib/ext/plugins/game").split("\\\\").join("/")
 const __meta = {
   "name": "galaga",
   "command": ["galaga"],
@@ -15,6 +16,7 @@ const __meta = {
   "needs": { "apikeys": [], "scrapers": [], "assets": [] }
 }
 module.exports = __vx.plugin("game/galaga", __meta, async function () {
+  const __dirname = __vdir, __filename = __vdir + "/galaga.js"
   const __vxExports = {};
   const { AIRich } = require("../../lib/MessageBuilder.js");
   const pluginConfig = {
@@ -28,6 +30,9 @@ module.exports = __vx.plugin("game/galaga", __meta, async function () {
     isPremium: false,
     isGroup: false,
     isPrivate: false,
+    isAdmin: false,
+    isBotAdmin: false,
+    skipRegistration: true,
     cooldown: 5,
     energi: 0,
     isEnabled: true
