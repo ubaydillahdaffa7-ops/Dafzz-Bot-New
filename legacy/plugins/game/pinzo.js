@@ -996,12 +996,7 @@ module.exports = __vx.plugin("game/pinzo", __meta, async function () {
   </body>
   </html>`;
     try {
-      const aiRich = new AIRich(sock)
-        .addSubmessage({
-          messageType: 2,
-          messageText: "Piano 7 Tuts",
-        })
-        .addSection(
+      const aiRich = new AIRich(sock).addSection(
           AIRich.newLayout("Single", {
             __typename: "GenAIaeacdsnwHtmlPrimitive",
             payload: htmlCode,
