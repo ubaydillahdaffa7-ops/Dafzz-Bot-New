@@ -11,7 +11,6 @@ const MAX_IMAGE_BYTES = 15 * 1024 * 1024
 const MAX_PIXELS = 16_000_000
 const MAX_TEXT_LENGTH = 90
 const OUTPUT_SIZE = 1080
-const BRAT_GREEN = { r: 138, g: 206, b: 0 }
 
 function wrapText(value, maxChars = 22) {
     const words = String(value || '').trim().split(/\s+/).filter(Boolean)
@@ -55,8 +54,8 @@ async function getImageSource(m) {
     }
 }
 
-// Proses piksel secara lokal dengan Jimp agar kompatibel dengan Android/Termux.
-// Tidak memakai Sharp atau modul native libvips.
+// Proses gambar dengan FFmpeg native agar ringan di Android/Termux.
+// Jimp hanya dipakai bila pengguna meminta teks overlay; Sharp tidak digunakan.
 async function makeBratImage(buffer, text) {
     const input = tmpPath('brat-input')
     const output = tmpPath('brat-output.jpg')
