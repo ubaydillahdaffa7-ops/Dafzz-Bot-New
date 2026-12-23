@@ -34,7 +34,7 @@ module.exports = __vx.plugin("search/pin", __meta, async function () {
   const axios = __vxDef(require("axios"));
   const crypto = __vxDef(require("crypto"));
   const te = __vxDef(require("../../lib/ext/src/lib/dinomd-error.js"));
-  const { f } = require("../../lib/ext/src/lib/dinomd-http.js");
+  const { pinterest } = require("btch-downloader");
   const { AIRich } = require("../../lib/MessageBuilder.js");
   
   const pluginConfig = {
@@ -65,11 +65,25 @@ module.exports = __vx.plugin("search/pin", __meta, async function () {
     m.react("[jam]");
   
     try {
-      const data = await f(
-        `https://api.cuki.biz.id/api/search/pinterest?apikey=${(global.apiKeys && global.apiKeys.cuki) || ''}&query=${encodeURIComponent(query)}&type=image`
-      );
-  
-      const results = data?.data?.results?.filter(item => item.image_url)?.slice(0, 10);
+      const data = await pinterest(query);
+      const rawResults =
+        data?.result?.result?.result ??
+        data?.result?.result ??
+        data?.result ??
+        data?.data?.results ??
+        data?.results ??
+        [];
+      const results = (Array.isArray(rawResults) ? rawResults : [])
+        .filter(item =>
+          item &&
+          (item.image_url ||
+            item.images?.orig?.url ||
+            item.images?.["736x"]?.url ||
+            item.url ||
+            item.thumbnail)
+        )
+        .slice(0, 10);
+
       if (!results || results.length === 0) {
         m.react("✕");
         return m.reply(`✕ Tidak ditemukan hasil untuk: ${query}`);
@@ -78,7 +92,12 @@ module.exports = __vx.plugin("search/pin", __meta, async function () {
       const mediaList = [];
   
       for (const item of results) {
-        const imageUrl = item.image_url;
+        const imageUrl =
+          item.image_url ||
+          item.images?.orig?.url ||
+          item.images?.["736x"]?.url ||
+          item.url ||
+          item.thumbnail;
         if (!imageUrl) continue;
   
         try {
