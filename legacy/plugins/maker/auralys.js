@@ -31,7 +31,7 @@ module.exports = {
   platform: 'whatsapp',
   desc: 'Kartu Auralys: gambar + 4 judul lagu',
 
-  async run({ sock, m, text, reply, react, prefix }) {
+  async run({ sock, m, text, reply, prefix }) {
     const { imageUrl, songs } = parseInput(text)
     const src = imageUrl ? null : imageSource(m)
     if (!imageUrl && !src) {
@@ -50,25 +50,30 @@ module.exports = {
       } catch (e) { return reply(`Gagal memproses gambar: ${e.message}`) }
     }
 
-    await react('🎵')
+    await m.react?.('🎵')
     try {
-      const { data } = await axios.get('https://apiii-xrina.my.id/canvas/auralys', {
+      const { data, status } = await axios.get('https://apiii-xrina.my.id/canvas/auralys', {
         params: { image, lagu1: songs[0], lagu2: songs[1], lagu3: songs[2], lagu4: songs[3] },
         responseType: 'arraybuffer', timeout: 60000, validateStatus: () => true
       })
+      if (status >= 400) throw new Error(`API Auralys HTTP ${status}`)
       const buf = Buffer.from(data)
-      if (!buf.length) return reply('API mengembalikan respons kosong.')
+      if (buf.length < 100) throw new Error('API mengembalikan respons kosong atau terlalu kecil.')
       const first = buf.toString('utf8', 0, 1)
-      if (first === '{' || first === '[') {
+      if (first === '{' || first === '[' || buf.toString('utf8', 0, 15).toLowerCase().includes('<!doctype')) {
         let j = {}
         try { j = JSON.parse(buf.toString('utf8')) } catch {}
-        return reply(`Gagal membuat canvas Auralys:\n${j?.message || j?.error || 'Respons API bukan gambar.'}`)
+        throw new Error(j?.message || j?.error || 'Respons API bukan gambar.')
       }
+      const isImage = (buf[0] === 0xff && buf[1] === 0xd8) ||
+        (buf[0] === 0x89 && buf.toString('ascii', 1, 4) === 'PNG') ||
+        (buf.toString('ascii', 0, 4) === 'RIFF' && buf.toString('ascii', 8, 12) === 'WEBP')
+      if (!isImage) throw new Error('Format hasil API bukan gambar yang didukung.')
       await sock.sendMessage(m.chat, {
         image: buf,
         caption: `*AURALYS CANVAS*\n\n• Lagu 1: ${songs[0]}\n• Lagu 2: ${songs[1]}\n• Lagu 3: ${songs[2]}\n• Lagu 4: ${songs[3]}`
-      }, { quoted: m.msg })
-      await react('✅')
+      }, { quoted: m.raw || m })
+      await m.react?.('✅')
     } catch (e) {
       await reply(`Terjadi kesalahan saat memproses Auralys:\n${e?.message || String(e)}`)
     }
