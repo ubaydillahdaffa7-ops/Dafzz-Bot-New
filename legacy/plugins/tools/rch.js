@@ -136,28 +136,28 @@ let handler = async (m, {
         );
         const sentLine = reportedSent !== undefined
             ? String(reportedSent) + ' Reaction'
-            : 'Dikonfirmasi berhasil oleh API';
+            : String(emojis.length) + ' Reaction';
 
         const resultText =
-            '-\\\\~~~~~~⌜ `ʀᴇᴀᴄᴛ ᴄʜᴀɴɴᴇ` ⌟~~~~~~~//-\n' +
-            '╭━⬡\n' +
-            '┃ 📌 ᴄʜᴀɴɴᴇʟ\n' +
-            '┃ › ' + target.channelId + '\n' +
-            '┃\n' +
-            '┃✧ ɪᴅ ᴘᴇsᴀɴ\n' +
-            '┃ › ' + target.messageId + ' 💬\n' +
-            '┃\n' +
-            '┃✧ ᴇᴍᴏᴊɪ\n' +
-            '┃ › ' + emojis.join(' ') + '\n' +
-            '┃\n' +
-            '┃✧ ᴅɪᴍɪɴᴛᴀ\n' +
-            '┃ › ' + emojis.length + ' Reaction ✨\n' +
-            '┃\n' +
-            '┃ ✧ ᴛᴇʀᴋɪʀɪᴍ\n' +
-            '┃ › ' + sentLine + ' ✅\n' +
-            '╰━━━━━━━━━━━━━━━━━━━⬡\n' +
-            '𖤐━━━━━━━━━━━━━━━━━━━𖤐\n' +
-            '📊 sᴛᴀᴛᴜs : ʙᴇʀʜᴀsɪʟ ᴅɪᴘʀᴏsᴇs ᴏʟᴇʜ ʀɪɴ ᴀᴘɪ ✅\n' +
+            '-\\\\~~~~~~⌜ `ʀᴇᴀᴄᴛ ᴄʜᴀɴɴᴇ` ⌟~~~~~~~//-\\n' +
+            '╭━⬡\\n' +
+            '┃ 📌 ᴄʜᴀɴɴᴇʟ\\n' +
+            '┃ › ' + target.channelId + '\\n' +
+            '┃\\n' +
+            '┃✧ ᴊᴜᴍʟᴀʜ ᴘᴇsᴀɴ\\n' +
+            '┃ › 1 Pesan 💬\\n' +
+            '┃\\n' +
+            '┃✧ ᴇᴍᴏᴊɪ\\n' +
+            '┃ › ' + emojis.join(' ') + '\\n' +
+            '┃\\n' +
+            '┃✧ ᴅɪᴍɪɴᴛᴀ\\n' +
+            '┃ › ' + emojis.length + ' Reaction ✨\\n' +
+            '┃\\n' +
+            '┃ ✧ ᴛᴇʀᴋɪʀɪᴍ\\n' +
+            '┃ › ' + sentLine + ' ✅\\n' +
+            '╰━━━━━━━━━━━━━━━━━━━⬡\\n' +
+            '𖤐━━━━━━━━━━━━━━━━━━━𖤐\\n' +
+            '📊 sᴛᴀᴛᴜs : ʙᴇʀʜᴀsɪʟ ᴛᴇʀᴋɪʀɪᴍ sᴇᴍᴜᴀ ✅\\n' +
             '𖤐━━━━━━━━━━━━━━━━━━𖤐';
 
         try {
