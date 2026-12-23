@@ -27,14 +27,35 @@ addLimit(m.sender, global.isPrem(m.sender), isCreator);
     if (!text) return Reply(`✕ Contoh penggunaan:\n\n*.${command} dino*`)
 
     try {
-        let api = `https://api.siputzx.my.id/api/m/sertifikat-tolol?text=${encodeURIComponent(text)}`
+        const api = `https://api.siputzx.my.id/api/canvas/sertifikat-tolol?text=${encodeURIComponent(text)}`
+        const response = await fetch(api, {
+            method: 'GET',
+            headers: { Accept: 'image/*' },
+            timeout: 30000
+        })
+
+        if (!response.ok) {
+            const detail = await response.text().catch(() => '')
+            throw new Error(`Siputzx API HTTP ${response.status}: ${detail.slice(0, 200)}`)
+        }
+
+        const contentType = response.headers.get('content-type') || ''
+        if (!contentType.startsWith('image/')) {
+            const detail = await response.text().catch(() => '')
+            throw new Error(`Respons API bukan gambar (${contentType || 'content-type tidak ada'}): ${detail.slice(0, 200)}`)
+        }
+
+        const imageBuffer = await response.buffer()
+        if (!imageBuffer?.length) throw new Error('API mengembalikan gambar kosong')
+
         await dinomd.sendMessage(m.chat, {
-            image: { url: api },
+            image: imageBuffer,
+            mimetype: contentType,
             caption: `▣ *SERTIFIKAT*\n\n${text}`
         }, { quoted: m })
     } catch (e) {
-        console.error(e)
-        Reply("✕ Terjadi error saat membuat sertifikat.")
+        console.error('[SERTIFIKATTolol ERROR]', e)
+        Reply(`✕ Gagal membuat sertifikat. ${e.message || 'Periksa koneksi atau layanan API.'}`)
     }
 }
 
