@@ -9,6 +9,7 @@ import { createRequire } from 'module';
 import { fileURLToPath } from 'url';
 
 const require = createRequire(import.meta.url);
+const { AIRich } = require('../../lib/MessageBuilder.js');
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
 let module = { exports: {} };
@@ -366,57 +367,15 @@ requestAnimationFrame(function(time) {
 </script>
 </body>`;
 
-  await dinomd.relayMessage(
-    m.chat,
-    {
-      messageContextInfo: {
-        deviceListMetadata: {},
-        deviceListMetadataVersion: 2,
-        botMetadata: {}
-      },
-      botForwardedMessage: {
-        message: {
-          richResponseMessage: {
-            messageType: 1,
-            submessages: [
-              {
-                messageType: 2,
-                messageText: " Flappy Bird"
-              }
-            ],
-            unifiedResponse: {
-              data: Buffer.from(
-                JSON.stringify({
-                  response_id: "flappy-bird-" + Date.now(),
-                  sections: [
-                    {
-                      view_model: {
-                        primitive: {
-                          __typename: "GenAIaeacdsnwHtmlPrimitive",
-                          payload: html,
-                          trusted_sources: []
-                        },
-                        __typename: "GenAISingleLayoutViewModel"
-                      }
-                    }
-                  ]
-                })
-              ).toString("base64")
-            },
-            contextInfo: {
-              forwardingScore: 1,
-              isForwarded: true,
-              forwardedAiBotMessageInfo: {
-                botJid: "867051314767696@bot"
-              },
-              forwardOrigin: 4
-            }
-          }
-        }
-      }
-    },
-    {}
+  const aiRich = new AIRich(dinomd).addSection(
+    AIRich.newLayout("Single", {
+      __typename: "GenAIaeacdsnwHtmlPrimitive",
+      payload: html,
+      trusted_sources: [],
+    })
   );
+
+  await aiRich.send(m.chat, { quoted: m });
 };
 
 handler.command = ['flappybird'];
