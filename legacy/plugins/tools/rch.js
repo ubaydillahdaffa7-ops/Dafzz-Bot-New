@@ -13,6 +13,7 @@ let exports = module.exports;
 
 const MAX_EMOJI = 4;
 const API_BASE = 'https://apiii-xrina.my.id';
+const REQUEST_TIMEOUT_MS = 30000;
 
 function splitEmoji(input) {
     const raw = String(input || '').trim();
@@ -26,7 +27,7 @@ function splitEmoji(input) {
 }
 
 function parseChannelLink(value) {
-    const match = /^https?:\/\/(?:www\.)?whatsapp\.com\/channel\/([A-Za-z0-9_-]+)\/(\d+)(?:[/?#].*)?$/i.exec(String(value || '').trim());
+    const match = /^https?:\\/\\/(?:www\\.)?whatsapp\\.com\\/channel\\/([A-Za-z0-9_-]+)\\/(\\d+)(?:[/?#].*)?$/i.exec(String(value || '').trim());
     if (!match) throw new Error('Link harus berupa link postingan Channel dan memiliki ID pesan di bagian akhir.');
     return { url: String(value).trim(), channelId: match[1], messageId: match[2] };
 }
@@ -38,8 +39,19 @@ async function callRin({ url, emojis, apiKey }) {
         apikey: apiKey
     });
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 30000);
-    try {
+    let timer;
+    let timeoutReject;
+    const timeout = new Promise((_, reject) => {
+        timeoutReject = reject;
+        timer = setTimeout(() => {
+            controller.abort();
+            const error = new Error('Rin API tidak merespons dalam 30 detik. Permintaan dihentikan agar proses tidak menggantung.');
+            error.code = 'TIMEOUT';
+            reject(error);
+        }, REQUEST_TIMEOUT_MS);
+    });
+
+    const request = (async () => {
         const response = await fetch(API_BASE + '/tools/rch?' + query.toString(), {
             method: 'GET',
             headers: { Accept: 'application/json' },
@@ -58,9 +70,79 @@ async function callRin({ url, emojis, apiKey }) {
             throw error;
         }
         return { data, status: response.status };
+    })();
+
+    try {
+        return await Promise.race([request, timeout]);
+    } catch (error) {
+        if (error?.name === 'AbortError' || error?.code === 'ABORT_ERR') {
+            const timeoutError = new Error('Rin API melewati batas waktu 30 detik.');
+            timeoutError.code = 'TIMEOUT';
+            throw timeoutError;
+        }
+        throw error;
     } finally {
         clearTimeout(timer);
     }
+}
+
+function getErrorMessage(error) {
+    const status = Number(error?.status || 0);
+    const raw = String(error?.message || 'Permintaan ditolak Rin API.').trim();
+    if (status === 429) return 'Kuota reaction perangkat sedang habis (HTTP 429). Tunggu sampai kuota direset oleh Rin API.';
+    if (status === 401 || status === 403) return 'API key ditolak atau tidak memiliki akses RCH (HTTP ' + status + ').';
+    if (error?.code === 'TIMEOUT') return raw;
+    if (status >= 500) return 'Server Rin API sedang bermasalah (HTTP ' + status + '). ' + raw;
+    return (status ? 'HTTP ' + status + ' — ' : '') + raw;
+}
+
+function makeReport({ target, emojis, sentCount, success, reason }) {
+    const header = '-\\\\~~~~~~⌜ `ʀᴇᴀᴄᴛ ᴄʜᴀɴɴᴇ` ⌟~~~~~~~//-';
+    const countLine = '┃ › ' + target.messageId + ' 💬';
+    const emojiLine = '┃ › ' + emojis.join(' ');
+    const requestedLine = '┃ › ' + emojis.length + ' Reaction ✨';
+    const sentLine = success
+        ? '┃ › ' + (sentCount !== null ? sentCount + ' Reaction' : 'Berhasil dikonfirmasi API') + ' ✅'
+        : '┃ › 0 Reaction ✕';
+    const statusLine = success
+        ? '📊 sᴛᴀᴛᴜs : ʙᴇʀʜᴀsɪʟ ᴛᴇʀᴋɪʀɪᴍ ✅'
+        : '📊 sᴛᴀᴛᴜs : ɢᴀɢᴀʟ ᴅɪᴋɪʀɪᴍ ❌';
+
+    return [
+        header,
+        '╭━⬡',
+        '┃ 📌 ᴄʜᴀɴɴᴇʟ',
+        '┃ › ' + target.channelId,
+        '┃',
+        '┃✧ ᴊᴜᴍʟᴀʜ ᴘᴇsᴀɴ',
+        countLine,
+        '┃',
+        '┃✧ ᴇᴍᴏᴊɪ',
+        emojiLine,
+        '┃',
+        '┃✧ ᴅɪᴍɪɴᴛᴀ',
+        requestedLine,
+        '┃',
+        '┃ ✧ ᴛᴇʀᴋɪʀɪᴍ',
+        sentLine,
+        '╰━━━━━━━━━━━━━━━━━━━⬡',
+        '𖤐━━━━━━━━━━━━━━━━━━━𖤐',
+        statusLine,
+        ...(success ? [] : ['✎ ᴋᴇᴛᴇʀᴀɴɢᴀɴ : ' + String(reason || 'Terjadi kesalahan.').slice(0, 250)]),
+        '𖤐━━━━━━━━━━━━━━━━━━𖤐'
+    ].join('\\n');
+}
+
+async function updateStatus(sock, chat, waitMsg, text, Reply) {
+    if (waitMsg?.key) {
+        try {
+            await sock.sendMessage(chat, { text, edit: waitMsg.key });
+            return;
+        } catch (error) {
+            console.error('[RCH] Gagal mengedit pesan status:', error?.message || error);
+        }
+    }
+    await Reply(text);
 }
 
 let handler = async (m, {
@@ -69,21 +151,20 @@ let handler = async (m, {
 }) => {
     const sock = dinomd || lena;
     const mess = global.mess || {};
-    const botname = global.botname || 'DAFZZ BOT';
 
     if (typeof isRegistered === 'function' && !isRegistered(m.sender) && !isCreator) {
         return Reply(mess.verifikasi || '✕ Kamu belum terdaftar.');
     }
     if (!text) {
         return Reply(
-            '⌜ REACT CHANNEL ⌟\n' +
-            'Format: ' + prefix + command + ' <link_post> <emoji>\n' +
-            'Contoh: ' + prefix + command + ' https://whatsapp.com/channel/ID/123 ❤️\n' +
+            '⌜ REACT CHANNEL ⌟\\n' +
+            'Format: ' + prefix + command + ' <link_post> <emoji>\\n' +
+            'Contoh: ' + prefix + command + ' https://whatsapp.com/channel/ID/123 ❤️\\n' +
             'Maksimal 4 emoji per permintaan.'
         );
     }
 
-    const parts = text.trim().split(/\s+/);
+    const parts = text.trim().split(/\\s+/);
     const channelUrl = parts.shift();
     const emojiInput = parts.join(' ');
     if (!emojiInput) return Reply('Masukkan minimal satu emoji setelah link postingan.');
@@ -104,82 +185,39 @@ let handler = async (m, {
 
     const apiKey = String(process.env.RIN_API_KEY || '').trim();
     if (!apiKey) {
-        return Reply('⌜ API KEY BELUM DIATUR ⌟\nTambahkan RIN_API_KEY=API_KEY_KAMU di file .env, lalu restart bot.');
+        return Reply('⌜ API KEY BELUM DIATUR ⌟\\nTambahkan RIN_API_KEY=API_KEY_KAMU di file .env, lalu restart bot.');
     }
 
     await sock.sendMessage(m.chat, { react: { text: '◌', key: m.key } }).catch(() => {});
     const waitMsg = await Reply(
-        '⌜ REACT CHANNEL ⌟\n' +
-        'Status: Mengirim permintaan ke Rin API...\n' +
-        'Target: ' + target.channelId + '/' + target.messageId + '\n' +
+        '⌜ ʀᴇᴀᴄᴛ ᴄʜᴀɴɴᴇ ⌟\\n' +
+        'Status: Mengirim permintaan ke Rin API...\\n' +
+        'Target: ' + target.channelId + '/' + target.messageId + '\\n' +
         'Emoji: ' + emojis.join(' ')
     );
 
     try {
         const { data } = await callRin({ url: target.url, emojis, apiKey });
         const result = data.data || {};
-        const message = data.message || result.message || 'Berhasil mengirim reaction ke pesan channel.';
-        const limit = data.limit || result.limit || {};
-        const limitLine = limit.remaining !== undefined
-            ? '\nSisa kuota perangkat: ' + limit.remaining
-            : '';
-        // Do not invent a sent count: use it only when the API explicitly returns one.
-        const countCandidates = [
+        const candidates = [
             result.reactionsSent, result.sentCount, result.successCount,
             result.reactionCount, result.count,
             data.reactionsSent, data.sentCount, data.successCount,
             data.reactionCount, data.count
         ];
-        const reportedSent = countCandidates.find(value =>
+        const reportedSent = candidates.find(value =>
             (typeof value === 'number' && Number.isFinite(value) && value >= 0) ||
-            (typeof value === 'string' && /^\d+$/.test(value.trim()))
+            (typeof value === 'string' && /^\\d+$/.test(value.trim()))
         );
-        const sentLine = reportedSent !== undefined
-            ? String(reportedSent) + ' Reaction'
-            : 'Dikonfirmasi berhasil oleh API';
-
-        const resultText =
-            '-\\\\~~~~~~⌜ `ʀᴇᴀᴄᴛ ᴄʜᴀɴɴᴇ` ⌟~~~~~~~//-\n' +
-            '╭━⬡\n' +
-            '┃ 📌 ᴄʜᴀɴɴᴇʟ\n' +
-            '┃ › ' + target.channelId + '\n' +
-            '┃\n' +
-            '┃✧ ᴊᴜᴍʟᴀʜ ᴘᴇsᴀɴ\n' +
-            '┃ › 1 Pesan 💬\n' +
-            '┃\n' +
-            '┃✧ ᴇᴍᴏᴊɪ\n' +
-            '┃ › ' + emojis.join(' ') + '\n' +
-            '┃\n' +
-            '┃✧ ᴅɪᴍɪɴᴛᴀ\n' +
-            '┃ › ' + emojis.length + ' Reaction ✨\n' +
-            '┃\n' +
-            '┃ ✧ ᴛᴇʀᴋɪʀɪᴍ\n' +
-            '┃ › ' + sentLine + ' ✅\n' +
-            '╰━━━━━━━━━━━━━━━━━━━⬡\n' +
-            '𖤐━━━━━━━━━━━━━━━━━━━𖤐\n' +
-            '📊 sᴛᴀᴛᴜs : ʙᴇʀʜᴀsɪʟ ᴛᴇʀᴋɪʀɪᴍ sᴇᴍᴜᴀ ✅\n' +
-            '𖤐━━━━━━━━━━━━━━━━━━𖤐';
-
-        try {
-            await sock.sendMessage(m.chat, { text: resultText, edit: waitMsg && waitMsg.key });
-        } catch {
-            await Reply(resultText);
-        }
+        const sentCount = reportedSent === undefined ? null : Number(reportedSent);
+        const resultText = makeReport({ target, emojis, sentCount, success: true });
+        await updateStatus(sock, m.chat, waitMsg, resultText, Reply);
         await sock.sendMessage(m.chat, { react: { text: '✓', key: m.key } }).catch(() => {});
     } catch (error) {
-        const statusCode = error?.status;
-        const statusInfo = statusCode ? 'HTTP ' + statusCode + ' — ' : '';
-        console.error('[RCH RIN ERROR]', statusInfo + String(error?.message || error).slice(0, 250));
-        const errText =
-            '⌜ REACT CHANNEL GAGAL ⌟\n' +
-            'Pesan: ' + statusInfo + String(error?.message || 'Permintaan ditolak Rin API.').slice(0, 220) + '\n' +
-            'Tips: Pastikan RIN_API_KEY benar, key memiliki akses RCH, dan kuota perangkat tersedia.\n' +
-            'Catatan: Rin membatasi maksimal 4 emoji per pemanggilan dan 1 reaksi per perangkat per 24 jam.';
-        try {
-            await sock.sendMessage(m.chat, { text: errText, edit: waitMsg && waitMsg.key });
-        } catch {
-            await Reply(errText);
-        }
+        const reason = getErrorMessage(error);
+        console.error('[RCH RIN ERROR]', reason.slice(0, 300));
+        const errText = makeReport({ target, emojis, sentCount: 0, success: false, reason });
+        await updateStatus(sock, m.chat, waitMsg, errText, Reply);
         await sock.sendMessage(m.chat, { react: { text: '✕', key: m.key } }).catch(() => {});
     }
 };
