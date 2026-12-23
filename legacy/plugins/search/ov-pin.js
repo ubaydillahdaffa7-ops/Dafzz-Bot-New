@@ -102,7 +102,7 @@ module.exports = __vx.plugin("search/pin", __meta, async function () {
       }
   
       try {
-        const opener = generateWAMessageFromContent(
+        const opener = await generateWAMessageFromContent(
           m.chat,
           {
             messageContextInfo: { messageSecret: crypto.randomBytes(32) },
