@@ -245,8 +245,9 @@ module.exports = {
     if (typeof isPremium !== 'undefined' && !isPremium) return reply('Fitur ini khusus user premium.')
     if (busyPerChat.has(m.chat)) return reply('✦ Masih ada proses bratvid berjalan di chat ini, tunggu sampai selesai.')
 
-    const quoted = m.quoted?.message
-    const input = text || quoted?.conversation || quoted?.extendedTextMessage?.text || ''
+    // Serializer DAFZZ menyediakan m.quoted.text/content, bukan m.quoted.message.
+    const quoted = m.quoted
+    const input = text || quoted?.text || quoted?.content?.conversation || quoted?.content?.extendedTextMessage?.text || ''
     let theme = 'white', blur = 0
     const clean = input.replace(FLAGS, (_, flag) => {
       const f = flag.toLowerCase()
@@ -274,8 +275,16 @@ module.exports = {
           '-lossless', '0', '-q:v', String(q), '-an', '-loop', '0', '-t', '4', webp]).done
         if (fs.statSync(webp).size <= 1024 * 1024) break
       }
+      const stickerBuffer = fs.readFileSync(webp)
+      if (stickerBuffer.length < 100 || stickerBuffer.toString('ascii', 0, 4) !== 'RIFF' || stickerBuffer.toString('ascii', 8, 12) !== 'WEBP') {
+        throw new Error('Hasil konversi bukan file WebP yang valid.')
+      }
+      if (stickerBuffer.length > 1024 * 1024) {
+        throw new Error('Ukuran stiker masih melebihi batas 1 MB setelah kompresi. Coba teks yang lebih singkat.')
+      }
       const name = global.botName || 'Bot'
-      await sock.sendMessage(m.chat, { sticker: addExif(fs.readFileSync(webp), name, global.ownerName || name) }, { quoted: m.msg })
+      // m.raw adalah pesan Baileys asli dan memiliki key.remoteJid; m.msg tidak disediakan serializer.
+      await sock.sendMessage(m.chat, { sticker: addExif(stickerBuffer, name, global.ownerName || name) }, { quoted: m.raw || m })
       await react('✅')
     } catch (e) {
       console.error('[bratvid]', e)
