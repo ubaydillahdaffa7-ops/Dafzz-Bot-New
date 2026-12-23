@@ -563,12 +563,7 @@ module.exports = __vx.plugin("game/kjzo", __meta, async function () {
   </body>`;
   
     try {
-      const aiRich = new AIRich(sock)
-        .addSubmessage({
-          messageType: 2,
-          messageText: "DAFZZ BOT CHASE RUNNER",
-        })
-        .addSection(
+      const aiRich = new AIRich(sock).addSection(
           AIRich.newLayout("Single", {
             __typename: "GenAIaeacdsnwHtmlPrimitive",
             payload: htmlCode,
