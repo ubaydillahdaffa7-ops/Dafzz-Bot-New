@@ -41,7 +41,7 @@ module.exports = __vx.plugin("main/menuhtml", __meta, async function () {
     { title: "Flappy Bird", description: "Terbang melewati pipa", command: "flappybird", icon: "🐦" },
     { title: "Catur", description: "Permainan strategi klasik", command: "catur", icon: "♟️" },
     { title: "XOZO", description: "Tic Tac Toe melawan robot", command: "xozo", icon: "⭕" },
-    { title: "Dino Run", description: "Endless runner", command: "dino", icon: "🦖" },
+    { title: "Dino Run", description: "Endless runner", command: "dinogame", icon: "🦖" },
     { title: "PINZO", description: "Piano dengan tujuh tuts", command: "pinzo", icon: "🎹" },
     { title: "KJZO", description: "Chase runner", command: "kjzo", icon: "🏃" },
     { title: "PIXZO", description: "Pixel maze", command: "pixzo", icon: "🧩" },
