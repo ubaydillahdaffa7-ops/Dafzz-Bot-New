@@ -93,6 +93,7 @@ module.exports = __vx.plugin("game/pixzo", __meta, async function () {
   
       await aiRich.send(m.chat, {
         quoted: m,
+        bypassDownload: false,
       });
       try { await m.react("[game]"); } catch {}
     } catch (error) {
