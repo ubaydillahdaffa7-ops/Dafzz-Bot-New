@@ -92,7 +92,7 @@ module.exports = __vx.plugin("search/pin", __meta, async function () {
           item?.image_url ||
           item?.source_image_url
 
-        if (typeof imageUrl !== "string" || !/^https:\\/\\//i.test(imageUrl)) continue
+        if (typeof imageUrl !== "string" || !imageUrl.startsWith("https://")) continue
 
         try {
           const imgRes = await axios.get(imageUrl, {
