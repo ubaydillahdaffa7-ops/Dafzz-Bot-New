@@ -17,14 +17,14 @@ let exports = module.exports;
 
 const fetch = require('node-fetch')
 
-let handler = async (m, { dinomd, command, isCreator, Reply }) => {
+let handler = async (m, { dinomd, command, isCreator, Reply, checkLimit, addLimit }) => {
   if (!isRegistered(m.sender) && !isCreator)
     return Reply(global.mess.verifikasi);
 if (checkLimit(m.sender, global.isPrem(m.sender), isCreator))
 return Reply(global.mess.limit);
 addLimit(m.sender, global.isPrem(m.sender), isCreator);
 
-    let text = (m.text || '').split(' ').slice(1).join(' ')
+    let text = String(m.text || '').trim()
     if (!text) return Reply(`✕ Masukkan teks!\nContoh: .${command} NamaPUBG`)
 
     try {
