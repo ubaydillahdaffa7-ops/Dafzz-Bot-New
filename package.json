@@ -24,7 +24,7 @@
     "@ffmpeg-installer/ffmpeg": "^1.1.0",
     "@google/generative-ai": "^0.24.1",
     "@napi-rs/canvas": "^0.1.100",
-    "@whiskeysockets/baileys": "latest",
+    "@whiskeysockets/baileys": "7.3.0",
     "adm-zip": "^0.5.16",
     "archiver": "^7.0.1",
     "axios": "^1.13.6",
