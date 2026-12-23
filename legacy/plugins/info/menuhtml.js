@@ -14,12 +14,13 @@ const __meta = {
   "energi": 0,
   "needs": { "apikeys": [], "scrapers": [], "assets": [] }
 }
-const __vdir = require('path').join(__dirname, "../../lib/ext/plugins/main").split('\\\\').join('/')
+const __vdir = require('path').join(__dirname, "../../lib/ext/plugins/main").split('\\').join('/')
 module.exports = __vx.plugin("main/menuhtml", __meta, async function () {
   const __dirname = __vdir, __filename = __vdir + '/menuhtml.js'
   const __vxExports = {};
   const { AIRich } = require("../../lib/MessageBuilder.js");
-  const config = require("../../lib/ext/config.e4.js");
+  const __vxDef = (m) => (m && m.__esModule ? m.default : m);
+  const config = __vxDef(require("../../lib/ext/config.e4.js"));
   const pluginConfig = {
     name: "menuhtml",
     alias: ["htmlmenu", "menugamehtml"],
