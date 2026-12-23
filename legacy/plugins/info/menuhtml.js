@@ -45,7 +45,7 @@ module.exports = __vx.plugin("main/menuhtml", __meta, async function () {
     { title: "PINZO", description: "Piano dengan tujuh tuts", command: "pinzo", icon: "🎹" },
     { title: "KJZO", description: "Chase runner", command: "kjzo", icon: "🏃" },
     { title: "PIXZO", description: "Pixel maze", command: "pixzo", icon: "🧩" },
-    { title: "ZONIC", description: "Speed adventure", command: "zonic", icon: "💨" },
+    { title: "GALAGA", description: "Arcade space shooter", command: "galaga", icon: "✈️" },
     { title: "ZONIC V2", description: "Speed adventure versi 2", command: "zonicv2", icon: "⚡" },
   ];
 
