@@ -218,8 +218,9 @@ async function startBot() {
   // Catat ID pesan yang dikirim bot + bersihkan emoji (DAFZZ BOT pakai ikon)
   const rawSend = s.sendMessage.bind(s)
   s.sendMessage = async (jid, content, ...rest) => {
+    // Teruskan reaction apa adanya; jangan dihapus atau dibersihkan emoji-nya.
+    if (content && typeof content === 'object' && content.react) return rawSend(jid, content, ...rest)
     if (content && typeof content === 'object') {
-      if (content.react) return null // reaksi emoji dimatikan
       if (styleScope.getStore()) content = vxStyleContent(content)
       content = deEmojiContent(content)
     }
