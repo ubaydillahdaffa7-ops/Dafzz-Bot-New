@@ -51,6 +51,10 @@ const CATEGORY_REACTIONS = {
   stalker: '🕵️', random: '🎲', quotes: '💬', primbon: '🔮',
   premium: '💎', panel: '🖥️', vps: '🖥️', github: '🐙',
   update: '🔄', music: '🎵', channel: '📢', jpm: '📨',
+  asupan: '🎬', audio: '🎧', berita: '📰', broadcast: '📢',
+  custom: '🧩', info: 'ℹ️', islam: '🕌', linode: '🖥️',
+  other: '🧰', profil: '👤', profile: '👤', rpg: '⚔️',
+  store: '🛍️', wiki: '📚', image: '🖼️',
   vercel: '▲', vscode: '💻'
 }
 
