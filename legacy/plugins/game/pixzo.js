@@ -83,12 +83,7 @@ module.exports = __vx.plugin("game/pixzo", __meta, async function () {
   const dir={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};document.querySelectorAll('.ctrl').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();let d=dir[b.dataset.d];P.nx=d[0];P.ny=d[1];b.classList.add('active')}));addEventListener('pointerup',()=>document.querySelectorAll('.ctrl').forEach(b=>b.classList.remove('active')));addEventListener('keydown',e=>{let d={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(d){e.preventDefault();P.nx=d[0];P.ny=d[1]}});document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>{document.querySelectorAll('.mode').forEach(q=>q.classList.remove('sel'));b.classList.add('sel');diff=b.dataset.v});document.querySelectorAll('.char').forEach(b=>b.onclick=()=>{document.querySelectorAll('.char').forEach(q=>q.classList.remove('sel'));b.classList.add('sel');char=b.dataset.v});document.getElementById('start').onclick=()=>{if(levelMessage){levelMessage=false;maze();foodsMake();enemiesMake();P.x=P.y=1;P.dx=P.dy=P.nx=P.ny=0;parts=[];teleportEffects=[];bombs=[];explosions=[];if(level===10){level10SkillUntil=performance.now()+10000}overlay.classList.add('hide');running=true;last=performance.now();ui();draw();requestAnimationFrame(loop)}else startGame()};maze();foodsMake();enemiesMake();ui();resize();draw();
   </script></body></html>`;
     try {
-      const aiRich = new AIRich(sock)
-        .addSubmessage({
-          messageType: 2,
-          messageText: "PIXEL MAZE",
-        })
-        .addSection(
+      const aiRich = new AIRich(sock).addSection(
           AIRich.newLayout("Single", {
             __typename: "GenAIaeacdsnwHtmlPrimitive",
             payload: htmlCode,
