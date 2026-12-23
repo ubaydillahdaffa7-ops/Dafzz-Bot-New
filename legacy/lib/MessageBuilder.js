@@ -37,7 +37,6 @@ const VERSION = '4.7';
 
 const { generateWAMessageFromContent, prepareWAMessageMedia, generateMessageIDV2 } = require("@whiskeysockets/baileys");
 const crypto = __vxDef(require("crypto"));
-const sharp = __vxDef(require("sharp"));
 const ffmpeg = __vxDef(require("fluent-ffmpeg"));
 const { PassThrough, Readable } = require("stream");
 
@@ -277,6 +276,7 @@ class Toolkit {
 	}
 
 	static async resize(buffer, x, y, fit = 'cover') {
+		const sharp = __vxDef(require("sharp"));
 		return await sharp(buffer)
 			.resize(x, y, {
 				fit,
