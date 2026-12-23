@@ -15,7 +15,7 @@ let module = { exports: {} };
 let exports = module.exports;
 
 
-const { Sticker } = require('wa-sticker-formatter');
+import { createSticker } from '../../../lib/sticker.js';
 const axios = require('axios');
 
 function toCodePoint(emoji) {
@@ -59,14 +59,10 @@ let handler = async (m, { dinomd, text, usedPrefix, command, isCreator, isRegist
     }
 
     const imageBuffer = Buffer.from(res.data);
-    const sticker = new Sticker(imageBuffer, {
-      pack: global.packname || 'DAFZZ BOT',
-      author: global.namaOwner || 'DAFZZ BOT',
-      type: 'full',
-      quality: 80
+    const stickerBuffer = await createSticker(imageBuffer, 'image', {
+      packname: global.packname || 'DAFZZ BOT',
+      author: global.author || 'DAFZZ BOT'
     });
-
-    const stickerBuffer = await sticker.toBuffer();
     await dinomd.sendMessage(m.chat, { sticker: stickerBuffer }, { quoted: m });
     await dinomd.sendMessage(m.chat, { react: { text: "✓", key: m.key } });
 
