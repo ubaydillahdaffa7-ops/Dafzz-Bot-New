@@ -133,16 +133,9 @@ function makeReport({ target, emojis, sentCount, success, reason }) {
     ].join('\n');
 }
 
-async function updateStatus(sock, chat, waitMsg, text, Reply) {
-    if (waitMsg?.key) {
-        try {
-            await sock.sendMessage(chat, { text, edit: waitMsg.key });
-            return;
-        } catch (error) {
-            console.error('[RCH] Gagal mengedit pesan status:', error?.message || error);
-        }
-    }
-    await Reply(text);
+async function sendFinalReport(sock, chat, text) {
+    // Kirim langsung melalui socket agar Reply()/deEmoji() tidak menghapus emoji.
+    return sock.sendMessage(chat, { text });
 }
 
 let handler = async (m, {
@@ -189,12 +182,8 @@ let handler = async (m, {
     }
 
     await sock.sendMessage(m.chat, { react: { text: '◌', key: m.key } }).catch(() => {});
-    const waitMsg = await Reply(
-        '⌜ ʀᴇᴀᴄᴛ ᴄʜᴀɴɴᴇ ⌟\n' +
-        'Status: Mengirim permintaan ke Rin API...\n' +
-        'Target: ' + target.channelId + '/' + target.messageId + '\n' +
-        'Emoji: ' + emojis.join(' ')
-    );
+    // Tidak mengirim pesan proses; hanya kirim laporan akhir.
+
 
     try {
         const { data } = await callRin({ url: target.url, emojis, apiKey });
@@ -211,13 +200,13 @@ let handler = async (m, {
         );
         const sentCount = reportedSent === undefined ? null : Number(reportedSent);
         const resultText = makeReport({ target, emojis, sentCount, success: true });
-        await updateStatus(sock, m.chat, waitMsg, resultText, Reply);
+        await sendFinalReport(sock, m.chat, resultText);
         await sock.sendMessage(m.chat, { react: { text: '✓', key: m.key } }).catch(() => {});
     } catch (error) {
         const reason = getErrorMessage(error);
         console.error('[RCH RIN ERROR]', reason.slice(0, 300));
         const errText = makeReport({ target, emojis, sentCount: 0, success: false, reason });
-        await updateStatus(sock, m.chat, waitMsg, errText, Reply);
+        await sendFinalReport(sock, m.chat, errText);
         await sock.sendMessage(m.chat, { react: { text: '✕', key: m.key } }).catch(() => {});
     }
 };
