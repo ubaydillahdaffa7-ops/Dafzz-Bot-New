@@ -118,7 +118,6 @@ export default {
                 .greyscale()
                 .tint(BRAT_GREEN)
                 .modulate({ brightness: 1.08 })
-                .png({ compressionLevel: 8 })
 
             const overlay = makeTextOverlay(query)
             if (overlay) pipeline.composite([{ input: overlay }])
