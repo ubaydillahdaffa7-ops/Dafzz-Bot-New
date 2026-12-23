@@ -39,7 +39,7 @@ module.exports = {
     try {
       await react('⏳')
       const image = await pixelArt(media,level)
-      await sock.sendMessage(m.chat,{image,caption:`👾 *PIXEL ART BERHASIL*\nLevel: ${level}/40`},{quoted:m.msg||m})
+      await sock.sendMessage(m.chat,{image,caption:`👾 *PIXEL ART BERHASIL*\nLevel: ${level}/40`},{quoted:m.raw||m})
       await react('✅')
     } catch(e) { console.error('[topixel]',e); await react('❌'); return reply('Gagal membuat pixel art. Pastikan format gambar didukung.') }
   }
