@@ -869,7 +869,7 @@
   "plugins/game/wwprotect.js",
   "plugins/game/wwsee.js",
   "plugins/game/wwsorcerer.js",
-  "plugins/game/zonic.js",
+  "plugins/game/galaga.js",
   "plugins/game/zonicv2.js",
   "plugins/github/raw.js",
   "plugins/github/settoken.js",
