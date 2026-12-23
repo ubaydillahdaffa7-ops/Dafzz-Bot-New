@@ -17,7 +17,7 @@ let exports = module.exports;
 
 const fetch = require('node-fetch')
 
-let handler = async (m, { dinomd, command, isCreator, Reply, text }) => {
+let handler = async (m, { dinomd, command, isCreator, Reply, text, checkLimit, addLimit }) => {
   if (!isRegistered(m.sender) && !isCreator)
     return Reply(global.mess.verifikasi);
 if (checkLimit(m.sender, global.isPrem(m.sender), isCreator))
