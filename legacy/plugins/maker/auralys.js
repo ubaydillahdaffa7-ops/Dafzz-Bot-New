@@ -31,7 +31,7 @@ module.exports = {
   platform: 'whatsapp',
   desc: 'Kartu Auralys: gambar + 4 judul lagu',
 
-  async run({ sock, m, text, reply, prefix }) {
+  async run({ sock, m, text, reply, react, prefix }) {
     const { imageUrl, songs } = parseInput(text)
     const src = imageUrl ? null : imageSource(m)
     if (!imageUrl && !src) {
@@ -50,7 +50,7 @@ module.exports = {
       } catch (e) { return reply(`Gagal memproses gambar: ${e.message}`) }
     }
 
-    await m.react?.('🎵')
+    if (typeof react === 'function') await react('🎵')
     try {
       const { data, status } = await axios.get('https://apiii-xrina.my.id/canvas/auralys', {
         params: { image, lagu1: songs[0], lagu2: songs[1], lagu3: songs[2], lagu4: songs[3] },
@@ -73,7 +73,7 @@ module.exports = {
         image: buf,
         caption: `*AURALYS CANVAS*\n\n• Lagu 1: ${songs[0]}\n• Lagu 2: ${songs[1]}\n• Lagu 3: ${songs[2]}\n• Lagu 4: ${songs[3]}`
       }, { quoted: m.raw || m })
-      await m.react?.('✅')
+      if (typeof react === 'function') await react('✅')
     } catch (e) {
       await reply(`Terjadi kesalahan saat memproses Auralys:\n${e?.message || String(e)}`)
     }
