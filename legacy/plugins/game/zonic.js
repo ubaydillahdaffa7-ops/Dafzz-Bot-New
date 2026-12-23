@@ -6,6 +6,7 @@ const __meta = {
   "command": ["zonic", "sonicdinomd"],
   "category": "game",
   "desc": "GALAGA Arcade Shooter HTML",
+  "display": [".zonic — GALAGA ✈️"],
   "usage": ".zonic",
   "owner": false,
   "group": false,
