@@ -294,7 +294,7 @@ module.exports = __vx.plugin("game/kjzo", __meta, async function () {
    }
    if(gameMode!=="easy")for(const b of birds)drawBird(b.x,b.y,b.flap);
    drawCharacter(chaser.x,chaser.y,"#ff477e",true,"KEJAR");
-   drawCharacter(player.x,player.y,"#45eaff",false,"× - DAFZZ BOT &lt;/&gt;");
+   drawCharacter(player.x,player.y,"#45eaff",false,"DAFFA");
    for(const p of particles){
     ctx.fillStyle="rgba(70,220,255,"+p.life+")";ctx.beginPath();ctx.arc(p.x,p.y,3*p.life,0,Math.PI*2);ctx.fill();
    }
@@ -520,7 +520,7 @@ module.exports = __vx.plugin("game/kjzo", __meta, async function () {
    }
    if(gameMode!=="easy")for(const b of birds)drawBird(b.x,b.y,b.flap);
    drawCharacter(chaser.x,chaser.y,"#ff477e",true,"KEJAR");
-   drawCharacter(player.x,player.y,"#45eaff",false,"× - DAFZZ BOT &lt;/&gt;");
+   drawCharacter(player.x,player.y,"#45eaff",false,"DAFFA");
    for(const p of particles){
     ctx.fillStyle="rgba(70,220,255,"+p.life+")";ctx.beginPath();ctx.arc(p.x,p.y,3*p.life,0,Math.PI*2);ctx.fill();
    }
