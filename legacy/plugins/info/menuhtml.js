@@ -56,6 +56,7 @@ module.exports = __vx.plugin("main/menuhtml", __meta, async function () {
   async function handler(m, { sock }) {
     const prefix = m.prefix || config.command?.prefix || ".";
     const botName = config.bot?.name || "DAFZZ BOT";
+    const botNumber = String(sock?.user?.id || "").split(":")[0].split("@")[0].replace(/\D/g, "");
     const cards = HTML_GAMES.map((game, index) => {
       const command = prefix + game.command;
       return '<button class="game" type="button" data-command="' + escapeHtml(command) + '">' +
@@ -101,11 +102,11 @@ h1{font-size:23px;line-height:1.2;margin:7px 0 5px}
 <header class="head">
 <div class="eyebrow">GAME CENTER • ${escapeHtml(botName)}</div>
 <h1>HTML GAME LAUNCHER</h1>
-<div class="sub">Pilih game untuk menyalin command. Setelah disalin, kirim command tersebut di chat bot.</div>
+<div class="sub">Pilih game untuk membuka chat bot dengan command yang sudah disiapkan. Tekan Kirim untuk memulai game.</div>
 </header>
 <div class="games">${cards}</div>
 <div id="status" role="status">Pilih salah satu game di atas.</div>
-<div class="foot">Launcher ini berjalan sebagai HTML interaktif. Command tetap diproses oleh bot seperti biasa.</div>
+<div class="foot">Tap game → chat bot terbuka dengan command siap kirim. WhatsApp tetap meminta konfirmasi Kirim; halaman HTML tidak diizinkan mengirim pesan otomatis.</div>
 </section></div>
 <script>
 (function(){
@@ -126,6 +127,12 @@ h1{font-size:23px;line-height:1.2;margin:7px 0 5px}
   document.querySelectorAll("[data-command]").forEach(function(button) {
     button.addEventListener("click", async function() {
       var command = button.getAttribute("data-command");
+      var botNumber = ${JSON.stringify(botNumber)};
+      if (botNumber) {
+        status.textContent = "Membuka chat bot dengan " + command + " siap dikirim...";
+        window.location.href = "https://wa.me/" + botNumber + "?text=" + encodeURIComponent(command);
+        return;
+      }
       var copied = false;
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -135,7 +142,7 @@ h1{font-size:23px;line-height:1.2;margin:7px 0 5px}
       } catch (error) {}
       if (!copied) copied = fallbackCopy(command);
       status.textContent = copied
-        ? command + " berhasil disalin. Kirim command di chat bot."
+        ? command + " disalin. Kirim command di chat bot."
         : "Command: " + command + " — salin lalu kirim di chat bot.";
     });
   });
