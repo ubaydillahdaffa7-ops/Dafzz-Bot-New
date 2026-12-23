@@ -59,12 +59,13 @@ module.exports = __vx.plugin("main/menuhtml", __meta, async function () {
     const botNumber = String(sock?.user?.id || "").split(":")[0].split("@")[0].replace(/\D/g, "");
     const cards = HTML_GAMES.map((game, index) => {
       const command = prefix + game.command;
-      return '<button class="game" type="button" data-command="' + escapeHtml(command) + '">' +
+      const chatUrl = "https://wa.me/" + botNumber + "?text=" + encodeURIComponent(command);
+      return '<a class="game" href="' + escapeHtml(chatUrl) + '" target="_blank" rel="noopener">' +
         '<span class="number">' + String(index + 1).padStart(2, "0") + '</span>' +
         '<span class="icon">' + game.icon + '</span>' +
         '<span class="info"><strong>' + escapeHtml(game.title) + '</strong><small>' +
         escapeHtml(game.description) + '</small><code>' + escapeHtml(command) + '</code></span>' +
-        '<span class="arrow">›</span></button>';
+        '<span class="arrow">›</span></a>';
     }).join("");
 
     const html = `<!doctype html>
@@ -84,7 +85,7 @@ body{padding:12px}
 h1{font-size:23px;line-height:1.2;margin:7px 0 5px}
 .sub{font-size:12px;color:#aeb9d1;line-height:1.5}
 .games{display:grid;gap:9px;padding:13px}
-.game{width:100%;display:flex;align-items:center;gap:11px;text-align:left;padding:12px;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:#151d31;color:#fff;cursor:pointer}
+.game{width:100%;display:flex;text-decoration:none;align-items:center;gap:11px;text-align:left;padding:12px;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:#151d31;color:#fff;cursor:pointer}
 .game:active{transform:scale(.985);background:#202d49}
 .number{font-size:10px;color:#7283a9;font-weight:800;width:18px}
 .icon{font-size:24px;width:30px;text-align:center}
@@ -108,46 +109,7 @@ h1{font-size:23px;line-height:1.2;margin:7px 0 5px}
 <div id="status" role="status">Pilih salah satu game di atas.</div>
 <div class="foot">Tap game → chat bot terbuka dengan command siap kirim. WhatsApp tetap meminta konfirmasi Kirim; halaman HTML tidak diizinkan mengirim pesan otomatis.</div>
 </section></div>
-<script>
-(function(){
-  var status = document.getElementById("status");
-  function fallbackCopy(value) {
-    var area = document.createElement("textarea");
-    area.value = value;
-    area.setAttribute("readonly", "");
-    area.style.position = "fixed";
-    area.style.opacity = "0";
-    document.body.appendChild(area);
-    area.select();
-    var copied = false;
-    try { copied = document.execCommand("copy"); } catch (error) {}
-    area.remove();
-    return copied;
-  }
-  document.querySelectorAll("[data-command]").forEach(function(button) {
-    button.addEventListener("click", async function() {
-      var command = button.getAttribute("data-command");
-      var botNumber = ${JSON.stringify(botNumber)};
-      if (botNumber) {
-        status.textContent = "Membuka chat bot dengan " + command + " siap dikirim...";
-        window.location.href = "https://wa.me/" + botNumber + "?text=" + encodeURIComponent(command);
-        return;
-      }
-      var copied = false;
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(command);
-          copied = true;
-        }
-      } catch (error) {}
-      if (!copied) copied = fallbackCopy(command);
-      status.textContent = copied
-        ? command + " disalin. Kirim command di chat bot."
-        : "Command: " + command + " — salin lalu kirim di chat bot.";
-    });
-  });
-})();
-</script>
+
 </body>
 </html>`;
 
