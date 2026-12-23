@@ -8,7 +8,7 @@ const OUTPUT_SIZE = 1080
 const BRAT_GREEN = { r: 138, g: 206, b: 0 }
 
 function wrapText(value, maxChars = 22) {
-    const words = String(value || '').trim().split(/\\s+/).filter(Boolean)
+    const words = String(value || '').trim().split(/\s+/).filter(Boolean)
     const lines = []
     let line = ''
 
@@ -28,7 +28,7 @@ function wrapText(value, maxChars = 22) {
 async function getImageSource(m) {
     const source = m.quoted || m
     const mime = source.mimetype || source.msg?.mimetype || source.mediaType || ''
-    if (!/^image\\//i.test(mime) && !source.isImage && source.type !== 'imageMessage' && !m.isImage) {
+    if (!/^image\//i.test(mime) && !source.isImage && source.type !== 'imageMessage' && !m.isImage) {
         return { error: 'Kirim foto dengan caption perintah atau reply foto, lalu ketik *.bratfoto*.' }
     }
 
