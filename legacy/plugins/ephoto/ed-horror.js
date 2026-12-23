@@ -24,7 +24,7 @@ if (checkLimit(m.sender, global.isPrem(m.sender), isCreator))
 return Reply(global.mess.limit);
 addLimit(m.sender, global.isPrem(m.sender), isCreator);
 
-    let text = (m.text || '').split(' ').slice(1).join(' ')
+    let text = String(m.text || '').trim()
     if (!text) return Reply(`✕ Masukkan teks!\nContoh: .${command} Nama`)
 
     try {
