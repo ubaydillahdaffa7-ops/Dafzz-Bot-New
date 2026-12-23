@@ -1,118 +1,139 @@
 // DAFZZ BOT
 import '../../lib/dinomd-shim.mjs'
-import axios from 'axios'
 
-const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36'
-const T_API = 30000
-const T_GLOBAL = 45000
-const MAX_TEXT_LENGTH = 150
-const log = (...a) => console.log('[Brat]', ...a)
+const MAX_IMAGE_BYTES = 15 * 1024 * 1024
+const MAX_PIXELS = 16_000_000
+const MAX_TEXT_LENGTH = 90
+const OUTPUT_SIZE = 1080
+const BRAT_GREEN = { r: 138, g: 206, b: 0 }
 
-const isHtml = (buf) => {
-    if (!buf || buf.length < 16) return true
-    const head = buf.slice(0, 512).toString('utf8').toLowerCase()
-    return head.includes('<!doctype') || head.includes('<html') || head.includes('<body')
+function escapeXml(value) {
+    return String(value).replace(/[&<>"']/g, (char) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;'
+    })[char])
 }
 
-const isImageBuf = (buf) => {
-    if (!buf || buf.length < 100) return false
-    if (buf[0] === 0xFF && buf[1] === 0xD8) return true // JPG
-    if (buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4E && buf[3] === 0x47) return true // PNG
-    if (buf.slice(0, 4).toString('ascii') === 'RIFF' && buf.slice(8, 12).toString('ascii') === 'WEBP') return true // WEBP
-    if (buf.slice(0, 3).toString('ascii') === 'GIF') return true // GIF
-    return false
+function wrapText(value, maxChars = 22) {
+    const words = String(value || '').trim().split(/\s+/).filter(Boolean)
+    const lines = []
+    let line = ''
+
+    for (const word of words) {
+        const next = line ? `${line} ${word}` : word
+        if (next.length > maxChars && line) {
+            lines.push(line)
+            line = word
+        } else {
+            line = next
+        }
+    }
+    if (line) lines.push(line)
+    return lines.slice(0, 3)
 }
 
-const withTimeout = (promise, ms, label = 'op') => {
-    let t
-    const timeout = new Promise((_, rej) => {
-        t = setTimeout(() => rej(new Error(`${label} timeout ${ms}ms`)), ms)
-    })
-    return Promise.race([promise, timeout]).finally(() => clearTimeout(t))
+function makeTextOverlay(value) {
+    const lines = wrapText(value)
+    if (!lines.length) return null
+
+    const fontSize = lines.length === 1 ? 82 : 68
+    const lineHeight = fontSize * 1.08
+    const startY = 850 - ((lines.length - 1) * lineHeight) / 2
+    const text = lines.map((line, index) =>
+        `<text x="540" y="${startY + index * lineHeight}" text-anchor="middle" dominant-baseline="middle" fill="#101500" font-family="Arial, Helvetica, sans-serif" font-size="${fontSize}" font-weight="700" filter="url(#soft)">${escapeXml(line)}</text>`
+    ).join('')
+
+    return Buffer.from(`<svg width="1080" height="1080" viewBox="0 0 1080 1080">
+      <defs><filter id="soft"><feGaussianBlur stdDeviation="1.1"/></filter></defs>
+      ${text}
+    </svg>`)
+}
+
+async function getImageSource(m) {
+    const source = m.quoted || m
+    const mime = source.mimetype || source.msg?.mimetype || source.mediaType || ''
+    if (!/^image\//i.test(mime) && !source.isImage && source.type !== 'imageMessage' && !m.isImage) {
+        return { error: 'Kirim foto dengan caption perintah atau reply foto, lalu ketik *.bratfoto*.' }
+    }
+
+    try {
+        const download = typeof source.download === 'function' ? source.download.bind(source)
+            : typeof m.download === 'function' ? m.download.bind(m) : null
+        if (!download) return { error: 'Fungsi unduh foto tidak tersedia. Coba kirim ulang fotonya.' }
+        const buffer = await download()
+        if (!Buffer.isBuffer(buffer) || !buffer.length) {
+            return { error: 'Foto gagal diunduh. Coba kirim ulang sebagai gambar.' }
+        }
+        if (buffer.length > MAX_IMAGE_BYTES) {
+            return { error: 'Ukuran foto terlalu besar. Maksimal 15 MB.' }
+        }
+        return { buffer, mime }
+    } catch (error) {
+        return { error: `Gagal mengunduh foto: ${error.message}` }
+    }
 }
 
 export default {
+    name: 'bratfoto',
     command: ['bratfoto'],
     category: 'maker',
+    desc: 'Ubah foto menjadi efek Brat hijau.',
+    usage: '.bratfoto (reply/kirim foto) [teks opsional]',
+    example: '.bratfoto DAFZZ BOT',
+
     execute: async (denn, m, { prefix, text }) => {
-        const query = (text || '').trim()
-        
-        if (!query) {
+        const query = String(text || '').trim()
+        if (query.length > MAX_TEXT_LENGTH) {
+            return m.reply(`Teks terlalu panjang. Maksimal ${MAX_TEXT_LENGTH} karakter.`)
+        }
+
+        const source = await getImageSource(m)
+        if (source.error) {
             return m.reply(
-                `📌 *BRAT GENERATOR*\n\n` +
-                `• \`${prefix}brat <teks>\`\n\n` +
-                `Contoh:\n\`${prefix}brat halo dunia\``
+                `📸 *BRAT FOTO*\n\n${source.error}\n\n` +
+                `Contoh: reply foto lalu ketik *${prefix}bratfoto DAFZZ BOT*\n` +
+                `Teks bersifat opsional.`
             )
         }
 
-        if (query.length > MAX_TEXT_LENGTH) {
-            return m.reply(`❌ Teks terlalu panjang! Maksimal ${MAX_TEXT_LENGTH} karakter.`)
-        }
-
-        await m.reply(global.msg.wait)
-
-        const task = (async () => {
-            // URL API di-encode agar aman untuk spasi dan karakter khusus
-            const apiUrl = `https://aqul-brat.hf.space/api/brat?text=${encodeURIComponent(query)}`
-            
-            let res
-            try {
-                res = await withTimeout(axios.get(apiUrl, {
-                    responseType: 'arraybuffer',
-                    timeout: T_API,
-                    maxContentLength: 15 * 1024 * 1024,
-                    headers: { 'User-Agent': UA },
-                    validateStatus: () => true
-                }), T_API + 5000, 'brat-api')
-            } catch (e) {
-                log('api err:', e.message)
-                return m.reply(`❌ Gagal menghubungi server Brat.\n\n_${e.message}_`)
-            }
-
-            const outBuf = Buffer.from(res.data || [])
-            const ct = String(res.headers['content-type'] || '').toLowerCase()
-
-            // Cek jika API mengembalikan JSON (misal limit/error)
-            if (ct.includes('application/json')) {
-                let json = null
-                try {
-                    json = JSON.parse(outBuf.toString('utf8'))
-                } catch (_) {
-                    return m.reply('❌ Respons API tidak valid (JSON rusak).')
-                }
-                return m.reply(`❌ API Error: ${json.error || json.message || json.msg || 'Gagal membuat gambar Brat.'}`)
-            }
-
-            if (res.status >= 400) {
-                return m.reply(`❌ Server Brat error (HTTP ${res.status}).`)
-            }
-
-            if (outBuf.length < 1024 || isHtml(outBuf) || !isImageBuf(outBuf)) {
-                return m.reply('❌ Hasil dari server bukan gambar yang valid.')
-            }
-
-            // Kirim hasil
-            const caption = `🎨 *BRAT GENERATOR*\n\n✉️ *Teks:* ${query}\n✨ *Request:* ${m.pushName || 'User'}`
-
-            try {
-                await denn.sendMessage(m.chat, { image: outBuf, caption }, { quoted: m })
-            } catch (e) {
-                log('send image err:', e.message)
-                // Fallback jika gagal kirim sebagai gambar (misal resolusi terlalu besar)
-                await denn.sendMessage(m.chat, {
-                    document: outBuf,
-                    mimetype: 'image/png',
-                    fileName: `brat_${Date.now()}.png`,
-                    caption
-                }, { quoted: m })
-            }
-        })()
-
         try {
-            await withTimeout(task, T_GLOBAL, 'global')
-        } catch (e) {
-            log('global timeout:', e.message)
-            return m.reply(`⏱️ Proses terlalu lama (> ${T_GLOBAL / 1000}s). Coba lagi nanti.`)
+            await m.reply('⏳ Sedang mengubah foto ke gaya Brat...')
+            const sharpModule = await import('sharp')
+            const sharp = sharpModule.default || sharpModule
+            const metadata = await sharp(source.buffer, { limitInputPixels: MAX_PIXELS }).metadata()
+
+            if (!metadata.width || !metadata.height) {
+                throw new Error('Format foto tidak dapat dibaca.')
+            }
+            if (metadata.width * metadata.height > MAX_PIXELS) {
+                throw new Error('Resolusi foto terlalu besar. Maksimal 16 megapiksel.')
+            }
+
+            const pipeline = sharp(source.buffer, { limitInputPixels: MAX_PIXELS })
+                .rotate()
+                .resize(OUTPUT_SIZE, OUTPUT_SIZE, {
+                    fit: 'cover',
+                    position: 'attention',
+                    withoutEnlargement: false
+                })
+                .greyscale()
+                .tint(BRAT_GREEN)
+                .modulate({ brightness: 1.08 })
+                .png({ compressionLevel: 8 })
+
+            const overlay = makeTextOverlay(query)
+            if (overlay) pipeline.composite([{ input: overlay }])
+
+            const output = await pipeline.jpeg({ quality: 88, mozjpeg: true }).toBuffer()
+            if (!output.length) throw new Error('Hasil gambar kosong.')
+
+            await denn.sendMessage(m.chat, {
+                image: output,
+                mimetype: 'image/jpeg',
+                caption: `🟩 *BRAT FOTO BERHASIL*\n${query ? `✦ Teks: ${query}\n` : ''}✦ Efek: Brat Green Duotone`
+            }, { quoted: m.raw || m })
+        } catch (error) {
+            console.error('[BRATFOTO ERROR]', error)
+            return m.reply(`✕ Gagal memproses foto Brat: ${error.message || 'Kesalahan tidak diketahui.'}`)
         }
     }
 }
