@@ -123,14 +123,42 @@ let handler = async (m, {
         const limitLine = limit.remaining !== undefined
             ? '\nSisa kuota perangkat: ' + limit.remaining
             : '';
+        // Do not invent a sent count: use it only when the API explicitly returns one.
+        const countCandidates = [
+            result.reactionsSent, result.sentCount, result.successCount,
+            result.reactionCount, result.count,
+            data.reactionsSent, data.sentCount, data.successCount,
+            data.reactionCount, data.count
+        ];
+        const reportedSent = countCandidates.find(value =>
+            (typeof value === 'number' && Number.isFinite(value) && value >= 0) ||
+            (typeof value === 'string' && /^\\d+$/.test(value.trim()))
+        );
+        const sentLine = reportedSent !== undefined
+            ? String(reportedSent) + ' Reaction'
+            : 'Dikonfirmasi berhasil oleh API';
+
         const resultText =
-            '⌜ REACT CHANNEL ⌟\n' +
-            'Status: ✓ API mengonfirmasi permintaan berhasil\n' +
-            'Info: ' + String(message).slice(0, 180) + '\n' +
-            'Target: ' + target.channelId + '/' + target.messageId + '\n' +
-            'Emoji: ' + emojis.join(' ') + limitLine + '\n' +
-            'Provider: Rin API\n' +
-            '© ' + botname;
+            '-\\\\~~~~~~⌜ `ʀᴇᴀᴄᴛ ᴄʜᴀɴɴᴇ` ⌟~~~~~~~//-\\n' +
+            '╭━⬡\\n' +
+            '┃ 📌 ᴄʜᴀɴɴᴇʟ\\n' +
+            '┃ › ' + target.channelId + '\\n' +
+            '┃\\n' +
+            '┃✧ ɪᴅ ᴘᴇsᴀɴ\\n' +
+            '┃ › ' + target.messageId + ' 💬\\n' +
+            '┃\\n' +
+            '┃✧ ᴇᴍᴏᴊɪ\\n' +
+            '┃ › ' + emojis.join(' ') + '\\n' +
+            '┃\\n' +
+            '┃✧ ᴅɪᴍɪɴᴛᴀ\\n' +
+            '┃ › ' + emojis.length + ' Reaction ✨\\n' +
+            '┃\\n' +
+            '┃ ✧ ᴛᴇʀᴋɪʀɪᴍ\\n' +
+            '┃ › ' + sentLine + ' ✅\\n' +
+            '╰━━━━━━━━━━━━━━━━━━━⬡\\n' +
+            '𖤐━━━━━━━━━━━━━━━━━━━𖤐\\n' +
+            '📊 sᴛᴀᴛᴜs : ʙᴇʀʜᴀsɪʟ ᴅɪᴘʀᴏsᴇs ᴏʟᴇʜ ʀɪɴ ᴀᴘɪ ✅\\n' +
+            '𖤐━━━━━━━━━━━━━━━━━━𖤐';
 
         try {
             await sock.sendMessage(m.chat, { text: resultText, edit: waitMsg && waitMsg.key });
