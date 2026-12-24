@@ -4,6 +4,7 @@ const __meta = {
   "name": "gamehtml",
   "command": ["gamehtml"],
   "category": "game",
+  "display": [".gamehtml"],
   "desc": "Launcher HTML untuk game DAFZZ BOT",
   "usage": ".gamehtml",
   "owner": false,
