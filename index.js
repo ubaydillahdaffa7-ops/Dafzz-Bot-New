@@ -6,6 +6,7 @@ import './lib/esmfix.js'
 import fs from 'fs'
 import readline from 'readline'
 import pino from 'pino'
+import { monitorEventLoopDelay } from 'node:perf_hooks'
 import makeWASocket, {
   useMultiFileAuthState,
   DisconnectReason,
@@ -110,6 +111,19 @@ function startBackground() {
   backgroundStarted = true
 
   startAutoSave(30000)
+
+  // Pantau event loop tanpa mengganggu jalur pengiriman pesan.
+  // Hanya tampilkan peringatan jika keterlambatan memang melewati ambang.
+  const eventLoopDelay = monitorEventLoopDelay({ resolution: 20 })
+  eventLoopDelay.enable()
+  setInterval(() => {
+    const p95 = eventLoopDelay.percentile(95) / 1e6
+    const max = eventLoopDelay.max / 1e6
+    if (p95 >= 80 || max >= 250) {
+      log.warn(`Event loop lambat: p95 ${p95.toFixed(1)}ms • max ${max.toFixed(1)}ms`)
+    }
+    eventLoopDelay.reset()
+  }, 60 * 1000).unref()
 
   // Garbage collection + bersihkan tmp
   setInterval(() => {
