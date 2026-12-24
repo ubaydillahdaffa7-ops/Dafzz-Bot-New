@@ -82,9 +82,11 @@ let handler = async (m, { conn, sock, text, prefix, command, isOwner }) => {
             '│ ᴄᴏɴᴛᴏʜ:\n' +
             '│ ' + prefix + command + ' | 6285743029234 | aku suka kamu ❤ | reihan\n' +
             '│\n' +
-            '│ Jika nama ingin dirahasiakan, tulis: secret\n' +
-            '│ Pesan dikirim dari nomor WhatsApp bot.\n' +
-            '│ Gunakan dengan sopan, jangan untuk spam/gangguan.\n' +
+            '│ Nama ditampilkan persis seperti yang kamu tulis.\n' +
+            '│ Contoh: secret akan tampil sebagai secret.\n' +
+            '│ Balasan dua arah aktif selama 60 menit.\n' +
+            '│ Pemilik/developer bot tidak terkena batas timer.\n' +
+            '│ Akhiri sesi lebih awal: ' + prefix + 'confesstop\n' +
             '╰────────────────────────╯'
         );
     }
@@ -141,6 +143,8 @@ let handler = async (m, { conn, sock, text, prefix, command, isOwner }) => {
             '│ Pengirim : ' + data.senderName + '\n' +
             '│\n' +
             '│ Pesan telah diteruskan melalui nomor bot.\n' +
+            (session.ownerExempt ? '│ Sesi: aktif tanpa batas timer (owner/developer).\n' : '│ Sesi balasan: 60 menit.\n') +
+            '│ Akhiri sesi: .confesstop\n' +
             '╰────────────────────────╯'
         );
     } catch (error) {
