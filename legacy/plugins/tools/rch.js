@@ -1,6 +1,6 @@
 /*
- * DAFZZ BOT — React WhatsApp Channel via Rin API
- * API reference: https://github.com/Neaterry6/broken-rch
+ * DAFZZ BOT — React WhatsApp Channel via Jaky API
+ * API reference: https://api.jaky.dev/playground/smm/whatsapp
  */
 import { createRequire } from 'module';
 import { fileURLToPath } from 'url';
@@ -12,7 +12,7 @@ let module = { exports: {} };
 let exports = module.exports;
 
 const MAX_EMOJI = 4;
-const API_BASE = 'https://apiii-xrina.my.id';
+const API_URL = 'https://api.jaky.dev/v1/smm/whatsapp';
 const REQUEST_TIMEOUT_MS = 30000;
 
 function splitEmoji(input) {
@@ -32,11 +32,12 @@ function parseChannelLink(value) {
     return { url: String(value).trim(), channelId: match[1], messageId: match[2] };
 }
 
-async function callRin({ url, emojis, apiKey }) {
+async function callJaky({ url, emojis, apiKey }) {
     const query = new URLSearchParams({
+        action: 'react-ch',
         url,
-        reaction: emojis.join(','),
-        apikey: apiKey
+        reactions: emojis.join(','),
+        count: '1'
     });
     const controller = new AbortController();
     let timer;
@@ -45,16 +46,19 @@ async function callRin({ url, emojis, apiKey }) {
         timeoutReject = reject;
         timer = setTimeout(() => {
             controller.abort();
-            const error = new Error('Rin API tidak merespons dalam 30 detik. Permintaan dihentikan agar proses tidak menggantung.');
+            const error = new Error('Jaky API tidak merespons dalam 30 detik. Permintaan dihentikan agar proses tidak menggantung.');
             error.code = 'TIMEOUT';
             reject(error);
         }, REQUEST_TIMEOUT_MS);
     });
 
     const request = (async () => {
-        const response = await fetch(API_BASE + '/tools/rch?' + query.toString(), {
+        const response = await fetch(API_URL + '?' + query.toString(), {
             method: 'GET',
-            headers: { Accept: 'application/json' },
+            headers: {
+                Accept: 'application/json',
+                'x-jaky-key': apiKey
+            },
             signal: controller.signal
         });
         const raw = await response.text();
@@ -76,7 +80,7 @@ async function callRin({ url, emojis, apiKey }) {
         return await Promise.race([request, timeout]);
     } catch (error) {
         if (error?.name === 'AbortError' || error?.code === 'ABORT_ERR') {
-            const timeoutError = new Error('Rin API melewati batas waktu 30 detik.');
+            const timeoutError = new Error('Jaky API melewati batas waktu 30 detik.');
             timeoutError.code = 'TIMEOUT';
             throw timeoutError;
         }
@@ -88,11 +92,11 @@ async function callRin({ url, emojis, apiKey }) {
 
 function getErrorMessage(error) {
     const status = Number(error?.status || 0);
-    const raw = String(error?.message || 'Permintaan ditolak Rin API.').trim();
-    if (status === 429) return 'Kuota reaction perangkat sedang habis (HTTP 429). Tunggu sampai kuota direset oleh Rin API.';
+    const raw = String(error?.message || 'Permintaan ditolak Jaky API.').trim();
+    if (status === 429) return 'Kuota Jaky API sedang habis atau batas 20 request/menit tercapai (HTTP 429). Cek kuota harian akun dan coba lagi setelah reset.';
     if (status === 401 || status === 403) return 'API key ditolak atau tidak memiliki akses RCH (HTTP ' + status + ').';
     if (error?.code === 'TIMEOUT') return raw;
-    if (status >= 500) return 'Server Rin API sedang bermasalah (HTTP ' + status + '). ' + raw;
+    if (status >= 500) return 'Server Jaky API sedang bermasalah (HTTP ' + status + '). ' + raw;
     return (status ? 'HTTP ' + status + ' — ' : '') + raw;
 }
 
@@ -135,7 +139,7 @@ function makeReport({ target, emojis, sentCount, success, reason }) {
 
 async function sendFinalReport(sock, chat, text) {
     // Kirim langsung melalui socket agar Reply()/deEmoji() tidak menghapus emoji.
-    return sock.sendMessage(chat, { text });
+    return sock.sendMessage(chat, { text, __preserveEmoji: true });
 }
 
 let handler = async (m, {
@@ -173,12 +177,12 @@ let handler = async (m, {
 
     if (!emojis.length) return Reply('Masukkan minimal satu emoji yang valid.');
     if (emojis.length > MAX_EMOJI) {
-        return Reply('✕ Maksimal 4 emoji per pemanggilan Rin API. Emoji terdeteksi: ' + emojis.length + '.');
+        return Reply('✕ Maksimal 4 emoji per pemanggilan Jaky API. Emoji terdeteksi: ' + emojis.length + '.');
     }
 
-    const apiKey = String(process.env.RIN_API_KEY || '').trim();
+    const apiKey = String(process.env.JAKY_API_KEY || '').trim();
     if (!apiKey) {
-        return Reply('⌜ API KEY BELUM DIATUR ⌟\nTambahkan RIN_API_KEY=API_KEY_KAMU di file .env, lalu restart bot.');
+        return Reply('⌜ API KEY BELUM DIATUR ⌟\nTambahkan JAKY_API_KEY=API_KEY_KAMU di file .env, lalu restart bot.');
     }
 
     await sock.sendMessage(m.chat, { react: { text: '◌', key: m.key } }).catch(() => {});
@@ -186,7 +190,7 @@ let handler = async (m, {
 
 
     try {
-        const { data } = await callRin({ url: target.url, emojis, apiKey });
+        const { data } = await callJaky({ url: target.url, emojis, apiKey });
         const result = data.data || {};
         const candidates = [
             result.reactionsSent, result.sentCount, result.successCount,
@@ -213,6 +217,6 @@ let handler = async (m, {
 
 handler.command = ['rch'];
 handler.category = 'tools';
-handler.description = 'React WhatsApp Channel via Rin API';
+handler.description = 'React WhatsApp Channel via Jaky API';
 module.exports = handler;
 export default (typeof handler !== 'undefined' ? handler : (module.exports && Object.keys(module.exports).length ? module.exports : null));
