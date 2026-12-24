@@ -119,6 +119,7 @@ const SIZE = 4;
 const CELL = 88;
 const GAP = 9;
 let grid, score = 0, best = 0, state = "play";
+let moveAnimation = null, animationFrame = 0;
 
 try {
   best = parseInt(localStorage.getItem("2048_best")) || 0;
@@ -158,6 +159,9 @@ function addRandomTile() {
 }
 
 function reset() {
+  moveAnimation = null;
+  if (animationFrame) cancelAnimationFrame(animationFrame);
+  animationFrame = 0;
   grid = Array(SIZE).fill().map(() => Array(SIZE).fill(0));
   score = 0;
   state = "play";
@@ -193,30 +197,33 @@ function move(dir) {
     reset();
     return;
   }
-  // Audio hanya efek tambahan; kegagalan WebAudio tidak boleh menghentikan input/render game.
   initAudio();
   let rotated = grid;
   let rotations = 0;
-  if (dir === "up") { rotations = 3; }
-  else if (dir === "right") { rotations = 2; }
-  else if (dir === "down") { rotations = 1; }
-
+  if (dir === "up") rotations = 3;
+  else if (dir === "right") rotations = 2;
+  else if (dir === "down") rotations = 1;
   for (let i = 0; i < rotations; i++) rotated = rotateGrid(rotated);
-
   let moved = false;
   let newGrid = rotated.map(row => {
     let res = slide(row);
     if (JSON.stringify(res.row) !== JSON.stringify(row)) moved = true;
     return res.row;
   });
-
   let backRotations = (4 - rotations) % 4;
   for (let i = 0; i < backRotations; i++) newGrid = rotateGrid(newGrid);
-
   if (moved) {
     playSlideSound();
+    const previousGrid = grid.map(row => row.slice());
     grid = newGrid;
     addRandomTile();
+    moveAnimation = {
+      from: previousGrid,
+      direction: dir,
+      started: 0,
+      duration: 165
+    };
+    if (animationFrame) cancelAnimationFrame(animationFrame);
     scEl.textContent = score;
     if (score > best) {
       best = score;
@@ -228,6 +235,24 @@ function move(dir) {
       playDeadSound();
       stEl.textContent = "GAME OVER - Skor: " + score + " (Tap tombol untuk main lagi)";
     }
+    animateMove();
+  }
+}
+
+function animateMove(timestamp) {
+  if (!moveAnimation) {
+    draw();
+    return;
+  }
+  if (!moveAnimation.started) moveAnimation.started = timestamp || performance.now();
+  const elapsed = (timestamp || performance.now()) - moveAnimation.started;
+  const progress = Math.min(1, elapsed / moveAnimation.duration);
+  draw(progress);
+  if (progress < 1) {
+    animationFrame = requestAnimationFrame(animateMove);
+  } else {
+    moveAnimation = null;
+    animationFrame = 0;
     draw();
   }
 }
@@ -279,6 +304,11 @@ document.addEventListener("keydown", function(e) {
 });
 
 function draw() {
+  const anim = moveAnimation;
+  const progress = anim ? Math.min(1, arguments.length ? arguments[0] : 1) : 1;
+  const eased = 1 - Math.pow(1 - progress, 3);
+  const offsets = { left: [18, 0], right: [-18, 0], up: [0, 18], down: [0, -18] };
+  const offset = anim ? offsets[anim.direction] : [0, 0];
   x.fillStyle = "#0d0f1a";
   x.fillRect(0, 0, 400, 400);
 
@@ -295,17 +325,33 @@ function draw() {
         x.fill();
       } else {
         let conf = COLORS[val] || { bg: "#8e44ad", text: "#fff" };
+        const oldVal = anim ? anim.from[r][col] : val;
+        const isMerge = !!(anim && oldVal && val > oldVal);
+        const isSpawn = !!(anim && oldVal === 0);
+        let scale = 1;
+        if (anim && isMerge) {
+          scale = progress < 0.62
+            ? 0.88 + (progress / 0.62) * 0.22
+            : 1.10 - ((progress - 0.62) / 0.38) * 0.10;
+        } else if (anim && isSpawn) {
+          scale = 0.72 + eased * 0.28;
+        }
+        const dx = anim ? offset[0] * (1 - eased) : 0;
+        const dy = anim ? offset[1] * (1 - eased) : 0;
+        x.save();
+        x.translate(px + CELL / 2 + dx, py + CELL / 2 + dy);
+        x.scale(scale, scale);
         x.fillStyle = conf.bg;
         x.beginPath();
-        x.roundRect(px, py, CELL, CELL, 10);
+        x.roundRect(-CELL / 2, -CELL / 2, CELL, CELL, 10);
         x.fill();
-
         x.fillStyle = conf.text;
         let fontSize = val >= 1024 ? 24 : (val >= 128 ? 28 : 34);
         x.font = "900 " + fontSize + "px Arial Black, Arial";
         x.textAlign = "center";
         x.textBaseline = "middle";
-        x.fillText(val, px + CELL / 2, py + CELL / 2);
+        x.fillText(val, 0, 0);
+        x.restore();
       }
     }
   }
