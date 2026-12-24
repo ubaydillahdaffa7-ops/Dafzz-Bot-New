@@ -181,7 +181,7 @@ export default [
         })
         if (html.length > 1.6 * 1024 * 1024) return await fallback('Lagu terlalu panjang untuk pemutar HTML, audio dikirim langsung.')
         try {
-          await sendRichHtml(sock, m.chat, html, `${merged.title} • ${config.botName || 'DAFZZ BOT'}`)
+          await sendRichHtml(sock, m.chat, html, `${merged.title} • ${config.botName || 'DAFZZ BOT'}`, m.raw)
         } catch (e) {
           return await fallback('Pemutar HTML ditolak WhatsApp, audio dikirim langsung.')
         }
