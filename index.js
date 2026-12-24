@@ -131,9 +131,13 @@ function startBackground() {
 
   // Pembersih session sampah
   if (config.cleaner.enabled) {
-    const runClean = () => {
-      const { count, bytes } = cleanSession(config.sessionDir, config.cleaner)
-      if (count) log.sys('clean', `${count} file session sampah dihapus (${formatBytes(bytes)})`)
+    const runClean = async () => {
+      try {
+        const { count, bytes } = await cleanSession(config.sessionDir, config.cleaner)
+        if (count) log.sys('clean', `${count} file session sampah dihapus (${formatBytes(bytes)})`)
+      } catch (e) {
+        log.warn(`Gagal membersihkan session: ${e.message}`)
+      }
     }
     setTimeout(runClean, 60 * 1000).unref()
     setInterval(runClean, config.cleaner.intervalMinutes * 60 * 1000).unref()
