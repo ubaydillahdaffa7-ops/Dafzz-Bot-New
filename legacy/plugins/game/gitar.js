@@ -42,7 +42,7 @@ module.exports = __vx.plugin("game/gitar", __meta, async function () {
   async function handler(m, { sock }) {
     if (!m?.chat || !sock) return;
     try {
-      const htmlPath = path.join(process.cwd(), "legacy/source/html/guitarhero.html");
+      const htmlPath = path.join(process.cwd(), "source/html/guitarhero.html");
       if (!fs.existsSync(htmlPath)) throw new Error("File HTML tidak ditemukan: " + htmlPath);
       const html = fs.readFileSync(htmlPath, "utf8");
       const aiRich = new AIRich(sock).addSection(
