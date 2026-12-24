@@ -7,7 +7,7 @@ import path from 'path'
 import config from '../config.js'
 import { registry, totalCommandCount } from '../lib/plugins.js'
 import { renderMenu, categoryIndexText, MENU_STYLES, MENU_STYLE_NAMES, getMenuStyle, setMenuStyle, resolveMenuStyle, setMenuImage, getMenuImage } from '../lib/menu.js'
-import { REPLY_STYLES, getReplyStyle, setReplyStyle } from '../lib/reply.js'
+import { REPLY_STYLES, getReplyStyle, setReplyStyle, clearReplyCaches } from '../lib/reply.js'
 import { getBuffer } from '../lib/myfunc.js'
 import { head, foot } from '../lib/style.js'
 import { runtime, formatBytes, smallCaps, baileysVersion, getResources, botCpuPercent } from '../lib/myfunc.js'
@@ -92,6 +92,7 @@ export default [
       // Kosongkan cache album sementara yang memang hanya ada di RAM.
       const albumCache = globalThis.__albumMessageCache
       if (albumCache instanceof Map) albumCache.clear()
+      const replyCacheCount = clearReplyCaches()
       // Cache log in-memory dibersihkan jika modul consoleLog sudah aktif.
       if (typeof globalThis.__dafzzClearConsoleLogCache === 'function') {
         try { globalThis.__dafzzClearConsoleLogCache() } catch (e) { errors.push('cache log: ' + e.message) }
@@ -105,7 +106,7 @@ export default [
         `┃ ✧ File sementara : ${files}`,
         `┃ ✧ File log : ${logs}`,
         `┃ ✧ Ruang dibebaskan : ${mb} MB`,
-        `┃ ✧ Cache album : ${albumCache instanceof Map ? 'Dikosongkan' : 'Tidak aktif'}`,
+        `┃ ✧ Cache album : ${albumCache instanceof Map ? 'Dikosongkan' : 'Tidak aktif'}`,\n        `┃ ✧ Cache gambar : ${replyCacheCount} entri`,
         `┃ ✧ Status : ${errors.length ? 'Sebagian' : 'Berhasil'}`,
         '╰┈┈┈┈┈┈┈┈⬡'
       ]
