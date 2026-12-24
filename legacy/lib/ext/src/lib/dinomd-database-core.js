@@ -26,6 +26,8 @@ class Database {
       stats: false,
       sewa: false,
     };
+    this.dirtyVersion = { users: 0, groups: 0, settings: 0, stats: 0, sewa: 0 };
+    this.writeTasks = new Map();
     this.db = {
       data: {
         users: {},
@@ -201,6 +203,7 @@ class Database {
 
   markDirty(key) {
     this.dirty[key] = true;
+    this.dirtyVersion[key] = (this.dirtyVersion[key] || 0) + 1;
   }
 
   flushDirty() {
@@ -213,29 +216,34 @@ class Database {
 
   async _asyncWrite(key) {
     if (!this.stores[key]) return;
-    if (this._writing?.has(key)) {
-      this._pendingWrite?.add(key);
+    const active = this.writeTasks.get(key);
+    if (active) {
+      await active;
+      if (this.dirty[key]) return this._asyncWrite(key);
       return;
     }
-    if (!this._writing) this._writing = new Set();
-    if (!this._pendingWrite) this._pendingWrite = new Set();
-    this._writing.add(key);
-    try {
+
+    const version = this.dirtyVersion[key] || 0;
+    const task = (async () => {
       const filePath =
         this.stores[key].adapter?.filename ||
         path.join(this.dbPath, `${key}.json`);
-      const data = this.stores[key].data;
-      const json = JSON.stringify(data, null, 2);
+      const snapshot = JSON.stringify(this.stores[key].data, null, 2);
       const temp = filePath + ".tmp";
-      await fs.promises.writeFile(temp, json, "utf-8");
+      await fs.promises.writeFile(temp, snapshot, "utf-8");
       await fs.promises.rename(temp, filePath);
-      this.dirty[key] = false;
-    } catch { }
-    this._writing.delete(key);
-    if (this._pendingWrite.has(key)) {
-      this._pendingWrite.delete(key);
-      this._asyncWrite(key).catch(() => { });
+      if ((this.dirtyVersion[key] || 0) === version) this.dirty[key] = false;
+    })();
+
+    this.writeTasks.set(key, task);
+    try {
+      await task;
+    } catch (e) {
+      logger.error("database", `gagal menyimpan ${key}: ${e.message}`);
+    } finally {
+      if (this.writeTasks.get(key) === task) this.writeTasks.delete(key);
     }
+    if (this.dirty[key]) return this._asyncWrite(key);
   }
 
   flushAll() {
@@ -325,7 +333,7 @@ class Database {
 
   async save() {
     try {
-      this.flushAll();
+      await Promise.all(Object.keys(this.stores).map((key) => this._asyncWrite(key)));
       return true;
     } catch (error) {
       logger.error("database", `gagal menyimpan: ${error.message}`);
