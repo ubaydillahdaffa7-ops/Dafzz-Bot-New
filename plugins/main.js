@@ -82,7 +82,7 @@ export default [
         try {
           const stat = await fs.promises.stat(file)
           if (!stat.isFile()) continue
-          await fs.promises.writeFile(file, '[]\\n', 'utf8')
+          await fs.promises.writeFile(file, '[]\n', 'utf8')
           logs++
         } catch (e) {
           if (e.code !== 'ENOENT') errors.push(path.basename(file) + ': ' + e.message)
@@ -106,13 +106,14 @@ export default [
         `┃ ✧ File sementara : ${files}`,
         `┃ ✧ File log : ${logs}`,
         `┃ ✧ Ruang dibebaskan : ${mb} MB`,
-        `┃ ✧ Cache album : ${albumCache instanceof Map ? 'Dikosongkan' : 'Tidak aktif'}`,\n        `┃ ✧ Cache gambar : ${replyCacheCount} entri`,
+        `┃ ✧ Cache album : ${albumCache instanceof Map ? 'Dikosongkan' : 'Tidak aktif'}`,
+        `┃ ✧ Cache gambar : ${replyCacheCount} entri`,
         `┃ ✧ Status : ${errors.length ? 'Sebagian' : 'Berhasil'}`,
         '╰┈┈┈┈┈┈┈┈⬡'
       ]
       if (errors.length) lines.push('', `Catatan: ${errors.length} item gagal dibersihkan.`)
       lines.push('', '_Sesi WhatsApp, sesi .paircall, API key, database, dan konfigurasi tidak disentuh._')
-      return m.reply(lines.join('\\n'))
+      return m.reply(lines.join('\n'))
     }
   },
   {
