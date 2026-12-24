@@ -778,6 +778,7 @@
   "plugins/game/game-tebakwarna.js",
   "plugins/game/game-tekateki.js",
   "plugins/game/game2048.js",
+  "plugins/game/gamehtml.js",
   "plugins/game/gaple.js",
   "plugins/game/genshinprofile.js",
   "plugins/game/geometrydash.js",
