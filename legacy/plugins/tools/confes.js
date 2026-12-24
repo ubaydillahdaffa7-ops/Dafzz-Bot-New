@@ -120,6 +120,8 @@ let handler = async (m, { conn, sock, text, prefix, command, isOwner }) => {
         if (typeof client.onWhatsApp === 'function') {
             const [target] = await client.onWhatsApp(data.number);
             if (target && target.exists === false) {
+                closeConfesSession(m.sender);
+                session = null;
                 return m.reply('✕ Nomor ' + data.number + ' tidak terdaftar di WhatsApp.');
             }
         }
