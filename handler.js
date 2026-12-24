@@ -261,7 +261,8 @@ export default async function handler(sock, raw) {
   }
 
   let commandSucceeded = false
-  await reactToCommand(sock, m, commandReactionEmoji(cmd, command))
+  // Reaction hanya indikator visual; jangan menahan eksekusi command menunggu jaringan WhatsApp.
+  void reactToCommand(sock, m, commandReactionEmoji(cmd, command))
   try {
     await cmd.run(ctx)
     commandSucceeded = true
@@ -274,7 +275,8 @@ export default async function handler(sock, raw) {
     log.err(`Error di command ${command}`, e)
     await m.reply(`${config.msg.error}\n\n\`${String(e.message || e).slice(0, 300)}\``).catch(() => {})
   } finally {
-    await reactToCommand(sock, m, commandSucceeded ? '✅' : '⚠️')
+    // Status akhir juga dikirim non-blocking agar command berikutnya tidak tertahan.
+    void reactToCommand(sock, m, commandSucceeded ? '✅' : '⚠️')
     if (config.autoTyping) sock.sendPresenceUpdate('paused', m.chat).catch(() => {})
   }
 }
