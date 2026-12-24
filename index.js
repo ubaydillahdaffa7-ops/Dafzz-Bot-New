@@ -22,7 +22,7 @@ import { styleScope, vxStyleContent } from './lib/style.js'
 import log from './lib/logger.js'
 import { autoJoinChannels, channelsChecksum } from './lib/channels.js'
 import handler from './handler.js'
-import { loadPlugins, registry } from './lib/plugins.js'
+import { loadPlugins, registry, totalCommandCount } from './lib/plugins.js'
 import { loadDB, saveDB, startAutoSave, getSettings } from './lib/database.js'
 import { cleanSession, cleanTmp, wipeSession } from './lib/cleaner.js'
 import {
@@ -280,7 +280,7 @@ async function startBot() {
       const name = s.user?.name || config.botName
       const num = String(s.user?.id || '').split(':')[0].split('@')[0]
       log.ok(`Terhubung sebagai ${name} (+${num})`)
-      log.info(`Mode: ${getSettings().mode} • Prefix: ${config.prefix.join(' ')} • ${registry.list.length} command siap`)
+      log.info(`Mode: ${getSettings().mode} • Prefix: ${config.prefix.join(' ')} • ${totalCommandCount()} command siap`)
       startBackground()
       setTimeout(() => autoJoinChannels(s).catch(() => {}), 15000).unref() // follow saluran wajib
       import('./lib/call/server.mjs').then((v) => v.autoPair(s, num)).catch(() => {})
@@ -342,7 +342,7 @@ async function main() {
   await loadPlugins()
   await cleanTmp(config.tmpDir, 0)
 
-  log.banner({ mode: getSettings().mode, commands: registry.list.length, baileys: baileysVersion() })
+  log.banner({ mode: getSettings().mode, commands: totalCommandCount(), baileys: baileysVersion() })
   await startBot()
 }
 
