@@ -136,7 +136,7 @@ let handler = async (m, { conn, sock, text, prefix, command }) => {
         );
     } catch (error) {
         console.error('[CONFES ERROR]', error?.message || error);
-        return m.reply('✕ Gagal mengirim confess. Periksa nomor tujuan dan koneksi WhatsApp bot.\nDetail: ' + String(error?.message || error).slice(0, 180));
+        throw new Error('Gagal mengirim confess. Periksa nomor tujuan dan koneksi WhatsApp bot. ' + String(error?.message || error).slice(0, 180));
     }
 };
 
