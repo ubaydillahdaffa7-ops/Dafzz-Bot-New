@@ -5,7 +5,7 @@ import fs from 'fs'
 import os from 'os'
 import path from 'path'
 import config from '../config.js'
-import { registry } from '../lib/plugins.js'
+import { registry, totalCommandCount } from '../lib/plugins.js'
 import { renderMenu, categoryIndexText, MENU_STYLES, MENU_STYLE_NAMES, getMenuStyle, setMenuStyle, resolveMenuStyle, setMenuImage, getMenuImage } from '../lib/menu.js'
 import { REPLY_STYLES, getReplyStyle, setReplyStyle } from '../lib/reply.js'
 import { getBuffer } from '../lib/myfunc.js'
@@ -167,7 +167,7 @@ export default [
           `▸ *Nama* : ${config.botName}`,
           `▸ *Library* : Baileys ${baileysVersion()}`,
           `▸ *Modul* : ESM • Node ${process.version}`,
-          `▸ *Plugin* : ${registry.list.length} command`,
+          `▸ *Plugin* : ${totalCommandCount()} command`,
           '▸ *Login* : Pairing Code',
           '',
           '_Modular • Anti-crash • Pterodactyl ready_',
