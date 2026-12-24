@@ -100,6 +100,10 @@ function clearLogs() {
     saveLogs()
 }
 
+// Internal hook for .refresh: clear the in-memory log buffer without reloading the module.
+global.__dafzzClearConsoleLogCache = clearLogs
+
+
 function clearOlderThan(days) {
     const cutoff = Date.now() - days * 86400000
     logs = logs.filter(l => new Date(l.timestamp).getTime() >= cutoff)
