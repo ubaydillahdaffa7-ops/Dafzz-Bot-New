@@ -63,6 +63,7 @@ let handler = async (m, { dinomd }) => {
 handler.command = ['guitarhero', 'guitar', 'gitar'];
 handler.help = ['guitarhero', 'guitar', 'gitar'];
 handler.tags = ['game'];
+handler.display = ['.guitarhero 🎸'];
 
 module.exports = handler
 
