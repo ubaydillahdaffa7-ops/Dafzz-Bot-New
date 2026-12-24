@@ -6,7 +6,7 @@ import os from 'os'
 import path from 'path'
 import config from '../config.js'
 import { registry } from '../lib/plugins.js'
-import { renderMenu, MENU_STYLES, MENU_STYLE_NAMES, getMenuStyle, setMenuStyle, resolveMenuStyle, setMenuImage, getMenuImage } from '../lib/menu.js'
+import { renderMenu, categoryIndexText, MENU_STYLES, MENU_STYLE_NAMES, getMenuStyle, setMenuStyle, resolveMenuStyle, setMenuImage, getMenuImage } from '../lib/menu.js'
 import { REPLY_STYLES, getReplyStyle, setReplyStyle } from '../lib/reply.js'
 import { getBuffer } from '../lib/myfunc.js'
 import { head, foot } from '../lib/style.js'
@@ -34,6 +34,13 @@ export default [
     desc: 'Menu utama (gaya sesuai .setmenu)',
     usage: '[kategori|all]',
     run: renderMenu
+  },
+  {
+    name: 'menulist',
+    alias: ['menukategori'],
+    category: 'main',
+    desc: 'Tampilkan indeks kategori menu',
+    run: ({ m }) => m.reply(categoryIndexText())
   },
   {
     name: 'allmenu',
