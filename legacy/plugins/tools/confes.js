@@ -1,10 +1,8 @@
 /*
  * DAFZZ BOT — Anonymous confession sender
  * Category: tools
- * Sends the message from the connected bot WhatsApp account.
+ * Sends the initial message from the connected bot WhatsApp account.
  */
-import { createRequire } from 'module';
-const require = createRequire(import.meta.url);
 import { createConfesSession, closeConfesSession } from '../../../lib/confes-relay.js';
 let module = { exports: {} };
 let exports = module.exports;
@@ -41,11 +39,7 @@ function parseInput(value) {
     if (name.length > MAX_NAME_LENGTH) {
         throw new Error('Nama pengirim maksimal ' + MAX_NAME_LENGTH + ' karakter.');
     }
-    return {
-        number,
-        message,
-        senderName: name
-    };
+    return { number, message, senderName: name };
 }
 
 function buildConfessMessage({ senderName, message }) {
@@ -68,9 +62,9 @@ let handler = async (m, { conn, sock, text, prefix, command, isOwner }) => {
         const closed = closeConfesSession(m.sender);
         return m.reply(closed ? '✓ Sesi confess berhasil diakhiri.' : 'Tidak ada sesi confess aktif untuk nomor ini.');
     }
+
     const client = conn || sock;
     const input = String(text || m.text || '').trim();
-
     if (!input) {
         return m.reply(
             '╭───「 💌 ᴄᴏɴғᴇss ɢᴜɪᴅᴇ 」───╮\n' +
@@ -80,13 +74,13 @@ let handler = async (m, { conn, sock, text, prefix, command, isOwner }) => {
             '│ ' + prefix + command + ' | nomor | pesan | nama\n' +
             '│\n' +
             '│ ᴄᴏɴᴛᴏʜ:\n' +
-            '│ ' + prefix + command + ' | 6285743029234 | aku suka kamu ❤ | reihan\n' +
+            '│ ' + prefix + command + ' | 6285743029234 | aku suka kamu ❤ | secret\n' +
             '│\n' +
             '│ Nama ditampilkan persis seperti yang kamu tulis.\n' +
-            '│ Contoh: secret akan tampil sebagai secret.\n' +
-            '│ Balasan dua arah aktif selama 60 menit.\n' +
-            '│ Pemilik/developer bot tidak terkena batas timer.\n' +
-            '│ Akhiri sesi lebih awal: ' + prefix + 'confesstop\n' +
+            '│ Balasan masuk ke chat tempat command dijalankan (pribadi/grup).\n' +
+            '│ Balas dari chat tersebut untuk meneruskan pesan ke penerima.\n' +
+            '│ Sesi aktif 60 menit; owner/developer tanpa batas timer.\n' +
+            '│ Akhiri sesi: ' + prefix + 'confesstop\n' +
             '╰────────────────────────╯'
         );
     }
@@ -118,7 +112,13 @@ let handler = async (m, { conn, sock, text, prefix, command, isOwner }) => {
     const targetJid = data.number + '@s.whatsapp.net';
     let session;
     try {
-        session = createConfesSession({ senderJid: m.sender, targetJid, ownerExempt: !!isOwner });
+        session = createConfesSession({
+            senderJid: m.sender,
+            targetJid,
+            originChatJid: m.chat,
+            ownerExempt: !!isOwner
+        });
+
         if (typeof client.onWhatsApp === 'function') {
             const [target] = await client.onWhatsApp(data.number);
             if (target && target.exists === false) {
@@ -136,15 +136,16 @@ let handler = async (m, { conn, sock, text, prefix, command, isOwner }) => {
             }
         }
 
+        const destination = String(m.chat || '').endsWith('@g.us') ? 'grup asal command' : 'chat pribadi';
         return m.reply(
             '╭───「 💌 ᴄᴏɴғᴇss ʀᴇᴘᴏʀᴛ 」───╮\n' +
-            '│ Status : ✓ Pesan berhasil dikirim\n' +
+            '│ Status : ✓ Pesan awal terkirim\n' +
             '│ Tujuan : ' + data.number + '\n' +
-            '│ Pengirim : ' + data.senderName + '\n' +
-            '│\n' +
-            '│ Pesan telah diteruskan melalui nomor bot.\n' +
-            (session.ownerExempt ? '│ Sesi: aktif tanpa batas timer (owner/developer).\n' : '│ Sesi balasan: 60 menit.\n') +
-            '│ Akhiri sesi: .confesstop\n' +
+            '│ Nama tampil : ' + data.senderName + '\n' +
+            '│ Balasan penerima masuk ke : ' + destination + '\n' +
+            '│ Balas dari chat ini untuk membalas penerima.\n' +
+            (session.ownerExempt ? '│ Sesi : aktif tanpa batas timer (owner/developer).\n' : '│ Sesi : aktif 60 menit.\n') +
+            '│ Akhiri sesi : .confesstop\n' +
             '╰────────────────────────╯'
         );
     } catch (error) {
