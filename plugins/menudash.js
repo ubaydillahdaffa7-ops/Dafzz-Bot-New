@@ -81,6 +81,14 @@ export default [{
         access: cmd.owner ? 'Owner' : cmd.premium ? 'Premium' : cmd.admin ? 'Admin' : 'Umum'
       }
     }).sort((a, b) => a.name.localeCompare(b.name))
+    // Entri HTML game yang belum tercatat sebagai command registry tetap ditampilkan di Game Menu.
+    if (!commands.some((cmd) => cmd.name === 'guitarhero')) {
+      commands.push({
+        name: 'guitarhero', categoryId: 'game',
+        description: 'Guitar Hero HTML rhythm game', usage: '', aliases: [], access: 'Umum'
+      })
+      commands.sort((a, b) => a.name.localeCompare(b.name))
+    }
     const categories = config.menuCategories.map((cat) => ({
       id: cat.id, title: esc(cat.title), icon: esc(cat.icon),
       count: commands.filter((cmd) => cmd.categoryId === cat.id).length
