@@ -16,14 +16,28 @@ import { relayConfesMessage } from './lib/confes-relay.js'
 const cooldowns = new Map() // num -> { last, warned }
 
 // Mode only-admin per grup disimpan oleh plugin onlyadmingc.
-function isGroupOnlyAdminEnabled(chat) {
-  try {
-    const file = path.join(config.legacy?.dir || process.cwd(), 'database', 'onlyadmin_gc.json')
-    const data = JSON.parse(fs.readFileSync(file, 'utf8'))
-    return data?.[chat] === 'on'
-  } catch {
-    return false
+let onlyAdminCache = null
+let onlyAdminCacheAt = 0
+let onlyAdminCacheTask = null
+async function isGroupOnlyAdminEnabled(chat) {
+  const now = Date.now()
+  if (onlyAdminCache && now - onlyAdminCacheAt < 15000) return onlyAdminCache[chat] === 'on'
+  if (!onlyAdminCacheTask) {
+    onlyAdminCacheTask = (async () => {
+      try {
+        const file = path.join(config.legacy?.dir || process.cwd(), 'database', 'onlyadmin_gc.json')
+        const raw = await fs.promises.readFile(file, 'utf8')
+        onlyAdminCache = JSON.parse(raw)
+      } catch {
+        onlyAdminCache = {}
+      } finally {
+        onlyAdminCacheAt = Date.now()
+        onlyAdminCacheTask = null
+      }
+    })()
   }
+  await onlyAdminCacheTask
+  return onlyAdminCache?.[chat] === 'on'
 }
 setInterval(() => {
   const now = Date.now()
@@ -174,7 +188,7 @@ export default async function handler(sock, raw) {
   }
 
   // Terapkan .onlyadmingc on ke semua command dan hook grup.
-  if (m.isGroup && !hasAdminAccess && isGroupOnlyAdminEnabled(m.chat)) {
+  if (m.isGroup && !hasAdminAccess && await isGroupOnlyAdminEnabled(m.chat)) {
     if (parsed) await m.reply('◈ *Akses bot dibatasi untuk admin grup.*')
     return
   }
