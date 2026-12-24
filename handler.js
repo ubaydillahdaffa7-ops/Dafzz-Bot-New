@@ -11,6 +11,7 @@ import { sendButtons } from './lib/button.js'
 import { getUser, getGroup, getSettings, markDirty } from './lib/database.js'
 import { smsg, getGroupMeta, getAdminInfo, number, sentIds } from './lib/myfunc.js'
 import db from './lib/database.js'
+import { relayConfesMessage } from './lib/confes-relay.js'
 
 const cooldowns = new Map() // num -> { last, warned }
 
@@ -159,6 +160,12 @@ export default async function handler(sock, raw) {
 
   if (user.banned && !isOwner) return
   if (config.autoRead) sock.readMessages([m.key]).catch(() => {})
+
+  // Pesan pribadi pada sesi confess diteruskan dua arah sebagai teks biasa.
+  // Perintah .confes dan .confesstop tetap diproses sebagai command bot.
+  if (!parsed || !['confes', 'confesstop'].includes(parsed.command)) {
+    if (await relayConfesMessage(sock, m)) return
+  }
 
   // Terapkan .onlyadmingc on ke semua command dan hook grup.
   if (m.isGroup && !hasAdminAccess && isGroupOnlyAdminEnabled(m.chat)) {
