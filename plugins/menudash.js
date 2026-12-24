@@ -1,6 +1,9 @@
 import config from '../config.js'
 import { registry } from '../lib/plugins.js'
-import { sendRichHtml } from '../lib/music.js'
+import { createRequire } from 'node:module'
+
+const require = createRequire(import.meta.url)
+const { AIRich } = require('../legacy/lib/MessageBuilder.js')
 
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -86,6 +89,13 @@ export default [{
       botName: config.botName, userName: m.pushName || m.number || 'Pengguna',
       version: 'v2.1.0', mode: 'Live', runtime, prefix
     })
-    await sendRichHtml(sock, m.chat, html, config.botName + ' • Command Dashboard')
+    const aiRich = new AIRich(sock).addSection(
+      AIRich.newLayout('Single', {
+        __typename: 'GenAIaeacdsnwHtmlPrimitive',
+        payload: html,
+        trusted_sources: []
+      })
+    )
+    await aiRich.send(m.chat, { quoted: m })
   }
 }]
