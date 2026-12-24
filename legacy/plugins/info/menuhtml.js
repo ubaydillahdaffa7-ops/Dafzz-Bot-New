@@ -1,11 +1,11 @@
-// main/menuhtml — HTML launcher menggunakan mekanisme AIRich yang sama dengan XOZO.
+// game/gamehtml — HTML launcher menggunakan mekanisme AIRich yang sama dengan XOZO.
 const __vx = require("../../lib/adapter/e4.js")
 const __meta = {
-  "name": "menuhtml",
-  "command": ["menuhtml", "htmlmenu", "menugamehtml"],
-  "category": "info",
+  "name": "gamehtml",
+  "command": ["gamehtml"],
+  "category": "game",
   "desc": "Launcher HTML untuk game DAFZZ BOT",
-  "usage": ".menuhtml",
+  "usage": ".gamehtml",
   "owner": false,
   "group": false,
   "private": false,
@@ -15,19 +15,19 @@ const __meta = {
   "needs": { "apikeys": [], "scrapers": [], "assets": [] }
 }
 const __vdir = require('path').join(__dirname, "../../lib/ext/plugins/main").split('\\').join('/')
-module.exports = __vx.plugin("main/menuhtml", __meta, async function () {
-  const __dirname = __vdir, __filename = __vdir + '/menuhtml.js'
+module.exports = __vx.plugin("main/gamehtml", __meta, async function () {
+  const __dirname = __vdir, __filename = __vdir + '/gamehtml.js'
   const __vxExports = {};
   const { AIRich } = require("../../lib/MessageBuilder.js");
   const __vxDef = (m) => (m && m.__esModule ? m.default : m);
   const config = __vxDef(require("../../lib/ext/config.e4.js"));
   const pluginConfig = {
-    name: "menuhtml",
-    alias: ["htmlmenu", "menugamehtml"],
-    category: "main",
+    name: "gamehtml",
+    alias: [],
+    category: "game",
     description: "Launcher HTML untuk game DAFZZ BOT",
-    usage: ".menuhtml",
-    example: ".menuhtml",
+    usage: ".gamehtml",
+    example: ".gamehtml",
     isOwner: false,
     isPremium: false,
     isGroup: false,
@@ -47,6 +47,8 @@ module.exports = __vx.plugin("main/menuhtml", __meta, async function () {
     { title: "PIXZO", description: "Pixel maze", command: "pixzo", icon: "🧩" },
     { title: "GALAGA", description: "Arcade space shooter", command: "galaga", icon: "✈️" },
     { title: "ZONIC V2", description: "Speed adventure versi 2", command: "zonicv2", icon: "⚡" },
+    { title: "2048", description: "Gabungin angka sampe 2048", command: "2048", icon: "🔢" },
+    { title: "Guitar Hero", description: "Tap not ikutin irama", command: "guitarhero", icon: "🎸" },
   ];
 
   const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({
