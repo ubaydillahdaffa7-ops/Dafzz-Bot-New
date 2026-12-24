@@ -81,8 +81,10 @@ const config = {
     enabled: true,
     intervalMinutes: 60,
     maxAgeDays: 3, // hanya file session sampah yang lebih lama dari ini yang dihapus
-    // creds.json, pre-key-*, app-state-sync-* TIDAK PERNAH disentuh
-    prefixes: ['sender-key-memory-', 'device-list-', 'sender-key-', 'session-']
+    // Jangan hapus file autentikasi/Signal Baileys: sender-key, session,
+    // device-list, pre-key, app-state-sync, maupun creds.
+    // Folder session dipertahankan utuh agar pesan grup tetap dapat didekripsi.
+    prefixes: []
   },
   ram: {
     gcIntervalMinutes: 5,
