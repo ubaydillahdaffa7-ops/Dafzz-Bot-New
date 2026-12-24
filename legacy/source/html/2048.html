@@ -41,8 +41,19 @@ body{margin:0;padding:6px;background:transparent;font-family:Arial,sans-serif;co
 <script>
 let audioCtx = null;
 function initAudio() {
-  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-  if (audioCtx.state === "suspended") audioCtx.resume();
+  try {
+    const AudioCtor = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtor) return null;
+    if (!audioCtx) audioCtx = new AudioCtor();
+    if (audioCtx.state === "suspended") {
+      const resumed = audioCtx.resume();
+      if (resumed && typeof resumed.catch === "function") resumed.catch(() => {});
+    }
+    return audioCtx;
+  } catch (e) {
+    audioCtx = null;
+    return null;
+  }
 }
 
 function playSlideSound() {
@@ -182,6 +193,7 @@ function move(dir) {
     reset();
     return;
   }
+  // Audio hanya efek tambahan; kegagalan WebAudio tidak boleh menghentikan input/render game.
   initAudio();
   let rotated = grid;
   let rotations = 0;
