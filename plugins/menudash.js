@@ -1,5 +1,5 @@
 import config from '../config.js'
-import { registry, totalCommandCount } from '../lib/plugins.js'
+import { registry } from '../lib/plugins.js'
 import { createRequire } from 'node:module'
 
 const require = createRequire(import.meta.url)
