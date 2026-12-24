@@ -114,8 +114,10 @@ let handler = async (m, { conn, sock, text, prefix, command, isOwner }) => {
     try {
         session = createConfesSession({
             senderJid: m.sender,
+            senderJids: m.senderIds || [m.sender, m.senderPN].filter(Boolean),
             targetJid,
             originChatJid: m.chat,
+            originChatJids: [m.chat, m.key?.remoteJidAlt].filter(Boolean),
             ownerExempt: !!isOwner
         });
 
