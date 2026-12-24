@@ -15,7 +15,7 @@ const __meta = {
   "energi": 0,
   "needs": { "apikeys": [], "scrapers": [], "assets": [] }
 }
-const __vdir = require('path').join(__dirname, "../../lib/ext/plugins/main").split('\\').join('/')
+const __vdir = require('path').join(__dirname, "../../lib/ext/plugins/game").split('\\').join('/')
 module.exports = __vx.plugin("game/gamehtml", __meta, async function () {
   const __dirname = __vdir, __filename = __vdir + '/gamehtml.js'
   const __vxExports = {};
