@@ -5,6 +5,7 @@
  */
 import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
+import { createConfesSession, closeConfesSession } from '../../../lib/confes-relay.js';
 let module = { exports: {} };
 let exports = module.exports;
 
@@ -43,7 +44,7 @@ function parseInput(value) {
     return {
         number,
         message,
-        senderName: /^secret$/i.test(name) ? 'Secret (your Father)' : name
+        senderName: name
     };
 }
 
@@ -62,7 +63,11 @@ function buildConfessMessage({ senderName, message }) {
     ].join('\n');
 }
 
-let handler = async (m, { conn, sock, text, prefix, command }) => {
+let handler = async (m, { conn, sock, text, prefix, command, isOwner }) => {
+    if (command === 'confesstop') {
+        const closed = closeConfesSession(m.sender);
+        return m.reply(closed ? '✓ Sesi confess berhasil diakhiri.' : 'Tidak ada sesi confess aktif untuk nomor ini.');
+    }
     const client = conn || sock;
     const input = String(text || m.text || '').trim();
 
@@ -109,7 +114,9 @@ let handler = async (m, { conn, sock, text, prefix, command }) => {
     }
 
     const targetJid = data.number + '@s.whatsapp.net';
+    let session;
     try {
+        session = createConfesSession({ senderJid: m.sender, targetJid, ownerExempt: !!isOwner });
         if (typeof client.onWhatsApp === 'function') {
             const [target] = await client.onWhatsApp(data.number);
             if (target && target.exists === false) {
@@ -135,12 +142,13 @@ let handler = async (m, { conn, sock, text, prefix, command }) => {
             '╰────────────────────────╯'
         );
     } catch (error) {
+        if (session) closeConfesSession(m.sender);
         console.error('[CONFES ERROR]', error?.message || error);
         throw new Error('Gagal mengirim confess. Periksa nomor tujuan dan koneksi WhatsApp bot. ' + String(error?.message || error).slice(0, 180));
     }
 };
 
-handler.command = ['confes'];
+handler.command = ['confes', 'confesstop'];
 handler.category = 'tools';
 handler.description = 'Kirim pesan anonymous confession';
 module.exports = handler;
