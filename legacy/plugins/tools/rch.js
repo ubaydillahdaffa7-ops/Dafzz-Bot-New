@@ -191,7 +191,7 @@ let handler = async (m, {
 
     try {
         const { data } = await callJaky({ url: target.url, emojis, apiKey });
-        const result = data.data || {};
+        const result = data.result || data.data || {};
         const candidates = [
             result.reactionsSent, result.sentCount, result.successCount,
             result.reactionCount, result.count,
