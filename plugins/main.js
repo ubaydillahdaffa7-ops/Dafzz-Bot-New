@@ -36,6 +36,85 @@ export default [
     run: renderMenu
   },
   {
+    name: 'refresh',
+    category: 'main',
+    desc: 'Bersihkan cache sementara dan log operasional bot',
+    run: async ({ m }) => {
+      const targets = [
+        path.join(config.root, 'tmp'),
+        path.join(config.root, 'legacy', 'lib', 'ext', 'temp')
+      ]
+      let files = 0
+      let bytes = 0
+      const errors = []
+
+      // Hanya file biasa di folder temporary yang sudah ditentukan.
+      // Tidak rekursif; folder session/database/config tidak disentuh.
+      for (const dir of targets) {
+        let names = []
+        try {
+          names = await fs.promises.readdir(dir)
+        } catch (e) {
+          if (e.code !== 'ENOENT') errors.push(path.basename(dir) + ': ' + e.message)
+          continue
+        }
+        for (const name of names) {
+          const file = path.join(dir, name)
+          try {
+            const stat = await fs.promises.lstat(file)
+            if (!stat.isFile() || stat.isSymbolicLink()) continue
+            await fs.promises.unlink(file)
+            files++
+            bytes += stat.size
+          } catch (e) {
+            errors.push(name + ': ' + e.message)
+          }
+        }
+      }
+
+      // Reset hanya file log operasional, bukan database pengguna.
+      const logFiles = [
+        path.join(config.root, 'legacy', 'lib', 'ext', 'data', 'consoleLog.json'),
+        path.join(config.root, 'logs', 'error.log')
+      ]
+      let logs = 0
+      for (const file of logFiles) {
+        try {
+          const stat = await fs.promises.stat(file)
+          if (!stat.isFile()) continue
+          await fs.promises.writeFile(file, '[]\\n', 'utf8')
+          logs++
+        } catch (e) {
+          if (e.code !== 'ENOENT') errors.push(path.basename(file) + ': ' + e.message)
+        }
+      }
+
+      // Kosongkan cache album sementara yang memang hanya ada di RAM.
+      const albumCache = globalThis.__albumMessageCache
+      if (albumCache instanceof Map) albumCache.clear()
+      // Cache log in-memory dibersihkan jika modul consoleLog sudah aktif.
+      if (typeof globalThis.__dafzzClearConsoleLogCache === 'function') {
+        try { globalThis.__dafzzClearConsoleLogCache() } catch (e) { errors.push('cache log: ' + e.message) }
+      }
+
+      const mb = (bytes / (1024 * 1024)).toFixed(2)
+      const lines = [
+        '◈ *REFRESH • CACHE CLEANER*',
+        '',
+        '╭┈┈⬡「 *HASIL PEMBERSIHAN* 」',
+        `┃ ✧ File sementara : ${files}`,
+        `┃ ✧ File log : ${logs}`,
+        `┃ ✧ Ruang dibebaskan : ${mb} MB`,
+        `┃ ✧ Cache album : ${albumCache instanceof Map ? 'Dikosongkan' : 'Tidak aktif'}`,
+        `┃ ✧ Status : ${errors.length ? 'Sebagian' : 'Berhasil'}`,
+        '╰┈┈┈┈┈┈┈┈⬡'
+      ]
+      if (errors.length) lines.push('', `Catatan: ${errors.length} item gagal dibersihkan.`)
+      lines.push('', '_Sesi WhatsApp, sesi .paircall, API key, database, dan konfigurasi tidak disentuh._')
+      return m.reply(lines.join('\\n'))
+    }
+  },
+  {
     name: 'menulist',
     alias: ['menukategori'],
     category: 'main',
