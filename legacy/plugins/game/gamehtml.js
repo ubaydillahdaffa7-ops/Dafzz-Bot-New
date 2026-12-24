@@ -132,7 +132,15 @@ h1{font-size:23px;line-height:1.2;margin:7px 0 5px}
       })
     );
 
-    try {\n      await aiRich.send(m.chat, { quoted: m });\n      try { await m.react("[game]"); } catch {}\n      return { handled: true };\n    } catch (error) {\n      console.error("[GAMEHTML] Error:", error);\n      try { await m.react("✕"); } catch {}\n      return m.reply("✕ *Gagal menampilkan GAME HTML*\\n\\n> " + error.message);\n    }
+    try {
+      await aiRich.send(m.chat, { quoted: m });
+      try { await m.react("[game]"); } catch {}
+      return { handled: true };
+    } catch (error) {
+      console.error("[GAMEHTML] Error:", error);
+      try { await m.react("✕"); } catch {}
+      return m.reply("✕ *Gagal menampilkan GAME HTML*\\n\\n> " + error.message);
+    }
   }
 
   Object.defineProperty(__vxExports, "config", { enumerable: true, get: () => pluginConfig });
