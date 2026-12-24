@@ -125,11 +125,9 @@ function startBackground() {
     eventLoopDelay.reset()
   }, 60 * 1000).unref()
 
-  // Garbage collection + bersihkan tmp
-  setInterval(() => {
-    cleanTmp(config.tmpDir)
-    if (typeof global.gc === 'function') global.gc()
-  }, config.ram.gcIntervalMinutes * 60 * 1000).unref()
+  // Pembersihan tmp memakai I/O async agar tidak memblokir event loop.
+  const runCleanTmp = () => cleanTmp(config.tmpDir).catch((e) => log.warn(`Gagal membersihkan tmp: ${e.message}`))
+  setInterval(runCleanTmp, config.ram.gcIntervalMinutes * 60 * 1000).unref()
 
   // Pembersih session sampah
   if (config.cleaner.enabled) {
@@ -151,7 +149,7 @@ function startBackground() {
       overCount++
       clearGroupCache()
       msgCache.clear()
-      if (typeof global.gc === 'function') global.gc()
+      if (typeof global.gc === 'function') setImmediate(() => global.gc())
       log.warn(`RAM tinggi: ${formatBytes(r.rss)} / batas ${formatBytes(max)} (${overCount}x)`)
       if (overCount >= 3 && config.ram.autoExitWhenFull) {
         log.err('RAM penuh terus-menerus, keluar agar panel restart otomatis', '')
@@ -338,7 +336,7 @@ async function main() {
   fs.mkdirSync(config.tmpDir, { recursive: true })
   loadDB()
   await loadPlugins()
-  cleanTmp(config.tmpDir, 0)
+  await cleanTmp(config.tmpDir, 0)
 
   log.banner({ mode: getSettings().mode, commands: registry.list.length, baileys: baileysVersion() })
   await startBot()
