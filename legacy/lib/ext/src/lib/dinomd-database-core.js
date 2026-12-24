@@ -224,6 +224,7 @@ class Database {
     }
 
     const version = this.dirtyVersion[key] || 0;
+    let wrote = false;
     const task = (async () => {
       const filePath =
         this.stores[key].adapter?.filename ||
@@ -232,6 +233,7 @@ class Database {
       const temp = filePath + ".tmp";
       await fs.promises.writeFile(temp, snapshot, "utf-8");
       await fs.promises.rename(temp, filePath);
+      wrote = true;
       if ((this.dirtyVersion[key] || 0) === version) this.dirty[key] = false;
     })();
 
@@ -243,7 +245,7 @@ class Database {
     } finally {
       if (this.writeTasks.get(key) === task) this.writeTasks.delete(key);
     }
-    if (this.dirty[key]) return this._asyncWrite(key);
+    if (wrote && this.dirty[key]) return this._asyncWrite(key);
   }
 
   flushAll() {
@@ -333,7 +335,7 @@ class Database {
 
   async save() {
     try {
-      await Promise.all(Object.keys(this.stores).map((key) => this._asyncWrite(key)));
+      await Promise.all(Object.keys(this.stores).filter((key) => this.dirty[key]).map((key) => this._asyncWrite(key)));
       return true;
     } catch (error) {
       logger.error("database", `gagal menyimpan: ${error.message}`);
