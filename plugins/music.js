@@ -179,7 +179,18 @@ export default [
           ytUrl: merged.url,
           brand: config.botName || 'DAFZZ BOT'
         })
-        if (html.length > 1.6 * 1024 * 1024) return await fallback('Lagu terlalu panjang untuk pemutar HTML, audio dikirim langsung.')
+        const htmlBytes = Buffer.byteLength(html, 'utf8')
+        const payloadDiag = {
+          htmlChars: html.length,
+          htmlBytes,
+          base64Chars: emb.b64.length,
+          encodedAudioBytes: emb.bytes,
+          base64RoundTripOk: emb.diagnostics?.roundTripOk === true,
+          codec: emb.diagnostics?.codec || 'unknown',
+          mime: emb.mime
+        }
+        console.log('[PLAY2_DIAG] html-payload:', JSON.stringify(payloadDiag))
+        if (htmlBytes > 1.6 * 1024 * 1024) return await fallback('HTML terlalu besar (' + htmlBytes + ' byte), audio dikirim langsung.')
         try {
           await sendRichHtml(sock, m.chat, html, `${merged.title} • ${config.botName || 'DAFZZ BOT'}`, m.raw)
         } catch (e) {
