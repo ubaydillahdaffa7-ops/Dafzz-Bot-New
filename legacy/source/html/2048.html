@@ -251,11 +251,15 @@ document.getElementById("restart").onclick = function(e) { e.preventDefault(); r
 
 let touchStartX = 0, touchStartY = 0;
 c.addEventListener("touchstart", function(e) {
+  if (!e.touches || !e.touches.length) return;
+  e.preventDefault();
   touchStartX = e.touches[0].clientX;
   touchStartY = e.touches[0].clientY;
-}, { passive: true });
+}, { passive: false });
 
 c.addEventListener("touchend", function(e) {
+  if (!e.changedTouches || !e.changedTouches.length) return;
+  e.preventDefault();
   let dx = e.changedTouches[0].clientX - touchStartX;
   let dy = e.changedTouches[0].clientY - touchStartY;
   if (Math.abs(dx) > Math.abs(dy)) {
@@ -265,13 +269,13 @@ c.addEventListener("touchend", function(e) {
     if (dy > 20) move("down");
     else if (dy < -20) move("up");
   }
-}, { passive: true });
+}, { passive: false });
 
 document.addEventListener("keydown", function(e) {
-  if (e.code === "ArrowUp" || e.code === "KeyW") move("up");
-  else if (e.code === "ArrowDown" || e.code === "KeyS") move("down");
-  else if (e.code === "ArrowLeft" || e.code === "KeyA") move("left");
-  else if (e.code === "ArrowRight" || e.code === "KeyD") move("right");
+  if (e.code === "ArrowUp" || e.code === "KeyW") { e.preventDefault(); move("up"); }
+  else if (e.code === "ArrowDown" || e.code === "KeyS") { e.preventDefault(); move("down"); }
+  else if (e.code === "ArrowLeft" || e.code === "KeyA") { e.preventDefault(); move("left"); }
+  else if (e.code === "ArrowRight" || e.code === "KeyD") { e.preventDefault(); move("right"); }
 });
 
 function draw() {
