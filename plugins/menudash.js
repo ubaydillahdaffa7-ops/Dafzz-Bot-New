@@ -1,5 +1,5 @@
 import config from '../config.js'
-import { registry } from '../lib/plugins.js'
+import { registry, totalCommandCount } from '../lib/plugins.js'
 import { createRequire } from 'node:module'
 
 const require = createRequire(import.meta.url)
@@ -68,7 +68,8 @@ export default [{
   desc: 'Dashboard HTML berisi semua kategori dan command aktif',
   run: async ({ sock, m, config: ctxConfig, registry: ctxRegistry }) => {
     const prefix = (ctxConfig?.prefix || config.prefix || ['.'])[0]
-    const source = ctxRegistry?.list || registry.list
+    const sourceMap = ctxRegistry?.commands instanceof Map ? ctxRegistry.commands : registry.commands
+    const source = [...new Set(sourceMap.values())]
     const commands = source.filter((cmd) => !cmd.hidden).map((cmd) => {
       const category = config.menuCategories.find((item) => item.categories.includes(String(cmd.category || '').toLowerCase()))
       return {
