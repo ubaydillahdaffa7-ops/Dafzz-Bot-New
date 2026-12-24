@@ -80,6 +80,7 @@ let handler = async (m, { dinomd, Reply, isRegistered, isCreator, isPremium, che
 handler.command = ['2048'];
 handler.help = ["2048"];
 handler.tags = ["game"];
+handler.display = ['.2048 🔢'];
 
 module.exports = handler;
 
