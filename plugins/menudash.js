@@ -49,7 +49,7 @@ function buildDashboard(data, info) {
 'function renderCats(){var start=page*8,items=D.categories.slice(start,start+8);$("grid").innerHTML=items.map(function(c){return \'<button type="button" class="cat\'+(selected===c.id?" active":"")+\'" data-cat="\'+encodeURIComponent(c.id)+\'"><span class="mark">\'+c.icon+\'</span><span class="catinfo"><b>\'+c.title+\'</b><small>\'+c.count+\' command</small></span><span class="arrow">›</span></button>\'}).join("");$("range").textContent=(start+1)+"–"+Math.min(start+8,D.categories.length)+" / "+D.categories.length;$("page").textContent="Halaman "+(page+1)+" dari "+Math.max(1,Math.ceil(D.categories.length/8));$("prev").disabled=page===0;$("next").disabled=start+8>=D.categories.length}',
 'function renderCommands(){var q=query.trim().toLowerCase(),items;if(q){items=D.commands.filter(function(c){return [c.name,c.description,c.usage].concat(c.aliases).join(" ").toLowerCase().indexOf(q)!==-1});$("ctitle").textContent="HASIL PENCARIAN";$("csubtitle").textContent=items.length+" command cocok dengan \\""+query+"\\""}else if(selected){var cat=D.categories.find(function(c){return c.id===selected});items=D.commands.filter(function(c){return c.categoryId===selected});$("ctitle").textContent=cat?cat.title.toUpperCase():"COMMANDS";$("csubtitle").textContent=items.length+" command · seluruh fitur kategori ini"}else{items=[];$("ctitle").textContent="SEMUA COMMAND";$("csubtitle").textContent="Pilih kategori atau cari command untuk menampilkan daftar."}$("searchcount").textContent=q?items.length+" hasil":"";',
 'if(!items.length){$("commands").innerHTML=\'<div class="empty">\'+(q?"Tidak ada command yang cocok.":selected?"Belum ada command aktif di kategori ini.":"Pilih kategori untuk membuka daftar command.")+\'</div>\';return}',
-'$("commands").innerHTML=items.map(function(c,i){var id="detail-"+i,usage="Cara pakai: "+D.prefix+c.name+(c.usage?" "+c.usage:""),alias=c.aliases.length?"Alias: "+c.aliases.map(function(a){return D.prefix+a}).join(", "):"Alias: tidak ada";return \'<article class="cmd"><div class="cmdtop"><span class="cmdname">\'+D.prefix+c.name+\'</span><span class="actions"><button class="mini" data-copy="\'+encodeURIComponent(D.prefix+c.name)+\'">Salin</button><button class="mini" data-detail="\'+id+\'">Detail</button></span></div><div class="desc">\'+(c.description||"Deskripsi belum tersedia.")+\'</div><div class="detail" id="\'+id+\'">\'+usage+"\\\\n"+alias+"\\\\nAkses: "+c.access+\'</div></article>\'}).join("")}',
+'$("commands").innerHTML=items.map(function(c,i){var id="detail-"+i,usage="Cara pakai: "+D.prefix+c.name+(c.usage?" "+c.usage:""),alias=c.aliases.length?"Alias: "+c.aliases.map(function(a){return D.prefix+a}).join(", "):"Alias: tidak ada";return \'<article class="cmd"><div class="cmdtop"><span class="cmdname">\'+D.prefix+c.name+\'</span><span class="actions"><button class="mini" data-copy="\'+encodeURIComponent(D.prefix+c.name)+\'">Salin</button><button class="mini" data-detail="\'+id+\'">Detail</button></span></div><div class="desc">\'+(c.description||"Deskripsi belum tersedia.")+\'</div><div class="detail" id="\'+id+\'">\'+usage+"\\n"+alias+"\\\\nAkses: "+c.access+\'</div></article>\'}).join("")}',
 'function selectCat(id){selected=id;query="";$("search").value="";renderCats();renderCommands();$("commands").scrollIntoView({behavior:"smooth",block:"start"})}',
 '$("grid").addEventListener("click",function(e){var b=e.target.closest("[data-cat]");if(b)selectCat(decodeURIComponent(b.getAttribute("data-cat")))});$("prev").addEventListener("click",function(){if(page>0){page--;renderCats()}});$("next").addEventListener("click",function(){if((page+1)*8<D.categories.length){page++;renderCats()}});$("search").addEventListener("input",function(){query=this.value;selected="";renderCats();renderCommands()});',
 '$("commands").addEventListener("click",function(e){var b=e.target.closest("[data-copy]");if(b){var value=decodeURIComponent(b.getAttribute("data-copy")),done=function(){b.textContent="Tersalin";setTimeout(function(){b.textContent="Salin"},1200)};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(value).then(done).catch(function(){fallback(value,done)});else fallback(value,done);return}var d=e.target.closest("[data-detail]");if(d){var el=$(d.getAttribute("data-detail"));el.classList.toggle("show");d.textContent=el.classList.contains("show")?"Tutup":"Detail"}});',
@@ -71,14 +71,14 @@ export default [{
       return {
         name: String(cmd.name || '').toLowerCase(),
         categoryId: category?.id || 'other',
-        description: String(cmd.desc || cmd.description || ''),
-        usage: String(cmd.usage || ''),
-        aliases: Array.isArray(cmd.alias) ? cmd.alias.map((x) => String(x).toLowerCase()) : [],
+        description: esc(cmd.desc || cmd.description || ''),
+        usage: esc(cmd.usage || ''),
+        aliases: Array.isArray(cmd.alias) ? cmd.alias.map((x) => esc(String(x).toLowerCase())) : [],
         access: cmd.owner ? 'Owner' : cmd.premium ? 'Premium' : cmd.admin ? 'Admin' : 'Umum'
       }
     }).sort((a, b) => a.name.localeCompare(b.name))
     const categories = config.menuCategories.map((cat) => ({
-      id: cat.id, title: cat.title, icon: cat.icon,
+      id: cat.id, title: esc(cat.title), icon: esc(cat.icon),
       count: commands.filter((cmd) => cmd.categoryId === cat.id).length
     }))
     const runtime = Math.floor(process.uptime() / 3600) + 'j ' + Math.floor(process.uptime() % 3600 / 60) + 'm'
