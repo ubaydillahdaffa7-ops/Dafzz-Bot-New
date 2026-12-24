@@ -121,6 +121,12 @@ export default async function handler(sock, raw) {
   }
   if (sentIds.has(raw.key.id)) return // abaikan pesan yang dikirim bot sendiri
 
+  // Mulai mengambil metadata grup sebelum serializer selesai.
+  // Permintaan jaringan ini berjalan paralel dengan smsg (termasuk resolusi LID).
+  const groupMetaTask = chatJid.endsWith('@g.us')
+    ? getGroupMeta(sock, chatJid).catch(() => null)
+    : null
+
   const m = await smsg(sock, raw)
   if (!m || IGNORED_TYPES.has(m.type)) return
 
@@ -129,7 +135,7 @@ export default async function handler(sock, raw) {
   let isAdmin = false
   let isBotAdmin = false
   if (m.isGroup) {
-    meta = await getGroupMeta(sock, m.chat).catch(() => null)
+    meta = await (groupMetaTask || getGroupMeta(sock, m.chat).catch(() => null))
     if (meta) ({ isAdmin, isBotAdmin } = getAdminInfo(meta, m))
   }
 
