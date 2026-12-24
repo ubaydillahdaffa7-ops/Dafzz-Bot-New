@@ -59,8 +59,7 @@ module.exports = __vx.plugin("game/gamehtml", __meta, async function () {
   async function handler(m, { sock }) {
     const prefix = m.prefix || config.command?.prefix || ".";
     const botName = config.bot?.name || "DAFZZ BOT";
-    const botNumber = String(sock?.user?.id || "").split(":")[0].split("@")[0].replace(/\D/g, "");
-    const cards = HTML_GAMES.map((game, index) => {
+        const cards = HTML_GAMES.map((game, index) => {
       const command = prefix + game.command;
       return '<button class="game" type="button" data-command="' + escapeHtml(command) + '">' +
         '<span class="number">' + String(index + 1).padStart(2, "0") + '</span>' +
@@ -105,7 +104,7 @@ h1{font-size:23px;line-height:1.2;margin:7px 0 5px}
 <header class="head">
 <div class="eyebrow">GAME CENTER • ${escapeHtml(botName)}</div>
 <h1>HTML GAME LAUNCHER</h1>
-<div class="sub">Pilih game untuk membuka chat bot dengan command yang sudah disiapkan. Tekan Kirim untuk memulai game.</div>
+<div class="sub">Pilih game untuk melihat command-nya, lalu kirim command tersebut di chat ini untuk membuka permainan.</div>
 </header>
 <div class="games">${cards}</div>
 <div id="status" role="status" aria-live="polite">Pilih salah satu game di atas.</div>
@@ -117,7 +116,7 @@ h1{font-size:23px;line-height:1.2;margin:7px 0 5px}
   document.querySelectorAll("[data-command]").forEach(function (card) {
     card.addEventListener("click", function () {
       var command = card.getAttribute("data-command");
-      status.textContent = "Melanjutkan game, silahkan ketik perintah " + command;
+      status.textContent = "COMMAND GAME: " + command + " — kirim command ini di chat untuk memulai.";
     });
   });
 })();
@@ -133,7 +132,7 @@ h1{font-size:23px;line-height:1.2;margin:7px 0 5px}
       })
     );
 
-    return aiRich.send(m.chat, { quoted: m });
+    try {\n      await aiRich.send(m.chat, { quoted: m });\n      try { await m.react("[game]"); } catch {}\n      return { handled: true };\n    } catch (error) {\n      console.error("[GAMEHTML] Error:", error);\n      try { await m.react("✕"); } catch {}\n      return m.reply("✕ *Gagal menampilkan GAME HTML*\\n\\n> " + error.message);\n    }
   }
 
   Object.defineProperty(__vxExports, "config", { enumerable: true, get: () => pluginConfig });
