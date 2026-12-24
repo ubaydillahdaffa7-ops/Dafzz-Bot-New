@@ -1,70 +1,68 @@
-/*
--_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-
- * © : CREATOR : DAFZZ BOT
- * © : CHANNEL : https://whatsapp.com/channel/0029VbE7ZOaBKfiAt0K1qB0b
--_-_-_-_-_-( Jangan hapus Credit )_-_-_-_-_-_-_-
-*/
+// game/gitar — HTML game dikirim melalui AIRich seperti game HTML lainnya.
+const __vx = require("../../lib/adapter/e4.js")
+const __meta = {
+  "name": "gitar",
+  "command": ["guitarhero","guitar","gitar"],
+  "category": "game",
+  "display": [".guitarhero 🎸"],
+  "desc": "Guitar Hero HTML Rhythm Game",
+  "usage": ".guitarhero",
+  "owner": false,
+  "group": false,
+  "private": false,
+  "premium": false,
+  "cooldown": 5,
+  "energi": 0,
+  "needs": { "apikeys": [], "scrapers": [], "assets": [] }
+}
+const __vdir = require("path").join(__dirname, "../../lib/ext/plugins/game").split("\\\\").join("/")
+module.exports = __vx.plugin("game/gitar", __meta, async function () {
+  const __dirname = __vdir, __filename = __vdir + "/gitar.js"
+  const __vxExports = {};
+  const { AIRich } = require("../../lib/MessageBuilder.js");
+  const fs = require("fs");
+  const path = require("path");
+  const pluginConfig = {
+    name: "gitar",
+    alias: ["guitar","gitar"],
+    category: "game",
+    description: "Guitar Hero HTML Rhythm Game",
+    usage: ".guitarhero",
+    example: ".guitarhero",
+    isOwner: false,
+    isPremium: false,
+    isGroup: false,
+    isPrivate: false,
+    skipRegistration: true,
+    cooldown: 5,
+    energi: 0,
+    isEnabled: true
+  };
 
-import { createRequire } from 'module';
-import { fileURLToPath } from 'url';
+  async function handler(m, { sock }) {
+    if (!m?.chat || !sock) return;
+    try {
+      const htmlPath = path.join(process.cwd(), "legacy/source/html/guitarhero.html");
+      if (!fs.existsSync(htmlPath)) throw new Error("File HTML tidak ditemukan: " + htmlPath);
+      const html = fs.readFileSync(htmlPath, "utf8");
+      const aiRich = new AIRich(sock).addSection(
+        AIRich.newLayout("Single", {
+          __typename: "GenAIaeacdsnwHtmlPrimitive",
+          payload: html,
+          trusted_sources: []
+        })
+      );
+      await aiRich.send(m.chat, { quoted: m });
+      try { await m.react("[game]"); } catch {}
+      return { handled: true };
+    } catch (error) {
+      console.error("[GITAR] Error:", error);
+      try { await m.react("✕"); } catch {}
+      return m.reply("✕ *Gagal menjalankan GUITAR HERO*\n\n> " + error.message);
+    }
+  }
 
-const require = createRequire(import.meta.url);
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = fileURLToPath(new URL('.', import.meta.url));
-let module = { exports: {} };
-let exports = module.exports;
-
-
-let handler = async (m, { dinomd }) => {
-    const html = require('fs').readFileSync(new URL('../../source/html/guitarhero.html', import.meta.url), 'utf8');
-    const responseId = "dafzz-guitarhero-" + Date.now();
-    await dinomd.relayMessage(
-        m.chat,
-        {
-            messageContextInfo: {
-                deviceListMetadata: {},
-                deviceListMetadataVersion: 2,
-                botMetadata: { messageDisclaimerText: "", botResponseId: responseId }
-            },
-            botForwardedMessage: {
-                message: {
-                    richResponseMessage: {
-                        messageType: 1,
-                        submessages: [{ messageType: 2, messageText: "DAFZZ ARCADE • GUITAR HERO" }],
-                        unifiedResponse: {
-                            data: Buffer.from(JSON.stringify({
-                                response_id: responseId,
-                                sections: [{
-                                    view_model: {
-                                        primitive: {
-                                            __typename: "GenAIaeacdsnwHtmlPrimitive",
-                                            payload: html,
-                                            trusted_sources: []
-                                        },
-                                        __typename: "GenAISingleLayoutViewModel"
-                                    }
-                                }]
-                            })).toString("base64")
-                        },
-                        contextInfo: {
-                            forwardingScore: 1,
-                            isForwarded: true,
-                            forwardedAiBotMessageInfo: { botJid: "867051314767696@bot" },
-                            forwardOrigin: 4
-                        }
-                    }
-                }
-            }
-        },
-        {}
-    );
-};
-
-handler.command = ['guitarhero', 'guitar', 'gitar'];
-handler.help = ['guitarhero', 'guitar', 'gitar'];
-handler.tags = ['game'];
-handler.display = ['.guitarhero 🎸'];
-
-module.exports = handler
-
-export default (typeof handler !== 'undefined' ? handler : (module.exports && Object.keys(module.exports).length ? module.exports : null));
+  Object.defineProperty(__vxExports, "config", { enumerable: true, get: () => pluginConfig });
+  Object.defineProperty(__vxExports, "handler", { enumerable: true, get: () => handler });
+  return __vxExports;
+})
