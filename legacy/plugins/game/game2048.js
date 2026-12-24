@@ -1,88 +1,68 @@
-/*
--_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-
- * © : CREATOR : DAFZZ BOT
- * © : CHANNEL : https://whatsapp.com/channel/0029VbE7ZOaBKfiAt0K1qB0b
--_-_-_-_-_-( Jangan hapus Credit )_-_-_-_-_-_-_-
-*/
+// game/game2048 — HTML game dikirim melalui AIRich seperti game HTML lainnya.
+const __vx = require("../../lib/adapter/e4.js")
+const __meta = {
+  "name": "game2048",
+  "command": ["2048"],
+  "category": "game",
+  "display": [".2048 🔢"],
+  "desc": "2048 HTML Puzzle",
+  "usage": ".2048",
+  "owner": false,
+  "group": false,
+  "private": false,
+  "premium": false,
+  "cooldown": 5,
+  "energi": 0,
+  "needs": { "apikeys": [], "scrapers": [], "assets": [] }
+}
+const __vdir = require("path").join(__dirname, "../../lib/ext/plugins/game").split("\\\\").join("/")
+module.exports = __vx.plugin("game/game2048", __meta, async function () {
+  const __dirname = __vdir, __filename = __vdir + "/game2048.js"
+  const __vxExports = {};
+  const { AIRich } = require("../../lib/MessageBuilder.js");
+  const fs = require("fs");
+  const path = require("path");
+  const pluginConfig = {
+    name: "game2048",
+    alias: [],
+    category: "game",
+    description: "2048 HTML Puzzle",
+    usage: ".2048",
+    example: ".2048",
+    isOwner: false,
+    isPremium: false,
+    isGroup: false,
+    isPrivate: false,
+    skipRegistration: true,
+    cooldown: 5,
+    energi: 0,
+    isEnabled: true
+  };
 
-import { createRequire } from 'module';
-import { fileURLToPath } from 'url';
+  async function handler(m, { sock }) {
+    if (!m?.chat || !sock) return;
+    try {
+      const htmlPath = path.join(process.cwd(), "legacy/source/html/2048.html");
+      if (!fs.existsSync(htmlPath)) throw new Error("File HTML tidak ditemukan: " + htmlPath);
+      const html = fs.readFileSync(htmlPath, "utf8");
+      const aiRich = new AIRich(sock).addSection(
+        AIRich.newLayout("Single", {
+          __typename: "GenAIaeacdsnwHtmlPrimitive",
+          payload: html,
+          trusted_sources: []
+        })
+      );
+      await aiRich.send(m.chat, { quoted: m });
+      try { await m.react("[game]"); } catch {}
+      return { handled: true };
+    } catch (error) {
+      console.error("[GAME2048] Error:", error);
+      try { await m.react("✕"); } catch {}
+      return m.reply("✕ *Gagal menjalankan 2048*\n\n> " + error.message);
+    }
+  }
 
-const require = createRequire(import.meta.url);
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = fileURLToPath(new URL('.', import.meta.url));
-let module = { exports: {} };
-let exports = module.exports;
-
-
-let handler = async (m, { dinomd, Reply, isRegistered, isCreator, isPremium, checkLimit, addLimit }) => {
-  if (!isRegistered(m.sender) && !isCreator) return Reply(global.mess.verifikasi);
-  if (checkLimit(m.sender, isPremium, isCreator)) return Reply(global.mess.limit);
-  addLimit(m.sender, isPremium, isCreator);
-
-  await dinomd.sendMessage(m.chat, { react: { text: "", key: m.key } });
-
-  const html = require('fs').readFileSync(new URL('../../source/html/2048.html', import.meta.url), 'utf8');
-
-  await dinomd.relayMessage(
-    m.chat,
-    {
-      messageContextInfo: {
-        deviceListMetadata: {},
-        deviceListMetadataVersion: 2,
-        botMetadata: {}
-      },
-      botForwardedMessage: {
-        message: {
-          richResponseMessage: {
-            messageType: 1,
-            submessages: [
-              {
-                messageType: 2,
-                messageText: " 2048 Neon Puzzle"
-              }
-            ],
-            unifiedResponse: {
-              data: Buffer.from(
-                JSON.stringify({
-                  response_id: "2048-" + Date.now(),
-                  sections: [
-                    {
-                      view_model: {
-                        primitive: {
-                          __typename: "GenAIaeacdsnwHtmlPrimitive",
-                          payload: html,
-                          trusted_sources: []
-                        },
-                        __typename: "GenAISingleLayoutViewModel"
-                      }
-                    }
-                  ]
-                })
-              ).toString("base64")
-            },
-            contextInfo: {
-              forwardingScore: 1,
-              isForwarded: true,
-              forwardedAiBotMessageInfo: {
-                botJid: "867051314767696@bot"
-              },
-              forwardOrigin: 4
-            }
-          }
-        }
-      }
-    },
-    {}
-  );
-};
-
-handler.command = ['2048'];
-handler.help = ["2048"];
-handler.tags = ["game"];
-handler.display = ['.2048 🔢'];
-
-module.exports = handler;
-
-
-export default (typeof handler !== 'undefined' ? handler : (module.exports && Object.keys(module.exports).length ? module.exports : null));
+  Object.defineProperty(__vxExports, "config", { enumerable: true, get: () => pluginConfig });
+  Object.defineProperty(__vxExports, "handler", { enumerable: true, get: () => handler });
+  return __vxExports;
+})
