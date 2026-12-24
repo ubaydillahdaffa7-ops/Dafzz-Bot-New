@@ -38,6 +38,7 @@ export default [
   {
     name: 'refresh',
     category: 'main',
+    owner: true,
     desc: 'Bersihkan cache sementara dan log operasional bot',
     run: async ({ m }) => {
       const targets = [
