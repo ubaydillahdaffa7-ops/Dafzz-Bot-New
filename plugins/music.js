@@ -219,28 +219,33 @@ export default [
     run: callRun(name)
   })),
 
-  // ── .paircall (owner): pasang akun call (sekali saja) ────
+  // ── .paircall (owner): perangkat tambahan untuk Play Call ────
   {
     name: 'paircall',
     alias: ['pasangcall'],
     category: 'music',
-    desc: 'Pasang akun untuk Play Call (kode pairing, sekali saja)',
-    usage: '[nomor 628xxx]',
+    desc: 'Tautkan sesi Play Call sebagai perangkat tambahan pada nomor bot yang sama (sekali saja)',
+    usage: '',
     owner: true,
-    run: async ({ sock, m, text }) => {
+    run: async ({ sock, m }) => {
       const { pairMain, callStatus } = await import('../lib/call/server.mjs')
       try {
-        await m.reply('◉ Meminta kode pairing, tunggu sebentar...')
-        // Nomor: argumen -> config.call.callNumber -> nomor bot yang sedang login -> nomor owner
-        const botNum = String(sock.user?.id || '').split(':')[0].split('@')[0]
-        const target = (text || '').replace(/\D/g, '') || config.call?.callNumber || botNum || config.owner?.[0] || ''
-        const code = await pairMain(target)
-        if (!code) return m.reply(box('Akun Call', ['Akun call sudah terpasang dan online.']))
-        await m.reply(String(code)).catch(() => {}) // kode sendiri, gampang disalin
-        return m.reply(box('Kode Pairing Call', [
+        // Nomor harus berasal dari socket utama DAFZZ. Argumen dan config nomor lain
+        // sengaja tidak dipakai agar sesi Play Call selalu tertaut ke akun yang sama.
+        const botNum = String(sock.user?.id || '').split(':')[0].split('@')[0].replace(/\D/g, '')
+        if (!/^\d{8,16}$/.test(botNum)) {
+          return m.reply(box('Pair Call', ['Identitas nomor bot utama belum terbaca. Pastikan koneksi WhatsApp DAFZZ sudah online.']))
+        }
+        await m.reply('◉ Menyiapkan perangkat tertaut Play Call pada nomor bot utama...')
+        const code = await pairMain(botNum)
+        if (!code) return m.reply(box('Akun Call', ['Perangkat tambahan Play Call sudah terpasang dan online.']))
+        await m.reply(String(code)).catch(() => {})
+        return m.reply(box('Kode Pairing Play Call', [
           kv('Kode', code),
-          'Buka WhatsApp > Perangkat tertaut > Tautkan perangkat > Tautkan dengan nomor telepon.',
-          'Masukkan kode di atas. Setelah tersambung, mulai call grup lalu kirim .joincall.'
+          'Gunakan WhatsApp Business dengan nomor bot DAFZZ yang sama.',
+          'Buka Perangkat tertaut > Tautkan perangkat > Tautkan dengan nomor telepon.',
+          'Masukkan kode di atas. Ini menambahkan perangkat Play Call, bukan mengganti sesi utama.',
+          'Setelah tersambung, mulai call grup lalu kirim .joincall.'
         ]))
       } catch (e) {
         const st = callStatus()
