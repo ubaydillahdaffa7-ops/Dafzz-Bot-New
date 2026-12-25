@@ -228,6 +228,8 @@ async function startBot() {
     getMessage: async (key) => getStoredMessage(key) || msgCache.get(key.id)
   })
   sock = s
+  // Shared active socket for persistent utility reminders.
+  globalThis.__dafzzActiveSocket = s
   // Akun Play Call (zapo-js, satu proses; paketnya opsional)
   import('./lib/call/server.mjs').then((v) => v.startCall()).catch(() => {})
 
