@@ -1,4 +1,5 @@
 // DAFZZ BOT
+import { isIPv4 } from 'node:net'
 import { rbRun, rbRegister } from '../../lib/dinomd-shim.mjs'
 
 const feature = async ({ rbG, rbLib }) => {
@@ -6,6 +7,7 @@ const feature = async ({ rbG, rbLib }) => {
 
   let handler = async (m, {
       conn,
+      sock,
       text,
       usedPrefix,
       command
@@ -13,11 +15,13 @@ const feature = async ({ rbG, rbLib }) => {
       if (!text) return m.reply(`📌 Contoh penggunaan:\n${usedPrefix + command} 103.217.224.106`);
 
       const ipTarget = text.trim();
-      const isIP = /^(?:\d{1,3}\.){3}\d{1,3}$/.test(ipTarget);
+      const isIP = isIPv4(ipTarget);
       if (!isIP) return m.reply('❌ Format IP tidak valid!');
 
       try {
-          m.reply('⏳ Mengambil data dari 3 server...');
+          await m.reply('⏳ Mengambil data dari 3 server...');
+          const client = conn || sock;
+          if (!client?.sendMessage) throw new Error('Koneksi WhatsApp tidak tersedia.');
 
           const [ipwho, ipapi, ipapi2] = await Promise.allSettled([
               axios.get(`https://ipwho.is/${ipTarget}`, {
@@ -26,16 +30,16 @@ const feature = async ({ rbG, rbLib }) => {
               axios.get(`https://ipapi.co/${ipTarget}/json`, {
                   timeout: 8000
               }),
-              axios.get(`http://ip-api.com/json/${ipTarget}`, {
+              axios.get(`https://ip-api.com/json/${ipTarget}`, {
                   timeout: 8000
               })
           ]);
 
           const safe = v => v || '-';
 
-          const d1 = ipwho.status === 'fulfilled' ? ipwho.value.data : {};
-          const d2 = ipapi.status === 'fulfilled' ? ipapi.value.data : {};
-          const d3 = ipapi2.status === 'fulfilled' ? ipapi2.value.data : {};
+          const d1 = ipwho.status === 'fulfilled' && ipwho.value.data?.success !== false ? ipwho.value.data : {};
+          const d2 = ipapi.status === 'fulfilled' && !ipapi.value.data?.error ? ipapi.value.data : {};
+          const d3 = ipapi2.status === 'fulfilled' && ipapi2.value.data?.status === 'success' ? ipapi2.value.data : {};
 
           const result = {
               ip: d1.ip || d2.ip || d3.query,
@@ -102,8 +106,8 @@ const feature = async ({ rbG, rbLib }) => {
   📖 Peta Lokasi : ${mapLink}
   `.trim();
 
-          if (result.latitude && result.longitude) {
-              await conn.sendMessage(m.chat, {
+          if (Number.isFinite(Number(result.latitude)) && Number.isFinite(Number(result.longitude))) {
+              await client.sendMessage(m.chat, {
                   location: {
                       degreesLatitude: result.latitude,
                       degreesLongitude: result.longitude
