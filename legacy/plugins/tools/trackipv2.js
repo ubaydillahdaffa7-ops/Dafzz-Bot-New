@@ -1,4 +1,5 @@
 // DAFZZ BOT
+import { isIPv4 } from 'node:net'
 import { rbRun, rbRegister } from '../../lib/dinomd-shim.mjs'
 
 const feature = async ({ rbG, rbLib }) => {
@@ -6,6 +7,7 @@ const feature = async ({ rbG, rbLib }) => {
 
   let handler = async (m, {
       conn,
+      sock,
       text,
       usedPrefix,
       command
@@ -15,11 +17,13 @@ const feature = async ({ rbG, rbLib }) => {
       }
 
       const ipTarget = text.trim();
-      const isIP = /^(?:\d{1,3}\.){3}\d{1,3}$/.test(ipTarget);
+      const isIP = isIPv4(ipTarget);
       if (!isIP) return m.reply('❌ *Format IP tidak valid!*');
 
       try {
-          m.reply('⏳ *Sedang mengambil informasi...*');
+          await m.reply('⏳ *Sedang mengambil informasi...*');
+          const client = conn || sock;
+          if (!client?.sendMessage) throw new Error('Koneksi WhatsApp tidak tersedia.');
 
           let ipData = await getIPData(ipTarget);
 
@@ -61,8 +65,8 @@ const feature = async ({ rbG, rbLib }) => {
   📖 *Map :* ${mapLink}
   `.trim();
 
-          if (ipData.latitude && ipData.longitude) {
-              await conn.sendMessage(m.chat, {
+          if (Number.isFinite(Number(ipData.latitude)) && Number.isFinite(Number(ipData.longitude))) {
+              await client.sendMessage(m.chat, {
                   location: {
                       degreesLatitude: ipData.latitude,
                       degreesLongitude: ipData.longitude
@@ -101,14 +105,14 @@ const feature = async ({ rbG, rbLib }) => {
               timeout: 8000
           });
 
-          if (res.data.success) return res.data;
+          if (res.data?.success === true) return res.data;
           throw new Error('ipwho gagal');
       } catch {
-          const res2 = await axios.get(`http://ip-api.com/json/${ip}`, {
+          const res2 = await axios.get(`https://ip-api.com/json/${ip}`, {
               timeout: 8000
           });
 
-          if (res2.data.status !== 'success') {
+          if (res2.data?.status !== 'success' || !res2.data.query) {
               throw new Error('Semua API gagal');
           }
 
