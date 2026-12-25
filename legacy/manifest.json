@@ -752,6 +752,7 @@
   "plugins/game/chess-youhu.js",
   "plugins/game/color_block_puzzle.js",
   "plugins/game/counter.js",
+  "plugins/game/dafpark.js",
   "plugins/game/dino-youhu.js",
   "plugins/game/dino.js",
   "plugins/game/dinomdgames.js",
