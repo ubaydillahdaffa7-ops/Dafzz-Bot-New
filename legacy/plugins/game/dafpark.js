@@ -1,5 +1,6 @@
 // DAF PARK — HTML multiplayer platform arena; AIRich transport.
 const vx = require("../../lib/adapter/e4.js")
+const __vdir = require("path").join(__dirname, "../../lib/ext/plugins/game").split("\\\\").join("/")
 const meta = {
   name: "dafpark", command: ["dafpark"], category: "game",
   display: [".dafpark"], desc: "DAF PARK — game ayam multiplayer",
@@ -9,6 +10,8 @@ const meta = {
 }
 module.exports = vx.plugin("game/dafpark", meta, async function () {
   const { AIRich } = require("../../lib/MessageBuilder.js")
+  const __dirname = __vdir, __filename = __vdir + "/dafpark.js"
+  const __vxExports = {}
   const pluginConfig = {
     name: "dafpark", alias: [], category: "game",
     description: "DAF PARK — game ayam multiplayer",
@@ -36,5 +39,7 @@ module.exports = vx.plugin("game/dafpark", meta, async function () {
     try { await rich.send(m.chat, { quoted: m }); try { await m.react("🐤") } catch {} return { handled: true } }
     catch (e) { console.error("[DAFPARK]", e); try { await m.react("✕") } catch {}; return m.reply("✕ Gagal membuka DAF PARK: " + e.message) }
   }
-  return { config: pluginConfig, handler }
+  Object.defineProperty(__vxExports, "config", { enumerable: true, get: () => pluginConfig })
+  Object.defineProperty(__vxExports, "handler", { enumerable: true, get: () => handler })
+  return __vxExports
 })
