@@ -1,14 +1,14 @@
 // DAF PARK — HTML multiplayer platform arena; AIRich transport.
-const vx = require("../../lib/adapter/e4.js")
+const __vx = require("../../lib/adapter/e4.js")
 const __vdir = require("path").join(__dirname, "../../lib/ext/plugins/game").split("\\\\").join("/")
-const meta = {
+const __meta = {
   name: "dafpark", command: ["dafpark"], category: "game",
   display: [".dafpark"], desc: "DAF PARK — game ayam multiplayer",
   usage: ".dafpark", owner: false, group: false, private: false,
   premium: false, cooldown: 5, energi: 0,
   needs: { apikeys: [], scrapers: [], assets: [] }
 }
-module.exports = vx.plugin("game/dafpark", meta, async function () {
+module.exports = __vx.plugin("game/dafpark", __meta, async function () {
   const { AIRich } = require("../../lib/MessageBuilder.js")
   const __dirname = __vdir, __filename = __vdir + "/dafpark.js"
   const __vxExports = {}
@@ -17,7 +17,7 @@ module.exports = vx.plugin("game/dafpark", meta, async function () {
     description: "DAF PARK — game ayam multiplayer",
     usage: ".dafpark", example: ".dafpark",
     isOwner: false, isPremium: false, isGroup: false, isPrivate: false,
-    cooldown: 5, energi: 0, isEnabled: true
+    skipRegistration: true, cooldown: 5, energi: 0, isEnabled: true
   }
   async function handler(m, { sock }) {
     const wsUrl = String(process.env.GAME_WS_URL || "")
