@@ -147,7 +147,7 @@ async function handleUnknownCommand(sock, m) {
   const source = m.text.trimStart()
   const prefix = config.prefix.find((p) => source.startsWith(p))
   if (!prefix) return false
-  const match = source.slice(prefix.length).match(/^(\\S+)(?:\\s|$)/)
+  const match = source.slice(prefix.length).match(/^(\S+)(?:\s|$)/)
   if (!match) return false
   const typed = match[1].toLowerCase()
   if (registry.commands.has(typed)) return false
