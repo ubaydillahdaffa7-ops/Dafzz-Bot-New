@@ -27,4 +27,3 @@ export default {
           try { await rich.send(m.chat, { quoted: m }); try { await m.react("🐤") } catch {} return { handled: true } }
           catch (e) { console.error("[DAFPARK]", e); try { await m.react("✕") } catch {}; return m.reply("✕ Gagal membuka DAF PARK: " + e.message) }
         }
-  }
