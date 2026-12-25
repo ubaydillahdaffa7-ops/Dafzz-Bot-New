@@ -3,6 +3,21 @@ import { isIPv4 } from 'node:net'
 import { rbRun, rbRegister } from '../../lib/dinomd-shim.mjs'
 
 const feature = async ({ rbG, rbLib }) => {
+const isPublicIPv4 = ip => {
+  const p = ip.split('.').map(Number);
+  if (p.length !== 4 || p.some(n => !Number.isInteger(n) || n < 0 || n > 255)) return false;
+  const [x, y] = p;
+  return !(
+    x === 0 || x === 10 || x === 127 ||
+    (x === 100 && y >= 64 && y <= 127) ||
+    (x === 169 && y === 254) ||
+    (x === 172 && y >= 16 && y <= 31) ||
+    (x === 192 && y === 168) ||
+    (x === 198 && (y === 18 || y === 19)) ||
+    x >= 224
+  );
+};
+
   const axios = (__m => __m.default ?? __m)((await import('axios')))
 
   let handler = async (m, {
@@ -18,6 +33,7 @@ const feature = async ({ rbG, rbLib }) => {
 
       const ipTarget = text.trim();
       const isIP = isIPv4(ipTarget);
+      if (isIP && !isPublicIPv4(ipTarget)) return m.reply('ℹ️ IP tersebut adalah alamat private/khusus (LAN), bukan IP publik. Geolokasi ISP tidak tersedia untuk alamat ini. Coba gunakan IP publik.');
       if (!isIP) return m.reply('❌ *Format IP tidak valid!*');
 
       try {
