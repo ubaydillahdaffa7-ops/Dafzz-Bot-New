@@ -50,6 +50,7 @@ module.exports = __vx.plugin("game/gamehtml", __meta, async function () {
     { title: "ZONIC V2", description: "Speed adventure versi 2", command: "zonicv2", icon: "⚡" },
     { title: "2048", description: "Gabungin angka sampe 2048", command: "2048", icon: "🔢" },
     { title: "Guitar Hero", description: "Tap not ikutin irama", command: "guitarhero", icon: "🎸" },
+    { title: "DAF PARK", description: "Arena ayam • Solo & Multiplayer Room", command: "dafpark", icon: "🐤" },
   ];
 
   const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({
