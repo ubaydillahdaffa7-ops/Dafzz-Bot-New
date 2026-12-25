@@ -74,12 +74,12 @@ const feature = async ({ rbG, rbLib }) => {
               }).catch(() => {});
           }
 
-          await conn.sendMessage(m.chat, {
+          await client.sendMessage(m.chat, {
               text: formattedData
           });
 
           if (ipData.flag?.img) {
-              await conn.sendMessage(m.chat, {
+              await client.sendMessage(m.chat, {
                   image: {
                       url: ipData.flag.img
                   },
@@ -100,55 +100,77 @@ const feature = async ({ rbG, rbLib }) => {
   handler.register = true;
 
   async function getIPData(ip) {
-      try {
-          const res = await axios.get(`https://ipwho.is/${ip}`, {
-              timeout: 8000
-          });
-
-          if (res.data?.success === true) return res.data;
-          throw new Error('ipwho gagal');
-      } catch {
-          const res2 = await axios.get(`https://ip-api.com/json/${ip}`, {
-              timeout: 8000
-          });
-
-          if (res2.data?.status !== 'success' || !res2.data.query) {
-              throw new Error('Semua API gagal');
+      const normalizeIPAPI = data => ({
+          ip: data.query,
+          success: true,
+          type: 'ipv4',
+          continent: data.continent,
+          continent_code: '',
+          country: data.country,
+          country_code: data.countryCode,
+          flag: {
+              img: data.countryCode ? `https://flagcdn.com/w320/${data.countryCode.toLowerCase()}.png` : ''
+          },
+          region: data.regionName,
+          region_code: data.region,
+          city: data.city,
+          latitude: data.lat,
+          longitude: data.lon,
+          is_eu: false,
+          postal: data.zip,
+          calling_code: '',
+          capital: '',
+          borders: '',
+          connection: {
+              asn: '',
+              org: data.org,
+              isp: data.isp,
+              domain: ''
+          },
+          timezone: {
+              id: data.timezone,
+              current_time: ''
           }
+      });
 
-          return {
-              ip: res2.data.query,
-              success: true,
-              type: 'ipv4',
-              continent: res2.data.continent,
-              continent_code: '',
-              country: res2.data.country,
-              country_code: res2.data.countryCode,
-              flag: {
-                  img: `https://flagcdn.com/w320/${res2.data.countryCode.toLowerCase()}.png`
-              },
-              region: res2.data.regionName,
-              region_code: res2.data.region,
-              city: res2.data.city,
-              latitude: res2.data.lat,
-              longitude: res2.data.lon,
-              is_eu: false,
-              postal: res2.data.zip,
-              calling_code: '',
-              capital: '',
-              borders: '',
-              connection: {
-                  asn: '',
-                  org: res2.data.org,
-                  isp: res2.data.isp,
-                  domain: ''
-              },
-              timezone: {
-                  id: res2.data.timezone,
-                  current_time: ''
-              }
-          };
-      }
+      try {
+          const res = await axios.get(`https://ipwho.is/${ip}`, { timeout: 8000 });
+          if (res.data?.success === true && res.data.ip) return res.data;
+      } catch {}
+
+      try {
+          const res = await axios.get(`https://ipapi.co/${ip}/json/`, { timeout: 8000 });
+          if (res.data?.ip && !res.data?.error) {
+              return {
+                  ip: res.data.ip,
+                  success: true,
+                  type: res.data.version || 'ipv4',
+                  country: res.data.country_name,
+                  country_code: res.data.country_code,
+                  flag: { img: res.data.country_code ? `https://flagcdn.com/w320/${res.data.country_code.toLowerCase()}.png` : '' },
+                  region: res.data.region,
+                  region_code: res.data.region_code,
+                  city: res.data.city,
+                  latitude: res.data.latitude,
+                  longitude: res.data.longitude,
+                  is_eu: false,
+                  postal: res.data.postal,
+                  calling_code: res.data.country_calling_code,
+                  capital: res.data.country_capital,
+                  borders: '',
+                  connection: { asn: res.data.asn, org: res.data.org, isp: res.data.org, domain: '' },
+                  timezone: { id: res.data.timezone, current_time: '' }
+              };
+          }
+      } catch {}
+
+      try {
+          // Endpoint gratis ip-api.com hanya mendukung HTTP, bukan HTTPS.
+          const res = await axios.get(`http://ip-api.com/json/${ip}`, { timeout: 8000 });
+          if (res.data?.status === 'success' && res.data.query) return normalizeIPAPI(res.data);
+      } catch {}
+
+      throw new Error('Semua API IP gagal (provider menolak request atau sedang membatasi akses).');
   }
   return handler
 }
