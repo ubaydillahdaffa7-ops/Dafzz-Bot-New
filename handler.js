@@ -293,7 +293,7 @@ export default async function handler(sock, raw) {
   } catch (e) {
     log.cmd(`${prefix}${command}`, Date.now() - started, false)
     log.err(`Error di command ${command}`, e)
-    await m.reply(`${config.msg.error}\n\n\`${String(e.message || e).slice(0, 300)}\``).catch(() => {})
+    if (!e?.userNotified) await m.reply(`${config.msg.error}\n\n\`${String(e.message || e).slice(0, 300)}\``).catch(() => {})
   } finally {
     // Status akhir juga dikirim non-blocking agar command berikutnya tidak tertahan.
     void reactToCommand(sock, m, commandSucceeded ? '✅' : '⚠️')
