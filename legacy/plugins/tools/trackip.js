@@ -30,7 +30,7 @@ const feature = async ({ rbG, rbLib }) => {
               axios.get(`https://ipapi.co/${ipTarget}/json`, {
                   timeout: 8000
               }),
-              axios.get(`https://ip-api.com/json/${ipTarget}`, {
+              axios.get(`http://ip-api.com/json/${ipTarget}`, {
                   timeout: 8000
               })
           ]);
@@ -115,12 +115,12 @@ const feature = async ({ rbG, rbLib }) => {
               }).catch(() => {});
           }
 
-          await conn.sendMessage(m.chat, {
+          await client.sendMessage(m.chat, {
               text: formattedData
           });
 
           if (result.flag) {
-              await conn.sendMessage(m.chat, {
+              await client.sendMessage(m.chat, {
                   image: {
                       url: result.flag
                   },
