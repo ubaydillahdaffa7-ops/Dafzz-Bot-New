@@ -22,13 +22,13 @@ function getAnimeImage() {
 
 function cardText(title, lines) {
   return [
-    \`╭┈┈⬡「 *\${smallCaps(title)}* 」\`,
+    `╭┈┈⬡「 *${smallCaps(title)}* 」`,
     '┃',
-    ...lines.map((line) => \`┃ ✧ \${line}\`),
+    ...lines.map((line) => `┃ ✧ ${line}`),
     '┃',
     '╰┈┈┈┈┈┈┈┈⬡',
-    \`> \${config.botName}\`
-  ].join('\\n')
+    `> ${config.botName}`
+  ].join('\n')
 }
 
 async function sendCard(sock, chat, title, lines, options = {}) {
@@ -71,7 +71,7 @@ async function executeUtility(ctx, title, task) {
       ? error.message
       : 'Terjadi kendala saat memproses permintaan. Periksa format lalu coba lagi.'
     try {
-      await sendCard(ctx.sock, ctx.m.chat, \`\${title} • GAGAL\`, [message], { quoted: ctx.m.raw })
+      await sendCard(ctx.sock, ctx.m.chat, `${title} • GAGAL`, [message], { quoted: ctx.m.raw })
     } catch {}
     const reported = new Error(message)
     reported.userNotified = true
@@ -189,8 +189,8 @@ async function processDueReminders() {
         try {
           await sendCard(sock, item.chat, 'PENGINGAT SELESAI', [
             item.text,
-            \`Dibuat oleh: @\${item.number}\`,
-            \`ID: \${item.id}\`
+            `Dibuat oleh: @${item.number}`,
+            `ID: ${item.id}`
           ], { mentions: item.sender ? [item.sender] : [] })
           user.reminders = user.reminders.filter((x) => x.id !== item.id)
           persist()
@@ -242,14 +242,14 @@ export default [
     usage: '<angka> <satuan_asal> to <satuan_tujuan>',
     run: (ctx) => executeUtility(ctx, 'KONVERTER SATUAN', async () => {
       const match = String(ctx.text || '').trim().match(/^(-?\d+(?:[.,]\d+)?)\s+(\S+)\s+(?:to|ke)\s+(\S+)$/i)
-      if (!match) throw new UtilityError(\`Format: \${PREFIX()}unit 100 km to mile\\nContoh lain: \${PREFIX()}unit 25 c to f\`)
+      if (!match) throw new UtilityError(`Format: ${PREFIX()}unit 100 km to mile\nContoh lain: ${PREFIX()}unit 25 c to f`)
       const value = Number(match[1].replace(',', '.'))
       if (!Number.isFinite(value)) throw new UtilityError('Angka tidak valid.')
       const { result, group } = convertUnit(value, match[2], match[3])
       await sendCard(ctx.sock, ctx.m.chat, 'KONVERSI SATUAN', [
-        \`Kategori: \${smallCaps(group)}\`,
-        \`Nilai awal: \${fmt(value)} \${match[2]}\`,
-        \`Hasil: \${fmt(result)} \${match[3]}\`
+        `Kategori: ${smallCaps(group)}`,
+        `Nilai awal: ${fmt(value)} ${match[2]}`,
+        `Hasil: ${fmt(result)} ${match[3]}`
       ], { quoted: ctx.m.raw })
     })
   },
@@ -267,7 +267,7 @@ export default [
       user.reminders ||= []
       if (/^list$/i.test(raw)) {
         if (!user.reminders.length) return sendCard(ctx.sock, ctx.m.chat, 'DAFTAR PENGINGAT', ['Belum ada pengingat aktif.'], { quoted: ctx.m.raw })
-        return sendCard(ctx.sock, ctx.m.chat, 'DAFTAR PENGINGAT', user.reminders.map((r) => \`#\${r.id} • \${r.text} • \${new Date(r.dueAt).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' })} WIB\`), { quoted: ctx.m.raw })
+        return sendCard(ctx.sock, ctx.m.chat, 'DAFTAR PENGINGAT', user.reminders.map((r) => `#${r.id} • ${r.text} • ${new Date(r.dueAt).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' })} WIB`), { quoted: ctx.m.raw })
       }
       const cancel = raw.match(/^cancel\s+([a-z0-9-]+)$/i)
       if (cancel) {
@@ -275,10 +275,10 @@ export default [
         user.reminders = user.reminders.filter((r) => r.id.toLowerCase() !== cancel[1].toLowerCase())
         if (before === user.reminders.length) throw new UtilityError('ID pengingat tidak ditemukan.')
         persist()
-        return sendCard(ctx.sock, ctx.m.chat, 'PENGINGAT DIBATALKAN', [\`ID #\${cancel[1]} berhasil dibatalkan.\`], { quoted: ctx.m.raw })
+        return sendCard(ctx.sock, ctx.m.chat, 'PENGINGAT DIBATALKAN', [`ID #${cancel[1]} berhasil dibatalkan.`], { quoted: ctx.m.raw })
       }
       const match = raw.match(/^(\S+)\s+([\s\S]+)$/)
-      if (!match) throw new UtilityError(\`Format: \${PREFIX()}remind 30m Kerjakan tugas\\nLihat: \${PREFIX()}remind list\\nBatalkan: \${PREFIX()}remind cancel <id>\`)
+      if (!match) throw new UtilityError(`Format: ${PREFIX()}remind 30m Kerjakan tugas\nLihat: ${PREFIX()}remind list\nBatalkan: ${PREFIX()}remind cancel <id>`)
       const delay = parseDuration(match[1])
       if (!delay || delay < 10000 || delay > 30 * 86400000) throw new UtilityError('Durasi minimal 10 detik dan maksimal 30 hari. Gunakan s, m, h, d, atau w.')
       if (user.reminders.length >= 20) throw new UtilityError('Maksimal 20 pengingat aktif per pengguna.')
@@ -294,9 +294,9 @@ export default [
       persist()
       await sendCard(ctx.sock, ctx.m.chat, 'PENGINGAT DIBUAT', [
         item.text,
-        \`Waktu: \${new Date(item.dueAt).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' })} WIB\`,
-        \`ID: #\${id}\`,
-        \`Kelola: \${PREFIX()}remind list • \${PREFIX()}remind cancel \${id}\`
+        `Waktu: ${new Date(item.dueAt).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' })} WIB`,
+        `ID: #${id}`,
+        `Kelola: ${PREFIX()}remind list • ${PREFIX()}remind cancel ${id}`
       ], { quoted: ctx.m.raw })
     })
   },
@@ -314,19 +314,19 @@ export default [
         const days = Number(shift[3]) * (shift[2] === '-' ? -1 : 1)
         date.setUTCDate(date.getUTCDate() + days)
         return sendCard(ctx.sock, ctx.m.chat, 'KALKULATOR TANGGAL', [
-          \`Tanggal awal: \${formatDate(parseDate(shift[1]))}\`,
-          \`Perubahan: \${days > 0 ? '+' : ''}\${days} hari\`,
-          \`Hasil: \${formatDate(date)}\`
+          `Tanggal awal: ${formatDate(parseDate(shift[1]))}`,
+          `Perubahan: ${days > 0 ? '+' : ''}${days} hari`,
+          `Hasil: ${formatDate(date)}`
         ], { quoted: ctx.m.raw })
       }
       const parts = raw.split('|').map((s) => s.trim())
-      if (parts.length !== 2 || !parts[0] || !parts[1]) throw new UtilityError(\`Format: \${PREFIX()}datecalc 25-12-2026 + 30d\\nSelisih: \${PREFIX()}datecalc 25-12-2026 | 01-01-2027\`)
+      if (parts.length !== 2 || !parts[0] || !parts[1]) throw new UtilityError(`Format: ${PREFIX()}datecalc 25-12-2026 + 30d\nSelisih: ${PREFIX()}datecalc 25-12-2026 | 01-01-2027`)
       const a = parseDate(parts[0]), b = parseDate(parts[1])
       const days = Math.round((b - a) / 86400000)
       return sendCard(ctx.sock, ctx.m.chat, 'SELISIH TANGGAL', [
-        \`Dari: \${formatDate(a)}\`,
-        \`Sampai: \${formatDate(b)}\`,
-        \`Selisih: \${Math.abs(days).toLocaleString('id-ID')} hari \${days < 0 ? '(tanggal akhir lebih awal)' : ''}\`
+        `Dari: ${formatDate(a)}`,
+        `Sampai: ${formatDate(b)}`,
+        `Selisih: ${Math.abs(days).toLocaleString('id-ID')} hari ${days < 0 ? '(tanggal akhir lebih awal)' : ''}`
       ], { quoted: ctx.m.raw })
     })
   },
@@ -338,17 +338,17 @@ export default [
     usage: '<kota/zona_asal> | <kota/zona_tujuan>',
     run: (ctx) => executeUtility(ctx, 'ZONA WAKTU', async () => {
       const raw = String(ctx.text || '').trim()
-      if (!raw) throw new UtilityError(\`Format: \${PREFIX()}timezone Jakarta | Tokyo\\nZona IANA juga didukung, contoh Asia/Jakarta | Europe/London.\`)
+      if (!raw) throw new UtilityError(`Format: ${PREFIX()}timezone Jakarta | Tokyo\nZona IANA juga didukung, contoh Asia/Jakarta | Europe/London.`)
       const parts = raw.split('|').map((s) => s.trim()).filter(Boolean)
       if (parts.length < 2) {
         const zone = resolveTimezone(raw)
         const time = new Intl.DateTimeFormat('id-ID', { timeZone: zone, dateStyle: 'full', timeStyle: 'medium' }).format(new Date())
-        return sendCard(ctx.sock, ctx.m.chat, 'ZONA WAKTU', [\`\${zone}: \${time}\`], { quoted: ctx.m.raw })
+        return sendCard(ctx.sock, ctx.m.chat, 'ZONA WAKTU', [`${zone}: ${time}`], { quoted: ctx.m.raw })
       }
       const zones = parts.slice(0, 4).map(resolveTimezone)
       const lines = zones.map((zone) => {
         const time = new Intl.DateTimeFormat('id-ID', { timeZone: zone, dateStyle: 'full', timeStyle: 'medium' }).format(new Date())
-        return \`\${zone}: \${time}\`
+        return `${zone}: ${time}`
       })
       return sendCard(ctx.sock, ctx.m.chat, 'PERBANDINGAN WAKTU', lines, { quoted: ctx.m.raw })
     })
@@ -361,18 +361,18 @@ export default [
     usage: '<teks>',
     run: (ctx) => executeUtility(ctx, 'ANALISIS TEKS', async () => {
       const text = String(ctx.text || ctx.m.quoted?.text || '')
-      if (!text.trim()) throw new UtilityError(\`Format: \${PREFIX()}textstats Tulis teks yang ingin dihitung\\nAtau balas pesan dengan \${PREFIX()}textstats.\`)
+      if (!text.trim()) throw new UtilityError(`Format: ${PREFIX()}textstats Tulis teks yang ingin dihitung\nAtau balas pesan dengan ${PREFIX()}textstats.`)
       const words = text.trim().match(/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu) || []
       const chars = [...text].length
       const lines = text.split(/\r\n|\r|\n/).length
       const paragraphs = text.trim().split(/\n\s*\n/).filter(Boolean).length
       const minutes = Math.max(1, Math.ceil(words.length / 200))
       await sendCard(ctx.sock, ctx.m.chat, 'ANALISIS TEKS', [
-        \`Kata: \${words.length.toLocaleString('id-ID')}\`,
-        \`Karakter: \${chars.toLocaleString('id-ID')}\`,
-        \`Baris: \${lines.toLocaleString('id-ID')}\`,
-        \`Paragraf: \${paragraphs.toLocaleString('id-ID')}\`,
-        \`Estimasi baca: \${minutes} menit\`
+        `Kata: ${words.length.toLocaleString('id-ID')}`,
+        `Karakter: ${chars.toLocaleString('id-ID')}`,
+        `Baris: ${lines.toLocaleString('id-ID')}`,
+        `Paragraf: ${paragraphs.toLocaleString('id-ID')}`,
+        `Estimasi baca: ${minutes} menit`
       ], { quoted: ctx.m.raw })
     })
   },
@@ -387,19 +387,19 @@ export default [
       let mode = 'pretty'
       const modeMatch = raw.match(/^(pretty|minify)\s+([\s\S]+)$/i)
       if (modeMatch) { mode = modeMatch[1].toLowerCase(); raw = modeMatch[2] }
-      if (!raw) throw new UtilityError(\`Format: \${PREFIX()}jsonformat <json>\\nMinify: \${PREFIX()}jsonformat minify <json>\\nBisa juga dengan membalas pesan JSON.\`)
+      if (!raw) throw new UtilityError(`Format: ${PREFIX()}jsonformat <json>\nMinify: ${PREFIX()}jsonformat minify <json>\nBisa juga dengan membalas pesan JSON.`)
       if (raw.length > 12000) throw new UtilityError('Maksimal input JSON 12.000 karakter.')
       let parsed
       try { parsed = JSON.parse(raw) } catch (error) {
-        throw new UtilityError(\`JSON tidak valid: \${String(error.message).slice(0, 180)}\`)
+        throw new UtilityError(`JSON tidak valid: ${String(error.message).slice(0, 180)}`)
       }
       const output = mode === 'minify' ? JSON.stringify(parsed) : JSON.stringify(parsed, null, 2)
       await sendCard(ctx.sock, ctx.m.chat, 'JSON VALID', [
-        \`Mode: \${mode === 'minify' ? 'Minified' : 'Pretty'}\`,
-        \`Ukuran hasil: \${output.length.toLocaleString('id-ID')} karakter\`,
+        `Mode: ${mode === 'minify' ? 'Minified' : 'Pretty'}`,
+        `Ukuran hasil: ${output.length.toLocaleString('id-ID')} karakter`,
         'Hasil JSON dikirim pada pesan berikutnya.'
       ], { quoted: ctx.m.raw })
-      await sendLongText(ctx.sock, ctx.m.chat, \`\`\`json\\n\${output}\\n\`\`\`, ctx.m.raw)
+      await sendLongText(ctx.sock, ctx.m.chat, '```json\n' + output + '\n```', ctx.m.raw)
     })
   },
   {
@@ -414,7 +414,7 @@ export default [
       if (/^list$/i.test(raw)) {
         const own = [...timers.values()].filter((t) => t.userKey === userKey)
         return sendCard(ctx.sock, ctx.m.chat, 'DAFTAR TIMER', own.length
-          ? own.map((t) => \`#\${t.id} • \${t.label} • sisa \${Math.max(0, Math.ceil((t.dueAt - Date.now()) / 1000))} detik\`)
+          ? own.map((t) => `#${t.id} • ${t.label} • sisa ${Math.max(0, Math.ceil((t.dueAt - Date.now()) / 1000))} detik`)
           : ['Tidak ada timer aktif.'], { quoted: ctx.m.raw })
       }
       const cancel = raw.match(/^cancel\s+([a-z0-9-]+)$/i)
@@ -423,10 +423,10 @@ export default [
         if (!item || item.userKey !== userKey) throw new UtilityError('ID timer tidak ditemukan.')
         clearTimeout(item.timeout)
         timers.delete(item.id)
-        return sendCard(ctx.sock, ctx.m.chat, 'TIMER DIBATALKAN', [\`Timer #\${item.id} dibatalkan.\`], { quoted: ctx.m.raw })
+        return sendCard(ctx.sock, ctx.m.chat, 'TIMER DIBATALKAN', [`Timer #${item.id} dibatalkan.`], { quoted: ctx.m.raw })
       }
       const match = raw.match(/^(\S+)(?:\s+([\s\S]+))?$/)
-      if (!match) throw new UtilityError(\`Format: \${PREFIX()}timer 30s Istirahat\\nLihat: \${PREFIX()}timer list\\nBatalkan: \${PREFIX()}timer cancel <id>\`)
+      if (!match) throw new UtilityError(`Format: ${PREFIX()}timer 30s Istirahat\nLihat: ${PREFIX()}timer list\nBatalkan: ${PREFIX()}timer cancel <id>`)
       const delay = parseDuration(match[1])
       if (!delay || delay < 1000 || delay > 24 * 3600000) throw new UtilityError('Durasi timer minimal 1 detik dan maksimal 24 jam.')
       if (timers.size >= 100) throw new UtilityError('Timer sedang penuh. Coba lagi nanti.')
@@ -437,7 +437,7 @@ export default [
         try {
           await sendCard(ctx.sock, item.chat, 'TIMER SELESAI', [
             item.label,
-            item.sender ? \`Pengingat untuk: @\${item.userKey}\` : 'Hitung mundur selesai.'
+            item.sender ? `Pengingat untuk: @${item.userKey}` : 'Hitung mundur selesai.'
           ], { mentions: item.sender ? [item.sender] : [] })
         } catch {}
         timers.delete(id)
@@ -445,10 +445,10 @@ export default [
       item.timeout.unref?.()
       timers.set(id, item)
       await sendCard(ctx.sock, ctx.m.chat, 'TIMER DIMULAI', [
-        \`Durasi: \${match[1]}\`,
-        \`Pesan: \${label}\`,
-        \`ID: #\${id}\`,
-        \`Kelola: \${PREFIX()}timer list • \${PREFIX()}timer cancel \${id}\`
+        `Durasi: ${match[1]}`,
+        `Pesan: ${label}`,
+        `ID: #${id}`,
+        `Kelola: ${PREFIX()}timer list • ${PREFIX()}timer cancel ${id}`
       ], { quoted: ctx.m.raw })
     })
   }
