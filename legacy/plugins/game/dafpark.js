@@ -73,7 +73,7 @@ requestAnimationFrame(tick);
           const rich = new AIRich(sock).addSection(AIRich.newLayout("Single", {
             __typename: "GenAIaeacdsnwHtmlPrimitive", payload: html, trusted_sources: []
           }))
-          try { await rich.send(m.chat, { quoted: m }); try { await m.react("🐤") } catch {} return { handled: true } }
+          try { await rich.send(m.chat, { quoted: m }); return { handled: true } }
           catch (e) { console.error("[DAFPARK]", e); try { await m.react("✕") } catch {}; return m.reply("✕ Gagal membuka DAF PARK: " + e.message) }
         }
   }
