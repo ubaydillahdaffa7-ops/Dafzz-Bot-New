@@ -95,6 +95,85 @@ async function reactToCommand(sock, m, emoji) {
   }
 }
 
+// ── Deteksi typo command (bukan command publik) ──────────────
+const typoNotices = new Map()
+const TYPO_NOTICE_TTL = 8000
+
+function editDistance(a, b, limit = 3) {
+  if (Math.abs(a.length - b.length) > limit) return limit + 1
+  let prev = Array.from({ length: b.length + 1 }, (_, i) => i)
+  for (let i = 1; i <= a.length; i++) {
+    const curr = [i]
+    let rowMin = i
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1
+      curr[j] = Math.min(curr[j - 1] + 1, prev[j] + 1, prev[j - 1] + cost)
+      if (curr[j] < rowMin) rowMin = curr[j]
+    }
+    if (rowMin > limit) return limit + 1
+    prev = curr
+  }
+  return prev[b.length]
+}
+
+function suggestCommand(typed) {
+  const input = String(typed || '').toLowerCase()
+  if (input.length < 3 || input.length > 32) return null
+  const unique = new Set()
+  let best = null
+  for (const cmd of registry.list) {
+    if (!cmd?.name || cmd.hidden || cmd.customOnly) continue
+    const names = [cmd.name, ...(cmd.alias || [])]
+    for (const rawName of names) {
+      const name = String(rawName || '').toLowerCase()
+      if (!name || unique.has(name)) continue
+      unique.add(name)
+      if (name === input) return null
+      const maxLen = Math.max(input.length, name.length)
+      const limit = maxLen <= 5 ? 2 : maxLen <= 9 ? 3 : 4
+      const distance = editDistance(input, name, limit)
+      const similarity = 1 - distance / maxLen
+      if (distance > limit || similarity < (maxLen <= 5 ? 0.55 : 0.62)) continue
+      if (!best || similarity > best.similarity || (similarity === best.similarity && distance < best.distance)) {
+        best = { cmd, name: cmd.name, similarity, distance }
+      }
+    }
+  }
+  return best
+}
+
+async function handleUnknownCommand(sock, m) {
+  if (!m.text || m.fromMe && !m.sender) return false
+  const source = m.text.trimStart()
+  const prefix = config.prefix.find((p) => source.startsWith(p))
+  if (!prefix) return false
+  const match = source.slice(prefix.length).match(/^(\\S+)(?:\\s|$)/)
+  if (!match) return false
+  const typed = match[1].toLowerCase()
+  if (registry.commands.has(typed)) return false
+  const suggestion = suggestCommand(typed)
+  if (!suggestion) return false
+
+  const key = `${m.chat}:${m.sender}:${typed}`
+  const now = Date.now()
+  if (typoNotices.get(key) > now) return true
+  typoNotices.set(key, now + TYPO_NOTICE_TTL)
+  if (typoNotices.size > 300) {
+    for (const [k, expires] of typoNotices) if (expires <= now) typoNotices.delete(k)
+    while (typoNotices.size > 300) typoNotices.delete(typoNotices.keys().next().value)
+  }
+
+  void reactToCommand(sock, m, '❓')
+  await m.reply(
+    `⌜ COMMAND TIDAK DITEMUKAN ⌟
+> ◦ Perintah : ${prefix}${typed}
+> ◦ Mungkin maksud : ${prefix}${suggestion.name}
+
+Periksa kembali penulisan perintah tersebut.`
+  ).catch((e) => log.warn(`Gagal mengirim saran typo: ${e?.message || e}`))
+  return true
+}
+
 // ── Parse command ───────────────────────────────────────────
 function parseCommand(text, isOwner) {
   const t = text.replace(/^\s+/, '')
@@ -220,7 +299,10 @@ export default async function handler(sock, raw) {
     }
   }
 
-  if (!parsed) return
+  if (!parsed) {
+    if (await handleUnknownCommand(sock, m)) return
+    return
+  }
   const { cmd, command, prefix, text, args } = parsed
 
   // ── Mode bot ──────────────────────────────────────────────
