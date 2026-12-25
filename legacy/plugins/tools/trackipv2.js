@@ -116,6 +116,55 @@ const isPublicIPv4 = ip => {
   handler.register = true;
 
   async function getIPData(ip) {
+      const geoKey = process.env.IPGEOLOCATION_API_KEY?.trim();
+      if (geoKey) {
+          try {
+              const response = await axios.get('https://api.ipgeolocation.io/v3/ipgeo', {
+                  params: { apiKey: geoKey, ip },
+                  timeout: 10000
+              });
+              const data = response.data || {};
+              const loc = data.location || {};
+              const meta = data.country_metadata || {};
+              const asn = data.asn || {};
+              const company = data.company || {};
+              const tz = data.time_zone || {};
+              if (data.ip) {
+                  return {
+                      ip: data.ip,
+                      success: true,
+                      type: 'ipv4',
+                      continent: loc.continent_name,
+                      continent_code: loc.continent_code,
+                      country: loc.country_name,
+                      country_code: loc.country_code2,
+                      flag: { img: loc.country_flag || (loc.country_code2 ? `https://flagcdn.com/w320/${loc.country_code2.toLowerCase()}.png` : '') },
+                      region: loc.state_prov,
+                      region_code: loc.state_code,
+                      city: loc.city,
+                      latitude: Number(loc.latitude),
+                      longitude: Number(loc.longitude),
+                      is_eu: Boolean(loc.is_eu),
+                      postal: loc.zipcode,
+                      calling_code: meta.calling_code || '',
+                      capital: loc.country_capital,
+                      borders: '',
+                      connection: {
+                          asn: asn.as_number || '',
+                          org: asn.organization || company.name || '',
+                          isp: company.name || asn.organization || '',
+                          domain: asn.domain || company.domain || ''
+                      },
+                      timezone: {
+                          id: tz.name || '',
+                          current_time: tz.current_time || ''
+                      }
+                  };
+              }
+          } catch (error) {
+              console.warn('[TRACKIPV2] IPGeolocation provider failed:', error.response?.status || error.message);
+          }
+      }
       const normalizeIPAPI = data => ({
           ip: data.query,
           success: true,
