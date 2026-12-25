@@ -287,7 +287,7 @@ async function convertVideoToAnimatedStickerWebp(videoPath, targetDuration = 15,
             '-loop', '0',
             '-preset', 'picture',
             '-an',
-            '-vsync', '0',
+            // Filter fps=... sudah mengatur frame rate; FFmpeg 9.x tidak menerima -vsync.
             outWebp
         ], { timeout: 120000 });
     };
