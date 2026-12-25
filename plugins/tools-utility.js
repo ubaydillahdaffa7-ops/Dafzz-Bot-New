@@ -2,23 +2,12 @@
 // DAFZZ BOT • Public utility commands
 // Semua fitur tersedia untuk pengguna umum, tanpa API key.
 // ═══════════════════════════════════════════════════════════
-import fs from 'node:fs'
-import path from 'node:path'
 import config from '../config.js'
 import db, { getUser, markDirty, saveDB } from '../lib/database.js'
 import { smallCaps } from '../lib/myfunc.js'
+import { makeReply } from '../lib/reply.js'
 
 const PREFIX = () => config.prefix?.[0] || '.'
-const ANIME_IMAGE = path.join(config.root, 'legacy/assets/brat/bratanime.jpeg')
-let animeBuffer
-
-function getAnimeImage() {
-  if (animeBuffer) return animeBuffer
-  try {
-    if (fs.existsSync(ANIME_IMAGE)) animeBuffer = fs.readFileSync(ANIME_IMAGE)
-  } catch {}
-  return animeBuffer || null
-}
 
 function cardText(title, lines) {
   return [
@@ -28,28 +17,21 @@ function cardText(title, lines) {
     '┃',
     '╰┈┈┈┈┈┈┈┈⬡',
     `> ${config.botName}`
-  ].join('\n')
+  ].join('\\n')
 }
 
+// Gunakan sistem reply global agar seluruh kartu memakai imgdokumen.jpg,
+// thumbnail lokal dan layout dokumen ringkas yang sama dengan tools lain.
 async function sendCard(sock, chat, title, lines, options = {}) {
   const caption = cardText(title, lines)
-  const image = getAnimeImage()
-  const sendOptions = options.quoted ? { quoted: options.quoted } : undefined
-  if (image) {
-    try {
-      await sock.sendMessage(chat, {
-        image,
-        mimetype: 'image/jpeg',
-        caption,
-        ...(options.mentions?.length ? { mentions: options.mentions } : {})
-      }, sendOptions)
-      return
-    } catch {}
-  }
-  await sock.sendMessage(chat, {
-    text: caption,
-    ...(options.mentions?.length ? { mentions: options.mentions } : {})
-  }, sendOptions)
+  const reply = makeReply(sock, {
+    chat,
+    raw: options.quoted,
+    sender: options.mentions?.[0] || '',
+    number: String(options.mentions?.[0] || '').split('@')[0],
+    pushName: ''
+  })
+  await reply(caption, options.mentions || [])
 }
 
 async function sendLongText(sock, chat, text, quoted) {
