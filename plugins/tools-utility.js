@@ -9,6 +9,24 @@ import { makeReply } from '../lib/reply.js'
 
 const PREFIX = () => config.prefix?.[0] || '.'
 
+function getCommandInput(ctx) {
+  const direct = String(ctx.text ?? '').trim()
+  if (direct) return direct
+  const args = Array.isArray(ctx.args) ? ctx.args.join(' ').trim() : ''
+  if (args) return args
+
+  // Fallback untuk serializer/alias yang tidak mengisi ctx.text.
+  const full = String(ctx.m?.text || '').trim()
+  const prefix = String(ctx.prefix || PREFIX())
+  const command = String(ctx.command || ctx.cmd?.name || '').trim()
+  if (!full || !command) return ''
+  const head = prefix + command
+  if (full.toLowerCase() === head.toLowerCase()) return ''
+  return full.toLowerCase().startsWith(head.toLowerCase() + ' ')
+    ? full.slice(head.length).trim()
+    : ''
+}
+
 function cardText(title, lines) {
   return [
     `╭┈┈⬡「 *${smallCaps(title)}* 」`,
@@ -17,7 +35,7 @@ function cardText(title, lines) {
     '┃',
     '╰┈┈┈┈┈┈┈┈⬡',
     `> ${config.botName}`
-  ].join('\\n')
+  ].join('\n')
 }
 
 // Gunakan sistem reply global agar seluruh kartu memakai imgdokumen.jpg,
@@ -223,7 +241,7 @@ export default [
     desc: 'Konversi panjang, berat, suhu, volume, kecepatan, dan data',
     usage: '<angka> <satuan_asal> to <satuan_tujuan>',
     run: (ctx) => executeUtility(ctx, 'KONVERTER SATUAN', async () => {
-      const match = String(ctx.text || '').trim().match(/^(-?\d+(?:[.,]\d+)?)\s+(\S+)\s+(?:to|ke)\s+(\S+)$/i)
+      const match = getCommandInput(ctx).match(/^(-?\d+(?:[.,]\d+)?)\s+(\S+)\s+(?:to|ke)\s+(\S+)$/i)
       if (!match) throw new UtilityError(`Format: ${PREFIX()}unit 100 km to mile\nContoh lain: ${PREFIX()}unit 25 c to f`)
       const value = Number(match[1].replace(',', '.'))
       if (!Number.isFinite(value)) throw new UtilityError('Angka tidak valid.')
@@ -242,7 +260,7 @@ export default [
     desc: 'Buat, lihat, dan batalkan pengingat pribadi',
     usage: '<durasi> <pesan> | list | cancel <id>',
     run: (ctx) => executeUtility(ctx, 'PENGINGAT', async () => {
-      const raw = String(ctx.text || '').trim()
+      const raw = getCommandInput(ctx)
       const userKey = getUserKey(ctx.m)
       if (!userKey) throw new UtilityError('Identitas pengguna tidak terbaca.')
       const user = getUser(userKey)
@@ -289,7 +307,7 @@ export default [
     desc: 'Hitung selisih tanggal atau tanggal setelah sejumlah hari',
     usage: '<tanggal> + <jumlah_hari> | <tanggal_awal> | <tanggal_akhir>',
     run: (ctx) => executeUtility(ctx, 'KALKULATOR TANGGAL', async () => {
-      const raw = String(ctx.text || '').trim()
+      const raw = getCommandInput(ctx)
       const shift = raw.match(/^(.+?)\s+([+-])\s+(\d+)\s*d$/i)
       if (shift) {
         const date = parseDate(shift[1])
@@ -319,7 +337,7 @@ export default [
     desc: 'Cek waktu lokal berbagai kota dan zona waktu dunia',
     usage: '<kota/zona_asal> | <kota/zona_tujuan>',
     run: (ctx) => executeUtility(ctx, 'ZONA WAKTU', async () => {
-      const raw = String(ctx.text || '').trim()
+      const raw = getCommandInput(ctx)
       if (!raw) throw new UtilityError(`Format: ${PREFIX()}timezone Jakarta | Tokyo\nZona IANA juga didukung, contoh Asia/Jakarta | Europe/London.`)
       const parts = raw.split('|').map((s) => s.trim()).filter(Boolean)
       if (parts.length < 2) {
@@ -342,7 +360,7 @@ export default [
     desc: 'Hitung kata, karakter, baris, paragraf, dan estimasi waktu baca',
     usage: '<teks>',
     run: (ctx) => executeUtility(ctx, 'ANALISIS TEKS', async () => {
-      const text = String(ctx.text || ctx.m.quoted?.text || '')
+      const text = getCommandInput(ctx) || String(ctx.m.quoted?.text || '')
       if (!text.trim()) throw new UtilityError(`Format: ${PREFIX()}textstats Tulis teks yang ingin dihitung\nAtau balas pesan dengan ${PREFIX()}textstats.`)
       const words = text.trim().match(/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu) || []
       const chars = [...text].length
@@ -365,7 +383,7 @@ export default [
     desc: 'Validasi dan rapikan JSON menjadi pretty atau minified',
     usage: '[pretty|minify] <json>',
     run: (ctx) => executeUtility(ctx, 'JSON FORMATTER', async () => {
-      let raw = String(ctx.text || ctx.m.quoted?.text || '').trim()
+      let raw = getCommandInput(ctx) || String(ctx.m.quoted?.text || '').trim()
       let mode = 'pretty'
       const modeMatch = raw.match(/^(pretty|minify)\s+([\s\S]+)$/i)
       if (modeMatch) { mode = modeMatch[1].toLowerCase(); raw = modeMatch[2] }
@@ -391,7 +409,7 @@ export default [
     desc: 'Buat hitung mundur, lihat, dan batalkan timer',
     usage: '<durasi> [pesan] | list | cancel <id>',
     run: (ctx) => executeUtility(ctx, 'TIMER', async () => {
-      const raw = String(ctx.text || '').trim()
+      const raw = getCommandInput(ctx)
       const userKey = getUserKey(ctx.m)
       if (/^list$/i.test(raw)) {
         const own = [...timers.values()].filter((t) => t.userKey === userKey)
