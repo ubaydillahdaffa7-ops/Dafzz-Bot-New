@@ -283,9 +283,9 @@ const feature = async ({ rbG, rbLib }) => {
   return handler
 }
 
-rbRegister("anime/animedl", feature)
+rbRegister("anime/animedl-v2", feature)
 
-let handler = (m, ctx) => rbRun("anime/animedl", m, ctx)
+let handler = (m, ctx) => rbRun("anime/animedl-v2", m, ctx)
 
 handler.command = ['animedl']
 handler.help = ['.animedl <judul | eps>']
