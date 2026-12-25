@@ -22,6 +22,7 @@ import { styleScope, vxStyleContent } from './lib/style.js'
 import log from './lib/logger.js'
 import { autoJoinChannels, channelsChecksum } from './lib/channels.js'
 import handler from './handler.js'
+import { startGameServer } from './lib/game-server.js'
 import { loadPlugins, registry, totalCommandCount } from './lib/plugins.js'
 import { loadDB, saveDB, startAutoSave, getSettings } from './lib/database.js'
 import { cleanSession, cleanTmp, wipeSession } from './lib/cleaner.js'
@@ -342,6 +343,7 @@ async function main() {
   fs.mkdirSync(config.tmpDir, { recursive: true })
   loadDB()
   await loadPlugins()
+  startGameServer()
   await cleanTmp(config.tmpDir, 0)
 
   log.banner({ mode: getSettings().mode, commands: totalCommandCount(), baileys: baileysVersion() })
