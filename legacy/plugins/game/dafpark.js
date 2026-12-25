@@ -36,7 +36,7 @@ function start(mode){name=(document.getElementById("player").value||"Pemain").tr
 document.getElementById("solo").onclick=()=>start("solo");document.getElementById("create").onclick=()=>start("create");document.getElementById("join").onclick=()=>start("join");
 function setMove(d,on){if(d<0)keys.left=on;else keys.right=on;if(on)face=d}
 document.querySelectorAll("[data-move]").forEach(b=>{const d=+b.dataset.move;b.addEventListener("pointerdown",e=>{e.preventDefault();b.setPointerCapture(e.pointerId);setMove(d,true)});["pointerup","pointercancel","lostpointercapture"].forEach(v=>b.addEventListener(v,()=>setMove(d,false)))});
-function puff(px,py,e){effects.push({x:px,y:py,t:28,e:"burst"})
+function puff(px,py,e){effects.push({x:px,y:py,t:28,e:"burst"})}
 function damagePlayer(amount,kb){if(invuln>0)return;hp=Math.max(0,hp-amount);invuln=85;vx=kb;vy=-5;face=kb<0?1:-1;puff(x,y-15,"burst");status.textContent="KENA SERANGAN! NYAWA "+hp+"/3";if(hp===0){hp=3;x=70;y=floor-14;vx=0;status.textContent="KAMU KALAH • NYAWA DIPULIHKAN"}}
 function hitBot(bot,damage,kb){if(bot.hp<=0)return;bot.hp=Math.max(0,bot.hp-damage);bot.vx=kb;bot.stun=24;bot.flash=12;puff(bot.x,bot.y-18,"burst");if(bot.hp===0){score++;document.getElementById("score").textContent=score+" KO";setTimeout(()=>{bot.x=350+Math.random()*70;bot.hp=bot.maxHp;bot.stun=35},800)}}
 function action(a){if(a==="jump"&&ground){vy=-10.5;ground=false}if(a==="bomb")bombs.push({x:x+face*12,y:y-8,vx:face*2.8,vy:-4.8,t:75,owner:"me"});if(a==="gun")bullets.push({x:x+face*15,y:y-19,vx:face*8,t:48,owner:"me"});if(a==="punch"){bots.forEach(b=>{if(b.hp>0&&Math.abs(b.x-x)<48&&Math.abs(b.y-y)<35&&((b.x-x)*face)>-8)hitBot(b,1,face*7)})}send({type:"action",action:a});}
