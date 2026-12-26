@@ -53,8 +53,31 @@ const THROW_VX_MULT = 1.6;
 const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d');
 ctx.imageSmoothingEnabled = false;
-const PIXEL_SCALE = 2; // render at 2× — characters appear twice as large relative to screen
-const W = canvas.width / PIXEL_SCALE, H = canvas.height / PIXEL_SCALE; // logical viewport in game units
+const PIXEL_SCALE = 2;
+let W = 480, H = 270;
+function resizeGameCanvas(){
+  const stage = document.getElementById('stage');
+  const rect = stage.getBoundingClientRect();
+  const cssW = Math.max(280, rect.width || window.innerWidth);
+  const cssH = Math.max(240, rect.height || window.innerHeight);
+  const nextW = Math.max(560, Math.round(cssW * PIXEL_SCALE));
+  const nextH = Math.max(480, Math.round(cssH * PIXEL_SCALE));
+  if(canvas.width !== nextW || canvas.height !== nextH){
+    canvas.width = nextW;
+    canvas.height = nextH;
+    W = canvas.width / PIXEL_SCALE;
+    H = canvas.height / PIXEL_SCALE;
+    ctx.imageSmoothingEnabled = false;
+  }
+}
+resizeGameCanvas();
+if(typeof ResizeObserver !== 'undefined'){
+  const gameResizeObserver = new ResizeObserver(resizeGameCanvas);
+  gameResizeObserver.observe(document.getElementById('stage'));
+}
+window.addEventListener('resize', resizeGameCanvas, {passive:true});
+window.addEventListener('orientationchange', () => setTimeout(resizeGameCanvas, 120), {passive:true});
+if(window.visualViewport) window.visualViewport.addEventListener('resize', resizeGameCanvas, {passive:true});
 
 // Keys tracked by physical KeyboardEvent.code (layout-independent, rebindable)
 const keys = new Set();
