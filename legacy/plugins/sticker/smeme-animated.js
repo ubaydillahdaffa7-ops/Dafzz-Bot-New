@@ -7,7 +7,7 @@
 
 const axios = require('axios');
 const config = require('../../settings');
-const { upload, sniff } = require('../../lib/uploader');
+const { upload, sniff, ORDER } = require('../../lib/uploader');
 const { downloadMediaMessage, getContentType } = require('@whiskeysockets/baileys');
 
 const pluginConfig = {
@@ -91,12 +91,30 @@ async function handler(m, { sock }) {
     if (!String(imageType.mime || '').startsWith('image/')) {
       throw new Error('File yang dikirim bukan gambar yang didukung.');
     }
-    const imageUrl = await upload(imageBuffer, {
-      filename: `smeme-input.${imageType.ext || 'jpg'}`,
-      mime: imageType.mime
-    });
+    let memeBuffer = null;
+    const failures = [];
 
-    const memeBuffer = await renderMeme(imageUrl, top, bottom);
+    // Beberapa host upload menghalangi fetch dari server Memegen (HTTP 415).
+    // Coba provider satu per satu sampai Memegen benar-benar berhasil membaca gambar.
+    for (const host of ORDER) {
+      try {
+        const imageUrl = await upload(imageBuffer, {
+          filename: `smeme-input.${imageType.ext || 'jpg'}`,
+          mime: imageType.mime,
+          hosts: [host]
+        });
+        memeBuffer = await renderMeme(imageUrl, top, bottom);
+        break;
+      } catch (error) {
+        const status = error?.response?.status;
+        failures.push(`${host}: ${status ? `HTTP ${status}` : error?.message || 'gagal'}`);
+        console.warn(`[smeme] Provider ${host} tidak dapat dipakai Memegen:`, error?.message || error);
+      }
+    }
+
+    if (!memeBuffer) {
+      throw new Error(`Semua host gambar gagal dibaca Memegen (${failures.join('; ')}). Coba lagi nanti.`);
+    }
     const stickerConfig = config.sticker || {};
     await sock.sendImageAsSticker(m.chat, memeBuffer, m, {
       packname: stickerConfig.packname || config.packname || 'DAFZZ BOT',
