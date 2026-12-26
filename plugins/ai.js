@@ -110,7 +110,7 @@ async function askAI(prompt) {
 export default [
   {
     name: 'ai',
-    alias: ['ask', 'gpt', 'chatgpt'],
+    alias: ['gpt', 'chatgpt'],
     category: 'ai',
     desc: 'Tanya jawab dengan AI',
     usage: '<pertanyaan>',
