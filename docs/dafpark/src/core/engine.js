@@ -1275,7 +1275,7 @@ function levelComplete(){
     body += `</div>`;
   }
   if(isLast){
-    body += `<div style="font-size:13px;margin-top:10px;color:#5a4a2a;">🏁 Total run: <b>${fmtTotalTime(totalRun)}</b>${newBestRun?' <b>— NEW RECORD!</b>':(save.bestRunTime!==undefined?` (best ${fmtTotalTime(save.bestRunTime)})`:'')}</div>`;
+    body += `<div style="font-size:13px;margin-top:10px;color:#5a4a2a;">TOTAL WAKTU: <b>${fmtTotalTime(totalRun)}</b>${newBestRun?' <b>— NEW RECORD!</b>':(save.bestRunTime!==undefined?` (best ${fmtTotalTime(save.bestRunTime)})`:'')}</div>`;
   }
   // ── Infinite mode override ──
   if(typeof isInfiniteMode === 'function' && isInfiniteMode()){
