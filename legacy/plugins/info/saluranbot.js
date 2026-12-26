@@ -43,9 +43,9 @@ module.exports = __vx.plugin("main/saluranbot", __meta, async function () {
   
   async function handler(m, { sock }) {
   
-      const chBot = 'https://whatsapp.com/channel/0029VbE7ZOaBKfiAt0K1qB0b'
-      const chOwner = 'https://whatsapp.com/channel/0029VbE7ZOaBKfiAt0K1qB0b'
-      const chSticker = 'https://whatsapp.com/channel/0029VbE7ZOaBKfiAt0K1qB0b'
+      const chBot = 'https://whatsapp.com/channel/0029Vb93ACfISTkOOZTWHD0Z'
+      const chOwner = 'https://whatsapp.com/channel/0029Vb93ACfISTkOOZTWHD0Z'
+      const chSticker = 'https://whatsapp.com/channel/0029Vb93ACfISTkOOZTWHD0Z'
   
       // [img] ambil gambar
       const imgPath = path.join(process.cwd(), 'assets', 'images', 'dinomd2.jpg')
@@ -95,21 +95,21 @@ module.exports = __vx.plugin("main/saluranbot", __meta, async function () {
                   {
                       name: 'cta_url',
                       buttonParamsJson: JSON.stringify({
-                          display_text: '<3 Join Saluran Bot',
+                          display_text: 'Ikuti Saluran DAFZZ',
                           url: chBot
                       })
                   },
                   {
                       name: 'cta_url',
                       buttonParamsJson: JSON.stringify({
-                          display_text: '[owner] Saluran Owner',
+                          display_text: 'Saluran DAFZZ',
                           url: chOwner
                       })
                   },
                   {
                       name: 'cta_url',
                       buttonParamsJson: JSON.stringify({
-                          display_text: '[aktivitas] Sticker DAFZZ BOT',
+                          display_text: 'Saluran DAFZZ',
                           url: chSticker
                       })
                   }
