@@ -148,7 +148,7 @@ function updateStatsLine(){
   const cleared = save.levelsCleared.length;
   const totalLevels = LEVELS.length;
   let extra = '';
-  if(save.bestRunTime!==undefined){ extra = ` · 🏁 best run: ${fmtTotalTime(save.bestRunTime)}`; }
+  if(save.bestRunTime!==undefined){ extra = ` · rekor terbaik: ${fmtTotalTime(save.bestRunTime)}`; }
   const bank = save.gemsBank||0;
   document.getElementById('statsLine').innerHTML = `◆ Bank: ${bank} · Total gems: ${save.totalGems} · Levels cleared: ${cleared} / ${totalLevels}${extra}`;
 }
