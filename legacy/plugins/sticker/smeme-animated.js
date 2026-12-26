@@ -5,9 +5,9 @@
 -_-_-_-_-_-( Jangan hapus Credit )_-_-_-_-_-_-_-
 */
 
-const sharp = require("sharp");
+const Jimp = require('jimp');
 const config = require('../../settings');
-const { downloadMediaMessage, getContentType } = require("@whiskeysockets/baileys");
+const { downloadMediaMessage, getContentType } = require('@whiskeysockets/baileys');
 
 const pluginConfig = {
   name: 'smeme-animated',
@@ -20,16 +20,7 @@ const pluginConfig = {
   energi: 2,
 };
 
-function escapeXml(value) {
-  return String(value)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&apos;');
-}
-
-function wrapText(value, maxChars = 18) {
+function wrapText(value, maxChars = 20) {
   const words = String(value || '').trim().split(/\s+/).filter(Boolean);
   const lines = [];
   let line = '';
@@ -47,32 +38,43 @@ function wrapText(value, maxChars = 18) {
   return lines.slice(0, 4);
 }
 
-function makeTextBlock(value, position) {
-  const lines = wrapText(value);
-  if (!lines.length) return '';
+async function drawMeme(buffer, top, bottom) {
+  const image = await Jimp.read(buffer);
+  image.contain(512, 512);
 
-  const longest = Math.max(...lines.map(line => line.length));
-  const fontSize = Math.max(20, Math.min(54, Math.floor(440 / longest)));
-  const lineHeight = Math.round(fontSize * 1.08);
-  const startY = position === 'top'
-    ? 18 + fontSize
-    : 512 - 18 - (lines.length - 1) * lineHeight;
+  const canvas = new Jimp(512, 512, 0x00000000);
+  canvas.composite(image, Math.round((512 - image.bitmap.width) / 2), Math.round((512 - image.bitmap.height) / 2));
 
-  const tspans = lines.map((line, index) =>
-    `<tspan x="256" y="${startY + index * lineHeight}">${escapeXml(line)}</tspan>`
-  ).join('');
+  const blackFont = await Jimp.loadFont(Jimp.FONT_SANS_32_BLACK);
+  const whiteFont = await Jimp.loadFont(Jimp.FONT_SANS_32_WHITE);
 
-  return `<text text-anchor="middle" font-family="Impact,Arial Black,sans-serif"
-    font-size="${fontSize}" font-weight="900" fill="#fff" stroke="#000"
-    stroke-width="${Math.max(3, Math.round(fontSize / 10))}"
-    stroke-linejoin="round" paint-order="stroke">${tspans}</text>`;
-}
+  const drawBlock = (value, position) => {
+    const lines = wrapText(value);
+    if (!lines.length) return;
 
-function buildOverlay(top, bottom) {
-  return Buffer.from(`<svg width="512" height="512" viewBox="0 0 512 512">
-    ${makeTextBlock(top, 'top')}
-    ${makeTextBlock(bottom, 'bottom')}
-  </svg>`);
+    const lineHeight = 38;
+    const totalHeight = lines.length * lineHeight;
+    const startY = position === 'top' ? 8 : 504 - totalHeight;
+
+    lines.forEach((line, index) => {
+      const y = startY + index * lineHeight;
+      const options = {
+        text: line.toUpperCase(),
+        alignmentX: Jimp.HORIZONTAL_ALIGN_CENTER,
+        alignmentY: Jimp.VERTICAL_ALIGN_MIDDLE
+      };
+
+      // Lapisan hitam di belakang memberi efek outline sederhana.
+      for (const [dx, dy] of [[-2, 0], [2, 0], [0, -2], [0, 2]]) {
+        canvas.print(blackFont, dx, y + dy, options, 512, lineHeight);
+      }
+      canvas.print(whiteFont, 0, y, options, 512, lineHeight);
+    });
+  };
+
+  drawBlock(top, 'top');
+  drawBlock(bottom, 'bottom');
+  return canvas.getBufferAsync(Jimp.MIME_PNG);
 }
 
 async function handler(m, { sock }) {
@@ -82,46 +84,34 @@ async function handler(m, { sock }) {
   }
 
   const [top, bottom] = text.split('|', 2).map(value => value.trim());
-  if (!top && !bottom) {
-    return m.reply('▲ Isi minimal salah satu teks meme.');
-  }
+  if (!top && !bottom) return m.reply('▲ Isi minimal salah satu teks meme.');
 
-  const msg = m.message;
+  const quotedRaw = m.quoted?.raw || m.quoted;
+  const currentRaw = m.raw || m.message;
   const isQuotedImage = !!m.quoted && (
-    getContentType(m.quoted.message) === 'imageMessage' ||
+    getContentType(quotedRaw?.message) === 'imageMessage' ||
     m.quoted.mtype === 'imageMessage'
   );
-  const isImage = getContentType(msg) === 'imageMessage' || m.mtype === 'imageMessage';
+  const isImage = getContentType(currentRaw?.message) === 'imageMessage' ||
+    getContentType(currentRaw) === 'imageMessage' ||
+    m.mtype === 'imageMessage';
 
   if (!isImage && !isQuotedImage) {
     return m.reply(`▲ Reply gambar dengan caption ${m.prefix}${m.command} atas|bawah`);
   }
 
   try {
-    const targetMsg = isQuotedImage ? m.quoted : m;
-    const buffer = await downloadMediaMessage(
-      targetMsg,
-      'buffer',
-      {},
-      { logger: console }
-    );
+    const targetMsg = isQuotedImage ? quotedRaw : currentRaw;
+    const buffer = await downloadMediaMessage(targetMsg, 'buffer', {}, { logger: console });
 
     if (!Buffer.isBuffer(buffer) || buffer.length < 16) {
       throw new Error('Gambar tidak berhasil diunduh atau kosong.');
     }
 
-    const overlay = buildOverlay(top, bottom);
-    const memeBuffer = await sharp(buffer, { failOn: 'none' })
-      .rotate()
-      .resize(512, 512, {
-        fit: 'contain',
-        background: { r: 0, g: 0, b: 0, alpha: 0 }
-      })
-      .composite([{ input: overlay, blend: 'over' }])
-      .png()
-      .toBuffer();
-
+    const memeBuffer = await drawMeme(buffer, top, bottom);
     const stickerConfig = config.sticker || {};
+
+    // Adapter legacy mengubah PNG ke WebP memakai FFmpeg + node-webpmux.
     await sock.sendImageAsSticker(m.chat, memeBuffer, m, {
       packname: stickerConfig.packname || config.packname || 'DAFZZ BOT',
       author: stickerConfig.author || config.author || 'DAFZZ BOT'
