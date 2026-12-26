@@ -117,7 +117,7 @@ function askExpand(query) {
 
 function askScore(queryTerms, queryText, command, category) {
   const name = askNormalize(command.name)
-  const aliases = (command.alias || []).map(askNormalize)
+  const aliases = (Array.isArray(command.alias) ? command.alias : []).map(askNormalize)
   const description = askNormalize(command.desc || command.description || '')
   const usage = askNormalize(command.usage || '')
   const cat = askNormalize(category?.title || command.category || '')
@@ -145,10 +145,14 @@ function askScore(queryTerms, queryText, command, category) {
   return score
 }
 
+function getAskCommandSource() {
+  return [...new Set([...registry.commands.values()])]
+    .filter((cmd) => cmd && cmd.name && !cmd.hidden && !cmd.customOnly)
+}
+
 function searchAskFeatures(ctx, query) {
   const { normalized, terms } = askExpand(query)
-  const source = [...new Map(registry.list.filter((cmd) => cmd && cmd.name && !cmd.hidden && !cmd.customOnly)
-    .map((cmd) => [String(cmd.name).toLowerCase(), cmd])).values()]
+  const source = getAskCommandSource()
   const results = source.map((cmd) => {
     const category = config.menuCategories.find((item) => item.categories.includes(String(cmd.category || '').toLowerCase()))
     const score = askScore(terms, normalized, cmd, category)
@@ -173,7 +177,7 @@ async function runAsk(ctx) {
   const lines = [
     '╭┈┈⬡「 *ᴅᴀғᴢᴢ ғᴇᴀᴛᴜʀᴇ sᴇᴀʀᴄʜ* 」',
     `┃ 🔎 ᴘᴇɴᴄᴀʀɪᴀɴ : ${query.slice(0, 100)}`,
-    `┃ ✧ ᴛᴏᴛᴀʟ ᴅɪɪɴᴅᴇᴋs : ${registry.list.filter((cmd) => cmd && cmd.name && !cmd.hidden).length} command`,
+    `┃ ✧ ᴛᴏᴛᴀʟ ᴅɪɪɴᴅᴇᴋs : ${getAskCommandSource().length} command`,
     '┃'
   ]
   if (results.length) {
