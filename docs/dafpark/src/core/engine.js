@@ -21,6 +21,7 @@ const DASH_SPD = 5.5, DASH_MS = 150, DASH_COOLDOWN_MS = 550;
 const ENEMY_SPEED = 0.55;
 const FLYER_AMP = 22, FLYER_SPEED = 0.02;
 const SHOOT_INTERVAL = 1700, BULLET_SPD = 1.6;
+const TURRET_SHOT_RANGE = 220; // world units; about 12 tiles
 const MAX_HP = 100, HIT_DAMAGE = 25;
 const HEAD_BOUNCE_V = -9.5;
 const MAX_PLAYER_DIST = 260;
@@ -609,7 +610,7 @@ function update(dt){
         const tgt=nearestPlayerInShotRange(e.x+e.w/2,e.y+e.h/2);
         if(tgt){
           const dir=tgt.x<e.x?-1:1;
-          bullets.push({x:e.x+e.w/2,y:e.y+4,vx:dir*BULLET_SPD,vy:0,w:4,h:4,life:Math.ceil(Math.max(TS,W)/BULLET_SPD)});
+          bullets.push({x:e.x+e.w/2,y:e.y+4,vx:dir*BULLET_SPD,vy:0,w:4,h:4,life:Math.ceil(TURRET_SHOT_RANGE/BULLET_SPD)});
           sfxShoot();
         }
       }
@@ -844,7 +845,7 @@ function update(dt){
   // game over when out of lives and everyone dead
   if(lives<=0 && players.every(p=>p.dead)){
     gameState='dead'; stopMusic();
-    showBanner('GAME OVER!','Out of lives.','RESTART','MENU',false);
+    showBanner('PERMAINAN SELESAI','Nyawa habis. Coba lagi dari awal.','ULANGI','MENU',false);
   }
 
   if(cam.shake>0){ cam.shake*=0.9; if(cam.shake<0.1) cam.shake=0; }
@@ -1264,7 +1265,7 @@ function levelComplete(){
   gameState='levelClear'; stopMusic(); sfxWin();
   const totalP = players.reduce((s,p)=>s+p.gems,0);
   let body = `<div style="font-size:13px;margin:8px 0;">⏱ ${elapsed.toFixed(2)}s ${prev!==undefined && elapsed<prev?'<b>(NEW BEST!)</b>':prev!==undefined?`(best ${prev.toFixed(2)}s)`:''}</div>`;
-  body += `<div style="font-size:12px;">Gems collected: ${totalP} / ${totalGems}</div>`;
+  body += `<div style="font-size:12px;">Kristal terkumpul: ${totalP} / ${totalGems}</div>`;
   // Medals earned this level (all earned so far, with new ones highlighted)
   const earnedNow = newMedals;
   const allMeds = medalsFor(lvl);
@@ -1293,7 +1294,7 @@ function levelComplete(){
   // ── Infinite mode override ──
   if(typeof isInfiniteMode === 'function' && isInfiniteMode()){
     const infBody = infiniteLevelClearBody ? infiniteLevelClearBody() : '';
-    document.getElementById('bannerTitle').textContent = `∞ FLOOR ${(typeof infiniteLevelIndex==='function'?infiniteLevelIndex():0)+1} CLEAR!`;
+    document.getElementById('bannerTitle').textContent = `∞ FLOOR ${(typeof infiniteLevelIndex==='function'?infiniteLevelIndex():0)+1} SELESAI!`;
     document.getElementById('bannerText').innerHTML = LEVELS[lvl] ? LEVELS[lvl].name : '';
     document.getElementById('bannerBody').innerHTML = body + infBody;
     document.getElementById('modeRow').style.display='none';
@@ -1304,7 +1305,7 @@ function levelComplete(){
     updateStatsLine();
     return;
   }
-  document.getElementById('bannerTitle').textContent = isLast ? 'YOU BEAT THE GAME!' : `LEVEL ${lvl+1} CLEAR!`;
+  document.getElementById('bannerTitle').textContent = isLast ? 'PETUALANGAN SELESAI!' : `LEVEL ${lvl+1} CLEAR!`;
   document.getElementById('bannerText').innerHTML = LEVELS[lvl].name;
   // M6.2: append race results if in race mode
   if(typeof lobbyIsActive==='function' && lobbyIsActive() && typeof renderRaceResultsInBanner==='function'){
@@ -1312,7 +1313,7 @@ function levelComplete(){
   }
   document.getElementById('bannerBody').innerHTML = body;
   document.getElementById('modeRow').style.display='none';
-  document.getElementById('primaryBtn').textContent = isLast ? 'WORLD MAP' : 'NEXT LEVEL';
+  document.getElementById('primaryBtn').textContent = isLast ? 'PETA DUNIA' : 'LEVEL BERIKUTNYA';
   document.getElementById('secondaryBtn').style.display = '';
   document.getElementById('secondaryBtn').textContent = 'WORLD MAP';
   document.getElementById('banner').style.display='flex';
@@ -1328,15 +1329,13 @@ function tryHeadBounce(bouncer,target){
 function nearestPlayerTo(x,y){ let best=null,bd=Infinity; for(const p of players){ if(p.dead||p.carried) continue; const d=(p.x-x)*(p.x-x)+(p.y-y)*(p.y-y); if(d<bd){bd=d; best=p;} } return best; }
 function nearestPlayerInShotRange(x,y){
   let best=null,bd=Infinity;
-  const maxX=Math.max(TS,W);
-  const maxY=Math.max(TS,H);
+  const rangeSq=TURRET_SHOT_RANGE*TURRET_SHOT_RANGE;
   for(const p of players){
     if(p.dead||p.carried) continue;
-    const dx=Math.abs((p.x+p.w/2)-(x));
-    const dy=Math.abs((p.y+p.h/2)-(y));
-    // Ranged enemies only acquire targets within one visible screen.
-    if(dx>maxX||dy>maxY) continue;
+    const dx=(p.x+p.w/2)-x;
+    const dy=(p.y+p.h/2)-y;
     const d=dx*dx+dy*dy;
+    if(d>rangeSq) continue;
     if(d<bd){bd=d;best=p;}
   }
   return best;
@@ -1651,16 +1650,19 @@ function getWorldZoom(){
   const levelHeight=Math.max(TS,mapH*TS);
   // Landscape stays at native scale; portrait scales the world to use the
   // available height. Cap zoom to keep pixel art readable on very tall phones.
-  return Math.max(1,Math.min(6.5,H/levelHeight));
+  return Math.max(1,H/levelHeight);
 }
 function draw(){
   ctx.save();
-  ctx.scale(PIXEL_SCALE, PIXEL_SCALE);
+  // Reset transforms after viewport/orientation changes so the world cannot
+  // be pushed outside the visible canvas by a stale mobile transform.
+  ctx.setTransform(PIXEL_SCALE,0,0,PIXEL_SCALE,0,0);
+  ctx.clearRect(0,0,canvas.width,canvas.height);
   drawBackground(currentBiome());
   const zoom=getWorldZoom();
-  // Scale only the world layer. HUD and touch controls are DOM overlays and
-  // therefore remain crisp, correctly sized and pinned to the screen edges.
-  ctx.scale(zoom,zoom);
+  // Fit the level height to the available viewport; the camera follows the
+  // player horizontally while preserving a stable vertical view.
+  ctx.setTransform(PIXEL_SCALE*zoom,0,0,PIXEL_SCALE*zoom,0,0);
   const sh = reducedMotion()?0:cam.shake;
   const shX=sh?(Math.random()-0.5)*sh:0, shY=sh?(Math.random()-0.5)*sh:0;
   const camX=Math.floor(cam.x+shX), camY=Math.floor(cam.y+shY);
@@ -1730,6 +1732,7 @@ function draw(){
     ctx.globalAlpha = 1;
   }
   ctx.textAlign='left';
+  ctx.setTransform(PIXEL_SCALE,0,0,PIXEL_SCALE,0,0);
   drawWeather(camX,camY);
   drawTransition();
   ctx.restore();
