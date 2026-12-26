@@ -239,6 +239,58 @@ body{display:block;width:100vw;height:100vh;height:100dvh;min-height:100svh}
 @media(max-width:420px){#p2Hud{display:none}.hud .center{position:absolute;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 6px)}}
 @media(max-height:500px){#dafMobile{bottom:3px}#dafMobile button{height:40px;width:44px}#dafMobile button[data-key="Space"]{height:48px;width:54px}.hud{padding-top:3px}.banner .card{max-height:90dvh;padding:8px}}
 
+
+/* Responsive UI polish: keep every control inside its own hitbox. */
+#stage, #stage *{box-sizing:border-box}
+#stage button{
+  max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere;
+  line-height:1.15;letter-spacing:clamp(0px,.07em,1px)!important;
+  font-size:clamp(8px,1.65vw,12px)!important;
+}
+#stage .banner .card{
+  width:min(92vw,520px);min-width:0;max-width:calc(100vw - 24px);
+  max-height:calc(100dvh - 24px);overflow-y:auto;
+  padding:clamp(10px,2.2vw,20px);
+}
+#stage .banner h2{font-size:clamp(15px,3.8vw,22px);letter-spacing:clamp(0px,.08em,1.5px)}
+#stage .banner p,#stage .banner .sub{font-size:clamp(9px,1.5vw,11px);line-height:1.45}
+#stage .banner .row{display:flex;flex-wrap:wrap;gap:6px}
+#stage .banner .row button{flex:1 1 92px;padding:8px 7px}
+#stage .pmbtn{font-size:clamp(9px,1.7vw,12px)!important;letter-spacing:0!important;padding:9px 10px;gap:6px}
+#stage .lvl-name{font-size:clamp(10px,1.8vw,13px)}
+#stage .lvl-num{font-size:clamp(11px,1.9vw,14px)}
+#stage .lvl-status,#stage .lvl-meta,#stage .lvl-detail{font-size:clamp(8px,1.35vw,10px)}
+#stage .lvl-play{font-size:clamp(8px,1.4vw,10px)!important;letter-spacing:0!important;padding:5px 8px}
+#stage .medal-list .mlabel,#stage .medal-list .mdesc{font-size:clamp(8px,1.3vw,10px)}
+#dafMobile{left:0;right:0;bottom:max(12px,env(safe-area-inset-bottom));padding:0 clamp(12px,4vw,28px);gap:clamp(14px,5vw,44px)}
+#dafMobile .cluster{gap:clamp(8px,2vw,14px)}
+#dafMobile button{
+  width:clamp(48px,7vw,68px);height:clamp(48px,7vw,68px);
+  padding:0;border-radius:12px;font-size:clamp(24px,4vw,34px)!important;
+  font-family:ui-monospace,monospace;font-weight:700;line-height:1;
+  white-space:nowrap;overflow:hidden;overflow-wrap:normal;
+}
+#dafMobile button[data-key="Space"]{width:clamp(54px,8vw,76px);height:clamp(54px,8vw,76px)}
+#dafMobile button[data-key="ShiftLeft"]{background:#ffd866;color:#0b1020}
+@media(max-width:600px){
+ #stage .banner .card{max-width:calc(100vw - 20px);padding:10px}
+ #stage .banner .row button{flex:1 1 42%;font-size:9px!important;padding:7px 5px}
+ #stage .map-grid{grid-template-columns:1fr;gap:7px}
+ #stage .lvl-card{padding:7px 8px;gap:3px}
+ #stage .lvl-name{font-size:10px}
+ #stage .medal{width:15px;height:15px;font-size:8px}
+ #stage .lc-medals .medal{width:20px;height:20px;font-size:10px}
+ #stage .set-row{grid-template-columns:minmax(80px,1fr) minmax(70px,1.4fr) 34px;gap:5px}
+ #stage .bind-grid{grid-template-columns:1fr 1fr}
+ #stage .ed-sidebar{width:92px;min-width:92px}
+ #dafMobile{padding:0 12px;bottom:max(9px,env(safe-area-inset-bottom))}
+}
+@media(max-height:480px){
+ #dafMobile{bottom:4px}
+ #dafMobile button{width:44px;height:44px}
+ #dafMobile button[data-key="Space"]{width:50px;height:50px}
+}
+
 </style>
 </head>
 <body>
@@ -326,33 +378,33 @@ body{display:block;width:100vw;height:100vh;height:100dvh;min-height:100svh}
         <div class="sub" id="bannerSub">Gerakkan burung, lompat antarplatform, kumpulkan kristal, dan hindari musuh.</div>
       </div>
     </div>
-  <div id="dafMobile" aria-label="Kontrol DAF PARK"><div class="cluster"><button type="button" data-key="ArrowLeft" aria-label="Kiri">◀</button><button type="button" data-key="ArrowRight" aria-label="Kanan">▶</button><button type="button" data-key="ArrowDown" aria-label="Turun">TURUN</button></div><div class="cluster"><button type="button" data-key="ShiftLeft" aria-label="Lari cepat">DASH</button><button type="button" data-key="Space" aria-label="Lompat">LOMPAT</button></div></div></div>
+  <div id="dafMobile" aria-label="Kontrol DAF PARK"><div class="cluster"><button type="button" data-key="ArrowLeft" aria-label="Kiri" title="Kiri">←</button><button type="button" data-key="ArrowRight" aria-label="Kanan" title="Kanan">→</button></div><div class="cluster"><button type="button" data-key="ShiftLeft" aria-label="Dash" title="Dash">↗</button><button type="button" data-key="Space" aria-label="Lompat" title="Lompat">↑</button></div></div></div>
 <script>
   // Single source of truth for the build version. Bump this and everything updates.
-  window.VERSION = 22;
+  window.VERSION = 23;
   document.getElementById('docTitle').textContent = "DAF PARK v" + window.VERSION;
   document.getElementById('versionTag').innerHTML = 'DAF&nbsp;PARK&nbsp;·&nbsp;GROVE&nbsp;v' + window.VERSION;
 </script>
 <!-- Load order matters: data/helpers first, then systems, then engine, then UI layers on top. -->
-<script src="src/core/levels.js?v=22"></script>
-<script src="src/core/audio.js?v=22"></script>
-<script src="src/ui/settings.js?v=22"></script>
-<script src="src/core/physics.js?v=22"></script>
-<script src="src/core/entities.js?v=22"></script>
-<script src="src/features/ghost.js?v=22"></script>
-<script src="src/core/procgen.js?v=22"></script>
-<script src="src/multiplayer/netcode.js?v=22"></script>
-<script src="src/multiplayer/coop.js?v=22"></script>
+<script src="src/core/levels.js?v=23"></script>
+<script src="src/core/audio.js?v=23"></script>
+<script src="src/ui/settings.js?v=23"></script>
+<script src="src/core/physics.js?v=23"></script>
+<script src="src/core/entities.js?v=23"></script>
+<script src="src/features/ghost.js?v=23"></script>
+<script src="src/core/procgen.js?v=23"></script>
+<script src="src/multiplayer/netcode.js?v=23"></script>
+<script src="src/multiplayer/coop.js?v=23"></script>
 <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
-<script src="src/multiplayer/lobby.js?v=22"></script>
-<script src="src/multiplayer/lobby-ui.js?v=22"></script>
-<script src="src/features/customization.js?v=22"></script>
-<script src="src/features/achievements.js?v=22"></script>
-<script src="src/features/scorecard.js?v=22"></script>
-<script src="src/features/cutscenes.js?v=22"></script>
-<script src="src/core/engine.js?v=22"></script>
-<script src="src/features/editor.js?v=22"></script>
-<script src="src/ui/ui.js?v=22"></script>
-<script src="src/ui/menu.js?v=22"></script>
+<script src="src/multiplayer/lobby.js?v=23"></script>
+<script src="src/multiplayer/lobby-ui.js?v=23"></script>
+<script src="src/features/customization.js?v=23"></script>
+<script src="src/features/achievements.js?v=23"></script>
+<script src="src/features/scorecard.js?v=23"></script>
+<script src="src/features/cutscenes.js?v=23"></script>
+<script src="src/core/engine.js?v=23"></script>
+<script src="src/features/editor.js?v=23"></script>
+<script src="src/ui/ui.js?v=23"></script>
+<script src="src/ui/menu.js?v=23"></script>
 <script>(()=>{const root=document.getElementById('dafMobile');if(!root)return;const active=new Map();const key=(type,code)=>window.dispatchEvent(new KeyboardEvent(type,{code,key:code==='Space'?' ':code.replace(/^Arrow/,''),bubbles:true,cancelable:true}));const release=(b,id)=>{const code=active.get(id);if(!code)return;active.delete(id);b.classList.remove('pressed');if(![...active.values()].includes(code))key('keyup',code)};root.querySelectorAll('button[data-key]').forEach(b=>{b.addEventListener('contextmenu',e=>e.preventDefault());b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();const code=b.dataset.key;if(active.has(e.pointerId))return;active.set(e.pointerId,code);b.classList.add('pressed');try{b.setPointerCapture(e.pointerId)}catch(_){}key('keydown',code)});['pointerup','pointercancel','lostpointercapture'].forEach(t=>b.addEventListener(t,e=>{e.preventDefault();e.stopPropagation();release(b,e.pointerId)}))});const clear=()=>{for(const [id,code] of active)key('keyup',code);active.clear();root.querySelectorAll('.pressed').forEach(b=>b.classList.remove('pressed'))};window.addEventListener('blur',clear);document.addEventListener('visibilitychange',()=>{if(document.hidden)clear()});const sync=()=>{const playing=typeof gameState!=='undefined'&&gameState==='play';if(root.style.display!==(playing?'flex':'none'))root.style.display=playing?'flex':'none';requestAnimationFrame(sync)};requestAnimationFrame(sync)})();</script></body>
 </html>
