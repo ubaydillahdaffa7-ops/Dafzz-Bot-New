@@ -237,8 +237,13 @@ async function startBot() {
   // Catat ID pesan yang dikirim bot + bersihkan emoji (DAFZZ BOT pakai ikon)
   const rawSend = s.sendMessage.bind(s)
   s.sendMessage = async (jid, content, ...rest) => {
-    // Reaction dan laporan RCH tertentu harus mempertahankan emoji aslinya.
-    if (content && typeof content === 'object' && content.react) return rawSend(jid, content, ...rest)
+    // Hanya reaction bertanda dari handler.js yang boleh dikirim.
+    if (content && typeof content === 'object' && content.react) {
+      if (content.__dafzzHandlerReaction !== true) return null
+      content = { ...content }
+      delete content.__dafzzHandlerReaction
+      return rawSend(jid, content, ...rest)
+    }
     const preserveEmoji = !!(content && typeof content === 'object' && content.__preserveEmoji === true)
     if (preserveEmoji) {
       content = { ...content }
