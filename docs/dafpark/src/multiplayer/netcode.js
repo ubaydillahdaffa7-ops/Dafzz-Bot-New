@@ -400,7 +400,7 @@ function _buildLobbyEl() {
       position:relative;
     ">
       <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:4px;">
-        <span style="font-size:16px;font-weight:bold;letter-spacing:3px;">🌐 ONLINE CO-OP</span>
+        <span style="font-size:16px;font-weight:bold;letter-spacing:3px;">MABAR ONLINE</span>
         <span id="netManualToggle"
           style="font-size:9px;letter-spacing:1px;color:#8a7040;cursor:pointer;text-decoration:underline;margin-left:auto;"
           onclick="_netToggleManual()">Manual codes ↓</span>
