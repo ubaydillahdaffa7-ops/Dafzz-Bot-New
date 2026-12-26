@@ -499,7 +499,7 @@ function openCustomizeMenu(playerIdx) {
       max-height:90vh;overflow-y:auto;
     ">
       <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px;">
-        <span style="font-size:15px;font-weight:bold;letter-spacing:3px;">🎨 CUSTOMIZE</span>
+        <span style="font-size:15px;font-weight:bold;letter-spacing:3px;">KUSTOMISASI</span>
         <div style="display:flex;gap:6px;">
           <button class="cu-tab" id="cuTabP1" onclick="customSwitchPlayer(0)">P1</button>
           <button class="cu-tab" id="cuTabP2" onclick="customSwitchPlayer(1)">P2</button>
@@ -575,7 +575,7 @@ function openCustomizeMenu(playerIdx) {
             <div class="cu-label">CUSTOM FACE <span style="font-size:8px;color:#8a7040;">(32×32 PNG)</span></div>
             <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
               <label class="cu-btn cu-btn-outline" style="cursor:pointer;">
-                📁 UPLOAD
+                UNGGAH
                 <input type="file" accept="image/*" id="cuFaceUpload" style="display:none;" onchange="customFaceUpload(event)">
               </label>
               <button class="cu-btn cu-btn-outline" id="cuFaceClear" onclick="customFaceClear()">✕ CLEAR</button>
@@ -695,7 +695,7 @@ function _renderMenu() {
     const locked = !isAccessoryUnlocked(a.id);
     const ch = document.createElement('button');
     ch.className = 'cu-chip' + (i === c.accessoryIdx ? ' active' : '') + (locked ? ' locked' : '');
-    ch.textContent = locked ? `🔒 ${a.name}` : a.name;
+    ch.textContent = locked ? `TERKUNCI ${a.name}` : a.name;
     ch.title = locked ? 'Earn medals to unlock' : a.name;
     ch.disabled = locked;
     if (!locked) ch.onclick = () => { setPlayerCustom(_menuPlayerIdx, { accessoryIdx: i }); _renderMenu(); };
@@ -710,7 +710,7 @@ function _renderMenu() {
       const locked = !isShoeUnlocked(s.id);
       const ch = document.createElement('button');
       ch.className = 'cu-chip' + (i === c.shoeIdx ? ' active' : '') + (locked ? ' locked' : '');
-      ch.textContent = locked ? `🔒 ${s.name}` : s.name;
+      ch.textContent = locked ? `TERKUNCI ${s.name}` : s.name;
       ch.disabled = locked;
       if (!locked) ch.onclick = () => { setPlayerCustom(_menuPlayerIdx, { shoeIdx: i }); _renderMenu(); };
       sg.appendChild(ch);
