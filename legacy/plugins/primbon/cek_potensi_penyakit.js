@@ -37,7 +37,8 @@ module.exports = __vx.plugin("vxnew/primbon/cek_potensi_penyakit", __meta, async
               throw new Error('Konfigurasi API TheresaV belum lengkap. Isi THERESAV_API_URL dan THERESAV_API_KEY di environment, lalu restart bot.');
           }
 
-          let parts = cleanText.split(/[|\s\/-]+/).filter(Boolean);          if (parts.length < 3) {
+          let parts = cleanText.split(/[|\s\/-]+/).filter(Boolean);
+          if (parts.length < 3) {
               throw new Error(`Format tanggal tidak lengkap!\nGunakan format: *${usedPrefix}${command} <tgl>|<bln>|<thn>*\nContoh: *${usedPrefix}${command} 1|1|2000*`);
           }
   
