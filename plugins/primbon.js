@@ -22,8 +22,8 @@ const ZODIAC_RANGES = [
 ]
 
 function parseBirthDate(input) {
-  const parts = String(input || '').trim().split(/[.\\/\\s-]+/)
-  if (parts.length !== 3 || parts.some((part) => !/^\\d+$/.test(part))) return null
+  const parts = String(input || '').trim().split(/[.\/\s-]+/)
+  if (parts.length !== 3 || parts.some((part) => !/^\d+$/.test(part))) return null
 
   const [day, month, year] = parts.map(Number)
   const now = new Date()
@@ -58,7 +58,7 @@ export default [{
     const birth = parseBirthDate(input)
     if (!birth) {
       return ctx.m.reply(
-        `╭┈┈⬡「 *ᴄᴇᴋ ᴢᴏᴅɪᴀᴋ* 」\\n┃ ✧ Format tanggal tidak valid.\\n┃ ✧ Gunakan: ${ctx.prefix}cekzodiak 13-09-2012\\n┃ ✧ Format lain: 13/09/2012 atau 13 09 2012\\n╰┈┈┈┈┈┈┈┈⬡`
+        `╭┈┈⬡「 *ᴄᴇᴋ ᴢᴏᴅɪᴀᴋ* 」\n┃ ✧ Format tanggal tidak valid.\n┃ ✧ Gunakan: ${ctx.prefix}cekzodiak 13-09-2012\n┃ ✧ Format lain: 13/09/2012 atau 13 09 2012\n╰┈┈┈┈┈┈┈┈⬡`
       )
     }
 
@@ -66,6 +66,7 @@ export default [{
     if (!zodiac) throw new Error('Rentang zodiak tidak ditemukan.')
 
     const date = `${String(birth.day).padStart(2, '0')}-${String(birth.month).padStart(2, '0')}-${birth.year}`
+    const formatRange = ([month, day]) => `${String(day).padStart(2, '0')}-${String(month).padStart(2, '0')}`
     const caption = [
       `╭┈┈⬡「 ◎ *${smallCaps('hasil cek zodiak')}* 」`,
       '┃',
@@ -78,7 +79,7 @@ export default [{
       '',
       '_Hasil memakai rentang zodiak Barat umum; tanggal batas dapat sedikit berbeda menurut sumber._',
       `> ${config.botName}`
-    ].join('\\n')
+    ].join('\n')
 
     const reply = makeReply(ctx.sock, {
       chat: ctx.m.chat,
