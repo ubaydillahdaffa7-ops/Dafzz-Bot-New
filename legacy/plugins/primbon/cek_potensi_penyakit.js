@@ -28,15 +28,21 @@ module.exports = __vx.plugin("vxnew/primbon/cek_potensi_penyakit", __meta, async
   
       try {
           await conn.sendMessage(m.chat, { react: { text: "[wait]", key: m.key } });
-          let apiKey = global.apikey?.vxapi || global.apiKey;
-  
-          let parts = cleanText.split(/[|\s\/-]+/).filter(Boolean);
-          if (parts.length < 3) {
+          // Gunakan alias API resmi yang dipetakan oleh lib/legacy.js.
+          // Plugin lama ini sebelumnya membaca global.web/global.apikey.vxapi,
+          // padahal kedua properti tersebut tidak disediakan oleh config bot.
+          const apiBase = String(global.theresav || '').trim().replace(/\/+$/, '');
+          const apiKey = String(global.theresavapi || '').trim();
+          if (!apiBase || !apiKey) {
+              throw new Error('Konfigurasi API TheresaV belum lengkap. Isi THERESAV_API_URL dan THERESAV_API_KEY di environment, lalu restart bot.');
+          }
+
+          let parts = cleanText.split(/[|\s\/-]+/).filter(Boolean);          if (parts.length < 3) {
               throw new Error(`Format tanggal tidak lengkap!\nGunakan format: *${usedPrefix}${command} <tgl>|<bln>|<thn>*\nContoh: *${usedPrefix}${command} 1|1|2000*`);
           }
   
           let [tgl, bln, thn] = parts;
-          let url = `${global.web}/api/primbon/cek_potensi_penyakit?apikey=${apiKey}&tgl=${encodeURIComponent(tgl)}&bln=${encodeURIComponent(bln)}&thn=${encodeURIComponent(thn)}`;
+          let url = `${apiBase}/api/primbon/cek_potensi_penyakit?apikey=${encodeURIComponent(apiKey)}&tgl=${encodeURIComponent(tgl)}&bln=${encodeURIComponent(bln)}&thn=${encodeURIComponent(thn)}`;
           
           let res = await fetch(url);
           let json = await res.json();
