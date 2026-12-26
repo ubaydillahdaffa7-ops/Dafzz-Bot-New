@@ -384,7 +384,7 @@ function _getNavItems() {
       action: () => { if (typeof openScorecardPanel === 'function') openScorecardPanel(); }
     },
     {
-      id: 'settings', icon: '⚙', label: 'SETTINGS', sub: 'Audio · controls · display',
+      id: 'settings', icon: 'SETELAN', label: 'SETTINGS', sub: 'Audio · controls · display',
       action: () => {
         menuHide();
         const banner = document.getElementById('banner');
@@ -393,11 +393,11 @@ function _getNavItems() {
       }
     },
     {
-      id: 'news', icon: '📋', label: "WHAT'S NEW", sub: 'Changelog · recent updates',
+      id: 'news', icon: 'INFO', label: "WHAT'S NEW", sub: 'Changelog · recent updates',
       action: () => { _menuOpenPanel('news'); }
     },
     {
-      id: 'credits', icon: '♥', label: 'CREDITS', sub: 'The team behind the grove',
+      id: 'credits', icon: 'HP', label: 'CREDITS', sub: 'The team behind the grove',
       action: () => { _menuOpenPanel('credits'); }
     },
   ];
