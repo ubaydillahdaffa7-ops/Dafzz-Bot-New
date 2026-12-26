@@ -51,15 +51,34 @@ function drawTile(c,x,y,wx,wy){
     }
     rect(x,y+TS-1,TS,1,'#49301f');
   } else if(c==='='){
+    const seed=(wx*97+wy*181+wx*wy*23)>>>0;
     if(biome==='beach'){
-      rect(x,y,TS,TS,'#a87a3a');
-      rect(x,y,TS,2,'#c89a5a');
-      px(x+3,y+6,'#7a4a1a'); px(x+11,y+4,'#7a4a1a'); px(x+7,y+12,'#5a3010');
+      // Subsurface sand strata with compacted layers and scattered mineral grains.
+      rect(x,y,TS,TS,'#a8753e');
+      rect(x,y,TS,2,'#d5a566');
+      rect(x,y+3,TS,2,'#bb894d');
+      rect(x,y+7,TS,1,'#e0b978');
+      rect(x,y+11,TS,2,'#8d5f35');
+      for(let i=0;i<4;i++){
+        const sx=(seed+i*6+i*i*3)%TS;
+        const sy=4+((seed>>>((i%4)*4))+i*4)%(Math.max(1,TS-6));
+        px(x+sx,y+sy,i%2?'#e9c68a':'#78502f');
+      }
+      if((wx+wy)%4===0){rect(x+3,y+5,4,1,'#d8ad70');rect(x+10,y+9,3,1,'#93653a');}
     } else {
-      rect(x,y,TS,TS,'#7a4822'); rect(x,y,TS,2,'#8a5529');
-      px(x+3,y+6,'#5a3418'); px(x+11,y+4,'#5a3418'); px(x+7,y+12,'#5a3418'); px(x+14,y+10,'#9a6333');
+      // Deep earth with visible sediment bands, pebbles and root marks.
+      rect(x,y,TS,TS,'#67402b');
+      rect(x,y,TS,2,'#875432');
+      rect(x,y+4,TS,1,'#9b653b');
+      rect(x,y+8,TS,1,'#503222');
+      rect(x,y+12,TS,1,'#8a5736');
+      for(let i=0;i<4;i++){
+        const sx=(seed+i*5+i*i*2)%TS;
+        const sy=3+((seed>>>((i%4)*4))+i*3)%(Math.max(1,TS-5));
+        px(x+sx,y+sy,i%2?'#bd8750':'#3f2b22');
+      }
     }
-    rect(x,y+TS-1,TS,1,'#3a200f');
+    rect(x,y+TS-1,TS,1,'#49301f');
   } else if(c==='B'){
     if(biome==='cave'||biome==='bonus'){
       rect(x,y,TS,TS,'#3a3a5a');
