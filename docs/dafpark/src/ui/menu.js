@@ -346,7 +346,7 @@ function _getNavItems() {
       action: () => { menuHide(); if (typeof showMap === 'function') showMap(); }
     },
     {
-      id: 'online', icon: '🌐', label: 'ONLINE CO-OP', sub: 'Play with a friend',
+      id: 'online', icon: 'ON', label: 'ONLINE CO-OP', sub: 'Play with a friend',
       badge: onlineCount ? 'CONNECTED' : null,
       action: () => { if (typeof openNetLobby === 'function') openNetLobby(); }
     },
@@ -355,7 +355,7 @@ function _getNavItems() {
       action: () => { if (typeof openLobbyUI === 'function') openLobbyUI(); }
     },
     {
-      id: 'customize', icon: '🎨', label: 'CUSTOMIZE', sub: 'Outfits · accessories',
+      id: 'customize', icon: 'WARNA', label: 'CUSTOMIZE', sub: 'Outfits · accessories',
       action: () => { if (typeof openCustomizeMenu === 'function') openCustomizeMenu(0); }
     },
     {
@@ -380,7 +380,7 @@ function _getNavItems() {
       action: () => { if (typeof openAchievementsPanel === 'function') openAchievementsPanel(); }
     },
     {
-      id: 'scorecard', icon: '🏁', label: 'SCORECARD', sub: 'Your stats · share your run',
+      id: 'scorecard', icon: 'HASIL', label: 'SCORECARD', sub: 'Your stats · share your run',
       action: () => { if (typeof openScorecardPanel === 'function') openScorecardPanel(); }
     },
     {
@@ -545,7 +545,7 @@ function _menuOpenPanel(type) {
   if (!sub) return;
 
   if (type === 'news') {
-    let html = `<div class="sp-title"><span style="color:#2dd4bf;">📋</span> WHAT'S NEW
+    let html = `<div class="sp-title"><span style="color:#2dd4bf;">INFO</span> WHAT'S NEW
       <button class="sp-btn sp-btn-ghost" style="margin-left:auto;font-size:9px;padding:4px 8px;" onclick="_menuCloseSubPanel()">✕</button>
     </div>
     <div style="flex:1;overflow-y:auto;padding-right:4px;">`;
@@ -634,7 +634,7 @@ window._menuOpenProfile = function() {
         display:grid;place-items:center;font-size:14px;
       ">${profile.avatarImg ? '' : '◉'}</div>
       <label class="sp-btn sp-btn-ghost" style="cursor:pointer;font-size:9px;padding:5px 10px;">
-        📁 UPLOAD ICON
+        UNGGAH IKON
         <input type="file" accept="image/*" id="avImgUpload" style="display:none;"
           onchange="_menuAvatarUpload(event)">
       </label>
