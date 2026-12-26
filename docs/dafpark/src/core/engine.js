@@ -1651,7 +1651,7 @@ function getWorldZoom(){
   const levelHeight=Math.max(TS,mapH*TS);
   // Landscape stays at native scale; portrait scales the world to use the
   // available height. Cap zoom to keep pixel art readable on very tall phones.
-  return Math.max(1,Math.min(3,H/levelHeight));
+  return Math.max(1,Math.min(6.5,H/levelHeight));
 }
 function draw(){
   ctx.save();
