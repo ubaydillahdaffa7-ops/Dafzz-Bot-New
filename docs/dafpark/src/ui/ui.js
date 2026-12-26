@@ -26,7 +26,7 @@ function updateHud(){
   if(rt){
     if(gameState==='play'){
       const total = runElapsedAtLevel + (performance.now() - levelStartTime)/1000;
-      rt.textContent = '⏱ ' + fmtTotalTime(total) + '  ·  ♥ ' + lives;
+      rt.textContent = 'WAKTU ' + fmtTotalTime(total) + '  ·  ♥ ' + lives;
       rt.style.display = '';
     } else { rt.style.display = 'none'; }
   }
@@ -62,7 +62,7 @@ function updateHud(){
       const lbl = document.getElementById('netPipLabel');
       const count = typeof lobbyGetPlayers==='function' ? lobbyGetPlayers().length : 0;
       const isSpec = typeof lobbyIsSpectator==='function' && lobbyIsSpectator();
-      if(lbl) lbl.textContent = isSpec ? '👁 SPEC' : (typeof lobbyIsHost==='function' && lobbyIsHost() ? `⚑ ${count}P` : `→ ${count}P`);
+      if(lbl) lbl.textContent = isSpec ? 'PENONTON' : (typeof lobbyIsHost==='function' && lobbyIsHost() ? `PEMAIN ${count}` : `PEMAIN ${count}`);
     } else {
       netPip.style.display = 'none';
     }
@@ -192,7 +192,7 @@ function showTitle(){
     netBtn = document.createElement('button');
     netBtn.id = 'titleNetBtn';
     netBtn.className = 'ghost';
-    netBtn.textContent = '🌐 ONLINE';
+    netBtn.textContent = 'ONLINE';
     netBtn.style.cssText = 'font:inherit;font-size:12px;letter-spacing:2px;background:#fff4d6;color:#0b1020;box-shadow:4px 4px 0 #0b1020;border:2px solid #0b1020;padding:9px 14px;cursor:pointer;';
     netBtn.addEventListener('click', ()=>{
       ensureAudio && ensureAudio();
@@ -209,7 +209,7 @@ function showTitle(){
     mpBtn = document.createElement('button');
     mpBtn.id = 'titleMpBtn';
     mpBtn.className = 'ghost';
-    mpBtn.textContent = '⚑ MULTIPLAYER';
+    mpBtn.textContent = 'MULTIPEMAIN';
     mpBtn.style.cssText = 'font:inherit;font-size:12px;letter-spacing:2px;background:#fff4d6;color:#0b1020;box-shadow:4px 4px 0 #0b1020;border:2px solid #0b1020;padding:9px 14px;cursor:pointer;';
     mpBtn.addEventListener('click', ()=>{
       ensureAudio && ensureAudio();
@@ -226,7 +226,7 @@ function showTitle(){
     edBtn = document.createElement('button');
     edBtn.id = 'titleEditorBtn';
     edBtn.className = 'ghost';
-    edBtn.textContent = '✏ EDITOR';
+    edBtn.textContent = 'EDITOR';
     edBtn.style.cssText = 'font:inherit;font-size:12px;letter-spacing:2px;background:#fff4d6;color:#0b1020;box-shadow:4px 4px 0 #0b1020;border:2px solid #0b1020;padding:9px 14px;cursor:pointer;';
     edBtn.addEventListener('click', ()=>{ hideBanner(); openEditor(); });
     const row = document.querySelector('#banner .row');
@@ -240,7 +240,7 @@ function showTitle(){
     cuBtn = document.createElement('button');
     cuBtn.id = 'titleCustomizeBtn';
     cuBtn.className = 'ghost';
-    cuBtn.textContent = '🎨 CUSTOMIZE';
+    cuBtn.textContent = 'KUSTOMISASI';
     cuBtn.style.cssText = 'font:inherit;font-size:12px;letter-spacing:2px;background:#fff4d6;color:#0b1020;box-shadow:4px 4px 0 #0b1020;border:2px solid #0b1020;padding:9px 14px;cursor:pointer;';
     cuBtn.addEventListener('click', ()=>{
       ensureAudio && ensureAudio();
@@ -257,7 +257,7 @@ function showTitle(){
     achBtn = document.createElement('button');
     achBtn.id = 'titleAchBtn';
     achBtn.className = 'ghost';
-    achBtn.textContent = '★ ACHIEVEMENTS';
+    achBtn.textContent = 'PRESTASI';
     achBtn.style.cssText = 'font:inherit;font-size:12px;letter-spacing:2px;background:#fff4d6;color:#0b1020;box-shadow:4px 4px 0 #0b1020;border:2px solid #0b1020;padding:9px 14px;cursor:pointer;';
     achBtn.addEventListener('click', ()=>{ if(typeof openAchievementsPanel==='function') openAchievementsPanel(); });
     const row = document.querySelector('#banner .row');
@@ -271,7 +271,7 @@ function showTitle(){
     scBtn = document.createElement('button');
     scBtn.id = 'titleScBtn';
     scBtn.className = 'ghost';
-    scBtn.textContent = '🏁 SCORECARD';
+    scBtn.textContent = 'REKAP NILAI';
     scBtn.style.cssText = 'font:inherit;font-size:12px;letter-spacing:2px;background:#fff4d6;color:#0b1020;box-shadow:4px 4px 0 #0b1020;border:2px solid #0b1020;padding:9px 14px;cursor:pointer;';
     scBtn.addEventListener('click', ()=>{ if(typeof openScorecardPanel==='function') openScorecardPanel(); });
     const row = document.querySelector('#banner .row');
@@ -386,7 +386,7 @@ function showMap(){
     mapCuBtn = document.createElement('button');
     mapCuBtn.id = 'mapCustomizeBtn';
     mapCuBtn.className = 'ghost';
-    mapCuBtn.textContent = '🎨 CUSTOMIZE';
+    mapCuBtn.textContent = 'KUSTOMISASI';
     mapCuBtn.style.cssText = 'font:inherit;font-size:11px;letter-spacing:2px;background:#fff4d6;color:#0b1020;box-shadow:3px 3px 0 #0b1020;border:2px solid #0b1020;padding:7px 12px;cursor:pointer;';
     mapCuBtn.addEventListener('click', ()=>{
       if(typeof openCustomizeMenu === 'function') openCustomizeMenu(0);
@@ -410,7 +410,7 @@ function renderMapBody(){
         <div class="lvl-status">${cleared?'✓':'···'}</div>
       </div>
       <div class="lvl-meta">
-        <span class="lvl-time">${best!==undefined?'⏱ '+best.toFixed(2)+'s':'⏱ —'}</span>
+        <span class="lvl-time">${best!==undefined?'WAKTU '+best.toFixed(2)+'s':'⏱ —'}</span>
         <span class="lvl-medals">${MEDAL_KEYS.map(k=>`<span class="medal ${meds.includes(k)?'on':''}" title="${MEDAL_LABELS[k]}">${MEDAL_GLYPHS[k]}</span>`).join('')}</span>
       </div>
       ${isOpen?renderLevelStats(i):''}
