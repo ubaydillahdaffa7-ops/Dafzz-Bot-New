@@ -53,7 +53,6 @@ export default [{
   category: 'primbon',
   desc: 'Cek zodiak berdasarkan tanggal lahir tanpa API key',
   usage: '<tgl-bulan-tahun>',
-  needsText: true,
   run: async (ctx) => {
     const input = String(ctx.text || ctx.args?.join(' ') || '').trim()
     const birth = parseBirthDate(input)
@@ -74,7 +73,7 @@ export default [{
       `┃ ✧ ᴢᴏᴅɪᴀᴋ       : *${zodiac.name.toUpperCase()}*`,
       `┃ ✧ ᴇʟᴇᴍᴇɴ        : ${zodiac.element}`,
       '┃',
-      `┃ ✧ ᴘᴇʀɪᴏᴅᴇ       : ${zodiac.start[1]}-${String(zodiac.start[0]).padStart(2, '0')} s.d. ${zodiac.end[1]}-${String(zodiac.end[0]).padStart(2, '0')}`,
+      `┃ ✧ ᴘᴇʀɪᴏᴅᴇ       : ${formatRange(zodiac.start)} s.d. ${formatRange(zodiac.end)}`,
       '╰┈┈┈┈┈┈┈┈⬡',
       '',
       '_Hasil memakai rentang zodiak Barat umum; tanggal batas dapat sedikit berbeda menurut sumber._',
