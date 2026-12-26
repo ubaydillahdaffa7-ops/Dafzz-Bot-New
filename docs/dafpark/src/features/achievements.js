@@ -21,18 +21,18 @@ const ACHIEVEMENTS = [
   { id:'speedrun_medal', name:'Flash Boots',        desc:'Earn a speedrun medal on any level',           icon:'⚡', color:'#ffd866' },
   { id:'all_gems',       name:'Gem Hoarder',        desc:'Collect all gems in a single level',           icon:'◆',  color:'#c084fc' },
   // Combat
-  { id:'stomp_10',       name:'Stomping Grounds',   desc:'Stomp 10 enemies',                            icon:'👟', color:'#ff9a3c' },
+  { id:'stomp_10',       name:'Stomping Grounds',   desc:'Stomp 10 enemies',                            icon:'LANGKAH', color:'#ff9a3c' },
   { id:'combo_6',        name:'Combo King',         desc:'Reach a x6 combo',                            icon:'×6', color:'#ff6f88' },
   { id:'boss_no_damage', name:'Flawless Victory',   desc:'Defeat the boss without getting hit',          icon:'⚑',  color:'#ffd866' },
   { id:'ground_pound',   name:'Ground Pounder',     desc:'KO an enemy with the charge stomp',            icon:'↓',  color:'#ff9a3c' },
   // Exploration
   { id:'secret_room',    name:'Curious Explorer',   desc:'Find your first secret bonus room',            icon:'★',  color:'#2dd4bf' },
-  { id:'all_secrets',    name:'Every Nook',         desc:'Find the secret room in every level',          icon:'🗝', color:'#c084fc' },
+  { id:'all_secrets',    name:'Every Nook',         desc:'Find the secret room in every level',          icon:'KUNCI', color:'#c084fc' },
   { id:'coop_clear',     name:'Better Together',    desc:'Clear a level in online co-op',                icon:'⚑',  color:'#2dd4bf' },
   // Persistence
   { id:'shop_maxout',    name:'Fully Loaded',       desc:'Max out all upgrades in the gem shop',         icon:'◆',  color:'#ffd866' },
   { id:'infinite_10',    name:'Endless Runner',     desc:'Reach floor 10 in Infinite Mode',              icon:'∞',  color:'#c084fc' },
-  { id:'best_run',       name:'Personal Best',      desc:'Set a new total-run time record',              icon:'🏁', color:'#ffd866' },
+  { id:'best_run',       name:'Personal Best',      desc:'Set a new total-run time record',              icon:'TAMAT', color:'#ffd866' },
 ];
 
 // ─── Persistence ──────────────────────────────────────────────────────────────
