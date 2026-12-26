@@ -38,7 +38,7 @@ function openScorecardPanel() {
     ">
       <!-- Header -->
       <div style="background:#0b1020;color:#fff4d6;padding:14px 20px;display:flex;align-items:center;gap:10px;flex-shrink:0;">
-        <span style="font-size:14px;letter-spacing:3px;font-weight:bold;">🏁 SCORECARD</span>
+        <span style="font-size:14px;letter-spacing:3px;font-weight:bold;">REKAP NILAI</span>
         <span style="flex:1;"></span>
         <button id="scDownloadBtn" style="
           font-family:inherit;font-size:10px;letter-spacing:1px;
