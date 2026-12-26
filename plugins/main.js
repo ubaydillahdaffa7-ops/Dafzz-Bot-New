@@ -106,6 +106,12 @@ function askExpand(query) {
       }
     }
   }
+  for (const [key, values] of Object.entries(ASK_CATEGORY_ALIASES)) {
+    if (values.some((v) => normalized.includes(askNormalize(v)))) {
+      terms.add(key)
+      for (const value of values) for (const part of askNormalize(value).split(' ')) if (part.length > 1) terms.add(part)
+    }
+  }
   return { normalized, terms: [...terms] }
 }
 
@@ -215,7 +221,7 @@ async function sendStylePicker(sock, m, { current, options, title, prefixCmd }) 
 export default [
   {
     name: 'ask',
-    alias: ['cari fitur', 'searchfitur'],
+    alias: ['askfitur'],
     category: 'main',
     desc: 'Cari seluruh fitur bot dengan bahasa bebas dan toleransi typo',
     usage: '<pertanyaan tentang fitur>',
