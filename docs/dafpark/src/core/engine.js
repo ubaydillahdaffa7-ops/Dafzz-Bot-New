@@ -606,13 +606,17 @@ function update(dt){
       moveY(e,e.vy); e.frame+=0.05;
       if(performance.now()>e.shootAt){
         e.shootAt=performance.now()+SHOOT_INTERVAL;
-        const tgt=nearestPlayerTo(e.x,e.y);
-        if(tgt){ const dir=tgt.x<e.x?-1:1; bullets.push({x:e.x+e.w/2,y:e.y+4,vx:dir*BULLET_SPD,vy:0,w:4,h:4,life:280}); sfxShoot(); }
+        const tgt=nearestPlayerInShotRange(e.x+e.w/2,e.y+e.h/2);
+        if(tgt){
+          const dir=tgt.x<e.x?-1:1;
+          bullets.push({x:e.x+e.w/2,y:e.y+4,vx:dir*BULLET_SPD,vy:0,w:4,h:4,life:Math.ceil(Math.max(TS,W)/BULLET_SPD)});
+          sfxShoot();
+        }
       }
     } else if(e.kind==='spitter'){
       e.vy+=GRAV; if(e.vy>MAX_FALL) e.vy=MAX_FALL;
       moveY(e,e.vy); e.frame+=0.06;
-      const tgt=nearestPlayerTo(e.x,e.y);
+      const tgt=nearestPlayerInShotRange(e.x+e.w/2,e.y+e.h/2);
       if(tgt){ e.facing = tgt.x<e.x ? -1 : 1; }
       // wind-up telegraph then arc spit
       if(e.telegraphT>0){ e.telegraphT--; if(e.telegraphT===0 && tgt){
