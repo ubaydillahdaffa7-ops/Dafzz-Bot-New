@@ -289,52 +289,65 @@ function drawBullet(b,x,y){ x=Math.floor(x); y=Math.floor(y); if(b.kind==='canno
 function drawPlayer(p,x,y){
   x=Math.floor(x); y=Math.floor(y);
   const blink=(p.iFrames>0)&&(Math.floor(tick/4)%2===0); if(blink) return;
-  // shield aura
   if(p.powerup==='shield'){
-    const r = 10 + Math.sin(tick*0.2)*1;
+    const r=12+Math.sin(tick*0.12)*1.5;
     ctx.strokeStyle='#7ff2e2'; ctx.lineWidth=1;
     ctx.beginPath(); ctx.arc(x+6,y+7,r,0,Math.PI*2); ctx.stroke();
   }
-  // glide trail behind player
-  if(p.gliding){
-    rect(x-2,y+4,2,6,'#a8e0c7'); rect(x+12,y+4,2,6,'#a8e0c7');
-  }
-  // wall slide marker
-  if(p.wallSlide){
-    rect(x+(p.wallSide>0?p.w:-1),y+p.h-4,1,3,'#fff4d6');
-  }
-  const pal=p.pal; const sx=p.sx, sy=p.sy;
-  const cx=x+6, cy=y+14;
-  ctx.save(); ctx.translate(cx,cy); ctx.scale(sx,sy); ctx.translate(-cx,-cy);
-  const dir=p.dir; const walking=Math.abs(p.vx)>0.3&&p.onGround; const jumping=!p.onGround;
-  const f=Math.floor(p.walkFrame)%4; const idleBob=(!walking&&!jumping)?Math.round(Math.sin(p.idleT*0.05)):0; const by=y+idleBob;
-  rect(x+1,y+13,10,1,'rgba(0,0,0,0.25)');
-  rect(x+2,by+2,8,10,pal.base); rect(x+3,by+3,2,2,pal.hi); rect(x+2,by+4,1,4,pal.mid);
-  rect(x+2,by+10,8,2,pal.shade); rect(x+3,by+12,6,1,pal.dark);
-  rect(x+1,by+3,1,8,pal.outline); rect(x+10,by+3,1,8,pal.outline);
-  rect(x+2,by+1,8,1,pal.outline); rect(x+2,by+12,8,1,pal.outline);
-  px(x+1,by+2,pal.outline); px(x+10,by+2,pal.outline); px(x+1,by+11,pal.outline); px(x+10,by+11,pal.outline);
-  if(p.idx===1){ rect(x+2,by,8,1,pal.hat); rect(x+2,by+1,8,1,pal.hat); rect(x+3,by-1,6,1,pal.hat); px(x+2,by,pal.outline); px(x+9,by,pal.outline); }
-  else { rect(x+5,by-1,2,1,pal.hi); px(x+5,by-2,pal.outline); px(x+6,by-2,pal.outline); }
-  rect(x+2,by+5,8,1,pal.strap);
-  if(dir>0){ rect(x+5,by+4,2,2,'#fff4d6'); rect(x+8,by+4,1,2,'#fff4d6'); px(x+6,by+4,'#0b1020'); }
-  else { rect(x+3,by+4,1,2,'#fff4d6'); rect(x+5,by+4,2,2,'#fff4d6'); px(x+5,by+4,'#0b1020'); }
-  const idlePhase=Math.floor(p.idleT/30)%8;
-  if(jumping) rect(x+5,by+8,2,1,'#0b1020');
-  else if(walking){ if(f%2===0) rect(x+5,by+8,3,1,'#0b1020'); else rect(x+5,by+9,2,1,'#0b1020'); }
-  else { if(idlePhase===0) rect(x+5,by+9,3,1,'#0b1020'); else rect(x+5,by+9,2,1,'#0b1020'); }
-  if(jumping){ rect(x+2,by+13,3,1,pal.shade); rect(x+7,by+13,3,1,pal.shade); }
-  else if(walking){ if(f<2){ rect(x+2,by+13,3,1,pal.shade); rect(x+8,by+12,3,1,pal.shade); rect(x+8,by+13,3,1,pal.shade); } else { rect(x+2,by+12,3,1,pal.shade); rect(x+2,by+13,3,1,pal.shade); rect(x+7,by+13,3,1,pal.shade); } }
-  else { if(idlePhase===4){ rect(x+2,by+12,3,1,pal.shade); rect(x+2,by+13,3,1,pal.shade); rect(x+7,by+13,3,1,pal.shade); } else { rect(x+2,by+13,3,1,pal.shade); rect(x+7,by+13,3,1,pal.shade); } }
+  if(p.wallSlide) rect(x+(p.wallSide>0?p.w:-1),y+p.h-3,1,3,'#fff4d6');
+  const pal=p.pal, walking=Math.abs(p.vx)>0.3&&p.onGround, airborne=!p.onGround;
+  const time=performance.now()/1000;
+  const flapPhase=time*(airborne?17:walking?9:3.2)+(p.idx||0)*1.7;
+  const wing=Math.sin(flapPhase);
+  const bob=walking?Math.sin(time*12)*0.65:airborne?Math.max(-1.2,Math.min(1.2,-p.vy*0.12)):Math.sin(time*2.8)*0.8;
+  const tilt=airborne?Math.max(-0.32,Math.min(0.28,p.vy*0.035)):walking?Math.sin(time*12)*0.035:Math.sin(time*2)*0.025;
+  const cx=x+6, cy=y+7+bob;
+  rect(x+1,y+14,10,1,'rgba(0,0,0,0.22)');
+  ctx.save();
+  ctx.translate(cx,cy);
+  ctx.rotate(tilt);
+  ctx.scale(p.dir||1,1);
+  ctx.scale(p.sx||1,p.sy||1);
+  // Tail feathers, layered to read clearly at small pixel scale.
+  rect(-7,-1,3,2,pal.dark||'#55301c');
+  rect(-8,-2,3,1,pal.shade||'#a85d28');
+  rect(-6,0,2,2,pal.hi||'#ffe09a');
+  // Back wing: continuous flap with a different phase from the near wing.
+  const backWingY=Math.round(Math.sin(flapPhase+1.1)*2);
+  rect(-3,-3+backWingY,5,2,pal.outline||'#59351e');
+  rect(-2,-4+backWingY,4,2,pal.shade||'#b66a2e');
+  rect(-1,-4+backWingY,2,1,pal.hi||'#ffe09a');
+  // Round body with belly and layered feather shading.
+  rect(-5,-2,10,8,pal.outline||'#59351e');
+  rect(-4,-3,8,9,pal.base||'#f3a83b');
+  rect(-3,-2,6,7,pal.mid||'#e88c2d');
+  rect(-2,1,5,3,pal.shade||'#b66a2e');
+  rect(-2,-2,3,2,pal.hi||'#ffe09a');
+  // Head and crown.
+  rect(-3,-7,7,6,pal.outline||'#59351e');
+  rect(-2,-7,6,5,pal.base||'#f3a83b');
+  rect(-1,-8,4,2,pal.hi||'#ffe09a');
+  rect(0,-10,1,3,pal.outline||'#59351e');
+  rect(1,-9,2,2,'#d84d3e');
+  // Eye and beak, mirrored with facing direction.
+  rect(2,-5,2,2,'#fff4d6');
+  rect(3,-5,1,1,'#17131b');
+  rect(5,-4,3,2,'#e7772d');
+  rect(6,-3,2,1,'#f6c45b');
+  // Near wing: flap angle expressed as pixel steps, not a static sticker.
+  const nearWingY=Math.round(wing*3);
+  rect(-2,-1+nearWingY,5,3,pal.outline||'#59351e');
+  rect(-1,-1+nearWingY,4,2,pal.hi||'#ffe09a');
+  rect(0,nearWingY,2,1,pal.base||'#f3a83b');
+  // Feet tuck while airborne and alternate while running.
+  const step=walking?Math.sin(time*13):0;
+  const footY=airborne?2:3;
+  rect(-2,footY+(step>0?1:0),2,2,'#b94e27');
+  rect(2,footY+(step<0?1:0),2,2,'#b94e27');
+  rect(-3,footY+1+(step>0?1:0),3,1,'#e58b36');
+  rect(1,footY+1+(step<0?1:0),3,1,'#e58b36');
   ctx.restore();
-  // M7: custom face overlay
-  if(p.customFace && typeof drawCustomFace === 'function') drawCustomFace(p, x, y);
-  // M7: accessory overlay
-  if(typeof drawAccessory === 'function') drawAccessory(p, x, y);
-  // M7: shoe overlay
-  if(p.customShoe && typeof drawShoe === 'function') drawShoe(p, x, y);
-  // M7: name tag above head
-  if(p.nameTag && typeof drawNameTag === 'function') drawNameTag(p, x, y);
+  if(p.nameTag && typeof drawNameTag==='function') drawNameTag(p,x,y);
 }
 function drawDeadEffect(p,x,y){ const t=performance.now()/200; const yy=y - Math.min(20, (performance.now() - (p.deadAt||performance.now()))/40); for(let i=0;i<3;i++){ const cx=x+4+Math.sin(t+i)*3; px(Math.floor(cx),Math.floor(yy+i*4),p.pal.hi); } }
 function drawDowned(p,x,y){ x=Math.floor(x); y=Math.floor(y); const t=(performance.now()-p.downedAt)/1000; const yy=y+6-Math.sin(t*2)*2; rect(x+2,yy+4,8,8,p.pal.base); rect(x+3,yy+5,6,6,p.pal.mid); rect(x+4,yy+6,1,1,'#0b1020'); rect(x+6,yy+6,1,1,'#0b1020'); rect(x+4,yy+8,1,1,'#0b1020'); rect(x+6,yy+8,1,1,'#0b1020'); rect(x+5,yy+7,1,1,'#0b1020'); rect(x+2,yy+12,2,1,p.pal.mid); rect(x+5,yy+13,2,1,p.pal.mid); rect(x+8,yy+12,2,1,p.pal.mid); }
