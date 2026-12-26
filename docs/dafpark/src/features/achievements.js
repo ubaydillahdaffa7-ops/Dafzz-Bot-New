@@ -15,24 +15,24 @@
 // ─── Achievement definitions ──────────────────────────────────────────────────
 const ACHIEVEMENTS = [
   // Progression
-  { id:'first_clear',    name:'First Steps',       desc:'Clear your first level',                      icon:'✓',  color:'#2dd4bf' },
-  { id:'all_clear',      name:'World Beater',       desc:'Clear every level in the game',               icon:'★',  color:'#ffd866' },
-  { id:'no_damage_run',  name:'Untouchable',        desc:'Clear a level without taking any damage',      icon:'♥',  color:'#f87171' },
-  { id:'speedrun_medal', name:'Flash Boots',        desc:'Earn a speedrun medal on any level',           icon:'⚡', color:'#ffd866' },
-  { id:'all_gems',       name:'Gem Hoarder',        desc:'Collect all gems in a single level',           icon:'◆',  color:'#c084fc' },
+  { id:'first_clear',    name:'Langkah Pertama', desc:'Selesaikan level pertamamu',                      icon:'✓',  color:'#2dd4bf' },
+  { id:'all_clear',      name:'Penjelajah Dunia', desc:'Selesaikan semua level',               icon:'★',  color:'#ffd866' },
+  { id:'no_damage_run',  name:'Tanpa Terluka', desc:'Selesaikan level tanpa terkena serangan',      icon:'♥',  color:'#f87171' },
+  { id:'speedrun_medal', name:'Lari Kilat', desc:'Dapatkan medali waktu terbaik',           icon:'⚡', color:'#ffd866' },
+  { id:'all_gems',       name:'Pemburu Kristal', desc:'Kumpulkan semua kristal dalam satu level',           icon:'◆',  color:'#c084fc' },
   // Combat
-  { id:'stomp_10',       name:'Stomping Grounds',   desc:'Stomp 10 enemies',                            icon:'LANGKAH', color:'#ff9a3c' },
-  { id:'combo_6',        name:'Combo King',         desc:'Reach a x6 combo',                            icon:'×6', color:'#ff6f88' },
-  { id:'boss_no_damage', name:'Flawless Victory',   desc:'Defeat the boss without getting hit',          icon:'⚑',  color:'#ffd866' },
-  { id:'ground_pound',   name:'Ground Pounder',     desc:'KO an enemy with the charge stomp',            icon:'↓',  color:'#ff9a3c' },
+  { id:'stomp_10',       name:'Penghantam', desc:'Kalahkan 10 musuh dengan hentakan', icon:'↟', color:'#ff9a3c' },
+  { id:'combo_6',        name:'Raja Kombo', desc:'Capai kombo 6 kali',                            icon:'×6', color:'#ff6f88' },
+  { id:'boss_no_damage', name:'Menang Sempurna', desc:'Kalahkan bos tanpa terkena serangan',          icon:'⚑',  color:'#ffd866' },
+  { id:'ground_pound',   name:'Hentakan Kuat', desc:'Kalahkan musuh dengan hentakan kuat',            icon:'↓',  color:'#ff9a3c' },
   // Exploration
-  { id:'secret_room',    name:'Curious Explorer',   desc:'Find your first secret bonus room',            icon:'★',  color:'#2dd4bf' },
-  { id:'all_secrets',    name:'Every Nook',         desc:'Find the secret room in every level',          icon:'KUNCI', color:'#c084fc' },
-  { id:'coop_clear',     name:'Better Together',    desc:'Clear a level in online co-op',                icon:'⚑',  color:'#2dd4bf' },
+  { id:'secret_room',    name:'Penjelajah Rahasia', desc:'Temukan ruang rahasia pertama',            icon:'★',  color:'#2dd4bf' },
+  { id:'all_secrets',    name:'Pemburu Rahasia', desc:'Temukan ruang rahasia di setiap level', icon:'⌑', color:'#c084fc' },
+  { id:'coop_clear',     name:'Lebih Kompak', desc:'Selesaikan level bersama teman secara online',                icon:'⚑',  color:'#2dd4bf' },
   // Persistence
-  { id:'shop_maxout',    name:'Fully Loaded',       desc:'Max out all upgrades in the gem shop',         icon:'◆',  color:'#ffd866' },
-  { id:'infinite_10',    name:'Endless Runner',     desc:'Reach floor 10 in Infinite Mode',              icon:'∞',  color:'#c084fc' },
-  { id:'best_run',       name:'Personal Best',      desc:'Set a new total-run time record',              icon:'TAMAT', color:'#ffd866' },
+  { id:'shop_maxout',    name:'Perlengkapan Maksimal', desc:'Maksimalkan semua peningkatan',         icon:'◆',  color:'#ffd866' },
+  { id:'infinite_10',    name:'Pelari Tanpa Akhir', desc:'Capai lantai 10 dalam mode tanpa akhir',              icon:'∞',  color:'#c084fc' },
+  { id:'best_run',       name:'Rekor Pribadi', desc:'Buat rekor waktu permainan baru', icon:'✓', color:'#ffd866' },
 ];
 
 // ─── Persistence ──────────────────────────────────────────────────────────────
@@ -241,20 +241,20 @@ function openAchievementsPanel() {
     <div style="
       background:#fff4d6;color:#1a1322;
       border:4px solid #0b1020;box-shadow:10px 10px 0 #0b1020;
-      width:94%;max-width:500px;max-height:90vh;
+      width:min(94vw,500px);max-width:calc(100vw - 20px);max-height:calc(100dvh - 20px);min-height:0;
       font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
       display:flex;flex-direction:column;overflow:hidden;
     ">
       <!-- Header -->
       <div style="background:#0b1020;color:#fff4d6;padding:9px 10px;display:flex;align-items:center;gap:7px;flex-shrink:0;">
-        <span style="font-size:clamp(9px,2vw,12px);letter-spacing:1px;font-weight:bold;">★ ACHIEVEMENTS</span>
-        <span id="achPanelCount" style="font-size:10px;letter-spacing:1px;background:#ffd866;color:#0b1020;padding:2px 8px;"></span>
+        <span style="font-size:clamp(9px,2vw,12px);letter-spacing:1px;font-weight:bold;">PRESTASI</span>
+        <span id="achPanelCount" style="font-size:8px;letter-spacing:0;background:#ffd866;color:#0b1020;padding:2px 8px;"></span>
         <span style="flex:1;"></span>
         <button onclick="closeAchievementsPanel()" style="
           font-family:inherit;font-size:9px;letter-spacing:0;white-space:nowrap;
           background:transparent;color:#fff4d6;border:1px solid #fff4d6;
           padding:4px 10px;cursor:pointer;
-        ">CLOSE</button>
+        ">TUTUP</button>
       </div>
       <!-- List -->
       <div id="achPanelList" style="flex:1;overflow-y:auto;padding:8px 9px;"></div>
