@@ -34,20 +34,36 @@ function drawTile(c,x,y,wx,wy){
       // Thin wind-shaped sediment lines.
       if((wx+wy)%3===0){rect(x+2,y+5,5,1,'#edca88');rect(x+9,y+10,4,1,'#916037');}
     } else {
-      // Rich soil cutaway with a grassy lip, roots and layered earth.
+      // Layered grove earth: soft turf, grass tips, dark loam, roots and stones.
       rect(x,y,TS,TS,'#704324');
-      rect(x,y+3,TS,TS-3,'#80502d');
-      rect(x,y,TS,2,'#9bda69');
-      rect(x,y+2,TS,2,'#4e9d4a');
+      rect(x,y+4,TS,TS-4,'#80502d');
+      rect(x,y,TS,1,'#c4e887');
+      rect(x,y+1,TS,2,'#78bd58');
+      rect(x,y+3,TS,2,'#4e913f');
       rect(x,y+6,TS,1,'#98623a');
       rect(x,y+11,TS,1,'#5a3827');
       const seed=(wx*73+wy*151+wx*wy*17)>>>0;
-      for(let i=0;i<4;i++){
+      // Small irregular grass blades along the top edge.
+      if((seed&3)!==0){
+        const gx=2+((seed>>>5)%12);
+        px(x+gx,y-1,'#9bd66a');
+        if((seed&7)===0) px(x+gx+1,y-2,'#78bd58');
+      }
+      // Stable per-tile grain, pebbles and fine root marks (no per-frame randomness).
+      for(let i=0;i<5;i++){
         const sx=(seed+i*5+i*i*2)%TS;
         const sy=5+((seed>>>((i%4)*4))+i*3)%(Math.max(1,TS-6));
-        px(x+sx,y+sy,i%2?'#bd8750':'#4d3022');
+        px(x+sx,y+sy,i%3===0?'#d09a5e':i%3===1?'#4d3022':'#a96f40');
       }
-      if((wx+wy)%4===0){px(x+4,y+8,'#d19a5d');px(x+5,y+9,'#a96f40');}
+      if((wx+wy)%3===0){
+        rect(x+3,y+8,2,1,'#b17a49');
+        px(x+4,y+9,'#593923');
+        px(x+12,y+13,'#4d3022');
+      }
+      if((wx*3+wy)%5===0){
+        rect(x+8,y+5,2,1,'#5a3827');
+        px(x+9,y+6,'#9b653b');
+      }
     }
     rect(x,y+TS-1,TS,1,'#49301f');
   } else if(c==='='){
