@@ -29,7 +29,7 @@ module.exports = __vx.plugin("vxnew/primbon/rejeki_hoki_weton", __meta, async fu
   
       try {
           await conn.sendMessage(m.chat, { react: { text: "[wait]", key: m.key } });
-          const apiBase = String(global.theresav || '').trim().replace(/\\/+$/, '');
+          const apiBase = String(global.theresav || '').trim().replace(/\/+$/, '');
           const apiKey = String(global.theresavapi || '').trim();
           if (!apiBase || !apiKey) {
               throw new Error('Konfigurasi API TheresaV belum lengkap. Isi THERESAV_API_URL dan THERESAV_API_KEY di .env, lalu restart bot.');
