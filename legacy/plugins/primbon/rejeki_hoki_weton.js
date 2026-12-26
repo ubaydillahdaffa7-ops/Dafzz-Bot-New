@@ -29,7 +29,11 @@ module.exports = __vx.plugin("vxnew/primbon/rejeki_hoki_weton", __meta, async fu
   
       try {
           await conn.sendMessage(m.chat, { react: { text: "[wait]", key: m.key } });
-          let apiKey = global.apikey?.vxapi || global.apiKey;
+          const apiBase = String(global.theresav || '').trim().replace(/\\/+$/, '');
+          const apiKey = String(global.theresavapi || '').trim();
+          if (!apiBase || !apiKey) {
+              throw new Error('Konfigurasi API TheresaV belum lengkap. Isi THERESAV_API_URL dan THERESAV_API_KEY di .env, lalu restart bot.');
+          }
   
           let parts = cleanText.split(/[|\s\/-]+/).filter(Boolean);
           if (parts.length < 3) {
@@ -37,7 +41,7 @@ module.exports = __vx.plugin("vxnew/primbon/rejeki_hoki_weton", __meta, async fu
           }
   
           let [tgl, bln, thn] = parts;
-          let url = `${global.web}/api/primbon/rejeki_hoki_weton?apikey=${apiKey}&tgl=${encodeURIComponent(tgl)}&bln=${encodeURIComponent(bln)}&thn=${encodeURIComponent(thn)}`;
+          let url = `${apiBase}/api/primbon/rejeki_hoki_weton?apikey=${encodeURIComponent(apiKey)}&tgl=${encodeURIComponent(tgl)}&bln=${encodeURIComponent(bln)}&thn=${encodeURIComponent(thn)}`;
           
           let res = await fetch(url);
           let json = await res.json();
