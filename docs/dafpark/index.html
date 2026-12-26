@@ -236,7 +236,7 @@ body{display:block;width:100vw;height:100vh;height:100dvh;min-height:100svh}
  .banner .row{gap:5px}.banner button{font-size:10px;padding:8px 9px;letter-spacing:1px}
  .banner .sub{font-size:9px}.ed-sidebar{width:104px;min-width:104px}
 }
-@media(max-width:420px){#p2Hud{display:none}.hud .center{position:absolute;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 6px)}}
+@media(max-width:420px){#p2Hud{display:flex!important;max-width:88px}.hud .center{position:absolute;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 6px)}}
 @media(max-height:500px){#dafMobile{bottom:3px}#dafMobile button{height:40px;width:44px}#dafMobile button[data-key="Space"]{height:48px;width:54px}.hud{padding-top:3px}.banner .card{max-height:90dvh;padding:8px}}
 
 
@@ -381,30 +381,30 @@ body{display:block;width:100vw;height:100vh;height:100dvh;min-height:100svh}
   <div id="dafMobile" aria-label="Kontrol DAF PARK"><div class="cluster"><button type="button" data-key="ArrowLeft" aria-label="Kiri" title="Kiri">←</button><button type="button" data-key="ArrowRight" aria-label="Kanan" title="Kanan">→</button></div><div class="cluster"><button type="button" data-key="ShiftLeft" aria-label="Dash" title="Dash">↗</button><button type="button" data-key="Space" aria-label="Lompat" title="Lompat">↑</button></div></div></div>
 <script>
   // Single source of truth for the build version. Bump this and everything updates.
-  window.VERSION = 25;
+  window.VERSION = 26;
   document.getElementById('docTitle').textContent = "DAF PARK v" + window.VERSION;
   document.getElementById('versionTag').innerHTML = 'DAF&nbsp;PARK&nbsp;·&nbsp;GROVE&nbsp;v' + window.VERSION;
 </script>
 <!-- Load order matters: data/helpers first, then systems, then engine, then UI layers on top. -->
-<script src="src/core/levels.js?v=25"></script>
-<script src="src/core/audio.js?v=25"></script>
-<script src="src/ui/settings.js?v=25"></script>
-<script src="src/core/physics.js?v=25"></script>
-<script src="src/core/entities.js?v=25"></script>
-<script src="src/features/ghost.js?v=25"></script>
-<script src="src/core/procgen.js?v=25"></script>
-<script src="src/multiplayer/netcode.js?v=25"></script>
-<script src="src/multiplayer/coop.js?v=25"></script>
+<script src="src/core/levels.js?v=26"></script>
+<script src="src/core/audio.js?v=26"></script>
+<script src="src/ui/settings.js?v=26"></script>
+<script src="src/core/physics.js?v=26"></script>
+<script src="src/core/entities.js?v=26"></script>
+<script src="src/features/ghost.js?v=26"></script>
+<script src="src/core/procgen.js?v=26"></script>
+<script src="src/multiplayer/netcode.js?v=26"></script>
+<script src="src/multiplayer/coop.js?v=26"></script>
 <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
-<script src="src/multiplayer/lobby.js?v=25"></script>
-<script src="src/multiplayer/lobby-ui.js?v=25"></script>
-<script src="src/features/customization.js?v=25"></script>
-<script src="src/features/achievements.js?v=25"></script>
-<script src="src/features/scorecard.js?v=25"></script>
-<script src="src/features/cutscenes.js?v=25"></script>
-<script src="src/core/engine.js?v=25"></script>
-<script src="src/features/editor.js?v=25"></script>
-<script src="src/ui/ui.js?v=25"></script>
-<script src="src/ui/menu.js?v=25"></script>
+<script src="src/multiplayer/lobby.js?v=26"></script>
+<script src="src/multiplayer/lobby-ui.js?v=26"></script>
+<script src="src/features/customization.js?v=26"></script>
+<script src="src/features/achievements.js?v=26"></script>
+<script src="src/features/scorecard.js?v=26"></script>
+<script src="src/features/cutscenes.js?v=26"></script>
+<script src="src/core/engine.js?v=26"></script>
+<script src="src/features/editor.js?v=26"></script>
+<script src="src/ui/ui.js?v=26"></script>
+<script src="src/ui/menu.js?v=26"></script>
 <script>(()=>{const root=document.getElementById('dafMobile');if(!root)return;const active=new Map();const key=(type,code)=>window.dispatchEvent(new KeyboardEvent(type,{code,key:code==='Space'?' ':code.replace(/^Arrow/,''),bubbles:true,cancelable:true}));const release=(b,id)=>{const code=active.get(id);if(!code)return;active.delete(id);b.classList.remove('pressed');if(![...active.values()].includes(code))key('keyup',code)};root.querySelectorAll('button[data-key]').forEach(b=>{b.addEventListener('contextmenu',e=>e.preventDefault());b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();const code=b.dataset.key;if(active.has(e.pointerId))return;active.set(e.pointerId,code);b.classList.add('pressed');try{b.setPointerCapture(e.pointerId)}catch(_){}key('keydown',code)});['pointerup','pointercancel','lostpointercapture'].forEach(t=>b.addEventListener(t,e=>{e.preventDefault();e.stopPropagation();release(b,e.pointerId)}))});const clear=()=>{for(const [id,code] of active)key('keyup',code);active.clear();root.querySelectorAll('.pressed').forEach(b=>b.classList.remove('pressed'))};window.addEventListener('blur',clear);document.addEventListener('visibilitychange',()=>{if(document.hidden)clear()});const sync=()=>{const playing=typeof gameState!=='undefined'&&gameState==='play';if(root.style.display!==(playing?'flex':'none'))root.style.display=playing?'flex':'none';requestAnimationFrame(sync)};requestAnimationFrame(sync)})();</script></body>
 </html>
