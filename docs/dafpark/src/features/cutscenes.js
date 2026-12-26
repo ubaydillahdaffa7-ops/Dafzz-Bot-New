@@ -38,7 +38,7 @@ const SCENE_SCRIPTS = {
         _leaves(c, t, W, H);
       },
       lines: [
-        { speaker: 'BLIP',  text: 'Another beautiful day in the Grove!' },
+        { speaker: 'BLIP',  text: 'Hari yang cerah di Hutan Rimbun!' },
         { speaker: 'BLOP', text: 'I heard there\'s trouble at the Beach...' },
       ],
     },
@@ -56,7 +56,7 @@ const SCENE_SCRIPTS = {
         c.fillRect(W - 90, H - 60, 10, 20);
       },
       lines: [
-        { speaker: 'BLIP',  text: 'Those shadows on the horizon...' },
+        { speaker: 'BLIP',  text: 'Bayangan apa itu di kejauhan...' },
         { speaker: 'BLOP', text: 'Let\'s go! We can handle this together.' },
       ],
     },
@@ -83,8 +83,8 @@ const SCENE_SCRIPTS = {
         _blop(c, W/2 + 10, H - 60, t, true);
       },
       lines: [
-        { speaker: 'BLIP',  text: 'The beach! I can smell the salt air.' },
-        { speaker: 'BLOP', text: 'And enemy patrols. Stay sharp.' },
+        { speaker: 'BLIP',  text: 'Pantai! Anginnya terasa segar.' },
+        { speaker: 'BLOP', text: 'Ada penjaga musuh. Tetap waspada.' },
       ],
     },
   ],
@@ -145,8 +145,8 @@ const SCENE_SCRIPTS = {
         _blop(c, W/2 + 10, H - 60, t, true);
       },
       lines: [
-        { speaker: 'BLIP',  text: 'We made it above the clouds!' },
-        { speaker: 'BLOP', text: 'The Sky Temple... the boss must be up here.' },
+        { speaker: 'BLIP',  text: 'Kita berhasil melewati awan!' },
+        { speaker: 'BLOP', text: 'Kuil Langit... bos pasti ada di atas sini.' },
         { speaker: 'BLIP',  text: 'Then let\'s end this.' },
       ],
     },
@@ -177,7 +177,7 @@ const SCENE_SCRIPTS = {
         }
       },
       lines: [
-        { speaker: 'BLOP', text: 'We did it! The grove is safe again.' },
+        { speaker: 'BLOP', text: 'Berhasil! Hutan ini aman kembali.' },
       ],
     },
     {
@@ -207,9 +207,9 @@ const SCENE_SCRIPTS = {
         }
       },
       lines: [
-        { speaker: 'BLIP',  text: 'The grove will always need protecting.' },
+        { speaker: 'BLIP',  text: 'Hutan ini akan selalu perlu dijaga.' },
         { speaker: 'BLOP', text: 'And we\'ll always be here for it.' },
-        { speaker: 'BLIP',  text: '... Ready for another run?' },
+        { speaker: 'BLIP',  text: '... Siap untuk petualangan berikutnya?' },
       ],
     },
   ],
@@ -285,7 +285,7 @@ let _csLastT     = 0;
 let _csCurrentId = null;
 let _csBeats     = [];
 
-const TYPEWRITER_MS = 30; // ms per character
+const TYPEWRITER_MS = 34; // ms per character
 
 function cutscenePlay(id, onDone) {
   const beats = SCENE_SCRIPTS[id];
@@ -420,7 +420,7 @@ function _ensureCSLayer() {
       <div id="csSpeaker" style="font-size:9px;letter-spacing:2px;color:#ffd866;margin-bottom:4px;"></div>
       <div id="csText"    style="font-size:12px;letter-spacing:1px;color:#fff4d6;line-height:1.5;"></div>
       <div style="position:absolute;bottom:8px;right:12px;font-size:8px;letter-spacing:1px;color:rgba(255,244,214,.35);">
-        TAP / CLICK TO SKIP
+        KETUK UNTUK LEWATI
       </div>
     </div>
   `;
