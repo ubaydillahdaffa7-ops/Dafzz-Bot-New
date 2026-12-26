@@ -791,7 +791,27 @@ document.getElementById('mapBtn').addEventListener('click',()=>{ if(gameState===
 document.getElementById('muteBtn').addEventListener('click',toggleMute);
 document.getElementById('pauseBtn').addEventListener('click',togglePause);
 
-function loop(t){ const dt=Math.min(50,t-lastT||16); lastT=t; update(dt); draw(); requestAnimationFrame(loop); }
+let loopLastT=0, loopAccumulator=0;
+const FIXED_STEP=1000/60;
+function loop(t){
+  if(!loopLastT) loopLastT=t;
+  const elapsed=Math.min(100,Math.max(0,t-loopLastT));
+  loopLastT=t;
+  if(document.hidden){
+    loopAccumulator=0;
+    requestAnimationFrame(loop);
+    return;
+  }
+  loopAccumulator=Math.min(loopAccumulator+elapsed,FIXED_STEP*3);
+  let steps=0;
+  while(loopAccumulator>=FIXED_STEP && steps<3){
+    update(FIXED_STEP);
+    loopAccumulator-=FIXED_STEP;
+    steps++;
+  }
+  draw();
+  requestAnimationFrame(loop);
+}
 
 // ---- M5.5: ?play= URL boot ----
 function tryBootFromURL(){
