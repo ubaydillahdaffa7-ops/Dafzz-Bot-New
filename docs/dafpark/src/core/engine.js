@@ -849,12 +849,21 @@ function update(dt){
 
   if(cam.shake>0){ cam.shake*=0.9; if(cam.shake<0.1) cam.shake=0; }
 
+  // Portrait screens need a closer world view: fit the full level height
+  // instead of leaving a large unused sky area below a short level.
+  const zoom = getWorldZoom();
+  const viewW = W / zoom, viewH = H / zoom;
   let fx,fy; const alive=players.filter(p=>!p.dead);
-  if(alive.length===2){ fx=(alive[0].x+alive[0].w/2+alive[1].x+alive[1].w/2)/2-W/2; fy=(alive[0].y+alive[0].h/2+alive[1].y+alive[1].h/2)/2-H/2-10; }
-  else if(alive.length===1){ fx=alive[0].x+alive[0].w/2-W/2; fy=alive[0].y+alive[0].h/2-H/2-10; }
-  else { fx=cam.x; fy=cam.y; }
+  if(alive.length===2){
+    fx=(alive[0].x+alive[0].w/2+alive[1].x+alive[1].w/2)/2-viewW/2;
+    fy=(alive[0].y+alive[0].h/2+alive[1].y+alive[1].h/2)/2-viewH/2-10;
+  } else if(alive.length===1){
+    fx=alive[0].x+alive[0].w/2-viewW/2;
+    fy=alive[0].y+alive[0].h/2-viewH/2-10;
+  } else { fx=cam.x; fy=cam.y; }
   cam.x+=(fx-cam.x)*0.12; cam.y+=(fy-cam.y)*0.12;
-  cam.x=Math.max(0,Math.min(mapW*TS-W,cam.x)); cam.y=Math.max(0,Math.min(mapH*TS-H,cam.y));
+  cam.x=Math.max(0,Math.min(Math.max(0,mapW*TS-viewW),cam.x));
+  cam.y=Math.max(0,Math.min(Math.max(0,mapH*TS-viewH),cam.y));
 
   if(alive.length===2){
     const [a,b]=alive; const dx=(b.x+b.w/2)-(a.x+a.w/2); const dist=Math.abs(dx);
@@ -1637,15 +1646,27 @@ function hurtPlayer(p,fromX){
 
 
 // ---- DRAW ----
+function getWorldZoom(){
+  if(!mapH || !H) return 1;
+  const levelHeight=Math.max(TS,mapH*TS);
+  // Landscape stays at native scale; portrait scales the world to use the
+  // available height. Cap zoom to keep pixel art readable on very tall phones.
+  return Math.max(1,Math.min(3,H/levelHeight));
+}
 function draw(){
   ctx.save();
   ctx.scale(PIXEL_SCALE, PIXEL_SCALE);
   drawBackground(currentBiome());
+  const zoom=getWorldZoom();
+  // Scale only the world layer. HUD and touch controls are DOM overlays and
+  // therefore remain crisp, correctly sized and pinned to the screen edges.
+  ctx.scale(zoom,zoom);
   const sh = reducedMotion()?0:cam.shake;
   const shX=sh?(Math.random()-0.5)*sh:0, shY=sh?(Math.random()-0.5)*sh:0;
   const camX=Math.floor(cam.x+shX), camY=Math.floor(cam.y+shY);
-  const tx0=Math.max(0,Math.floor(camX/TS)), tx1=Math.min(mapW-1,Math.ceil((camX+W)/TS));
-  const ty0=Math.max(0,Math.floor(camY/TS)), ty1=Math.min(mapH-1,Math.ceil((camY+H)/TS));
+  const viewW=W/zoom, viewH=H/zoom;
+  const tx0=Math.max(0,Math.floor(camX/TS)), tx1=Math.min(mapW-1,Math.ceil((camX+viewW)/TS));
+  const ty0=Math.max(0,Math.floor(camY/TS)), ty1=Math.min(mapH-1,Math.ceil((camY+viewH)/TS));
   for(let ty=ty0;ty<=ty1;ty++) for(let tx=tx0;tx<=tx1;tx++){
     const c=map[ty][tx]; if(c==='.') continue;
     drawTile(c,tx*TS-camX,ty*TS-camY,tx,ty);
