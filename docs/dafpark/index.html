@@ -214,27 +214,52 @@
   .shop-refund{font:inherit;font-size:10px;letter-spacing:1px;background:#fff4d6;color:#0b1020;border:2px solid #0b1020;padding:5px 10px;cursor:pointer;box-shadow:2px 2px 0 #0b1020;}
   .shop-refund:active{transform:translate(2px,2px);box-shadow:0 0 0 #0b1020;}
 
-#dafMobile{position:absolute;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom));z-index:20;display:none;justify-content:space-between;align-items:flex-end;padding:0 14px;gap:12px;pointer-events:none;user-select:none;-webkit-user-select:none}#dafMobile .cluster{display:flex;gap:8px;align-items:flex-end;pointer-events:auto}#dafMobile button{width:54px;height:54px;border:2px solid #fff4d6;background:rgba(11,16,32,.88);color:#fff4d6;box-shadow:3px 3px 0 #0b1020;border-radius:10px;font:700 18px ui-monospace,monospace;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#dafMobile button[data-key="Space"]{width:68px;height:68px;background:#2dd4bf;color:#0b1020}#dafMobile button[data-key="ShiftLeft"]{background:#ffd866;color:#0b1020}#dafMobile button.pressed{transform:translate(2px,2px);box-shadow:none;background:#7ff2e2;color:#0b1020}@media(pointer:coarse),(max-width:800px){#dafMobile{display:flex}.hint{display:none}.banner .card{min-width:0;width:92vw;padding:14px}.ed-sidebar{width:112px;min-width:112px}}</style>
+#dafMobile{position:absolute;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom));z-index:20;display:none;justify-content:space-between;align-items:flex-end;padding:0 14px;gap:12px;pointer-events:none;user-select:none;-webkit-user-select:none}#dafMobile .cluster{display:flex;gap:8px;align-items:flex-end;pointer-events:auto}#dafMobile button{width:54px;height:54px;border:2px solid #fff4d6;background:rgba(11,16,32,.88);color:#fff4d6;box-shadow:3px 3px 0 #0b1020;border-radius:10px;font:700 18px ui-monospace,monospace;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#dafMobile button[data-key="Space"]{width:68px;height:68px;background:#2dd4bf;color:#0b1020}#dafMobile button[data-key="ShiftLeft"]{background:#ffd866;color:#0b1020}#dafMobile button.pressed{transform:translate(2px,2px);box-shadow:none;background:#7ff2e2;color:#0b1020}@media(pointer:coarse),(max-width:800px){#dafMobile{display:flex}.hint{display:none}.banner .card{min-width:0;width:92vw;padding:14px}.ed-sidebar{width:112px;min-width:112px}}
+html,body{width:100%;height:100%;min-height:100%;margin:0;padding:0;overflow:hidden;overscroll-behavior:none;touch-action:none}
+body{display:block;width:100vw;height:100vh;height:100dvh;min-height:100svh}
+.stage{position:relative;width:100vw;height:100vh;height:100dvh;min-height:100svh;overflow:hidden}
+#game{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none;image-rendering:pixelated}
+#dafMobile{position:absolute;left:0;right:0;bottom:max(10px,env(safe-area-inset-bottom));z-index:20;display:none;justify-content:space-between;align-items:flex-end;padding:0 10px;gap:8px;pointer-events:none;user-select:none;-webkit-user-select:none}
+#dafMobile .cluster{display:flex;gap:6px;align-items:flex-end;pointer-events:auto}
+#dafMobile button{width:clamp(40px,12vw,58px);height:clamp(40px,12vw,58px);border:2px solid #fff4d6;background:rgba(11,16,32,.92);color:#fff4d6;box-shadow:3px 3px 0 #0b1020;border-radius:10px;font:700 clamp(10px,2.8vw,16px) ui-monospace,monospace;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#dafMobile button[data-key="Space"]{width:clamp(54px,16vw,72px);height:clamp(54px,16vw,72px);background:#2dd4bf;color:#0b1020}
+#dafMobile button[data-key="ShiftLeft"]{background:#ffd866;color:#0b1020}
+#dafMobile button.pressed{transform:translate(2px,2px);box-shadow:none;background:#7ff2e2;color:#0b1020}
+@media(pointer:coarse),(max-width:800px){
+ #dafMobile{display:flex}.hint{display:none}
+ .hud{padding:calc(env(safe-area-inset-top) + 6px) 8px 0;gap:4px}
+ .p-tag{font-size:8px;letter-spacing:1px}.hp{width:clamp(48px,17vw,92px);height:9px}
+ .center{gap:2px}.title-tag,.level-tag{font-size:8px;letter-spacing:1px}
+ .icon-btn{width:22px;height:22px}
+ .banner .card{min-width:0;width:min(92vw,520px);max-width:92vw;max-height:82dvh;overflow:auto;padding:14px 12px}
+ .banner h2{font-size:clamp(17px,5vw,24px)}.banner p{font-size:11px}
+ .banner .row{gap:5px}.banner button{font-size:10px;padding:8px 9px;letter-spacing:1px}
+ .banner .sub{font-size:9px}.ed-sidebar{width:104px;min-width:104px}
+}
+@media(max-width:420px){#p2Hud{display:none}.hud .center{position:absolute;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 6px)}}
+@media(max-height:500px){#dafMobile{bottom:3px}#dafMobile button{height:40px;width:44px}#dafMobile button[data-key="Space"]{height:48px;width:54px}.hud{padding-top:3px}.banner .card{max-height:90dvh;padding:8px}}
+
+</style>
 </head>
 <body>
   <div class="stage" id="stage">
     <canvas id="game" width="960" height="540"></canvas>
     <div class="hud">
       <div class="side left">
-        <div class="p-tag p1"><span class="dot"></span>P1 · BLIP</div>
+        <div class="p-tag p1"><span class="dot"></span>P1 · BURUNG</div>
         <div class="p-row"><div class="hp p1"><i id="hp1"></i></div><div class="gems"><div class="gem-icon g1"></div><span id="gems1">0</span></div><span id="pu1" class="pu"></span></div>
       </div>
       <div class="center">
         <div class="title-tag" id="versionTag">GROVE&nbsp;RUN</div>
         <div class="level-tag" id="levelTag">LEVEL 1 · GROVE</div>
         <div class="icon-btns">
-          <button class="icon-btn" id="mapBtn" title="World map">▦</button>
-          <button class="icon-btn" id="muteBtn" title="Mute (M)">♪</button>
-          <button class="icon-btn" id="pauseBtn" title="Pause (Esc)">II</button>
+          <button class="icon-btn" id="mapBtn" title="Peta dunia">▦</button>
+          <button class="icon-btn" id="muteBtn" title="Bisukan suara (M)">♪</button>
+          <button class="icon-btn" id="pauseBtn" title="Jeda (Esc)">II</button>
         </div>
       </div>
       <div class="side right" id="p2Hud">
-        <div class="p-tag p2"><span class="dot"></span>P2 · BLOP</div>
+        <div class="p-tag p2"><span class="dot"></span>P2 · BURUNG</div>
         <div class="p-row"><span id="pu2" class="pu"></span><div class="gems"><div class="gem-icon g2"></div><span id="gems2">0</span></div><div class="hp p2"><i id="hp2"></i></div></div>
       </div>
     </div>
@@ -283,7 +308,7 @@
           font-family="ui-monospace,monospace" fill="#ffd866">↑</text>
       </svg>
     </div>
-    <div class="hint">P1: ← → SPACE SHIFT · ↓ in air = CHARGE STOMP · P2: A D W Q · ESC pause · M map · R restart</div>
+    <div class="hint">P1: KIRI / KANAN · LOMPAT · DASH · TURUN = HANTAMAN · ESC JEDA · M PETA · R ULANG</div>
     <div class="banner" id="banner">
       <div class="card">
         <h2 id="bannerTitle">BLIP &amp; BLOP</h2>
@@ -298,37 +323,36 @@
           <button id="secondaryBtn" style="display:none;">RESTART</button>
         </div>
         <div class="stats-line" id="statsLine"></div>
-        <div class="sub" id="bannerSub">P1: ← → · SPACE · SHIFT · P2: A D · W · Q · Bounce off heads!</div>
+        <div class="sub" id="bannerSub">Gerakkan burung, lompat antarplatform, kumpulkan kristal, dan hindari musuh.</div>
       </div>
     </div>
-  </div>
-<div id="dafMobile" aria-label="Kontrol DAF PARK"><div class="cluster"><button type="button" data-key="ArrowLeft">◀</button><button type="button" data-key="ArrowRight">▶</button></div><div class="cluster"><button type="button" data-key="ShiftLeft">DASH</button><button type="button" data-key="KeyE">AKSI</button><button type="button" data-key="Space">LOMPAT</button></div></div>
+  <div id="dafMobile" aria-label="Kontrol DAF PARK"><div class="cluster"><button type="button" data-key="ArrowLeft" aria-label="Kiri">◀</button><button type="button" data-key="ArrowRight" aria-label="Kanan">▶</button><button type="button" data-key="ArrowDown" aria-label="Turun">TURUN</button></div><div class="cluster"><button type="button" data-key="ShiftLeft" aria-label="Lari cepat">DASH</button><button type="button" data-key="Space" aria-label="Lompat">LOMPAT</button></div></div>
 <script>
   // Single source of truth for the build version. Bump this and everything updates.
-  window.VERSION = 21;
+  window.VERSION = 22;
   document.getElementById('docTitle').textContent = "Blip's Grove v" + window.VERSION;
   document.getElementById('versionTag').innerHTML = 'DAF&nbsp;PARK&nbsp;·&nbsp;GROVE&nbsp;v' + window.VERSION;
 </script>
 <!-- Load order matters: data/helpers first, then systems, then engine, then UI layers on top. -->
-<script src="src/core/levels.js?v=21"></script>
-<script src="src/core/audio.js?v=21"></script>
-<script src="src/ui/settings.js?v=21"></script>
-<script src="src/core/physics.js?v=21"></script>
-<script src="src/core/entities.js?v=21"></script>
-<script src="src/features/ghost.js?v=21"></script>
-<script src="src/core/procgen.js?v=21"></script>
-<script src="src/multiplayer/netcode.js?v=21"></script>
-<script src="src/multiplayer/coop.js?v=21"></script>
+<script src="src/core/levels.js?v=22"></script>
+<script src="src/core/audio.js?v=22"></script>
+<script src="src/ui/settings.js?v=22"></script>
+<script src="src/core/physics.js?v=22"></script>
+<script src="src/core/entities.js?v=22"></script>
+<script src="src/features/ghost.js?v=22"></script>
+<script src="src/core/procgen.js?v=22"></script>
+<script src="src/multiplayer/netcode.js?v=22"></script>
+<script src="src/multiplayer/coop.js?v=22"></script>
 <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
-<script src="src/multiplayer/lobby.js?v=21"></script>
-<script src="src/multiplayer/lobby-ui.js?v=21"></script>
-<script src="src/features/customization.js?v=21"></script>
-<script src="src/features/achievements.js?v=21"></script>
-<script src="src/features/scorecard.js?v=21"></script>
-<script src="src/features/cutscenes.js?v=21"></script>
-<script src="src/core/engine.js?v=21"></script>
-<script src="src/features/editor.js?v=21"></script>
-<script src="src/ui/ui.js?v=21"></script>
-<script src="src/ui/menu.js?v=21"></script>
+<script src="src/multiplayer/lobby.js?v=22"></script>
+<script src="src/multiplayer/lobby-ui.js?v=22"></script>
+<script src="src/features/customization.js?v=22"></script>
+<script src="src/features/achievements.js?v=22"></script>
+<script src="src/features/scorecard.js?v=22"></script>
+<script src="src/features/cutscenes.js?v=22"></script>
+<script src="src/core/engine.js?v=22"></script>
+<script src="src/features/editor.js?v=22"></script>
+<script src="src/ui/ui.js?v=22"></script>
+<script src="src/ui/menu.js?v=22"></script>
 <script>(()=>{const root=document.getElementById('dafMobile');if(!root)return;const active=new Map();const key=(type,code)=>window.dispatchEvent(new KeyboardEvent(type,{code,key:code==='Space'?' ':code.replace(/^Arrow/,''),bubbles:true,cancelable:true}));const release=(b,id)=>{const code=active.get(id);if(!code)return;active.delete(id);b.classList.remove('pressed');if(![...active.values()].includes(code))key('keyup',code)};root.querySelectorAll('button[data-key]').forEach(b=>{b.addEventListener('contextmenu',e=>e.preventDefault());b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();const code=b.dataset.key;if(active.has(e.pointerId))return;active.set(e.pointerId,code);b.classList.add('pressed');try{b.setPointerCapture(e.pointerId)}catch(_){}key('keydown',code)});['pointerup','pointercancel','lostpointercapture'].forEach(t=>b.addEventListener(t,e=>{e.preventDefault();e.stopPropagation();release(b,e.pointerId)}))});const clear=()=>{for(const [id,code] of active)key('keyup',code);active.clear();root.querySelectorAll('.pressed').forEach(b=>b.classList.remove('pressed'))};window.addEventListener('blur',clear);document.addEventListener('visibilitychange',()=>{if(document.hidden)clear()})})();</script></body>
 </html>
