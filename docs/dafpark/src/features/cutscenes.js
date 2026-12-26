@@ -403,22 +403,23 @@ function _ensureCSLayer() {
     'position:absolute;inset:0;z-index:40;',
     'display:none;flex-direction:column;',
     'align-items:center;justify-content:flex-end;',
-    'background:#000;',
+    'background:#000;padding-bottom:env(safe-area-inset-bottom);',
+    'overflow-y:auto;overscroll-behavior:contain;',
   ].join('');
 
   el.innerHTML = `
     <canvas id="csCanvas" width="480" height="200"
-      style="width:100%;max-width:480px;image-rendering:pixelated;display:block;"></canvas>
+      style="width:min(100%,760px);height:auto;max-height:44dvh;aspect-ratio:12/5;object-fit:contain;image-rendering:pixelated;display:block;flex:0 1 auto;"></canvas>
     <div id="csSpeechBox" style="
-      width:100%;max-width:480px;
-      background:rgba(11,16,32,.92);
+      width:min(100%,760px);max-width:760px;box-sizing:border-box;
+      background:rgba(11,16,32,.96);
       border-top:3px solid #ffd866;
-      padding:10px 16px 14px;
+      padding:clamp(10px,3vw,18px) clamp(12px,4vw,24px) clamp(18px,4vw,24px);
       font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
-      min-height:54px;position:relative;
+      min-height:54px;max-height:42dvh;overflow-y:auto;position:relative;
     ">
-      <div id="csSpeaker" style="font-size:9px;letter-spacing:2px;color:#ffd866;margin-bottom:4px;"></div>
-      <div id="csText"    style="font-size:12px;letter-spacing:1px;color:#fff4d6;line-height:1.5;"></div>
+      <div id="csSpeaker" style="font-size:clamp(9px,2.4vw,12px);letter-spacing:1.5px;color:#ffd866;margin-bottom:5px;"></div>
+      <div id="csText"    style="font-size:clamp(12px,3.2vw,16px);letter-spacing:.2px;color:#fff4d6;line-height:1.55;overflow-wrap:anywhere;word-break:normal;"></div>
       <div style="position:absolute;bottom:8px;right:12px;font-size:8px;letter-spacing:1px;color:rgba(255,244,214,.35);">
         KETUK UNTUK LEWATI
       </div>
