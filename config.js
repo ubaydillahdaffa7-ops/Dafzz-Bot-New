@@ -165,7 +165,7 @@ const config = {
     // API key tunggal
     keys: {
       AmPremApikey: 'beli bg',
-      jakyKey: 'beli bg',
+      jakyKey: env.JAKY_API_KEY || '',
       imgbbKey: env.IMGBB_API_KEY || '',
       tokengh: '',
       neoxr: '',
