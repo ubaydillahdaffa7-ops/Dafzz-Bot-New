@@ -173,7 +173,7 @@ function renderEditorUI(el) {
       <button class="ed-btn" id="edSaveBtn">◼ SAVE</button>
       <button class="ed-btn" id="edLoadBtn">▤ LOAD</button>
       <button class="ed-btn" id="edExportBtn">⎘ EXPORT CODE</button>
-      <button class="ed-btn accent" id="edShareBtn">🔗 SHARE URL</button>
+      <button class="ed-btn accent" id="edShareBtn">BAGIKAN TAUTAN</button>
       <button class="ed-btn" id="edImportBtn">⎗ IMPORT</button>
       <button class="ed-btn ghost" id="edClearBtn">✕ CLEAR</button>
       <button class="ed-btn ghost" id="edCloseBtn">◀ TITLE</button>
