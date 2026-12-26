@@ -18,19 +18,38 @@ function drawTile(c,x,y,wx,wy){
   const biome = currentBiome();
   if(c==='#'){
     if(biome==='beach'){
-      // sand top
-      rect(x,y,TS,TS,'#c89a5a');
-      rect(x,y+2,TS,4,'#f0d090');
-      rect(x,y,TS,2,'#fbe5ad');
-      px(x+3,y+10,'#a87a3a'); px(x+11,y+13,'#a87a3a'); px(x+7,y+7,'#7a4a1a');
+      // Layered beach sand: bright sunlit crust, compacted strata and tiny grains.
+      rect(x,y,TS,TS,'#b98548');
+      rect(x,y+1,TS,2,'#f5d99a');
+      rect(x,y+3,TS,3,'#dfb66f');
+      rect(x,y+6,TS,2,'#c99a58');
+      rect(x,y+8,TS,TS-8,'#a8753e');
+      rect(x,y+TS-3,TS,2,'#8b5c32');
+      const seed=(wx*73+wy*151+wx*wy*17)>>>0;
+      for(let i=0;i<5;i++){
+        const sx=(seed+i*7+(i*i*3))%TS;
+        const sy=4+((seed>>>((i%4)*4))+i*5)%(Math.max(1,TS-7));
+        px(x+sx,y+sy,i%3===0?'#f6dfa9':i%3===1?'#8e6035':'#c99759');
+      }
+      // Thin wind-shaped sediment lines.
+      if((wx+wy)%3===0){rect(x+2,y+5,5,1,'#edca88');rect(x+9,y+10,4,1,'#916037');}
     } else {
-      rect(x,y,TS,TS,'#6b3d1f');
-      rect(x,y+2,TS,4,'#4aa84a');
-      rect(x,y,TS,2,'#6bd26b');
-      for(let i=0;i<3;i++) px(x+2+i*6,y+1,'#9cf09c');
-      px(x+3,y+10,'#8a5a3a'); px(x+11,y+13,'#8a5a3a'); px(x+7,y+7,'#5a2f18');
+      // Rich soil cutaway with a grassy lip, roots and layered earth.
+      rect(x,y,TS,TS,'#704324');
+      rect(x,y+3,TS,TS-3,'#80502d');
+      rect(x,y,TS,2,'#9bda69');
+      rect(x,y+2,TS,2,'#4e9d4a');
+      rect(x,y+6,TS,1,'#98623a');
+      rect(x,y+11,TS,1,'#5a3827');
+      const seed=(wx*73+wy*151+wx*wy*17)>>>0;
+      for(let i=0;i<4;i++){
+        const sx=(seed+i*5+i*i*2)%TS;
+        const sy=5+((seed>>>((i%4)*4))+i*3)%(Math.max(1,TS-6));
+        px(x+sx,y+sy,i%2?'#bd8750':'#4d3022');
+      }
+      if((wx+wy)%4===0){px(x+4,y+8,'#d19a5d');px(x+5,y+9,'#a96f40');}
     }
-    rect(x,y+TS-1,TS,1,'#3a200f');
+    rect(x,y+TS-1,TS,1,'#49301f');
   } else if(c==='='){
     if(biome==='beach'){
       rect(x,y,TS,TS,'#a87a3a');
