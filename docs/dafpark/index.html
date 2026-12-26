@@ -312,15 +312,15 @@ body{display:block;width:100vw;height:100vh;height:100dvh;min-height:100svh}
     <div class="banner" id="banner">
       <div class="card">
         <h2 id="bannerTitle">BLIP &amp; BLOP</h2>
-        <p id="bannerText">A tiny grove run for one or two.</p>
+        <p id="bannerText">Petualangan kecil di hutan, bisa dimainkan sendiri atau bersama teman.</p>
         <div id="bannerBody"></div>
         <div class="row" id="modeRow">
-          <button class="ghost sel" id="mode1Btn">1 PLAYER</button>
-          <button class="ghost" id="mode2Btn">2 PLAYERS</button>
+          <button class="ghost sel" id="mode1Btn">1 PEMAIN</button>
+          <button class="ghost" id="mode2Btn">2 PEMAIN</button>
         </div>
         <div class="row">
-          <button id="primaryBtn">START</button>
-          <button id="secondaryBtn" style="display:none;">RESTART</button>
+          <button id="primaryBtn">MULAI</button>
+          <button id="secondaryBtn" style="display:none;">ULANG</button>
         </div>
         <div class="stats-line" id="statsLine"></div>
         <div class="sub" id="bannerSub">Gerakkan burung, lompat antarplatform, kumpulkan kristal, dan hindari musuh.</div>
@@ -330,7 +330,7 @@ body{display:block;width:100vw;height:100vh;height:100dvh;min-height:100svh}
 <script>
   // Single source of truth for the build version. Bump this and everything updates.
   window.VERSION = 22;
-  document.getElementById('docTitle').textContent = "Blip's Grove v" + window.VERSION;
+  document.getElementById('docTitle').textContent = "DAF PARK v" + window.VERSION;
   document.getElementById('versionTag').innerHTML = 'DAF&nbsp;PARK&nbsp;·&nbsp;GROVE&nbsp;v' + window.VERSION;
 </script>
 <!-- Load order matters: data/helpers first, then systems, then engine, then UI layers on top. -->
