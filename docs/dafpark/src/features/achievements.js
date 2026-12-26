@@ -180,11 +180,11 @@ function _nextBadge() {
     el.id = 'achBadge';
     el.style.cssText = [
       'position:absolute;left:50%;transform:translateX(-50%) translateY(120px);',
-      'bottom:24px;z-index:50;',
-      'display:flex;align-items:center;gap:10px;',
+      'bottom:max(12px,env(safe-area-inset-bottom));z-index:50;',
+      'display:flex;align-items:center;gap:8px;',
       'background:#0b1020;color:#fff4d6;',
       'border:3px solid #ffd866;box-shadow:0 0 0 1px #0b1020,6px 6px 0 #0b1020;',
-      'padding:10px 16px;',
+      'width:min(92vw,390px);max-width:calc(100% - 20px);padding:8px 10px;box-sizing:border-box;',
       'font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;',
       'pointer-events:none;',
       'transition:transform .35s cubic-bezier(.22,1,.36,1), opacity .3s;',
@@ -203,9 +203,9 @@ function _nextBadge() {
       box-shadow:2px 2px 0 #0b1020;
     ">${def.icon}</div>
     <div>
-      <div style="font-size:8px;letter-spacing:2px;color:#ffd866;margin-bottom:2px;">ACHIEVEMENT UNLOCKED</div>
-      <div style="font-size:12px;letter-spacing:1px;font-weight:bold;">${def.name}</div>
-      <div style="font-size:9px;letter-spacing:1px;color:#a0c0b0;margin-top:1px;">${def.desc}</div>
+      <div style="font-size:7px;letter-spacing:1px;color:#ffd866;margin-bottom:2px;">PRESTASI TERBUKA</div>
+      <div style="font-size:clamp(9px,2.3vw,11px);letter-spacing:.3px;font-weight:bold;line-height:1.2;overflow-wrap:anywhere;">${def.name}</div>
+      <div style="font-size:clamp(8px,1.8vw,9px);letter-spacing:0;color:#a0c0b0;margin-top:2px;line-height:1.25;overflow-wrap:anywhere;">${def.desc}</div>
     </div>
   `;
 
@@ -233,7 +233,7 @@ function openAchievementsPanel() {
   el.id = 'achPanel';
   el.style.cssText = [
     'position:absolute;inset:0;z-index:35;display:flex;',
-    'align-items:center;justify-content:center;',
+    'align-items:center;justify-content:center;padding:10px;box-sizing:border-box;',
     'background:rgba(11,16,32,.88);',
   ].join('');
 
@@ -246,18 +246,18 @@ function openAchievementsPanel() {
       display:flex;flex-direction:column;overflow:hidden;
     ">
       <!-- Header -->
-      <div style="background:#0b1020;color:#fff4d6;padding:14px 20px;display:flex;align-items:center;gap:10px;flex-shrink:0;">
-        <span style="font-size:14px;letter-spacing:3px;font-weight:bold;">★ ACHIEVEMENTS</span>
+      <div style="background:#0b1020;color:#fff4d6;padding:9px 10px;display:flex;align-items:center;gap:7px;flex-shrink:0;">
+        <span style="font-size:clamp(9px,2vw,12px);letter-spacing:1px;font-weight:bold;">★ ACHIEVEMENTS</span>
         <span id="achPanelCount" style="font-size:10px;letter-spacing:1px;background:#ffd866;color:#0b1020;padding:2px 8px;"></span>
         <span style="flex:1;"></span>
         <button onclick="closeAchievementsPanel()" style="
-          font-family:inherit;font-size:11px;letter-spacing:1px;
+          font-family:inherit;font-size:9px;letter-spacing:0;white-space:nowrap;
           background:transparent;color:#fff4d6;border:1px solid #fff4d6;
           padding:4px 10px;cursor:pointer;
         ">CLOSE</button>
       </div>
       <!-- List -->
-      <div id="achPanelList" style="flex:1;overflow-y:auto;padding:14px 18px;"></div>
+      <div id="achPanelList" style="flex:1;overflow-y:auto;padding:8px 9px;"></div>
     </div>
   `;
 
@@ -284,20 +284,20 @@ function _renderAchPanel() {
   listEl.innerHTML = all.map(a => `
     <div style="
       display:flex;align-items:center;gap:10px;
-      padding:9px 12px;margin-bottom:6px;
+      padding:6px 7px;margin-bottom:5px;
       border:2px solid ${a.unlocked ? a.color : '#c4a860'};
       background:${a.unlocked ? '#fff4d6' : '#f0e8d0'};
       opacity:${a.unlocked ? '1' : '0.55'};
     ">
       <div style="
-        width:32px;height:32px;flex-shrink:0;border-radius:3px;
+        width:26px;height:26px;min-width:26px;flex-shrink:0;border-radius:3px;
         background:${a.unlocked ? a.color : '#c4a860'};
         display:flex;align-items:center;justify-content:center;
-        font-size:16px;border:2px solid ${a.unlocked ? '#fff4d6' : '#b09050'};
+        font-size:11px;line-height:1;border:2px solid ${a.unlocked ? '#fff4d6' : '#b09050'};
       ">${a.unlocked ? a.icon : '?'}</div>
       <div style="flex:1;">
-        <div style="font-size:11px;letter-spacing:1px;font-weight:bold;color:${a.unlocked ? '#1a1322' : '#6a5030'};">${a.unlocked ? a.name : '???'}</div>
-        <div style="font-size:9px;letter-spacing:1px;color:${a.unlocked ? '#5a4020' : '#8a7040'};margin-top:2px;">${a.desc}</div>
+        <div style="font-size:9px;letter-spacing:0;font-weight:bold;line-height:1.2;overflow-wrap:anywhere;color:${a.unlocked ? '#1a1322' : '#6a5030'};">${a.unlocked ? a.name : '???'}</div>
+        <div style="font-size:8px;letter-spacing:0;line-height:1.25;overflow-wrap:anywhere;color:${a.unlocked ? '#5a4020' : '#8a7040'};margin-top:2px;">${a.desc}</div>
       </div>
       ${a.unlocked ? `<div style="font-size:8px;letter-spacing:1px;color:#0b8c6c;">✓</div>` : ''}
     </div>
