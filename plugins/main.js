@@ -9,8 +9,194 @@ import { registry, totalCommandCount } from '../lib/plugins.js'
 import { renderMenu, categoryIndexText, MENU_STYLES, MENU_STYLE_NAMES, getMenuStyle, setMenuStyle, resolveMenuStyle, setMenuImage, getMenuImage } from '../lib/menu.js'
 import { REPLY_STYLES, getReplyStyle, setReplyStyle, clearReplyCaches } from '../lib/reply.js'
 import { getBuffer } from '../lib/myfunc.js'
+import { makeReply } from '../lib/reply.js'
 import { head, foot } from '../lib/style.js'
 import { runtime, formatBytes, smallCaps, baileysVersion, getResources, botCpuPercent } from '../lib/myfunc.js'
+
+
+const ASK_SYNONYMS = {
+  install: ['install', 'instal', 'intsall', 'pasang', 'memasang', 'tambah', 'tambahkan', 'plugin', 'modul'],
+  sticker: ['sticker', 'stiker', 'stikerin', 'tempel', 'gambar jadi stiker', 'waifu sticker'],
+  download: ['download', 'unduh', 'dl', 'save', 'simpan', 'ambil', 'downloader'],
+  tiktok: ['tiktok', 'tik tok', 'tt', 'short video'],
+  instagram: ['instagram', 'ig', 'insta', 'reels'],
+  youtube: ['youtube', 'yt', 'youtu', 'video youtube'],
+  music: ['music', 'musik', 'lagu', 'song', 'audio', 'mp3', 'play'],
+  image: ['image', 'gambar', 'foto', 'picture', 'photo', 'img'],
+  text: ['text', 'teks', 'tulisan', 'font', 'huruf', 'caption', 'kata'],
+  convert: ['convert', 'konversi', 'ubah', 'rubah', 'ganti format', 'converter'],
+  pdf: ['pdf', 'dokumen', 'document', 'word', 'docx'],
+  game: ['game', 'games', 'permainan', 'main', 'mabar', 'bermain'],
+  group: ['group', 'grup', 'gc', 'anggota', 'member', 'admin grup'],
+  channel: ['channel', 'saluran', 'newsletter'],
+  ai: ['ai', 'artificial intelligence', 'kecerdasan buatan', 'generate ai'],
+  search: ['search', 'cari', 'mencari', 'pencarian', 'stalk', 'lacak'],
+  upload: ['upload', 'unggah', 'kirim file', 'hosting file'],
+  apk: ['apk', 'aplikasi', 'application', 'android app'],
+  bug: ['bug', 'error', 'gagal', 'rusak', 'masalah', 'perbaiki', 'fix'],
+  voice: ['voice', 'suara', 'audio', 'tts', 'bicara', 'text to speech'],
+  anime: ['anime', 'manga', 'waifu', 'husbu'],
+  wiki: ['wiki', 'ensiklopedia', 'informasi game', 'database game'],
+  owner: ['owner', 'pemilik', 'creator', 'pembuat'],
+  premium: ['premium', 'vip', 'berbayar'],
+  qr: ['qr', 'qrcode', 'barcode', 'kode qr'],
+  weather: ['weather', 'cuaca', 'hujan', 'suhu'],
+  translate: ['translate', 'terjemah', 'bahasa', 'translator'],
+  calculator: ['calculator', 'kalkulator', 'hitung', 'perhitungan'],
+  internet: ['internet', 'website', 'web', 'url', 'link', 'situs'],
+  profile: ['profile', 'profil', 'akun', 'user'],
+  random: ['random', 'acak', 'asal', 'rng'],
+  fun: ['fun', 'hiburan', 'lucu', 'jokes', 'lelucon']
+}
+
+const ASK_CATEGORY_ALIASES = {
+  main: ['main', 'utama', 'menu utama', 'home'],
+  downloader: ['downloader', 'download', 'unduh', 'dl'],
+  tools: ['tools', 'tool', 'utility', 'utilities', 'alat'],
+  maker: ['maker', 'ephoto', 'canvas', 'desain', 'design'],
+  sticker: ['sticker', 'stiker'],
+  search: ['search', 'stalk', 'cari'],
+  game: ['game', 'games', 'permainan', 'mabar'],
+  fun: ['fun', 'hiburan', 'lucu'],
+  wiki: ['wiki', 'info game'],
+  group: ['group', 'grup', 'gc'],
+  ai: ['ai', 'kecerdasan buatan'],
+  music: ['music', 'musik', 'audio', 'lagu'],
+  anime: ['anime', 'manga'],
+  channel: ['channel', 'saluran'],
+  convert: ['convert', 'converter', 'konversi'],
+  cek: ['cek', 'check', 'periksa'],
+  info: ['info', 'informasi'],
+  owner: ['owner', 'pemilik']
+}
+
+function askNormalize(value) {
+  return String(value || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9+.#\s]/g, ' ').replace(/\b(gk|ga|nggak|enggak)\b/g, ' tidak ')
+    .replace(/\b(yg)\b/g, ' yang ').replace(/\b(buat)\b/g, ' bikin ')
+    .replace(/\s+/g, ' ').trim()
+}
+
+function askDistance(a, b, limit = 3) {
+  if (Math.abs(a.length - b.length) > limit) return limit + 1
+  let prev = Array.from({ length: b.length + 1 }, (_, i) => i)
+  for (let i = 1; i <= a.length; i++) {
+    const row = [i]
+    let min = i
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1
+      row[j] = Math.min(row[j - 1] + 1, prev[j] + 1, prev[j - 1] + cost)
+      min = Math.min(min, row[j])
+    }
+    if (min > limit) return limit + 1
+    prev = row
+  }
+  return prev[b.length]
+}
+
+function askExpand(query) {
+  const normalized = askNormalize(query)
+  const terms = new Set(normalized.split(' ').filter((x) => x.length > 1))
+  for (const [key, values] of Object.entries(ASK_SYNONYMS)) {
+    if (values.some((v) => normalized.includes(askNormalize(v)))) {
+      terms.add(key)
+      for (const value of values) {
+        const token = askNormalize(value)
+        if (token && token.length < 22) for (const part of token.split(' ')) if (part.length > 1) terms.add(part)
+      }
+    }
+  }
+  return { normalized, terms: [...terms] }
+}
+
+function askScore(queryTerms, queryText, command, category) {
+  const name = askNormalize(command.name)
+  const aliases = (command.alias || []).map(askNormalize)
+  const description = askNormalize(command.desc || command.description || '')
+  const usage = askNormalize(command.usage || '')
+  const cat = askNormalize(category?.title || command.category || '')
+  const searchable = [name, ...aliases, description, usage, cat].join(' ')
+  let score = 0
+  if (name === queryText) score += 18
+  if (aliases.includes(queryText)) score += 16
+  if (name.includes(queryText) && queryText.length > 2) score += 9
+  if (description.includes(queryText) && queryText.length > 3) score += 5
+  for (const term of queryTerms) {
+    if (name.split(' ').includes(term)) score += 7
+    else if (aliases.some((a) => a.split(' ').includes(term))) score += 6
+    else if (description.includes(term)) score += 3
+    else if (usage.includes(term) || cat.includes(term)) score += 2
+    else {
+      let best = 0
+      for (const word of searchable.split(' ')) {
+        if (word.length < 3 || Math.abs(word.length - term.length) > 2) continue
+        const distance = askDistance(term, word, 2)
+        if (distance <= 2) best = Math.max(best, 2 - distance * 0.65)
+      }
+      score += best
+    }
+  }
+  return score
+}
+
+function searchAskFeatures(ctx, query) {
+  const { normalized, terms } = askExpand(query)
+  const source = [...new Map(registry.list.filter((cmd) => cmd && cmd.name && !cmd.hidden && !cmd.customOnly)
+    .map((cmd) => [String(cmd.name).toLowerCase(), cmd])).values()]
+  const results = source.map((cmd) => {
+    const category = config.menuCategories.find((item) => item.categories.includes(String(cmd.category || '').toLowerCase()))
+    const score = askScore(terms, normalized, cmd, category)
+    return { cmd, category, score }
+  }).filter(({ cmd, score }) => {
+    if (score < 2.5) return false
+    if (cmd.owner && !ctx.isOwner) return false
+    if (cmd.premium && !ctx.user?.premium && !ctx.isOwner) return false
+    if (cmd.admin && !ctx.isAdmin && !ctx.isOwner) return false
+    return true
+  }).sort((a, b) => b.score - a.score || a.cmd.name.localeCompare(b.cmd.name))
+  return results.slice(0, 6)
+}
+
+async function runAsk(ctx) {
+  const query = String(ctx.text || ctx.args?.join(' ') || '').trim()
+  if (!query) return ctx.m.reply(
+    '╭┈┈⬡「 *ᴅᴀғᴢᴢ ғᴇᴀᴛᴜʀᴇ sᴇᴀʀᴄʜ* 」\n┃ ✧ Cari fitur dengan bahasa bebas.\n┃ ✧ Contoh: .ask bikin stiker\n┃ ✧ Contoh: .ask intsall plugin\n┃ ✧ Contoh: .ask download tiktok\n╰┈┈┈┈┈┈┈┈⬡'
+  )
+  const results = searchAskFeatures(ctx, query)
+  const prefix = config.prefix[0] || '.'
+  const lines = [
+    '╭┈┈⬡「 *ᴅᴀғᴢᴢ ғᴇᴀᴛᴜʀᴇ sᴇᴀʀᴄʜ* 」',
+    `┃ 🔎 ᴘᴇɴᴄᴀʀɪᴀɴ : ${query.slice(0, 100)}`,
+    `┃ ✧ ᴛᴏᴛᴀʟ ᴅɪɪɴᴅᴇᴋs : ${registry.list.filter((cmd) => cmd && cmd.name && !cmd.hidden).length} command`,
+    '┃'
+  ]
+  if (results.length) {
+    lines.push('┃ ✦ ʜᴀsɪʟ ᴘᴀʟɪɴɢ ʀᴇʟᴇᴠᴀɴ')
+    for (const { cmd, category } of results) {
+      const desc = String(cmd.desc || cmd.description || 'Deskripsi belum tersedia.').replace(/[\r\n]+/g, ' ').slice(0, 110)
+      const usage = String(cmd.usage || '').trim()
+      const catName = category?.title || cmd.category || 'Lainnya'
+      lines.push(
+        `┃ ◈ *${prefix}${cmd.name}*`,
+        `┃   ${desc}`,
+        `┃   Kategori: ${catName}${usage ? ` • Pakai: ${prefix}${cmd.name} ${usage}` : ''}`
+      )
+    }
+    lines.push('┃', `┃ ✧ Buka kategori: ${prefix}menu ${results[0].category?.id || results[0].cmd.category || 'main'}`)
+  } else {
+    lines.push(
+      '┃ ✕ Belum ada fitur yang cocok dengan kata tersebut.',
+      '┃ ✧ Coba kata yang lebih singkat, nama aplikasi, atau kegunaan fitur.',
+      `┃ ✧ Lihat daftar kategori: ${prefix}menulist`
+    )
+  }
+  lines.push('╰┈┈┈┈┈┈┈┈⬡', `> ${config.botName}`)
+  const reply = makeReply(ctx.sock, {
+    chat: ctx.m.chat, raw: ctx.m.raw, sender: ctx.m.sender,
+    number: ctx.m.number, pushName: ctx.m.pushName
+  })
+  return reply(lines.join('\n'), [ctx.m.sender])
+}
 
 /** Daftar gaya dalam teks biasa; tidak mengirim tombol interaktif. */
 async function sendStylePicker(sock, m, { current, options, title, prefixCmd }) {
@@ -27,6 +213,14 @@ async function sendStylePicker(sock, m, { current, options, title, prefixCmd }) 
 }
 
 export default [
+  {
+    name: 'ask',
+    alias: ['cari fitur', 'searchfitur'],
+    category: 'main',
+    desc: 'Cari seluruh fitur bot dengan bahasa bebas dan toleransi typo',
+    usage: '<pertanyaan tentang fitur>',
+    run: runAsk
+  },
   {
     name: 'menu',
     alias: ['help', 'start'],
