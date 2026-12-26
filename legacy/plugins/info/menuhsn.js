@@ -110,7 +110,7 @@ module.exports = __vx.plugin("main/menuhsn", __meta, async function () {
           forwardingScore: 9999,
           isForwarded: true,
           forwardedNewsletterMessageInfo: {
-              newsletterJid: config.saluran?.id || 'https://whatsapp.com/channel/0029VbE7ZOaBKfiAt0K1qB0b',
+              newsletterJid: config.saluran?.id || '120363415763451919@newsletter',
               newsletterName: config.saluran?.name || config.bot?.name || 'DAFZZ BOT-Bot',
               serverMessageId: 127
           },
@@ -283,7 +283,7 @@ module.exports = __vx.plugin("main/menuhsn", __meta, async function () {
                                   forwardingScore: 9999,
                                   isForwarded: true,
                                   forwardedNewsletterMessageInfo: {
-                                      newsletterJid: config.saluran?.id || 'https://whatsapp.com/channel/0029VbE7ZOaBKfiAt0K1qB0b',
+                                      newsletterJid: config.saluran?.id || '120363415763451919@newsletter',
                                       newsletterName: config.saluran?.name || config.bot?.name || 'DAFZZ BOT-Bot',
                                       serverMessageId: 127
                                   }
@@ -347,7 +347,7 @@ module.exports = __vx.plugin("main/menuhsn", __meta, async function () {
                           isForwarded: true,
                           forwardingScore: 9999,
                           forwardedNewsletterMessageInfo: {
-                              newsletterJid: config.saluran?.id || 'https://whatsapp.com/channel/0029VbE7ZOaBKfiAt0K1qB0b',
+                              newsletterJid: config.saluran?.id || '120363415763451919@newsletter',
                               newsletterName: config.saluran?.name || config.bot?.name || 'DAFZZ BOT-Bot',
                               serverMessageId: 127
                           }
@@ -441,7 +441,7 @@ module.exports = __vx.plugin("main/menuhsn", __meta, async function () {
                                   forwardingScore: 19,
                                   isForwarded: true,
                                   forwardedNewsletterMessageInfo: {
-                                      newsletterJid: config.saluran?.id || 'https://whatsapp.com/channel/0029VbE7ZOaBKfiAt0K1qB0b',
+                                      newsletterJid: config.saluran?.id || '120363415763451919@newsletter',
                                       newsletterName: `- ${config.saluran?.name || config.bot?.name || 'DAFZZ BOT-Bot'}`,
                                       serverMessageId: -1
                                   }
@@ -569,7 +569,7 @@ module.exports = __vx.plugin("main/menuhsn", __meta, async function () {
                       contextInfo: {
                           isForwarded: true, forwardingScore: 9999,
                           forwardedNewsletterMessageInfo: {
-                              newsletterJid: config.saluran?.id || 'https://whatsapp.com/channel/0029VbE7ZOaBKfiAt0K1qB0b',
+                              newsletterJid: config.saluran?.id || '120363415763451919@newsletter',
                               newsletterName: config.saluran?.name || config.bot?.name || 'DAFZZ BOT-Bot',
                               serverMessageId: 127
                           }
