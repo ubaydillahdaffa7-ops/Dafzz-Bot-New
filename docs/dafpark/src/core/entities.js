@@ -347,6 +347,9 @@ function drawPlayer(p,x,y){
   rect(-3,footY+1+(step>0?1:0),3,1,'#e58b36');
   rect(1,footY+1+(step<0?1:0),3,1,'#e58b36');
   ctx.restore();
+  if(p.customFace && typeof drawCustomFace==='function') drawCustomFace(p,x,y);
+  if(typeof drawAccessory==='function') drawAccessory(p,x,y);
+  if(p.customShoe && typeof drawShoe==='function') drawShoe(p,x,y);
   if(p.nameTag && typeof drawNameTag==='function') drawNameTag(p,x,y);
 }
 function drawDeadEffect(p,x,y){ const t=performance.now()/200; const yy=y - Math.min(20, (performance.now() - (p.deadAt||performance.now()))/40); for(let i=0;i<3;i++){ const cx=x+4+Math.sin(t+i)*3; px(Math.floor(cx),Math.floor(yy+i*4),p.pal.hi); } }
