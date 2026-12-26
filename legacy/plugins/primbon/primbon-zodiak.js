@@ -14,57 +14,74 @@ const __dirname = fileURLToPath(new URL('.', import.meta.url));
 let module = { exports: {} };
 let exports = module.exports;
 
+const fetch = require('node-fetch');
 
-const fetch = require('node-fetch')
+const zodiacSigns = new Set([
+  'aries', 'taurus', 'gemini', 'cancer', 'leo', 'virgo',
+  'libra', 'scorpio', 'sagittarius', 'capricorn', 'aquarius', 'pisces'
+]);
 
 let handler = async (m, { dinomd, text, command, isCreator, Reply }) => {
   if (!isRegistered(m.sender) && !isCreator)
     return Reply(global.mess.verifikasi);
-if (checkLimit(m.sender, global.isPrem(m.sender), isCreator))
-return Reply(global.mess.limit);
-addLimit(m.sender, global.isPrem(m.sender), isCreator);
 
-    if (!text) return Reply(`✕ Contoh penggunaan:\n\n*.${command} pisces*`)
+  if (checkLimit(m.sender, global.isPrem(m.sender), isCreator))
+    return Reply(global.mess.limit);
 
-    await Reply("◌ Sedang membaca zodiak lu...")
+  if (!text) return Reply(`✕ Contoh penggunaan:\n\n*.${command} pisces*\n\nZodiak tersedia: Aries, Taurus, Gemini, Cancer, Leo, Virgo, Libra, Scorpio, Sagittarius, Capricorn, Aquarius, Pisces.`);
 
-    try {
-        let url = `https://api.siputzx.my.id/api/primbon/zodiak?zodiak=${encodeURIComponent(text)}`
-        let res = await fetch(url)
-        let data = await res.json()
+  const sign = text.trim().toLowerCase();
+  if (!zodiacSigns.has(sign))
+    return Reply('✕ Nama zodiak tidak valid. Gunakan salah satu dari 12 zodiak yang tersedia.');
 
-        if (!data.status || !data.data)
-            return Reply("✕ Data tidak ditemukan atau API error.")
+  addLimit(m.sender, global.isPrem(m.sender), isCreator);
+  await Reply('◌ Sedang membaca ramalan zodiak lu...');
 
-        let z = data.data
-        let hasil =
-` *ZODIAK ${text.toUpperCase()}*
+  try {
+    const url = `https://freehoroscopeapi.com/api/v1/get-horoscope/daily?sign=${encodeURIComponent(sign)}`;
+    const res = await fetch(url, {
+      headers: { Accept: 'application/json' },
+      timeout: 12000
+    });
 
-✦ *Zodiak:* ${z.zodiak}
- *Nomor Keberuntungan:* ${z.nomor_keberuntungan}
-❖ *Aroma Keberuntungan:* ${z.aroma_keberuntungan}
- *Planet Mengitari:* ${z.planet_yang_mengitari}
- *Bunga Keberuntungan:* ${z.bunga_keberuntungan}
-◈ *Warna Keberuntungan:* ${z.warna_keberuntungan}
-◆ *Batu Keberuntungan:* ${z.batu_keberuntungan}
- *Elemen Keberuntungan:* ${z.elemen_keberuntungan}
+    if (!res.ok)
+      throw new Error(`FreeHoroscopeAPI HTTP ${res.status}`);
 
- *Pasangan Zodiak:*
-${z.pasangan_zodiak}`
+    const payload = await res.json();
+    const reading = payload?.data;
 
-        await dinomd.sendMessage(m.chat, {
-            image: { url: global.image.menu },
-            caption: hasil
-        }, { quoted: m })
-
-    } catch (e) {
-        console.error(e)
-        return Reply("✕ Terjadi error saat mengambil data zodiak.")
+    if (
+      !reading ||
+      typeof reading.horoscope !== 'string' ||
+      !reading.horoscope.trim() ||
+      typeof reading.sign !== 'string'
+    ) {
+      throw new Error('Format respons FreeHoroscopeAPI tidak sesuai');
     }
-}
 
-handler.command = ['zodiak']
+    const hasil =
+` *ZODIAK ${reading.sign.toUpperCase()}*
 
-module.exports = handler
+✦ *Tanggal:* ${reading.date || '-'}
+◈ *Periode:* Harian
+
+${reading.horoscope.trim()}
+
+_{Powered by FreeHoroscopeAPI}_\nhttps://freehoroscopeapi.com`;
+
+    await dinomd.sendMessage(m.chat, {
+      image: { url: global.image.menu },
+      caption: hasil
+    }, { quoted: m });
+
+  } catch (e) {
+    console.error('[ZODIAK_API]', e);
+    return Reply('✕ Gagal mengambil ramalan zodiak. Server API mungkin sedang bermasalah, coba lagi nanti.');
+  }
+};
+
+handler.command = ['zodiak'];
+
+module.exports = handler;
 
 export default (typeof handler !== 'undefined' ? handler : (module.exports && Object.keys(module.exports).length ? module.exports : null));
