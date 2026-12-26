@@ -1313,6 +1313,21 @@ function tryHeadBounce(bouncer,target){
   }
 }
 function nearestPlayerTo(x,y){ let best=null,bd=Infinity; for(const p of players){ if(p.dead||p.carried) continue; const d=(p.x-x)*(p.x-x)+(p.y-y)*(p.y-y); if(d<bd){bd=d; best=p;} } return best; }
+function nearestPlayerInShotRange(x,y){
+  let best=null,bd=Infinity;
+  const maxX=Math.max(TS,W);
+  const maxY=Math.max(TS,H);
+  for(const p of players){
+    if(p.dead||p.carried) continue;
+    const dx=Math.abs((p.x+p.w/2)-(x));
+    const dy=Math.abs((p.y+p.h/2)-(y));
+    // Ranged enemies only acquire targets within one visible screen.
+    if(dx>maxX||dy>maxY) continue;
+    const d=dx*dx+dy*dy;
+    if(d<bd){bd=d;best=p;}
+  }
+  return best;
+}
 function spawnDust(x,y,n){ for(let i=0;i<n;i++) particles.push({x,y,vx:(Math.random()-0.5)*1.5,vy:-Math.random()*1.2,life:20+Math.random()*10,color:'#e8f7ff'}); }
 function spawnSpark(x,y,n,color){ for(let i=0;i<n;i++) particles.push({x,y,vx:(Math.random()-0.5)*2.8,vy:(Math.random()-0.5)*2.8-0.6,life:24+Math.random()*10,color}); }
 function spawnDamageNumber(x,y,text,color){ damageNums.push({x:x+(Math.random()-0.5)*4, y, vy:-1.6, life:42, text, color: color||'#fff4d6'}); }
