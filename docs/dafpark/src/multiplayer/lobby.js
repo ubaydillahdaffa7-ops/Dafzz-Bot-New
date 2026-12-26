@@ -403,7 +403,7 @@ function _handleMessage(msg, fromSlot) {
       break;
 
     case 'roomLocked':
-      if (typeof toast === 'function') toast(msg.locked ? '🔒 Room locked' : '🔓 Room unlocked');
+      if (typeof toast === 'function') toast(msg.locked ? 'Room dikunci' : 'Room dibuka');
       break;
 
     case 'lateJoinSnap':
@@ -421,7 +421,7 @@ function _handleMessage(msg, fromSlot) {
       _gemHuntActive  = true;
       _gemHuntEndTime = performance.now() + (msg.duration || 90000);
       _gemHuntScores  = {};
-      if (typeof toast === 'function') toast('💎 GEM HUNT STARTED!');
+      if (typeof toast === 'function') toast('MODE BURU KRISTAL DIMULAI!');
       _notifyStateChange();
       break;
 
@@ -452,7 +452,7 @@ function _handleMessage(msg, fromSlot) {
 
     case 'losEnd':
       _losActive = false;
-      if (typeof toast === 'function') toast(`🏆 ${msg.winnerName} wins Last One Standing!`);
+      if (typeof toast === 'function') toast(`${msg.winnerName} menang dalam mode bertahan!`);
       _notifyStateChange();
       break;
   }
@@ -805,7 +805,7 @@ function lobbyTickLOS() {
         winnerName: _players[winner.idx]?.name || `P${winner.idx + 1}`,
       });
       if (typeof toast === 'function')
-        toast(`🏆 ${_players[winner.idx]?.name || 'P' + (winner.idx + 1)} WINS LAST ONE STANDING!`);
+        toast(`${_players[winner.idx]?.name || 'P' + (winner.idx + 1)} MENANG DALAM MODE BERTAHAN!`);
       _notifyStateChange();
     }
   }
