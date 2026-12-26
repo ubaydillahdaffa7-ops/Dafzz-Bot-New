@@ -343,7 +343,7 @@ function _renderLobbyUI() {
     }
   }
   if (roleBadge) {
-    roleBadge.textContent = !active ? '' : isSpec ? '👁 SPECTATING' : isHost ? '⚑ HOST' : '→ GUEST';
+    roleBadge.textContent = !active ? '' : isSpec ? 'PENONTON' : isHost ? 'PEMBUAT ROOM' : 'PEMAIN TAMU';
   }
   if (modeSub) {
     const modeNames = { coop:'CO-OP', race:'CO-OP RACE', gemhunt:'GEM HUNT', los:'LAST STAND' };
@@ -571,8 +571,8 @@ function _renderRoomTab(container) {
   html += `<div class="lsection" style="margin-top:14px;">GAME MODE</div>
   <div class="lmode-row">
     <button class="lmode-btn ${mode==='coop'?'sel':''}" data-mode="coop">⚑ CO-OP</button>
-    <button class="lmode-btn ${mode==='race'?'sel':''}" data-mode="race">🏁 RACE</button>
-    <button class="lmode-btn ${mode==='gemhunt'?'sel':''}" data-mode="gemhunt">💎 GEM HUNT</button>
+    <button class="lmode-btn ${mode==='race'?'sel':''}" data-mode="race">BALAP</button>
+    <button class="lmode-btn ${mode==='gemhunt'?'sel':''}" data-mode="gemhunt">BURU KRISTAL</button>
     <button class="lmode-btn ${mode==='los'?'sel':''}" data-mode="los">⚔ LAST STAND</button>
   </div>`;
 
@@ -602,7 +602,7 @@ function _renderRoomTab(container) {
     html += `<div class="lsection" style="margin-top:14px;">HOST CONTROLS</div>
     <div class="ladmin-row">
       <button class="loutline ${locked ? 'danger' : ''}" id="lBtnLock" style="white-space:nowrap;">
-        ${locked ? '🔒 LOCKED' : '🔓 UNLOCKED'}
+        ${locked ? 'TERKUNCI' : 'TERBUKA'}
       </button>
       <input id="lRoomPwInput" type="text" maxlength="20" placeholder="Room password (optional)"
         value="${_escHtml(curPw)}"
@@ -669,7 +669,7 @@ function _renderRoomTab(container) {
   if (setPwBtn) setPwBtn.addEventListener('click', () => {
     const pw = container.querySelector('#lRoomPwInput')?.value || '';
     if (typeof lobbySetPassword === 'function') lobbySetPassword(pw);
-    if (typeof toast === 'function') toast(pw ? '🔑 Password set' : '🔓 Password cleared');
+    if (typeof toast === 'function') toast(pw ? 'Kata sandi dibuat' : 'Kata sandi dihapus');
   });
   const pwInp = container.querySelector('#lRoomPwInput');
   if (pwInp) pwInp.addEventListener('keydown', e => e.stopPropagation());
@@ -855,7 +855,7 @@ function ensureSpectatorOverlay() {
     'pointer-events:none;z-index:15;',
   ].join('');
   el.innerHTML = `
-    <div style="font-weight:bold;">👁 SPECTATING</div>
+    <div style="font-weight:bold;">MODE PENONTON</div>
     <div id="spectatorRaceResults" style="font-size:9px;letter-spacing:1px;"></div>
   `;
   const stage = document.getElementById('stage');
@@ -867,11 +867,11 @@ function renderRaceResultsInBanner() {
   const results = typeof lobbyGetRaceResults === 'function' ? lobbyGetRaceResults() : [];
   if (!results.length) return '';
   const PAL = typeof LOBBY_PALETTES !== 'undefined' ? LOBBY_PALETTES : [];
-  let h = `<div style="font-size:10px;letter-spacing:1px;color:#5a7040;margin-top:10px;margin-bottom:4px;">🏁 RACE RESULTS</div>`;
+  let h = `<div style="font-size:10px;letter-spacing:1px;color:#5a7040;margin-top:10px;margin-bottom:4px;">BALAP RESULTS</div>`;
   results.forEach((r, i) => {
     const col = PAL[r.slot]?.base || '#fff4d6';
     h += `<div style="font-size:12px;letter-spacing:1px;color:${col};">
-      ${i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : `${i+1}.`}
+      ${i === 0 ? '1.' : i === 1 ? '2.' : i === 2 ? '3.' : `${i+1}.`}
       ${_escHtml(r.name)} — ${r.time}s
     </div>`;
   });
