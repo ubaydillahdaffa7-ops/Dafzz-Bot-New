@@ -1,4 +1,4 @@
-const GAME_URL = "https://ubaydillahdaffa7-ops.github.io/Dafzz-Bot-New/dafpark/?v=23"
+const GAME_URL = "https://ubaydillahdaffa7-ops.github.io/Dafzz-Bot-New/dafpark/?v=24"
 
 export default {
   name: "dafpark",
