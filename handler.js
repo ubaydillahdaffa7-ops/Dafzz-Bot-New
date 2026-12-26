@@ -89,7 +89,7 @@ function commandReactionEmoji(cmd, command) {
 
 async function reactToCommand(sock, m, emoji) {
   try {
-    await sock.sendMessage(m.chat, { react: { text: emoji, key: m.key } })
+    await sock.sendMessage(m.chat, { __dafzzHandlerReaction: true, react: { text: emoji, key: m.key } })
   } catch (e) {
     log.warn(`Gagal mengirim reaction command: ${e?.message || e}`)
   }
