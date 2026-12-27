@@ -107,7 +107,8 @@ async function sendCard(sock,m,r,group) {
     const ownerNumber = String(config.owner?.[0] || '').replace(/\D/g,'')
     const ownerJid = await normalizeProfileJid(sock,r.ownerJid||selfJid||(ownerNumber ? ownerNumber+'@s.whatsapp.net' : ''))
     const peerContact=sock.store?.contacts?.[friendJid]||{}
-    const peerName=peerContact.name||peerContact.notify||peerContact.verifiedName||(!m.fromMe?m.pushName:'')||num(friendJid)\n    names=[r.displayName||peerName,r.ownerDisplayName||sock.user?.name||num(ownerJid)||'Pengguna 2']
+    const peerName=peerContact.name||peerContact.notify||peerContact.verifiedName||(!m.fromMe?m.pushName:'')||num(friendJid)
+    names=[r.displayName||peerName,r.ownerDisplayName||sock.user?.name||num(ownerJid)||'Pengguna 2']
     photos=await Promise.all([profileImageData(sock,friendJid),profileImageData(sock,ownerJid)])
   }
   if(!group && r.photoPath && fs.existsSync(r.photoPath)) photos[1]='data:image/jpeg;base64,'+fs.readFileSync(r.photoPath).toString('base64')
