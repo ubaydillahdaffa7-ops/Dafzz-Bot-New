@@ -150,7 +150,7 @@ async function runStreak(ctx) {
     if(!m.isGroup) return replyStreak('Undangan hanya tersedia di grup.')
     const r=s.groups[m.chat]
     if(!r) return replyStreak('Buat Streak Grup dahulu dengan .streak group.')
-    const ids=mentionList(m).filter(j=>j.endsWith('@s.whatsapp.net')&&!r.members.includes(j))
+    const ids=mentionList(m).filter(j=>(j.endsWith('@s.whatsapp.net')||j.endsWith('@lid'))&&!r.members.includes(j)&&!r.pending.includes(j))
     if(!ids.length) return replyStreak('Tag anggota yang ingin diundang.')
     if(r.members.length+r.pending.length+ids.length>10) return replyStreak('Maksimal Streak Grup adalah 10 anggota.')
     r.pending=[...new Set([...r.pending,...ids])]; save()
