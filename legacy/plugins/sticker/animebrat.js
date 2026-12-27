@@ -29,11 +29,11 @@ const pluginConfig = {
 
 const ASSET_DIR = path.resolve(__dirname, '../../assets/brat');
 const TEMPLATES = [
-    { file: 'bratanime.jpeg', paper: { x: .193, y: .449, w: .622, h: .368 } },
-    { file: 'bratchika.jpeg', paper: { x: .163, y: .532, w: .575, h: .405 } },
-    { file: 'bratkobato.jpeg', paper: { x: .433, y: .430, w: .500, h: .338 } },
+    { file: 'bratanime.jpeg', paper: { x: .204, y: .476, w: .662, h: .396 } },
+    { file: 'bratchika.jpeg', paper: { x: .171, y: .566, w: .611, h: .400 } },
+    { file: 'bratkobato.jpeg', paper: { x: .432, y: .397, w: .502, h: .327 } },
     { file: 'bratmenhera.jpeg', paper: { x: .289, y: .025, w: .456, h: .326 } },
-    { file: 'bratnezuko.jpeg', paper: { x: .118, y: .449, w: .733, h: .376 } },
+    { file: 'bratnezuko.jpeg', paper: { x: .114, y: .395, w: .734, h: .337 } },
     { file: 'bratruromiya.jpeg', paper: { x: .201, y: .520, w: .318, h: .300 } },
     { file: 'bratumaru.jpeg', paper: { x: .166, y: .468, w: .548, h: .350 } }
 ];
