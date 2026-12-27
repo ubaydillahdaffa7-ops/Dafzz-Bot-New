@@ -48,7 +48,7 @@ function cardHtml(r, names, photos, today, group) {
     const done=(r.history||[]).includes(key)
     days.push('<div class="day"><b>'+esc(label)+'</b><span class="'+(done?'on':'')+'"></span></div>')
   }
-  const profile=names.map((name,i)=>'<div class="person"><img src="'+esc(photos[i]||'')+'" onerror="this.style.opacity=.12"><b>'+esc(name)+'</b><small>'+(group?'ANGGOTA':(i===0?'PENGGUNA':'BOT'))+'</small></div>'); const people=(profile[0]||'')+'<div class="flame">'+(r.streak||0)+'<small>HARI</small></div>'+(profile[1]||'')
+  const profile=names.map((name,i)=>'<div class="person"><img src="'+esc(photos[i]||'')+'" onerror="this.style.opacity=.12"><b>'+esc(name)+'</b><small>'+(group?'ANGGOTA':'PENGGUNA')+'</small></div>'); const people=(profile[0]||'')+'<div class="flame">'+(r.streak||0)+'<small>HARI</small></div>'+(profile[1]||'')
   const activeMembers=group?(r.members||[]).filter(j=>r.activity?.[j]===today).length:((r.lastActive===today)?1:0)
   const activitySummary=group?(activeMembers+'/'+(r.members||[]).length+' anggota aktif hari ini'):(r.lastActive===today?'Aktivitas hari ini sudah tercatat.':'Menunggu aktivitas hari ini.')
   const score=Math.max(Number(r.score)||0,(Number(r.streak)||0)*100)
@@ -89,9 +89,11 @@ async function sendCard(sock,m,r,group) {
     names=(r.members||[]).slice(0,2).map((j,i)=>r.memberNames?.[j]||('Anggota '+(i+1)))
     for(const j of (r.members||[]).slice(0,2)) photos.push(await profileImageData(sock,j))
   } else {
-    const botJid = await normalizeProfileJid(sock,String(sock.user?.id || '').replace(/:[0-9]+(?=@)/, ''))
-    names=[r.displayName||m.pushName||num(m.sender),r.botDisplayName||sock.user?.name||sock.user?.verifiedName||num(botJid)||'BOT']
-    photos=await Promise.all([profileImageData(sock,m.sender),profileImageData(sock,botJid)])
+    const friendJid = await normalizeProfileJid(sock,r.userJid||m.sender)
+    const ownerNumber = String(config.owner?.[0] || '').replace(/\\D/g,'')
+    const ownerJid = await normalizeProfileJid(sock,r.ownerJid||(ownerNumber ? ownerNumber+'@s.whatsapp.net' : ''))
+    names=[r.displayName||m.pushName||num(friendJid),r.ownerDisplayName||num(ownerJid)||'Pengguna 2']
+    photos=await Promise.all([profileImageData(sock,friendJid),profileImageData(sock,ownerJid)])
   }
   if(!group && r.photoPath && fs.existsSync(r.photoPath)) photos[0]='data:image/jpeg;base64,'+fs.readFileSync(r.photoPath).toString('base64')
   const html=cardHtml(r,names,photos,today,group)
@@ -109,7 +111,7 @@ const help = () => [
 '┃ .streak pulihkan — pulihkan Streak Duo',
 '┃ .streak pulihkan group — pulihkan Streak Grup',
 '┃ .streak nama <nama> — ubah nama kamu di kartu',
-'┃ .streak namabot <nama> — ubah nama bot di kartu',
+'┃ .streak nama2 <nama> — ubah nama pengguna kedua di kartu',
 '┃ .streak foto — ganti foto profil kartu',
 '┃ .streak bg — ganti latar kartu',
 '┃ .streak latar-nama cyan — warna nama',
@@ -154,13 +156,13 @@ async function runStreak(ctx) {
     r.recoveries=(r.recoveries||0)+1; r.streak=Math.max(1,r.previousStreak||r.streak||1); r.lastActive=today; r.brokenAt=null; save()
     return replyStreak('Streak berhasil dipulihkan. Sisa jatah: '+(3-r.recoveries)+'x.')
   }
-  if(sub==='nama'||sub==='namabot') {
+  if(sub==='nama'||sub==='nama2'||sub==='namabot') {
     const r=s.duo[user], name=args.slice(1).join(' ').trim()
     if(!r) return replyStreak('Mulai Streak dahulu dengan .streak.')
-    if(!name) return replyStreak(sub==='namabot'?'Gunakan .streak namabot <nama>.':'Gunakan .streak nama <nama>.')
-    if(sub==='namabot') r.botDisplayName=name.slice(0,32)
+    if(!name) return replyStreak((sub==='nama2'||sub==='namabot')?'Gunakan .streak nama2 <nama>.':'Gunakan .streak nama <nama>.')
+    if(sub==='nama2'||sub==='namabot') r.ownerDisplayName=name.slice(0,32)
     else r.displayName=name.slice(0,32)
-    save(); return replyStreak(sub==='namabot'?'Nama bot di kartu berhasil diperbarui.':'Nama kamu di kartu berhasil diperbarui.')
+    save(); return replyStreak((sub==='nama2'||sub==='namabot')?'Nama pengguna kedua di kartu berhasil diperbarui.':'Nama pengguna pertama di kartu berhasil diperbarui.')
   }
   if(sub==='foto'||sub==='bg') {
     const src=m.quoted?.type==='imageMessage'?m.quoted:(m.type==='imageMessage'?m:null)
@@ -185,7 +187,7 @@ async function runStreak(ctx) {
       return replyStreak('╭┈┈⬡「 MULAI STREAK DUO 」\n┃ Streak menghubungkan kamu dengan akun DAFZZ BOT.\n┃ Pilih zona waktu:\n┃ .streak wib\n┃ .streak wita\n╰┈┈┈┈┈┈┈┈⬡')
     }
     const tz=sub.toUpperCase(), r=s.duo[user] ||= {streak:0,score:0,totalMessages:0,recoveries:0,history:[],startedAt:day(tz)}
-    r.timezone=tz; r.displayName=m.pushName||user; r.startedAt ||= day(tz); save()
+    r.timezone=tz; r.userJid=m.sender; r.ownerJid=(String(config.owner?.[0]||'').replace(/\\D/g,'')+'@s.whatsapp.net'); r.displayName=m.pushName||user; r.startedAt ||= day(tz); save()
     return replyStreak('Streak Duo aktif. Zona waktu: '+tz+'. Kirim pesan ke chat pribadi bot setiap hari. Aktivitas akan dicatat dan bot membalas otomatis.')
   }
   return replyStreak(help())
