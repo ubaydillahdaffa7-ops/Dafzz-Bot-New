@@ -110,8 +110,7 @@ const help = () => [
 '┃ .streak terima group — terima undangan grup',
 '┃ .streak pulihkan — pulihkan Streak Duo',
 '┃ .streak pulihkan group — pulihkan Streak Grup',
-'┃ .streak nama <nama> — ubah nama kamu di kartu',
-'┃ .streak nama2 <nama> — ubah nama pengguna kedua di kartu',
+'┃ .streak nama <nama> — ubah nama akun kamu sendiri di kartu',
 '┃ .streak foto — ganti foto profil kartu',
 '┃ .streak bg — ganti latar kartu',
 '┃ .streak latar-nama cyan — warna nama',
@@ -156,13 +155,16 @@ async function runStreak(ctx) {
     r.recoveries=(r.recoveries||0)+1; r.streak=Math.max(1,r.previousStreak||r.streak||1); r.lastActive=today; r.brokenAt=null; save()
     return replyStreak('Streak berhasil dipulihkan. Sisa jatah: '+(3-r.recoveries)+'x.')
   }
-  if(sub==='nama'||sub==='nama2'||sub==='namabot') {
+  if(sub==='nama') {
     const r=s.duo[user], name=args.slice(1).join(' ').trim()
     if(!r) return replyStreak('Mulai Streak dahulu dengan .streak.')
-    if(!name) return replyStreak((sub==='nama2'||sub==='namabot')?'Gunakan .streak nama2 <nama>.':'Gunakan .streak nama <nama>.')
-    if(sub==='nama2'||sub==='namabot') r.ownerDisplayName=name.slice(0,32)
+    if(!name) return replyStreak('Gunakan .streak nama <nama>.')
+    const senderJid=await normalizeProfileJid(sock,m.sender)
+    const ownerJid=await normalizeProfileJid(sock,r.ownerJid)
+    if(senderJid && ownerJid && senderJid===ownerJid) r.ownerDisplayName=name.slice(0,32)
     else r.displayName=name.slice(0,32)
-    save(); return replyStreak((sub==='nama2'||sub==='namabot')?'Nama pengguna kedua di kartu berhasil diperbarui.':'Nama pengguna pertama di kartu berhasil diperbarui.')
+    save()
+    return replyStreak('Nama akun kamu sendiri berhasil diperbarui di kartu Streak.')
   }
   if(sub==='foto'||sub==='bg') {
     const src=m.quoted?.type==='imageMessage'?m.quoted:(m.type==='imageMessage'?m:null)
