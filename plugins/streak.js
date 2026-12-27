@@ -94,9 +94,18 @@ async function sendCard(sock,m,r,group) {
     names=(r.members||[]).slice(0,2).map((j,i)=>r.memberNames?.[j]||('Anggota '+(i+1)))
     for(const j of (r.members||[]).slice(0,2)) photos.push(await profileImageData(sock,j))
   } else {
-    const friendJid = await normalizeProfileJid(sock,r.userJid||m.chat)
+    const chatJid = await normalizeProfileJid(sock,m.chat)
+    const selfJid = await normalizeProfileJid(sock,sock.user?.id)
+    let friendJid = await normalizeProfileJid(sock,r.userJid||chatJid)
+    // Migrate old records: previous builds stored m.sender, which is the bot's
+    // own JID for messages sent from the linked account.
+    if ((!friendJid || friendJid===selfJid) && chatJid && chatJid!==selfJid) {
+      friendJid=chatJid
+      r.userJid=chatJid
+      save()
+    }
     const ownerNumber = String(config.owner?.[0] || '').replace(/\\D/g,'')
-    const ownerJid = await normalizeProfileJid(sock,r.ownerJid||sock.user?.id||(ownerNumber ? ownerNumber+'@s.whatsapp.net' : ''))
+    const ownerJid = await normalizeProfileJid(sock,r.ownerJid||selfJid||(ownerNumber ? ownerNumber+'@s.whatsapp.net' : ''))
     const peerContact=sock.store?.contacts?.[friendJid]||{}\n    const peerName=peerContact.name||peerContact.notify||peerContact.verifiedName||(!m.fromMe?m.pushName:'')||num(friendJid)\n    names=[r.displayName||peerName,r.ownerDisplayName||sock.user?.name||num(ownerJid)||'Pengguna 2']
     photos=await Promise.all([profileImageData(sock,friendJid),profileImageData(sock,ownerJid)])
   }
@@ -237,7 +246,7 @@ async function onStreakMessage({sock,m,parsed}) {
 }
 
 async function runCheck(ctx) {
-  const r=ctx.m.isGroup?store().groups[ctx.m.chat]:store().duo[num(ctx.m.sender)]
+  const r=ctx.m.isGroup?store().groups[ctx.m.chat]:store().duo[num(ctx.m.chat)]
   if(!r) return ctx.m.reply(ctx.m.isGroup?'Belum ada Streak Grup. Ketik .streak group.':'Belum ada Streak Duo. Ketik .streak untuk memulai.')
   return sendCard(ctx.sock,ctx.m,r,ctx.m.isGroup)
 }
