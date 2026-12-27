@@ -65,7 +65,7 @@ async function sendCard(sock,m,r,group) {
   if(!group && r.photoPath && fs.existsSync(r.photoPath)) photos[0]='data:image/jpeg;base64,'+fs.readFileSync(r.photoPath).toString('base64')
   const html=cardHtml(r,names,photos,today,group)
   const rich=new AIRich(sock).addSection(AIRich.newLayout('Single',{__typename:'GenAIaeacdsnwHtmlPrimitive',payload:html,trusted_sources:[]}))
-  return rich.send(m.chat,{quoted:m.raw})
+  return rich.send(m.chat,{quoted:m})
 }
 
 const help = () => [
@@ -140,7 +140,7 @@ async function runStreak(ctx) {
   }
   if(sub==='latar-nama') {
     const r=s.duo[user]; if(!r) return m.reply('Mulai Streak dahulu dengan .streak.')
-    r.nameColor=args[1]||'cyan'; save(); return m.reply('Warna nama kartu diatur ke '+r.nameColor+'.')
+    const colors={cyan:'#67e8f9',blue:'#60a5fa',pink:'#f9a8d4',white:'#ffffff',gold:'#fbbf24'}; const requested=(args[1]||'cyan').toLowerCase(); r.nameColor=colors[requested]||(/^#[0-9a-f]{6}$/i.test(requested)?requested:colors.cyan); save(); return m.reply('Warna nama kartu berhasil diatur.')
   }
   if(sub==='wib'||sub==='wita'||!sub) {
     if(!sub) {
