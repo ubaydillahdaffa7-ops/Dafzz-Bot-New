@@ -104,12 +104,12 @@ async function sendCard(sock,m,r,group) {
       r.userJid=chatJid
       save()
     }
-    const ownerNumber = String(config.owner?.[0] || '').replace(/\\D/g,'')
+    const ownerNumber = String(config.owner?.[0] || '').replace(/\D/g,'')
     const ownerJid = await normalizeProfileJid(sock,r.ownerJid||selfJid||(ownerNumber ? ownerNumber+'@s.whatsapp.net' : ''))
     const peerContact=sock.store?.contacts?.[friendJid]||{}\n    const peerName=peerContact.name||peerContact.notify||peerContact.verifiedName||(!m.fromMe?m.pushName:'')||num(friendJid)\n    names=[r.displayName||peerName,r.ownerDisplayName||sock.user?.name||num(ownerJid)||'Pengguna 2']
     photos=await Promise.all([profileImageData(sock,friendJid),profileImageData(sock,ownerJid)])
   }
-  if(!group && r.photoPath && fs.existsSync(r.photoPath)) photos[0]='data:image/jpeg;base64,'+fs.readFileSync(r.photoPath).toString('base64')
+  if(!group && r.photoPath && fs.existsSync(r.photoPath)) photos[1]='data:image/jpeg;base64,'+fs.readFileSync(r.photoPath).toString('base64')
   const html=cardHtml(r,names,photos,today,group)
   const rich=new AIRich(sock).addSection(AIRich.newLayout('Single',{__typename:'GenAIaeacdsnwHtmlPrimitive',payload:html,trusted_sources:[]}))
   return rich.send(m.chat,{quoted:m})
@@ -204,7 +204,7 @@ async function runStreak(ctx) {
     }
     const tz=sub.toUpperCase(), r=s.duo[user] ||= {streak:0,score:0,totalMessages:0,recoveries:0,history:[],startedAt:day(tz)}
     const peerJid=await normalizeProfileJid(sock,m.chat)
-    const selfJid=await normalizeProfileJid(sock,sock.user?.id||(String(config.owner?.[0]||'').replace(/\\D/g,'')+'@s.whatsapp.net'))
+    const selfJid=await normalizeProfileJid(sock,sock.user?.id||(String(config.owner?.[0]||'').replace(/\D/g,'')+'@s.whatsapp.net'))
     r.timezone=tz; r.userJid=peerJid; r.ownerJid=selfJid; r.displayName=(!m.fromMe?m.pushName:'')||sock.store?.contacts?.[peerJid]?.name||sock.store?.contacts?.[peerJid]?.notify||num(peerJid); r.startedAt ||= day(tz); save()
     return replyStreak('Streak Duo aktif. Zona waktu: '+tz+'. Kirim pesan ke chat pribadi bot setiap hari. Aktivitas akan dicatat dan bot membalas otomatis.')
   }
