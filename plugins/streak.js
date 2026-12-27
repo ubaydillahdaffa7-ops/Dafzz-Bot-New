@@ -20,12 +20,12 @@ const mentionList = m => m.mentionedJid || m.raw?.message?.extendedTextMessage?.
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 
 function advance(r, today) {
+  r.totalMessages = (r.totalMessages || 0) + 1
   if (r.lastActive === today) return false
   if (!r.lastActive) r.streak = 1
   else if (r.lastActive === prevDay(today)) r.streak = (r.streak || 0) + 1
   else { r.brokenAt ||= today; r.previousStreak = r.streak || 0; r.streak = 1 }
   r.lastActive = today
-  r.totalMessages = (r.totalMessages || 0) + 1
   r.best = Math.max(r.best || 0, r.streak || 0)
   r.history ||= []
   if (!r.history.includes(today)) r.history.push(today)
@@ -175,8 +175,9 @@ async function onStreakMessage({sock,m,parsed}) {
   if(!r||!r.members.includes(m.sender)) return false
   const today=day(r.timezone||'WIB')
   r.activity ||= {}
-  if(r.activity[m.sender]===today) return false
-  r.activity[m.sender]=today; r.totalMessages=(r.totalMessages||0)+1
+  r.totalMessages=(r.totalMessages||0)+1
+  if(r.activity[m.sender]===today) { save(); return false }
+  r.activity[m.sender]=today
   if(r.members.length>=3&&r.members.every(j=>r.activity[j]===today)&&r.lastActive!==today) {
     if(!r.lastActive) r.streak=1
     else if(r.lastActive===prevDay(today)) r.streak=(r.streak||0)+1
