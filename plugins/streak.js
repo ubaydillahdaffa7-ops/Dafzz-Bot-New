@@ -90,7 +90,7 @@ async function sendCard(sock,m,r,group) {
     for(const j of (r.members||[]).slice(0,2)) photos.push(await profileImageData(sock,j))
   } else {
     const botJid = await normalizeProfileJid(sock,String(sock.user?.id || '').replace(/:[0-9]+(?=@)/, ''))
-    names=[r.displayName||m.pushName||num(m.sender),r.botDisplayName||num(botJid)||'BOT']
+    names=[r.displayName||m.pushName||num(m.sender),r.botDisplayName||sock.user?.name||sock.user?.verifiedName||num(botJid)||'BOT']
     photos=await Promise.all([profileImageData(sock,m.sender),profileImageData(sock,botJid)])
   }
   if(!group && r.photoPath && fs.existsSync(r.photoPath)) photos[0]='data:image/jpeg;base64,'+fs.readFileSync(r.photoPath).toString('base64')
