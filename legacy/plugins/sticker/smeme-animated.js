@@ -29,9 +29,9 @@ const pluginConfig = {
   name: 'smeme',
   alias: ['smeme-animated'],
   category: 'sticker',
-  description: 'Buat stiker meme dari foto sendiri dengan renderer lokal',
-  usage: '.smeme <teks_atas>|<teks_bawah> (reply/kirim gambar)',
-  example: '.smeme atas|bawah (sambil balas gambar)',
+  description: 'Buat stiker meme dari foto atau stiker dengan renderer lokal',
+  usage: '.smeme <teks_atas>|<teks_bawah> (reply/kirim foto atau stiker)',
+  example: '.smeme atas|bawah (sambil balas foto/stiker)',
   cooldown: 5,
   energi: 2,
 };
@@ -160,22 +160,26 @@ async function renderMeme(imageBuffer, top, bottom) {
 
     // Meniru layout Impact klasik: teks kapital, putih, outline hitam,
     // rata tengah, dengan batas lebar agar tidak keluar dari foto.
-    let fontSize = Math.max(24, Math.min(120, Math.round(width * 0.085)));
+    let fontSize = Math.max(22, Math.min(160, Math.round(width * 0.12)));
     let topLines = [];
     let bottomLines = [];
     let maxChars = 0;
-    for (; fontSize >= 18; fontSize -= 2) {
+    for (; fontSize >= 14; fontSize -= 2) {
       maxChars = Math.max(8, Math.floor((width * 0.9) / (fontSize * 0.59)));
       topLines = wrapCaption(top, maxChars);
       bottomLines = wrapCaption(bottom, maxChars);
-      if (topLines.length <= 4 && bottomLines.length <= 4) break;
+      const topHeight = topLines.length * fontSize * 1.18;
+      const bottomHeight = bottomLines.length * fontSize * 1.18;
+      const verticalLimit = height * 0.29;
+      if (topLines.length <= 4 && bottomLines.length <= 4 &&
+          topHeight <= verticalLimit && bottomHeight <= verticalLimit) break;
     }
-    if (fontSize < 18) throw new Error('Teks terlalu panjang untuk ukuran foto ini.');
+    if (fontSize < 14) throw new Error('Teks terlalu panjang untuk ukuran gambar ini.');
     fs.writeFileSync(topPath, topLines.join('\n'), 'utf8');
     fs.writeFileSync(bottomPath, bottomLines.join('\n'), 'utf8');
 
-    const stroke = Math.max(2, Math.round(fontSize * 0.075));
-    const margin = Math.max(8, Math.round(fontSize * 0.22));
+    const stroke = Math.max(3, Math.round(fontSize * 0.09));
+    const margin = Math.max(10, Math.round(fontSize * 0.25));
     const lineSpacing = Math.max(0, Math.round(fontSize * 0.06));
     const common = [
       'fontfile=' + escapeFilterPath(font),
@@ -239,21 +243,21 @@ Contoh: ${m.prefix}${m.command} atas|bawah (reply/kirim gambar)`);
 
   const quotedRaw = m.quoted?.raw || m.quoted;
   const currentRaw = m.raw || m.message;
-  const isQuotedImage = !!m.quoted && (
-    getContentType(quotedRaw?.message) === 'imageMessage' ||
-    m.quoted.mtype === 'imageMessage'
-  );
-  const isImage = getContentType(currentRaw?.message) === 'imageMessage' ||
-    getContentType(currentRaw) === 'imageMessage' ||
-    m.mtype === 'imageMessage';
+  const mediaTypes = new Set(['imageMessage', 'stickerMessage']);
+  const quotedType = getContentType(quotedRaw?.message) ||
+    getContentType(quotedRaw) || m.quoted?.mtype;
+  const currentType = getContentType(currentRaw?.message) ||
+    getContentType(currentRaw) || m.mtype;
+  const isQuotedMedia = !!m.quoted && mediaTypes.has(quotedType);
+  const isCurrentMedia = mediaTypes.has(currentType);
 
-  if (!isImage && !isQuotedImage) {
-    return m.reply(`▲ Reply gambar dengan caption ${m.prefix}${m.command} atas|bawah`);
+  if (!isCurrentMedia && !isQuotedMedia) {
+    return m.reply(`▲ Reply foto atau stiker dengan caption ${m.prefix}${m.command} atas|bawah`);
   }
 
   let workStarted = false;
   try {
-    const targetMsg = isQuotedImage ? quotedRaw : currentRaw;
+    const targetMsg = isQuotedMedia ? quotedRaw : currentRaw;
     const imageBuffer = await downloadMediaMessage(targetMsg, 'buffer', {}, { logger: console });
     if (!Buffer.isBuffer(imageBuffer) || imageBuffer.length < 16) {
       throw new Error('Gambar tidak berhasil diunduh atau kosong.');
@@ -263,7 +267,7 @@ Contoh: ${m.prefix}${m.command} atas|bawah (reply/kirim gambar)`);
     }
     const imageType = sniff(imageBuffer);
     if (!imageType.mime?.startsWith('image/')) {
-      throw new Error('File yang dikirim bukan gambar yang didukung.');
+      throw new Error('File yang dikirim bukan foto atau stiker gambar yang didukung.');
     }
 
     workStarted = true;
