@@ -108,72 +108,73 @@ const help = () => [
 async function runStreak(ctx) {
   const m=ctx.m, sock=ctx.sock, user=num(m.sender), args=ctx.args||[], rawSub=(args[0]||'').toLowerCase(), sub=rawSub==='groub'?'group':rawSub
   const s=store()
-  if(sub==='help') return m.reply(help())
+  const replyStreak = (value) => replyStreak(value + '\n\n╭┈┈⬡「 ᴘᴀɴᴅᴜᴀɴ 」\n┃ Ketik .streak help untuk semua perintah.\n╰┈┈┈┈┈┈┈┈⬡')
+  if(sub==='help') return replyStreak(help())
   if(sub==='group') {
-    if(!m.isGroup) return m.reply('Streak Grup hanya dapat dibuat di grup WhatsApp.')
+    if(!m.isGroup) return replyStreak('Streak Grup hanya dapat dibuat di grup WhatsApp.')
     const r=s.groups[m.chat] ||= {members:[],pending:[],activity:{},streak:0,totalMessages:0,recoveries:0,timezone:'WIB',startedAt:day('WIB'),memberNames:{}}
     if(!r.members.includes(m.sender)) r.members.push(m.sender)
     r.memberNames[m.sender]=m.pushName||user; r.owner=m.sender; save()
-    return m.reply('╭┈┈⬡「 STREAK GRUP 」\n┃ Grup berhasil disiapkan.\n┃ Undang anggota: .streak invite @tag\n┃ Minimal 3 dan maksimal 10 anggota.\n╰┈┈┈┈┈┈┈┈⬡')
+    return replyStreak('╭┈┈⬡「 STREAK GRUP 」\n┃ Grup berhasil disiapkan.\n┃ Undang anggota: .streak invite @tag\n┃ Minimal 3 dan maksimal 10 anggota.\n╰┈┈┈┈┈┈┈┈⬡')
   }
   if(sub==='invite') {
-    if(!m.isGroup) return m.reply('Undangan hanya tersedia di grup.')
+    if(!m.isGroup) return replyStreak('Undangan hanya tersedia di grup.')
     const r=s.groups[m.chat]
-    if(!r) return m.reply('Buat Streak Grup dahulu dengan .streak group.')
+    if(!r) return replyStreak('Buat Streak Grup dahulu dengan .streak group.')
     const ids=mentionList(m).filter(j=>j.endsWith('@s.whatsapp.net')&&!r.members.includes(j))
-    if(!ids.length) return m.reply('Tag anggota yang ingin diundang.')
-    if(r.members.length+r.pending.length+ids.length>10) return m.reply('Maksimal Streak Grup adalah 10 anggota.')
+    if(!ids.length) return replyStreak('Tag anggota yang ingin diundang.')
+    if(r.members.length+r.pending.length+ids.length>10) return replyStreak('Maksimal Streak Grup adalah 10 anggota.')
     r.pending=[...new Set([...r.pending,...ids])]; save()
-    return m.reply('Undangan dicatat. Anggota harus mengetik .streak terima group di grup ini.')
+    return replyStreak('Undangan dicatat. Anggota harus mengetik .streak terima group di grup ini.')
   }
   if(sub==='terima'&&['group','groub'].includes((args[1]||'').toLowerCase())) {
     const r=m.isGroup?s.groups[m.chat]:null
-    if(!r||!r.pending.includes(m.sender)) return m.reply('Tidak ada undangan Streak Grup untuk akun ini.')
+    if(!r||!r.pending.includes(m.sender)) return replyStreak('Tidak ada undangan Streak Grup untuk akun ini.')
     r.pending=r.pending.filter(j=>j!==m.sender); r.members.push(m.sender); r.memberNames[m.sender]=m.pushName||user; save()
-    return m.reply('Undangan diterima. Anggota: '+r.members.length+'/10.')
+    return replyStreak('Undangan diterima. Anggota: '+r.members.length+'/10.')
   }
   if(sub==='pulihkan') {
     const group=args[1]?.toLowerCase()==='group', r=group?s.groups[m.chat]:s.duo[user]
-    if(!r) return m.reply('Data Streak tidak ditemukan.')
+    if(!r) return replyStreak('Data Streak tidak ditemukan.')
     const today=day(r.timezone||'WIB'), age=r.brokenAt?Math.floor((Date.parse(today+'T00:00:00Z')-Date.parse(r.brokenAt+'T00:00:00Z'))/86400000):99
-    if(!r.brokenAt||age>7) return m.reply('Masa pemulihan sudah lewat atau streak belum padam.')
-    if((r.recoveries||0)>=3) return m.reply('Jatah pemulihan sudah habis (maksimal 3 kali).')
+    if(!r.brokenAt||age>7) return replyStreak('Masa pemulihan sudah lewat atau streak belum padam.')
+    if((r.recoveries||0)>=3) return replyStreak('Jatah pemulihan sudah habis (maksimal 3 kali).')
     r.recoveries=(r.recoveries||0)+1; r.streak=Math.max(1,r.previousStreak||r.streak||1); r.lastActive=today; r.brokenAt=null; save()
-    return m.reply('Streak berhasil dipulihkan. Sisa jatah: '+(3-r.recoveries)+'x.')
+    return replyStreak('Streak berhasil dipulihkan. Sisa jatah: '+(3-r.recoveries)+'x.')
   }
   if(sub==='nama') {
     const r=s.duo[user], name=args.slice(1).join(' ').trim()
-    if(!r) return m.reply('Mulai Streak dahulu dengan .streak.')
-    if(!name) return m.reply('Gunakan .streak nama <nama>.')
-    r.displayName=name.slice(0,32); save(); return m.reply('Nama kartu berhasil diperbarui.')
+    if(!r) return replyStreak('Mulai Streak dahulu dengan .streak.')
+    if(!name) return replyStreak('Gunakan .streak nama <nama>.')
+    r.displayName=name.slice(0,32); save(); return replyStreak('Nama kartu berhasil diperbarui.')
   }
   if(sub==='foto'||sub==='bg') {
     const src=m.quoted?.type==='imageMessage'?m.quoted:(m.type==='imageMessage'?m:null)
-    if(!src) return m.reply('Balas gambar dengan .streak '+sub+'.')
+    if(!src) return replyStreak('Balas gambar dengan .streak '+sub+'.')
     const r=s.duo[user]
-    if(!r) return m.reply('Mulai Streak dahulu dengan .streak.')
+    if(!r) return replyStreak('Mulai Streak dahulu dengan .streak.')
     const buf=await src.download(), dir=path.join(config.root,'database','streak-assets')
     fs.mkdirSync(dir,{recursive:true})
     const file=path.join(dir,user+'-'+sub+'.jpg'); fs.writeFileSync(file,buf)
     r[sub==='foto'?'photoPath':'backgroundPath']=file; save()
-    return m.reply('File '+sub+' berhasil disimpan untuk kartu Streak.')
+    return replyStreak('File '+sub+' berhasil disimpan untuk kartu Streak.')
   }
   if(sub==='latar-nama') {
-    const r=s.duo[user]; if(!r) return m.reply('Mulai Streak dahulu dengan .streak.')
-    const colors={cyan:'#67e8f9',blue:'#60a5fa',pink:'#f9a8d4',white:'#ffffff',gold:'#fbbf24'}; const requested=(args[1]||'cyan').toLowerCase(); r.nameColor=colors[requested]||(/^#[0-9a-f]{6}$/i.test(requested)?requested:colors.cyan); save(); return m.reply('Warna nama kartu berhasil diatur.')
+    const r=s.duo[user]; if(!r) return replyStreak('Mulai Streak dahulu dengan .streak.')
+    const colors={cyan:'#67e8f9',blue:'#60a5fa',pink:'#f9a8d4',white:'#ffffff',gold:'#fbbf24'}; const requested=(args[1]||'cyan').toLowerCase(); r.nameColor=colors[requested]||(/^#[0-9a-f]{6}$/i.test(requested)?requested:colors.cyan); save(); return replyStreak('Warna nama kartu berhasil diatur.')
   }
   if(sub==='wib'||sub==='wita'||!sub) {
-    if(m.isGroup) return m.reply('Streak Duo dengan bot harus dimulai melalui chat pribadi. Untuk grup, gunakan .streak group.')
+    if(m.isGroup) return replyStreak('Streak Duo dengan bot harus dimulai melalui chat pribadi. Untuk grup, gunakan .streak group.')
     if(!sub) {
       const r=s.duo[user]
-      if(r) return m.reply('Streak Duo aktif. Zona waktu: '+r.timezone+'. Ketik .cekstreak untuk melihat kartu.')
-      return m.reply('╭┈┈⬡「 MULAI STREAK DUO 」\n┃ Streak menghubungkan kamu dengan akun DAFZZ BOT.\n┃ Pilih zona waktu:\n┃ .streak wib\n┃ .streak wita\n╰┈┈┈┈┈┈┈┈⬡')
+      if(r) return replyStreak('Streak Duo aktif. Zona waktu: '+r.timezone+'. Ketik .cekstreak untuk melihat kartu.')
+      return replyStreak('╭┈┈⬡「 MULAI STREAK DUO 」\n┃ Streak menghubungkan kamu dengan akun DAFZZ BOT.\n┃ Pilih zona waktu:\n┃ .streak wib\n┃ .streak wita\n╰┈┈┈┈┈┈┈┈⬡')
     }
     const tz=sub.toUpperCase(), r=s.duo[user] ||= {streak:0,totalMessages:0,recoveries:0,history:[],startedAt:day(tz)}
     r.timezone=tz; r.displayName=m.pushName||user; r.startedAt ||= day(tz); save()
-    return m.reply('Streak Duo aktif. Zona waktu: '+tz+'. Kirim pesan ke chat pribadi bot setiap hari. Aktivitas akan dicatat dan bot membalas otomatis.')
+    return replyStreak('Streak Duo aktif. Zona waktu: '+tz+'. Kirim pesan ke chat pribadi bot setiap hari. Aktivitas akan dicatat dan bot membalas otomatis.')
   }
-  return m.reply(help())
+  return replyStreak(help())
 }
 
 async function onStreakMessage({sock,m,parsed}) {
@@ -216,6 +217,6 @@ async function runCheck(ctx) {
 }
 
 export default [
-  {name:'streak',category:'fun',desc:'Streak Duo dengan bot dan Streak Grup',usage:'[help|wib|wita|group|invite|pulihkan|nama|foto|bg]',display:['.streak  Ketik .streak help untuk semua perintah'],run:runStreak,onMessage:onStreakMessage},
+  {name:'streak',category:'fun',desc:'Streak Duo dengan bot dan Streak Grup',usage:'[help|wib|wita|group|invite|pulihkan|nama|foto|bg]',display:['.streak'],run:runStreak,onMessage:onStreakMessage},
   {name:'cekstreak',category:'fun',desc:'Tampilkan kartu HTML Streak',hidden:true,run:runCheck}
 ]
