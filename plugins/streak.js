@@ -59,9 +59,14 @@ function cardHtml(r, names, photos, today, group) {
 
 async function normalizeProfileJid(sock,jid) {
   if (!jid) return ''
-  let normalized = decodeAndNormalize(jid) || jid
-  try { normalized = await resolveFromSock(normalized,sock) || normalized } catch {}
-  return resolveAnyLidToJid(normalized) || normalized
+  let normalized = String(jid)
+  // Resolve LID while it is still a LID. Converting it to a fake
+  // @s.whatsapp.net JID first can make both participants resolve to one profile.
+  if (normalized.endsWith('@lid')) {
+    try { normalized = await resolveFromSock(normalized,sock) || normalized } catch {}
+    normalized = resolveAnyLidToJid(normalized) || normalized
+  }
+  return decodeAndNormalize(normalized) || normalized
 }
 
 async function profileImageData(sock,jid) {
