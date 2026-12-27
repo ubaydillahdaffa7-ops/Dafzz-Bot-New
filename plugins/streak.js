@@ -88,7 +88,7 @@ async function sendCard(sock,m,r,group) {
     names=(r.members||[]).slice(0,2).map((j,i)=>r.memberNames?.[j]||('Anggota '+(i+1)))
     for(const j of (r.members||[]).slice(0,2)) photos.push(await profileImageData(sock,j))
   } else {
-    const botJid = normalizeProfileJid(String(sock.user?.id || '').replace(/:\\d+(?=@)/, ''))
+    const botJid = normalizeProfileJid(String(sock.user?.id || '').replace(/:[0-9]+(?=@)/, ''))
     names=[r.displayName||m.pushName||num(m.sender),r.botDisplayName||sock.user?.name||num(botJid)||'DAFZZ BOT']
     photos=await Promise.all([profileImageData(sock,m.sender),profileImageData(sock,botJid)])
   }
