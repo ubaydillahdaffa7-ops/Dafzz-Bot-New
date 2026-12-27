@@ -18,7 +18,26 @@ const day = tz => new Intl.DateTimeFormat('en-CA', { timeZone: tz === 'WITA' ? '
 const prevDay = key => { const d = new Date(key + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate()-1); return d.toISOString().slice(0,10) }
 const nextDay = key => { const d = new Date(key + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate()+1); return d.toISOString().slice(0,10) }
 const save = () => markDirty()
-const mentionList = m => m.mentionedJid || m.raw?.message?.extendedTextMessage?.contextInfo?.mentionedJid || []
+const mentionList = m => {
+  const found = new Set()
+  const add = value => {
+    if (Array.isArray(value)) for (const item of value) add(item)
+    else if (typeof value === 'string' && value.includes('@')) found.add(value)
+  }
+  add(m.mentionedJid)
+  const visit = (value, depth=0) => {
+    if (!value || typeof value !== 'object' || depth>8) return
+    if (value.contextInfo?.mentionedJid) add(value.contextInfo.mentionedJid)
+    for (const [key, child] of Object.entries(value)) {
+      if (key === 'contextInfo') continue
+      if (child && typeof child === 'object') visit(child,depth+1)
+    }
+  }
+  visit(m.raw?.message)
+  // Fallback for clients that retain @number in text but omit contextInfo.
+  for (const match of String(m.text||'').matchAll(/@([0-9]{5,16})/g)) found.add(match[1]+'@s.whatsapp.net')
+  return [...found]
+}
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 
 function advance(r, today) {
@@ -154,16 +173,37 @@ async function runStreak(ctx) {
     if(!m.isGroup) return replyStreak('Undangan hanya tersedia di grup.')
     const r=s.groups[m.chat]
     if(!r) return replyStreak('Buat Streak Grup dahulu dengan .streak group.')
-    const ids=mentionList(m).filter(j=>(j.endsWith('@s.whatsapp.net')||j.endsWith('@lid'))&&!r.members.includes(j)&&!r.pending.includes(j))
-    if(!ids.length) return replyStreak('Tag anggota yang ingin diundang.')
+    const targets=[]
+    for (const rawJid of mentionList(m)) {
+      const jid=await normalizeProfileJid(sock,rawJid)
+      if (jid && (jid.endsWith('@s.whatsapp.net')||jid.endsWith('@lid'))) targets.push(jid)
+    }
+    const ids=[...new Set(targets)].filter(j=>!r.members.includes(j)&&!r.pending.includes(j))
+    if(!ids.length) return replyStreak('Tag anggota WhatsApp yang ingin diundang, lalu kirim ulang command.')
     if(r.members.length+r.pending.length+ids.length>10) return replyStreak('Maksimal Streak Grup adalah 10 anggota.')
-    r.pending=[...new Set([...r.pending,...ids])]; save()
-    return replyStreak('Undangan dicatat. Anggota harus mengetik .streak terima group di grup ini.')
+    r.pending=[...new Set([...r.pending,...ids])]
+    save()
+    return replyStreak('Undangan berhasil dikirim. Anggota yang ditandai cukup mengetik .streak terima group di grup ini.')
   }
   if(sub==='terima'&&['group','groub'].includes((args[1]||'').toLowerCase())) {
     const r=m.isGroup?s.groups[m.chat]:null
-    if(!r||!r.pending.includes(m.sender)) return replyStreak('Tidak ada undangan Streak Grup untuk akun ini.')
-    r.pending=r.pending.filter(j=>j!==m.sender); r.members.push(m.sender); r.memberNames[m.sender]=m.pushName||user; save()
+    if(!r) return replyStreak('Undangan harus diterima di grup tempat kamu diundang.')
+    const candidates=[...(m.senderIds||[]),m.sender,m.senderPN].filter(Boolean)
+    const normalized=[]
+    for (const jid of candidates) normalized.push(await normalizeProfileJid(sock,jid))
+    let acceptedJid=''
+    for (const pendingJid of r.pending||[]) {
+      const normalizedPending=await normalizeProfileJid(sock,pendingJid)
+      if (normalized.includes(normalizedPending) || candidates.includes(pendingJid) || num(normalizedPending)===num(m.sender)) {
+        acceptedJid=normalizedPending
+        break
+      }
+    }
+    if(!acceptedJid) return replyStreak('Tidak ada undangan Streak Grup untuk akun ini. Pastikan kamu menerima undangan di grup yang benar.')
+    r.pending=r.pending.filter(j=>j!==acceptedJid && !candidates.includes(j))
+    if(!r.members.includes(acceptedJid)) r.members.push(acceptedJid)
+    r.memberNames[acceptedJid]=m.pushName||num(acceptedJid)
+    save()
     return replyStreak('Undangan diterima. Anggota: '+r.members.length+'/10.')
   }
   if(sub==='pulihkan') {
