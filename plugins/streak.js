@@ -16,6 +16,7 @@ const store = () => {
 const num = jid => String(jid || '').split('@')[0].replace(/\D/g, '')
 const day = tz => new Intl.DateTimeFormat('en-CA', { timeZone: tz === 'WITA' ? 'Asia/Makassar' : 'Asia/Jakarta', year:'numeric', month:'2-digit', day:'2-digit' }).format(new Date())
 const prevDay = key => { const d = new Date(key + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate()-1); return d.toISOString().slice(0,10) }
+const nextDay = key => { const d = new Date(key + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate()+1); return d.toISOString().slice(0,10) }
 const save = () => markDirty()
 const mentionList = m => m.mentionedJid || m.raw?.message?.extendedTextMessage?.contextInfo?.mentionedJid || []
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
@@ -26,7 +27,7 @@ function advance(r, today) {
   if (r.lastActive === today) return false
   if (!r.lastActive) r.streak = 1
   else if (r.lastActive === prevDay(today)) r.streak = (r.streak || 0) + 1
-  else { r.brokenAt ||= today; r.previousStreak = r.streak || 0; r.streak = 1 }
+  else { r.brokenAt ||= nextDay(r.lastActive); r.previousStreak = r.streak || 0; r.streak = 1 }
   r.lastActive = today
   r.score = (Number(r.score) || 0) + 100
   r.best = Math.max(r.best || 0, r.streak || 0)
@@ -257,7 +258,7 @@ async function onStreakMessage({sock,m,parsed}) {
     if(r.score==null) r.score=(Number(r.streak)||0)*100
     if(!r.lastActive) r.streak=1
     else if(r.lastActive===prevDay(today)) r.streak=(r.streak||0)+1
-    else {r.brokenAt ||= today;r.previousStreak=r.streak||0;r.streak=1}
+    else {r.brokenAt ||= nextDay(r.lastActive);r.previousStreak=r.streak||0;r.streak=1}
     r.lastActive=today; r.score=(Number(r.score)||0)+100; r.best=Math.max(r.best||0,r.streak||0); r.history||=[]; if(!r.history.includes(today)) r.history.push(today); r.history=r.history.slice(-30)
     await sock.sendMessage(m.chat,{text:'╭┈┈⬡「 STREAK GRUP 」\n┃ Semua anggota aktif hari ini.\n┃ Streak grup: '+r.streak+' hari.\n╰┈┈┈┈┈┈┈┈⬡'}).catch(()=>{})
   }
