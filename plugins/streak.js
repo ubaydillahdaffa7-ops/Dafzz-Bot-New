@@ -164,9 +164,10 @@ async function runStreak(ctx) {
   if(sub==='help') return replyStreak(help())
   if(sub==='group') {
     if(!m.isGroup) return replyStreak('Streak Grup hanya dapat dibuat di grup WhatsApp.')
+    const actorJid=await normalizeProfileJid(sock,m.sender)
     const r=s.groups[m.chat] ||= {members:[],pending:[],activity:{},streak:0,score:0,totalMessages:0,recoveries:0,timezone:'WIB',startedAt:day('WIB'),memberNames:{}}
-    if(!r.members.includes(m.sender)) r.members.push(m.sender)
-    r.memberNames[m.sender]=m.pushName||user; r.owner=m.sender; save()
+    if(!r.members.includes(actorJid)) r.members.push(actorJid)
+    r.memberNames[actorJid]=m.pushName||user; r.owner=actorJid; save()
     return replyStreak('╭┈┈⬡「 STREAK GRUP 」\n┃ Grup berhasil disiapkan.\n┃ Undang anggota: .streak invite @tag\n┃ Minimal 3 dan maksimal 10 anggota.\n╰┈┈┈┈┈┈┈┈⬡')
   }
   if(sub==='invite') {
@@ -289,12 +290,15 @@ async function onStreakMessage({sock,m,parsed}) {
     return false
   }
   const r=store().groups[m.chat]
-  if(!r||!r.members.includes(m.sender)) return false
+  if(!r) return false
+  const actorJid=await normalizeProfileJid(sock,m.sender)
+  const memberKey=(r.members||[]).find(j=>j===actorJid || num(j)===num(actorJid))
+  if(!memberKey) return false
   const today=day(r.timezone||'WIB')
   r.activity ||= {}
   r.totalMessages=(r.totalMessages||0)+1
-  if(r.activity[m.sender]===today) { save(); return false }
-  r.activity[m.sender]=today
+  if(r.activity[memberKey]===today) { save(); return false }
+  r.activity[memberKey]=today
   if(r.members.length>=3&&r.members.every(j=>r.activity[j]===today)&&r.lastActive!==today) {
     if(r.score==null) r.score=(Number(r.streak)||0)*100
     if(!r.lastActive) r.streak=1
