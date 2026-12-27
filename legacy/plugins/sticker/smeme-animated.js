@@ -10,44 +10,55 @@ const config = require('../../settings');
 const { upload, sniff, ORDER } = require('../../lib/uploader');
 const { downloadMediaMessage, getContentType } = require('@whiskeysockets/baileys');
 
+const MEME_API = 'https://memegenscript.com/images/custom';
+
 const pluginConfig = {
   name: 'smeme',
   alias: ['smeme-animated'],
   category: 'sticker',
-  description: 'Buat stiker meme dari gambar dengan Memegen API',
+  description: 'Buat stiker meme dari gambar sendiri dengan Memegenscript API',
   usage: '.smeme <teks_atas>|<teks_bawah> (reply gambar)',
   example: '.smeme atas|bawah (sambil balas gambar)',
   cooldown: 5,
   energi: 2,
 };
 
-function encodeText(value) {
-  const text = String(value || '').trim();
-  if (!text) return '_';
-  return encodeURIComponent(text).replace(/%20/g, '_');
-}
-
-function buildMemegenUrl(imageUrl, top, bottom) {
-  const upper = encodeText(top);
-  const lower = encodeText(bottom);
-  const background = encodeURIComponent(imageUrl);
-  return `https://api.memegen.link/images/custom/${upper}/${lower}.png?background=${background}&font=impact`;
-}
-
 async function renderMeme(imageUrl, top, bottom) {
-  const url = buildMemegenUrl(imageUrl, top, bottom);
-  const response = await axios.get(url, {
+  // Memegenscript menerima background gambar publik dan mengembalikan URL hasil render.
+  // Tidak memerlukan API key, template ID, Design ID, Sharp, atau Canvas.
+  const created = await axios.post(MEME_API, {
+    background: imageUrl,
+    text: [top || '', bottom || ''],
+    font: 'impact',
+    extension: 'png'
+  }, {
+    timeout: 60000,
+    maxContentLength: 1024 * 1024,
+    headers: {
+      'Content-Type': 'application/json',
+      'Accept': 'application/json',
+      'User-Agent': 'DAFZZ-BOT/2.1'
+    },
+    validateStatus: status => status >= 200 && status < 300
+  });
+
+  const memeUrl = created.data?.url;
+  if (typeof memeUrl !== 'string' || !/^https:\/\//i.test(memeUrl)) {
+    throw new Error('API meme tidak mengembalikan URL gambar yang valid.');
+  }
+
+  const response = await axios.get(memeUrl, {
     responseType: 'arraybuffer',
     timeout: 60000,
     maxContentLength: 15 * 1024 * 1024,
     headers: { 'User-Agent': 'DAFZZ-BOT/2.1' },
-    validateStatus: status => status >= 200 && status < 300
+    validateStatus: status => status === 200
   });
 
   const mime = String(response.headers?.['content-type'] || '').toLowerCase();
   const buffer = Buffer.from(response.data || []);
   if (!mime.startsWith('image/') || buffer.length < 100) {
-    throw new Error('Memegen tidak mengembalikan gambar. Coba lagi atau gunakan gambar lain.');
+    throw new Error('Memegenscript tidak mengembalikan file gambar yang valid.');
   }
   return buffer;
 }
@@ -85,17 +96,16 @@ async function handler(m, { sock }) {
       throw new Error('Gambar tidak berhasil diunduh atau kosong.');
     }
 
-    // Memegen menerima background berupa URL publik. Gunakan uploader terpadu
-    // yang sudah tersedia di repo (tanpa API key, Sharp, atau Canvas).
     const imageType = sniff(imageBuffer);
     if (!String(imageType.mime || '').startsWith('image/')) {
       throw new Error('File yang dikirim bukan gambar yang didukung.');
     }
+
     let memeBuffer = null;
     const failures = [];
 
-    // Beberapa host upload menghalangi fetch dari server Memegen (HTTP 415).
-    // Coba provider satu per satu sampai Memegen benar-benar berhasil membaca gambar.
+    // Memegenscript membutuhkan URL publik. Coba provider satu per satu karena
+    // beberapa host dapat diunggah tetapi tidak dapat diambil dari server API.
     for (const host of ORDER) {
       try {
         const imageUrl = await upload(imageBuffer, {
@@ -107,14 +117,16 @@ async function handler(m, { sock }) {
         break;
       } catch (error) {
         const status = error?.response?.status;
-        failures.push(`${host}: ${status ? `HTTP ${status}` : error?.message || 'gagal'}`);
-        console.warn(`[smeme] Provider ${host} tidak dapat dipakai Memegen:`, error?.message || error);
+        const apiMessage = error?.response?.data?.error || error?.response?.data?.message;
+        failures.push(`${host}: ${status ? `HTTP ${status}${apiMessage ? ` — ${String(apiMessage).slice(0, 100)}` : ''}` : error?.message || 'gagal'}`);
+        console.warn(`[smeme] Provider ${host} gagal diproses Memegenscript:`, error?.message || error);
       }
     }
 
     if (!memeBuffer) {
-      throw new Error(`Semua host gambar gagal dibaca Memegen (${failures.join('; ')}). Coba lagi nanti.`);
+      throw new Error(`Semua host gambar gagal diproses Memegenscript (${failures.join('; ')}).`);
     }
+
     const stickerConfig = config.sticker || {};
     await sock.sendImageAsSticker(m.chat, memeBuffer, m, {
       packname: stickerConfig.packname || config.packname || 'DAFZZ BOT',
@@ -123,7 +135,7 @@ async function handler(m, { sock }) {
 
     await m.react('✓');
   } catch (error) {
-    console.error('[smeme] Gagal membuat sticker via Memegen:', error?.stack || error);
+    console.error('[smeme] Gagal membuat sticker via Memegenscript:', error?.stack || error);
     await m.react('✕').catch(() => {});
     return m.reply(`✕ Gagal membuat meme: ${error?.message || 'Kesalahan tidak diketahui'}`);
   }
