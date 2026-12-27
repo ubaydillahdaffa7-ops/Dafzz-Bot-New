@@ -201,8 +201,8 @@ async function runStreak(ctx) {
 }
 
 async function onStreakMessage({sock,m,parsed}) {
-  if(parsed||!m.text||m.fromMe) return false
-  const user=num(m.sender)
+  if(parsed||!m.text) return false
+  const user=num(m.isGroup ? m.sender : m.chat)
   if(!m.isGroup) {
     const r=store().duo[user]
     if(!r) return false
