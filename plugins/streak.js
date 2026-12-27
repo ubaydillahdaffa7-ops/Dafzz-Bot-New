@@ -68,12 +68,6 @@ async function profileImageData(sock,jid) {
   jid = normalizeProfileJid(jid)
   if (!jid) return ''
   try {
-    if (typeof sock.profileBuffer === 'function') {
-      const buffer = await sock.profileBuffer(jid)
-      if (Buffer.isBuffer(buffer) && buffer.length) return 'data:image/jpeg;base64,' + buffer.toString('base64')
-    }
-  } catch {}
-  try {
     const url = await sock.profilePictureUrl(jid,'image')
     if (typeof url === 'string' && url !== DEFAULT_PROFILE_PICTURE && /^https?:\/\//i.test(url)) {
       const response = await fetch(url,{signal:AbortSignal.timeout(12000)})
