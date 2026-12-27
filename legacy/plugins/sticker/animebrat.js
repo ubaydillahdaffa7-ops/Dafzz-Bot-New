@@ -102,7 +102,7 @@ async function ensureFont() {
 }
 
 function wrapText(value, maxChars) {
-    const words = String(value || '').trim().split(/\s+/).filter(Boolean);
+    const words = String(value || '').toLocaleUpperCase('id-ID').trim().split(/\s+/).filter(Boolean);
     const lines = [];
     let line = '';
     for (const word of words) {
@@ -183,36 +183,36 @@ async function renderAnimeBrat(template, value) {
         const usableW = Math.max(1, paper.w - paddingX * 2);
         const usableH = Math.max(1, paper.h - paddingY * 2);
 
-        let fontSize = Math.max(12, Math.min(96, Math.round(Math.min(usableW * 0.15, usableH * 0.42))));
+        let fontSize = Math.max(14, Math.min(160, Math.round(Math.min(usableW * 0.28, usableH * 0.52))));
         let lines = [];
         let lineHeight = 0;
         for (; fontSize >= 10; fontSize -= 2) {
-            const maxChars = Math.max(3, Math.floor(usableW / (fontSize * 0.62)));
+            const maxChars = Math.max(3, Math.floor((usableW * 0.90) / (fontSize * 0.59)));
             lines = wrapText(value, maxChars);
             lineHeight = Math.ceil(fontSize * 1.18);
-            const estimatedWidth = Math.max(...lines.map(line => line.length * fontSize * 0.62), 0);
+            const estimatedWidth = Math.max(...lines.map(line => line.length * fontSize * 0.59), 0);
             const totalHeight = lines.length * lineHeight;
             if (lines.length <= 6 && estimatedWidth <= usableW && totalHeight <= usableH) break;
         }
-        if (fontSize < 10 || !lines.length) {
+        if (fontSize < 14 || !lines.length) {
             throw new Error('Teks terlalu panjang untuk area kertas template ini. Coba kalimat lebih singkat.');
         }
 
         fs.writeFileSync(textPath, lines.join('\n'), 'utf8');
-        const stroke = Math.max(0, Math.round(fontSize * 0.018));
-        const lineSpacing = Math.max(0, Math.round(fontSize * 0.08));
+        const stroke = Math.max(3, Math.round(fontSize * 0.09));
+        const lineSpacing = Math.max(0, Math.round(fontSize * 0.06));
         const drawText = [
             'fontfile=' + escapeFilterPath(font),
             'textfile=' + escapeFilterPath(textPath),
-            'fontcolor=black',
-            'bordercolor=white',
+            'fontcolor=white',
+            'bordercolor=black',
             'borderw=' + stroke,
             'fontsize=' + fontSize,
             'line_spacing=' + lineSpacing,
             'text_align=center',
             'expansion=none',
             'fix_bounds=1',
-            'x=' + (paper.x + paddingX) + '+(w-text_w)/2',
+            'x=' + (paper.x + paddingX) + '+(' + usableW + '-text_w)/2',
             'y=' + (paper.y + paddingY) + '+(' + usableH + '-text_h)/2'
         ].join(':');
 
