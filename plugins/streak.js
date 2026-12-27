@@ -106,7 +106,7 @@ const help = () => [
 ].join('\n')
 
 async function runStreak(ctx) {
-  const m=ctx.m, sock=ctx.sock, user=num(m.sender), args=ctx.args||[], sub=(args[0]||'').toLowerCase()
+  const m=ctx.m, sock=ctx.sock, user=num(m.sender), args=ctx.args||[], rawSub=(args[0]||'').toLowerCase(), sub=rawSub==='groub'?'group':rawSub
   const s=store()
   if(sub==='help') return m.reply(help())
   if(sub==='group') {
@@ -126,7 +126,7 @@ async function runStreak(ctx) {
     r.pending=[...new Set([...r.pending,...ids])]; save()
     return m.reply('Undangan dicatat. Anggota harus mengetik .streak terima group di grup ini.')
   }
-  if(sub==='terima'&&args[1]?.toLowerCase()==='group') {
+  if(sub==='terima'&&['group','groub'].includes((args[1]||'').toLowerCase())) {
     const r=m.isGroup?s.groups[m.chat]:null
     if(!r||!r.pending.includes(m.sender)) return m.reply('Tidak ada undangan Streak Grup untuk akun ini.')
     r.pending=r.pending.filter(j=>j!==m.sender); r.members.push(m.sender); r.memberNames[m.sender]=m.pushName||user; save()
