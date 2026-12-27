@@ -210,17 +210,19 @@ async function runStreak(ctx) {
     const colors={cyan:'#67e8f9',blue:'#60a5fa',pink:'#f9a8d4',white:'#ffffff',gold:'#fbbf24'}; const requested=(args[1]||'cyan').toLowerCase(); r.nameColor=colors[requested]||(/^#[0-9a-f]{6}$/i.test(requested)?requested:colors.cyan); save(); return replyStreak('Warna nama kartu berhasil diatur.')
   }
   if(sub==='wib'||sub==='wita'||!sub) {
-    if(m.isGroup) return replyStreak('Streak Duo dengan bot harus dimulai melalui chat pribadi. Untuk grup, gunakan .streak group.')
-    if(!sub) {
-      const r=s.duo[user]
-      if(r) return replyStreak('Streak Duo aktif. Zona waktu: '+r.timezone+'. Ketik .cekstreak untuk melihat kartu.')
-      return replyStreak('╭┈┈⬡「 MULAI STREAK DUO 」\n┃ Streak menghubungkan kamu dengan akun DAFZZ BOT.\n┃ Pilih zona waktu:\n┃ .streak wib\n┃ .streak wita\n╰┈┈┈┈┈┈┈┈⬡')
-    }
-    const tz=sub.toUpperCase(), r=s.duo[user] ||= {streak:0,score:0,totalMessages:0,recoveries:0,history:[],startedAt:day(tz)}
+    if(m.isGroup) return replyStreak('Streak Duo harus dimulai melalui chat pribadi. Untuk grup, gunakan .streak group.')
+    const tz=(sub||'wib').toUpperCase()
+    const existed=!!s.duo[user]
+    const r=s.duo[user] ||= {streak:0,score:0,totalMessages:0,recoveries:0,history:[],startedAt:day(tz)}
     const peerJid=await normalizeProfileJid(sock,m.chat)
-    const selfJid=await normalizeProfileJid(sock,sock.user?.id||(String(config.owner?.[0]||'').replace(/\D/g,'')+'@s.whatsapp.net'))
-    r.timezone=tz; r.userJid=peerJid; r.ownerJid=selfJid; r.displayName=(!m.fromMe?m.pushName:'')||sock.store?.contacts?.[peerJid]?.name||sock.store?.contacts?.[peerJid]?.notify||num(peerJid); r.startedAt ||= day(tz); save()
-    return replyStreak('Streak Duo aktif. Zona waktu: '+tz+'. Kirim pesan ke chat pribadi bot setiap hari. Aktivitas akan dicatat dan bot membalas otomatis.')
+    const selfJid=await normalizeProfileJid(sock,sock.user?.id||(String(config.owner?.[0]||'').replace(/\\D/g,'')+'@s.whatsapp.net'))
+    r.timezone=tz
+    r.userJid=peerJid
+    r.ownerJid=selfJid
+    r.displayName ||= (!m.fromMe?m.pushName:'')||sock.store?.contacts?.[peerJid]?.name||sock.store?.contacts?.[peerJid]?.notify||num(peerJid)
+    r.startedAt ||= day(tz)
+    save()
+    return replyStreak('Streak Duo '+(existed?'aktif':'berhasil dimulai')+'. Zona waktu: '+tz+'. Ketik .cekstreak untuk melihat kartu.')
   }
   return replyStreak(help())
 }
