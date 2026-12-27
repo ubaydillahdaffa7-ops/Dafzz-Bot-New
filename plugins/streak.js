@@ -133,7 +133,7 @@ const help = () => [
 ].join('\n')
 
 async function runStreak(ctx) {
-  const m=ctx.m, sock=ctx.sock, user=num(m.sender), args=ctx.args||[], rawSub=(args[0]||'').toLowerCase(), sub=rawSub==='groub'?'group':rawSub
+  const m=ctx.m, sock=ctx.sock, user=num(m.isGroup ? m.sender : m.chat), args=ctx.args||[], rawSub=(args[0]||'').toLowerCase(), sub=rawSub==='groub'?'group':rawSub
   const s=store()
   const replyStreak = (value) => m.reply(value + '\n\n╭┈┈⬡「 ᴘᴀɴᴅᴜᴀɴ 」\n┃ Ketik .streak help untuk semua perintah.\n╰┈┈┈┈┈┈┈┈⬡')
   if(sub==='help') return replyStreak(help())
