@@ -191,16 +191,17 @@ async function runStreak(ctx) {
     const candidates=[...(m.senderIds||[]),m.sender,m.senderPN].filter(Boolean)
     const normalized=[]
     for (const jid of candidates) normalized.push(await normalizeProfileJid(sock,jid))
-    let acceptedJid=''
+    let acceptedJid='', acceptedPendingRaw=''
     for (const pendingJid of r.pending||[]) {
       const normalizedPending=await normalizeProfileJid(sock,pendingJid)
       if (normalized.includes(normalizedPending) || candidates.includes(pendingJid) || num(normalizedPending)===num(m.sender)) {
         acceptedJid=normalizedPending
+        acceptedPendingRaw=pendingJid
         break
       }
     }
     if(!acceptedJid) return replyStreak('Tidak ada undangan Streak Grup untuk akun ini. Pastikan kamu menerima undangan di grup yang benar.')
-    r.pending=r.pending.filter(j=>j!==acceptedJid && !candidates.includes(j))
+    r.pending=r.pending.filter(j=>j!==acceptedPendingRaw)
     if(!r.members.includes(acceptedJid)) r.members.push(acceptedJid)
     r.memberNames[acceptedJid]=m.pushName||num(acceptedJid)
     save()
