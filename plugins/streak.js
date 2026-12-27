@@ -143,6 +143,7 @@ async function runStreak(ctx) {
     const colors={cyan:'#67e8f9',blue:'#60a5fa',pink:'#f9a8d4',white:'#ffffff',gold:'#fbbf24'}; const requested=(args[1]||'cyan').toLowerCase(); r.nameColor=colors[requested]||(/^#[0-9a-f]{6}$/i.test(requested)?requested:colors.cyan); save(); return m.reply('Warna nama kartu berhasil diatur.')
   }
   if(sub==='wib'||sub==='wita'||!sub) {
+    if(m.isGroup) return m.reply('Streak Duo dengan bot harus dimulai melalui chat pribadi. Untuk grup, gunakan .streak group.')
     if(!sub) {
       const r=s.duo[user]
       if(r) return m.reply('Streak Duo aktif. Zona waktu: '+r.timezone+'. Ketik .cekstreak untuk melihat kartu.')
