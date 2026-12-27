@@ -1,0 +1,196 @@
+import fs from 'node:fs'
+import path from 'node:path'
+import { createRequire } from 'node:module'
+import config from '../config.js'
+import db, { markDirty } from '../lib/database.js'
+
+const require = createRequire(import.meta.url)
+const { AIRich } = require('../legacy/lib/MessageBuilder.js')
+const prefix = () => config.prefix[0] || '.'
+const store = () => {
+  const s = db.data.settings.streak ||= { duo: {}, groups: {} }
+  s.duo ||= {}; s.groups ||= {}
+  return s
+}
+const num = jid => String(jid || '').split('@')[0].replace(/\D/g, '')
+const day = tz => new Intl.DateTimeFormat('en-CA', { timeZone: tz === 'WITA' ? 'Asia/Makassar' : 'Asia/Jakarta', year:'numeric', month:'2-digit', day:'2-digit' }).format(new Date())
+const prevDay = key => { const d = new Date(key + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate()-1); return d.toISOString().slice(0,10) }
+const save = () => markDirty()
+const mentionList = m => m.mentionedJid || m.raw?.message?.extendedTextMessage?.contextInfo?.mentionedJid || []
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+
+function advance(r, today) {
+  if (r.lastActive === today) return false
+  if (!r.lastActive) r.streak = 1
+  else if (r.lastActive === prevDay(today)) r.streak = (r.streak || 0) + 1
+  else { r.brokenAt ||= today; r.previousStreak = r.streak || 0; r.streak = 1 }
+  r.lastActive = today
+  r.totalMessages = (r.totalMessages || 0) + 1
+  r.best = Math.max(r.best || 0, r.streak || 0)
+  r.history ||= []
+  if (!r.history.includes(today)) r.history.push(today)
+  r.history = r.history.slice(-30)
+  return true
+}
+
+function cardHtml(r, names, photos, today, group) {
+  const days = []
+  const base = new Date(today + 'T12:00:00Z')
+  for (let i=6;i>=0;i--) {
+    const d=new Date(base); d.setUTCDate(d.getUTCDate()-i)
+    const key=d.toISOString().slice(0,10)
+    const label=new Intl.DateTimeFormat('id-ID',{weekday:'short',timeZone:'UTC'}).format(d)
+    const done=(r.history||[]).includes(key)
+    days.push('<div class="day"><b>'+esc(label)+'</b><span class="'+(done?'on':'')+'"></span></div>')
+  }
+  const people=names.map((name,i)=>'<div class="person"><img src="'+esc(photos[i]||'')+'" onerror="this.style.opacity=.12"><b>'+esc(name)+'</b><small>'+(i===0?'PENGGUNA':'DAFZZ BOT')+'</small></div>').join('')
+  const html='<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>Streak DAFZZ</title><style>'+
+  '*{box-sizing:border-box}body{margin:0;padding:14px;background:#08090e;color:#f5f5f7;font-family:Arial,system-ui,sans-serif}.card{max-width:560px;margin:auto;border:1px solid #55545d;border-radius:22px;overflow:hidden;background:linear-gradient(145deg,#29272d,#111116 65%,#292333);box-shadow:0 18px 50px #0009}.head{margin:14px;padding:14px 16px;border:1px solid #77727e;border-radius:16px;background:linear-gradient(110deg,#37343c,#17161c);display:flex;justify-content:space-between;align-items:center}.brand{font-size:22px;font-weight:900;letter-spacing:1px}.muted{font-size:11px;color:#aaa6b1;margin-top:4px}.date{font-size:10px;color:#d3ced8;border:1px solid #6b6670;padding:7px 9px;border-radius:20px}.people{margin:12px 14px;padding:18px 10px;border:1px solid #706a76;border-radius:18px;background:linear-gradient(120deg,#3c3942,#1c1a20);display:grid;grid-template-columns:1fr 72px 1fr;align-items:center;gap:5px}.person{text-align:center;min-width:0}.person img{width:88px;height:88px;max-width:100%;border-radius:50%;object-fit:cover;border:3px solid #eee;background:#29252d}.person b{display:block;margin-top:8px;font-size:13px;overflow-wrap:anywhere}.person small{font-size:9px;color:#aaa}.flame{text-align:center;font-size:32px;font-weight:900;color:#ff9d42}.flame small{display:block;font-size:9px;letter-spacing:1px;color:#ddd}.calendar{margin:12px 14px;padding:13px;border:1px solid #66616d;border-radius:16px;background:#1c1a21}.week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.day{text-align:center;font-size:10px;color:#ccc}.day span{display:block;width:28px;height:28px;margin:9px auto 0;border-radius:50%;background:#494650;border:1px solid #6c6871}.day span.on{background:linear-gradient(145deg,#ffb34e,#ed6b24);border-color:#ffc16b}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 14px}.stat{padding:12px 6px;text-align:center;border:1px solid #66616d;border-radius:13px;background:#242129}.stat small{display:block;color:#aaa;font-size:10px}.stat b{display:block;margin-top:6px;font-size:20px}.status{margin:0 14px 12px;padding:10px;border-left:3px solid #ff9d42;background:#ffffff09;font-size:11px;color:#ddd}.note{margin:12px 14px 15px;padding:12px;border:1px solid #615c67;border-radius:12px;text-align:center;color:#d4d0d8;font-size:11px;line-height:1.6}.foot{text-align:center;padding:0 12px 15px;color:#817d87;font-size:9px;letter-spacing:1.2px}</style></head><body><main class="card"><header class="head"><div><div class="brand">STREAK</div><div class="muted">'+(group?'STREAK GRUP':'STREAK DUO')+'</div></div><div class="date">SEJAK '+esc(r.startedAt||today)+'</div></header><section class="people">'+people+'<div class="flame">'+(r.streak||0)+'<small>HARI</small></div></section><section class="calendar"><div class="week">'+days.join('')+'</div></section><section class="stats"><div class="stat"><small>Rekor</small><b>'+(r.best||r.streak||0)+' hari</b></div><div class="stat"><small>Total pesan</small><b>'+(r.totalMessages||0)+'</b></div><div class="stat"><small>Sisa pulih</small><b>'+Math.max(0,3-(r.recoveries||0))+'x</b></div></section><div class="status">'+(r.lastActive===today?'Aktivitas hari ini sudah tercatat.':'Menunggu aktivitas hari ini.')+'</div><div class="note">'+(group?'Seluruh anggota wajib aktif setiap hari.':'Kirim pesan setiap hari ke akun bot agar streak bertambah.')+'</div><footer class="foot">DAFZZ BOT — STREAK SYSTEM</footer></main></body></html>'
+  return html
+}
+
+async function sendCard(sock,m,r,group) {
+  const today=day(r.timezone||'WIB')
+  let names, photos=[]
+  if(group) {
+    names=(r.members||[]).slice(0,2).map((j,i)=>r.memberNames?.[j]||('Anggota '+(i+1)))
+    for(const j of (r.members||[]).slice(0,2)) { try { photos.push(await sock.profilePictureUrl(j,'image')) } catch { photos.push('') } }
+  } else {
+    names=[r.displayName||m.pushName||num(m.sender),'DAFZZ BOT']
+    try { photos.push(await sock.profilePictureUrl(m.sender,'image')) } catch { photos.push('') }
+    try { photos.push(await sock.profilePictureUrl(sock.user.id,'image')) } catch { photos.push('') }
+  }
+  const html=cardHtml(r,names,photos,today,group)
+  const rich=new AIRich(sock).addSection(AIRich.newLayout('Single',{__typename:'GenAIaeacdsnwHtmlPrimitive',payload:html,trusted_sources:[]}))
+  return rich.send(m.chat,{quoted:m.raw})
+}
+
+const help = () => [
+'╭┈┈⬡「 STREAK HELP 」',
+'┃ .streak — mulai Streak Duo dengan bot',
+'┃ .streak wib / wita — pilih zona waktu',
+'┃ .streak group — buat Streak Grup',
+'┃ .streak invite @tag — undang anggota grup',
+'┃ .streak terima group — terima undangan grup',
+'┃ .streak pulihkan — pulihkan Streak Duo',
+'┃ .streak pulihkan group — pulihkan Streak Grup',
+'┃ .streak nama <nama> — ubah nama kartu',
+'┃ .streak foto — ganti foto profil kartu',
+'┃ .streak bg — ganti latar kartu',
+'┃ .streak latar-nama cyan — warna nama',
+'┃ .cekstreak — tampilkan kartu HTML',
+'╰┈┈┈┈┈┈┈┈⬡'
+].join('\n')
+
+async function runStreak(ctx) {
+  const m=ctx.m, sock=ctx.sock, user=num(m.sender), args=ctx.args||[], sub=(args[0]||'').toLowerCase()
+  const s=store()
+  if(sub==='help') return m.reply(help())
+  if(sub==='group') {
+    if(!m.isGroup) return m.reply('Streak Grup hanya dapat dibuat di grup WhatsApp.')
+    const r=s.groups[m.chat] ||= {members:[],pending:[],activity:{},streak:0,totalMessages:0,recoveries:0,timezone:'WIB',startedAt:day('WIB'),memberNames:{}}
+    if(!r.members.includes(m.sender)) r.members.push(m.sender)
+    r.memberNames[m.sender]=m.pushName||user; r.owner=m.sender; save()
+    return m.reply('╭┈┈⬡「 STREAK GRUP 」\n┃ Grup berhasil disiapkan.\n┃ Undang anggota: .streak invite @tag\n┃ Minimal 3 dan maksimal 10 anggota.\n╰┈┈┈┈┈┈┈┈⬡')
+  }
+  if(sub==='invite') {
+    if(!m.isGroup) return m.reply('Undangan hanya tersedia di grup.')
+    const r=s.groups[m.chat]
+    if(!r) return m.reply('Buat Streak Grup dahulu dengan .streak group.')
+    const ids=mentionList(m).filter(j=>j.endsWith('@s.whatsapp.net')&&!r.members.includes(j))
+    if(!ids.length) return m.reply('Tag anggota yang ingin diundang.')
+    if(r.members.length+r.pending.length+ids.length>10) return m.reply('Maksimal Streak Grup adalah 10 anggota.')
+    r.pending=[...new Set([...r.pending,...ids])]; save()
+    return m.reply('Undangan dicatat. Anggota harus mengetik .streak terima group di grup ini.')
+  }
+  if(sub==='terima'&&args[1]?.toLowerCase()==='group') {
+    const r=m.isGroup?s.groups[m.chat]:null
+    if(!r||!r.pending.includes(m.sender)) return m.reply('Tidak ada undangan Streak Grup untuk akun ini.')
+    r.pending=r.pending.filter(j=>j!==m.sender); r.members.push(m.sender); r.memberNames[m.sender]=m.pushName||user; save()
+    return m.reply('Undangan diterima. Anggota: '+r.members.length+'/10.')
+  }
+  if(sub==='pulihkan') {
+    const group=args[1]?.toLowerCase()==='group', r=group?s.groups[m.chat]:s.duo[user]
+    if(!r) return m.reply('Data Streak tidak ditemukan.')
+    const today=day(r.timezone||'WIB'), age=r.brokenAt?Math.floor((Date.parse(today+'T00:00:00Z')-Date.parse(r.brokenAt+'T00:00:00Z'))/86400000):99
+    if(!r.brokenAt||age>7) return m.reply('Masa pemulihan sudah lewat atau streak belum padam.')
+    if((r.recoveries||0)>=3) return m.reply('Jatah pemulihan sudah habis (maksimal 3 kali).')
+    r.recoveries=(r.recoveries||0)+1; r.streak=Math.max(1,r.previousStreak||r.streak||1); r.lastActive=today; r.brokenAt=null; save()
+    return m.reply('Streak berhasil dipulihkan. Sisa jatah: '+(3-r.recoveries)+'x.')
+  }
+  if(sub==='nama') {
+    const r=s.duo[user], name=args.slice(1).join(' ').trim()
+    if(!r) return m.reply('Mulai Streak dahulu dengan .streak.')
+    if(!name) return m.reply('Gunakan .streak nama <nama>.')
+    r.displayName=name.slice(0,32); save(); return m.reply('Nama kartu berhasil diperbarui.')
+  }
+  if(sub==='foto'||sub==='bg') {
+    const src=m.quoted?.type==='imageMessage'?m.quoted:(m.type==='imageMessage'?m:null)
+    if(!src) return m.reply('Balas gambar dengan .streak '+sub+'.')
+    const r=s.duo[user]
+    if(!r) return m.reply('Mulai Streak dahulu dengan .streak.')
+    const buf=await src.download(), dir=path.join(config.root,'database','streak-assets')
+    fs.mkdirSync(dir,{recursive:true})
+    const file=path.join(dir,user+'-'+sub+'.jpg'); fs.writeFileSync(file,buf)
+    r[sub==='foto'?'photoPath':'backgroundPath']=file; save()
+    return m.reply('File '+sub+' berhasil disimpan untuk kartu Streak.')
+  }
+  if(sub==='latar-nama') {
+    const r=s.duo[user]; if(!r) return m.reply('Mulai Streak dahulu dengan .streak.')
+    r.nameColor=args[1]||'cyan'; save(); return m.reply('Warna nama kartu diatur ke '+r.nameColor+'.')
+  }
+  if(sub==='wib'||sub==='wita'||!sub) {
+    if(!sub) {
+      const r=s.duo[user]
+      if(r) return m.reply('Streak Duo aktif. Zona waktu: '+r.timezone+'. Ketik .cekstreak untuk melihat kartu.')
+      return m.reply('╭┈┈⬡「 MULAI STREAK DUO 」\n┃ Streak menghubungkan kamu dengan akun DAFZZ BOT.\n┃ Pilih zona waktu:\n┃ .streak wib\n┃ .streak wita\n╰┈┈┈┈┈┈┈┈⬡')
+    }
+    const tz=sub.toUpperCase(), r=s.duo[user] ||= {streak:0,totalMessages:0,recoveries:0,history:[],startedAt:day(tz)}
+    r.timezone=tz; r.displayName=m.pushName||user; r.startedAt ||= day(tz); save()
+    return m.reply('Streak Duo aktif. Zona waktu: '+tz+'. Kirim pesan ke chat pribadi bot setiap hari. Aktivitas akan dicatat dan bot membalas otomatis.')
+  }
+  return m.reply(help())
+}
+
+async function onStreakMessage({sock,m,parsed}) {
+  if(parsed||!m.text||m.fromMe) return false
+  const user=num(m.sender)
+  if(!m.isGroup) {
+    const r=store().duo[user]
+    if(!r) return false
+    const today=day(r.timezone||'WIB')
+    if(advance(r,today)) {
+      save()
+      if(r.lastBotReply!==today) {
+        r.lastBotReply=today; save()
+        await sock.sendMessage(m.chat,{text:'╭┈┈⬡「 STREAK TERCATAT 」\n┃ Aktivitas hari ini berhasil dicatat.\n┃ Streak saat ini: '+r.streak+' hari.\n┃ Tetap aktif setiap hari agar tidak terputus.\n╰┈┈┈┈┈┈┈┈⬡'},{quoted:m.raw}).catch(()=>{})
+      }
+    }
+    return false
+  }
+  const r=store().groups[m.chat]
+  if(!r||!r.members.includes(m.sender)) return false
+  const today=day(r.timezone||'WIB')
+  r.activity ||= {}
+  if(r.activity[m.sender]===today) return false
+  r.activity[m.sender]=today; r.totalMessages=(r.totalMessages||0)+1
+  if(r.members.length>=3&&r.members.every(j=>r.activity[j]===today)&&r.lastActive!==today) {
+    if(!r.lastActive) r.streak=1
+    else if(r.lastActive===prevDay(today)) r.streak=(r.streak||0)+1
+    else {r.brokenAt ||= today;r.previousStreak=r.streak||0;r.streak=1}
+    r.lastActive=today; r.best=Math.max(r.best||0,r.streak||0); r.history||=[]; r.history.push(today); r.history=r.history.slice(-30)
+    await sock.sendMessage(m.chat,{text:'╭┈┈⬡「 STREAK GRUP 」\n┃ Semua anggota aktif hari ini.\n┃ Streak grup: '+r.streak+' hari.\n╰┈┈┈┈┈┈┈┈⬡'}).catch(()=>{})
+  }
+  save(); return false
+}
+
+async function runCheck(ctx) {
+  const r=ctx.m.isGroup?store().groups[ctx.m.chat]:store().duo[num(ctx.m.sender)]
+  if(!r) return ctx.m.reply(ctx.m.isGroup?'Belum ada Streak Grup. Ketik .streak group.':'Belum ada Streak Duo. Ketik .streak untuk memulai.')
+  return sendCard(ctx.sock,ctx.m,r,ctx.m.isGroup)
+}
+
+export default [
+  {name:'streak',category:'fun',desc:'Streak Duo dengan bot dan Streak Grup',usage:'[help|wib|wita|group|invite|pulihkan|nama|foto|bg]',display:['.streak  Ketik .streak help untuk semua perintah'],run:runStreak,onMessage:onStreakMessage},
+  {name:'cekstreak',category:'fun',desc:'Tampilkan kartu HTML Streak',hidden:true,run:runCheck}
+]
