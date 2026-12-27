@@ -94,10 +94,10 @@ async function sendCard(sock,m,r,group) {
     names=(r.members||[]).slice(0,2).map((j,i)=>r.memberNames?.[j]||('Anggota '+(i+1)))
     for(const j of (r.members||[]).slice(0,2)) photos.push(await profileImageData(sock,j))
   } else {
-    const friendJid = await normalizeProfileJid(sock,r.userJid||m.sender)
+    const friendJid = await normalizeProfileJid(sock,r.userJid||m.chat)
     const ownerNumber = String(config.owner?.[0] || '').replace(/\\D/g,'')
-    const ownerJid = await normalizeProfileJid(sock,r.ownerJid||(ownerNumber ? ownerNumber+'@s.whatsapp.net' : ''))
-    names=[r.displayName||m.pushName||num(friendJid),r.ownerDisplayName||num(ownerJid)||'Pengguna 2']
+    const ownerJid = await normalizeProfileJid(sock,r.ownerJid||sock.user?.id||(ownerNumber ? ownerNumber+'@s.whatsapp.net' : ''))
+    const peerContact=sock.store?.contacts?.[friendJid]||{}\n    const peerName=peerContact.name||peerContact.notify||peerContact.verifiedName||(!m.fromMe?m.pushName:'')||num(friendJid)\n    names=[r.displayName||peerName,r.ownerDisplayName||sock.user?.name||num(ownerJid)||'Pengguna 2']
     photos=await Promise.all([profileImageData(sock,friendJid),profileImageData(sock,ownerJid)])
   }
   if(!group && r.photoPath && fs.existsSync(r.photoPath)) photos[0]='data:image/jpeg;base64,'+fs.readFileSync(r.photoPath).toString('base64')
@@ -194,7 +194,9 @@ async function runStreak(ctx) {
       return replyStreak('╭┈┈⬡「 MULAI STREAK DUO 」\n┃ Streak menghubungkan kamu dengan akun DAFZZ BOT.\n┃ Pilih zona waktu:\n┃ .streak wib\n┃ .streak wita\n╰┈┈┈┈┈┈┈┈⬡')
     }
     const tz=sub.toUpperCase(), r=s.duo[user] ||= {streak:0,score:0,totalMessages:0,recoveries:0,history:[],startedAt:day(tz)}
-    r.timezone=tz; r.userJid=m.sender; r.ownerJid=(String(config.owner?.[0]||'').replace(/\\D/g,'')+'@s.whatsapp.net'); r.displayName=m.pushName||user; r.startedAt ||= day(tz); save()
+    const peerJid=await normalizeProfileJid(sock,m.chat)
+    const selfJid=await normalizeProfileJid(sock,sock.user?.id||(String(config.owner?.[0]||'').replace(/\\D/g,'')+'@s.whatsapp.net'))
+    r.timezone=tz; r.userJid=peerJid; r.ownerJid=selfJid; r.displayName=(!m.fromMe?m.pushName:'')||sock.store?.contacts?.[peerJid]?.name||sock.store?.contacts?.[peerJid]?.notify||num(peerJid); r.startedAt ||= day(tz); save()
     return replyStreak('Streak Duo aktif. Zona waktu: '+tz+'. Kirim pesan ke chat pribadi bot setiap hari. Aktivitas akan dicatat dan bot membalas otomatis.')
   }
   return replyStreak(help())
