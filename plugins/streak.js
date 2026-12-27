@@ -165,15 +165,25 @@ async function runStreak(ctx) {
   if(sub==='group') {
     if(!m.isGroup) return replyStreak('Streak Grup hanya dapat dibuat di grup WhatsApp.')
     const actorJid=await normalizeProfileJid(sock,m.sender)
-    const r=s.groups[m.chat] ||= {members:[],pending:[],activity:{},streak:0,score:0,totalMessages:0,recoveries:0,timezone:'WIB',startedAt:day('WIB'),memberNames:{}}
+    let r=s.groups[m.chat]
+    if(!r) {
+      r=s.groups[m.chat]={members:[],pending:[],activity:{},streak:0,score:0,totalMessages:0,recoveries:0,timezone:'WIB',startedAt:day('WIB'),memberNames:{},owner:actorJid}
+    } else if(!r.owner) {
+      // One-time migration for older records that predate immutable group ownership.
+      r.owner=actorJid
+    }
     if(!r.members.includes(actorJid)) r.members.push(actorJid)
-    r.memberNames[actorJid]=m.pushName||user; r.owner=actorJid; save()
+    r.memberNames[actorJid]=r.memberNames[actorJid]||m.pushName||user
+    save()
     return replyStreak('╭┈┈⬡「 STREAK GRUP 」\n┃ Grup berhasil disiapkan.\n┃ Undang anggota: .streak invite @tag\n┃ Minimal 3 dan maksimal 10 anggota.\n╰┈┈┈┈┈┈┈┈⬡')
   }
   if(sub==='invite') {
     if(!m.isGroup) return replyStreak('Undangan hanya tersedia di grup.')
     const r=s.groups[m.chat]
     if(!r) return replyStreak('Buat Streak Grup dahulu dengan .streak group.')
+    const actorJid=await normalizeProfileJid(sock,m.sender)
+    const ownerJid=await normalizeProfileJid(sock,r.owner)
+    if(!ownerJid||actorJid!==ownerJid) return replyStreak('Hanya pembuat Streak Grup yang dapat mengundang anggota.')
     const targets=[]
     for (const rawJid of mentionList(m)) {
       const jid=await normalizeProfileJid(sock,rawJid)
