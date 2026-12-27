@@ -20,6 +20,7 @@ const mentionList = m => m.mentionedJid || m.raw?.message?.extendedTextMessage?.
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 
 function advance(r, today) {
+  if (r.score == null) r.score = (Number(r.streak) || 0) * 100
   r.totalMessages = (r.totalMessages || 0) + 1
   if (r.lastActive === today) return false
   if (!r.lastActive) r.streak = 1
@@ -205,6 +206,7 @@ async function onStreakMessage({sock,m,parsed}) {
   if(r.activity[m.sender]===today) { save(); return false }
   r.activity[m.sender]=today
   if(r.members.length>=3&&r.members.every(j=>r.activity[j]===today)&&r.lastActive!==today) {
+    if(r.score==null) r.score=(Number(r.streak)||0)*100
     if(!r.lastActive) r.streak=1
     else if(r.lastActive===prevDay(today)) r.streak=(r.streak||0)+1
     else {r.brokenAt ||= today;r.previousStreak=r.streak||0;r.streak=1}
