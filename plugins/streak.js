@@ -162,12 +162,24 @@ async function runStreak(ctx) {
     return replyStreak('Undangan diterima. Anggota: '+r.members.length+'/10.')
   }
   if(sub==='pulihkan') {
-    const group=args[1]?.toLowerCase()==='group', r=group?s.groups[m.chat]:s.duo[user]
+    const group=args[1]?.toLowerCase()==='group'
+    if(group&&!m.isGroup) return replyStreak('Pemulihan Streak Grup harus dijalankan di grup asal.')
+    if(!group&&m.isGroup) return replyStreak('Pemulihan Streak Duo harus dijalankan di chat pribadi.')
+    const r=group?s.groups[m.chat]:s.duo[user]
     if(!r) return replyStreak('Data Streak tidak ditemukan.')
     const today=day(r.timezone||'WIB'), age=r.brokenAt?Math.floor((Date.parse(today+'T00:00:00Z')-Date.parse(r.brokenAt+'T00:00:00Z'))/86400000):99
     if(!r.brokenAt||age>7) return replyStreak('Masa pemulihan sudah lewat atau streak belum padam.')
     if((r.recoveries||0)>=3) return replyStreak('Jatah pemulihan sudah habis (maksimal 3 kali).')
-    r.recoveries=(r.recoveries||0)+1; r.streak=Math.max(1,r.previousStreak||r.streak||1); r.lastActive=today; r.brokenAt=null; save()
+    r.recoveries=(r.recoveries||0)+1
+    r.streak=Math.max(1,r.previousStreak||r.streak||1)
+    r.lastActive=today
+    r.history||=[]
+    if(!r.history.includes(today)) r.history.push(today)
+    r.history=r.history.slice(-30)
+    r.score=(Number(r.score)||0)+100
+    r.best=Math.max(r.best||0,r.streak)
+    r.brokenAt=null
+    save()
     return replyStreak('Streak berhasil dipulihkan. Sisa jatah: '+(3-r.recoveries)+'x.')
   }
   if(sub==='nama') {
