@@ -552,6 +552,7 @@ async function extendSocket(sock) {
   };
 
   const _originalProfilePictureUrl = sock.profilePictureUrl.bind(sock);
+  sock.profilePictureUrlDirect = _originalProfilePictureUrl;
   sock.profilePictureUrl = async function (jid) {
     return await getProfilePicture(
       { profilePictureUrl: _originalProfilePictureUrl },
