@@ -6,8 +6,7 @@ import db, { markDirty } from '../lib/database.js'
 
 const require = createRequire(import.meta.url)
 const { AIRich } = require('../legacy/lib/MessageBuilder.js')
-const { resolveAnyLidToJid, decodeAndNormalize } = require('../legacy/lib/ext/src/lib/dinomd-lid.e4.js')
-const DEFAULT_PROFILE_PICTURE = 'https://i.ibb.co.com/QFzm9pSF/1546d15ce5dd2946573b3506df109d00.jpg'
+const { resolveAnyLidToJid, decodeAndNormalize, resolveFromSock } = require('../legacy/lib/ext/src/lib/dinomd-lid.e4.js')
 const prefix = () => config.prefix[0] || '.'
 const store = () => {
   const s = db.data.settings.streak ||= { duo: {}, groups: {} }
@@ -49,7 +48,7 @@ function cardHtml(r, names, photos, today, group) {
     const done=(r.history||[]).includes(key)
     days.push('<div class="day"><b>'+esc(label)+'</b><span class="'+(done?'on':'')+'"></span></div>')
   }
-  const profile=names.map((name,i)=>'<div class="person"><img src="'+esc(photos[i]||'')+'" onerror="this.style.opacity=.12"><b>'+esc(name)+'</b><small>'+(group?'ANGGOTA':(i===0?'PENGGUNA':'DAFZZ BOT'))+'</small></div>'); const people=(profile[0]||'')+'<div class="flame">'+(r.streak||0)+'<small>HARI</small></div>'+(profile[1]||'')
+  const profile=names.map((name,i)=>'<div class="person"><img src="'+esc(photos[i]||'')+'" onerror="this.style.opacity=.12"><b>'+esc(name)+'</b><small>'+(group?'ANGGOTA':(i===0?'PENGGUNA':'BOT'))+'</small></div>'); const people=(profile[0]||'')+'<div class="flame">'+(r.streak||0)+'<small>HARI</small></div>'+(profile[1]||'')
   const activeMembers=group?(r.members||[]).filter(j=>r.activity?.[j]===today).length:((r.lastActive===today)?1:0)
   const activitySummary=group?(activeMembers+'/'+(r.members||[]).length+' anggota aktif hari ini'):(r.lastActive===today?'Aktivitas hari ini sudah tercatat.':'Menunggu aktivitas hari ini.')
   const score=Math.max(Number(r.score)||0,(Number(r.streak)||0)*100)
@@ -58,18 +57,20 @@ function cardHtml(r, names, photos, today, group) {
   return html
 }
 
-function normalizeProfileJid(jid) {
+async function normalizeProfileJid(sock,jid) {
   if (!jid) return ''
-  const normalized = decodeAndNormalize(jid) || jid
+  let normalized = decodeAndNormalize(jid) || jid
+  try { normalized = await resolveFromSock(normalized,sock) || normalized } catch {}
   return resolveAnyLidToJid(normalized) || normalized
 }
 
 async function profileImageData(sock,jid) {
-  jid = normalizeProfileJid(jid)
+  jid = await normalizeProfileJid(sock,jid)
   if (!jid) return ''
   try {
-    const url = await sock.profilePictureUrl(jid,'image')
-    if (typeof url === 'string' && url !== DEFAULT_PROFILE_PICTURE && /^https?:\/\//i.test(url)) {
+    const getDirect = sock.profilePictureUrlDirect || sock.profilePictureUrl
+    const url = await getDirect(jid,'image')
+    if (typeof url === 'string' && /^https?:\/\//i.test(url)) {
       const response = await fetch(url,{signal:AbortSignal.timeout(12000)})
       if (response.ok) {
         const buffer = Buffer.from(await response.arrayBuffer())
@@ -88,8 +89,8 @@ async function sendCard(sock,m,r,group) {
     names=(r.members||[]).slice(0,2).map((j,i)=>r.memberNames?.[j]||('Anggota '+(i+1)))
     for(const j of (r.members||[]).slice(0,2)) photos.push(await profileImageData(sock,j))
   } else {
-    const botJid = normalizeProfileJid(String(sock.user?.id || '').replace(/:[0-9]+(?=@)/, ''))
-    names=[r.displayName||m.pushName||num(m.sender),r.botDisplayName||sock.user?.name||num(botJid)||'DAFZZ BOT']
+    const botJid = await normalizeProfileJid(sock,String(sock.user?.id || '').replace(/:[0-9]+(?=@)/, ''))
+    names=[r.displayName||m.pushName||num(m.sender),r.botDisplayName||num(botJid)||'BOT']
     photos=await Promise.all([profileImageData(sock,m.sender),profileImageData(sock,botJid)])
   }
   if(!group && r.photoPath && fs.existsSync(r.photoPath)) photos[0]='data:image/jpeg;base64,'+fs.readFileSync(r.photoPath).toString('base64')
