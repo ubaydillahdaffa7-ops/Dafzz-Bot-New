@@ -51,16 +51,36 @@ function cardHtml(r, names, photos, today, group) {
   return html
 }
 
+async function profileImageData(sock,jid) {
+  try {
+    if (typeof sock.profileBuffer === 'function') {
+      const buffer = await sock.profileBuffer(jid)
+      if (Buffer.isBuffer(buffer) && buffer.length) return 'data:image/jpeg;base64,' + buffer.toString('base64')
+    }
+  } catch {}
+  try {
+    const url = await sock.profilePictureUrl(jid,'image')
+    if (typeof url === 'string' && /^https?:\\/\\//i.test(url)) {
+      const response = await fetch(url,{signal:AbortSignal.timeout(12000)})
+      if (response.ok) {
+        const buffer = Buffer.from(await response.arrayBuffer())
+        const type = response.headers.get('content-type') || 'image/jpeg'
+        if (buffer.length && type.startsWith('image/')) return 'data:'+type+';base64,'+buffer.toString('base64')
+      }
+    }
+  } catch {}
+  return ''
+}
+
 async function sendCard(sock,m,r,group) {
   const today=day(r.timezone||'WIB')
   let names, photos=[]
   if(group) {
     names=(r.members||[]).slice(0,2).map((j,i)=>r.memberNames?.[j]||('Anggota '+(i+1)))
-    for(const j of (r.members||[]).slice(0,2)) { try { photos.push(await sock.profilePictureUrl(j,'image')) } catch { photos.push('') } }
+    for(const j of (r.members||[]).slice(0,2)) photos.push(await profileImageData(sock,j))
   } else {
     names=[r.displayName||m.pushName||num(m.sender),'DAFZZ BOT']
-    try { photos.push(await sock.profilePictureUrl(m.sender,'image')) } catch { photos.push('') }
-    try { photos.push(await sock.profilePictureUrl(sock.user.id,'image')) } catch { photos.push('') }
+    photos=await Promise.all([profileImageData(sock,m.sender),profileImageData(sock,sock.user.id)])
   }
   if(!group && r.photoPath && fs.existsSync(r.photoPath)) photos[0]='data:image/jpeg;base64,'+fs.readFileSync(r.photoPath).toString('base64')
   const html=cardHtml(r,names,photos,today,group)
