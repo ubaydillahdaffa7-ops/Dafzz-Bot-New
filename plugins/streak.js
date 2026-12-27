@@ -215,7 +215,7 @@ async function runStreak(ctx) {
     const existed=!!s.duo[user]
     const r=s.duo[user] ||= {streak:0,score:0,totalMessages:0,recoveries:0,history:[],startedAt:day(tz)}
     const peerJid=await normalizeProfileJid(sock,m.chat)
-    const selfJid=await normalizeProfileJid(sock,sock.user?.id||(String(config.owner?.[0]||'').replace(/\\D/g,'')+'@s.whatsapp.net'))
+    const selfJid=await normalizeProfileJid(sock,sock.user?.id||(String(config.owner?.[0]||'').replace(/\D/g,'')+'@s.whatsapp.net'))
     r.timezone=tz
     r.userJid=peerJid
     r.ownerJid=selfJid
