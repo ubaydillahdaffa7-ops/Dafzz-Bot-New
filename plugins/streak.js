@@ -6,6 +6,8 @@ import db, { markDirty } from '../lib/database.js'
 
 const require = createRequire(import.meta.url)
 const { AIRich } = require('../legacy/lib/MessageBuilder.js')
+const { resolveAnyLidToJid, decodeAndNormalize } = require('../legacy/lib/ext/src/lib/dinomd-lid.e4.js')
+const DEFAULT_PROFILE_PICTURE = 'https://i.ibb.co.com/QFzm9pSF/1546d15ce5dd2946573b3506df109d00.jpg'
 const prefix = () => config.prefix[0] || '.'
 const store = () => {
   const s = db.data.settings.streak ||= { duo: {}, groups: {} }
@@ -56,7 +58,15 @@ function cardHtml(r, names, photos, today, group) {
   return html
 }
 
+function normalizeProfileJid(jid) {
+  if (!jid) return ''
+  const normalized = decodeAndNormalize(jid) || jid
+  return resolveAnyLidToJid(normalized) || normalized
+}
+
 async function profileImageData(sock,jid) {
+  jid = normalizeProfileJid(jid)
+  if (!jid) return ''
   try {
     if (typeof sock.profileBuffer === 'function') {
       const buffer = await sock.profileBuffer(jid)
@@ -65,7 +75,7 @@ async function profileImageData(sock,jid) {
   } catch {}
   try {
     const url = await sock.profilePictureUrl(jid,'image')
-    if (typeof url === 'string' && /^https?:\/\//i.test(url)) {
+    if (typeof url === 'string' && url !== DEFAULT_PROFILE_PICTURE && /^https?:\/\//i.test(url)) {
       const response = await fetch(url,{signal:AbortSignal.timeout(12000)})
       if (response.ok) {
         const buffer = Buffer.from(await response.arrayBuffer())
@@ -84,8 +94,9 @@ async function sendCard(sock,m,r,group) {
     names=(r.members||[]).slice(0,2).map((j,i)=>r.memberNames?.[j]||('Anggota '+(i+1)))
     for(const j of (r.members||[]).slice(0,2)) photos.push(await profileImageData(sock,j))
   } else {
-    names=[r.displayName||m.pushName||num(m.sender),'DAFZZ BOT']
-    photos=await Promise.all([profileImageData(sock,m.sender),profileImageData(sock,sock.user.id)])
+    const botJid = normalizeProfileJid(String(sock.user?.id || '').replace(/:\\d+(?=@)/, ''))
+    names=[r.displayName||m.pushName||num(m.sender),r.botDisplayName||sock.user?.name||num(botJid)||'DAFZZ BOT']
+    photos=await Promise.all([profileImageData(sock,m.sender),profileImageData(sock,botJid)])
   }
   if(!group && r.photoPath && fs.existsSync(r.photoPath)) photos[0]='data:image/jpeg;base64,'+fs.readFileSync(r.photoPath).toString('base64')
   const html=cardHtml(r,names,photos,today,group)
@@ -102,7 +113,8 @@ const help = () => [
 '┃ .streak terima group — terima undangan grup',
 '┃ .streak pulihkan — pulihkan Streak Duo',
 '┃ .streak pulihkan group — pulihkan Streak Grup',
-'┃ .streak nama <nama> — ubah nama kartu',
+'┃ .streak nama <nama> — ubah nama kamu di kartu',
+'┃ .streak namabot <nama> — ubah nama bot di kartu',
 '┃ .streak foto — ganti foto profil kartu',
 '┃ .streak bg — ganti latar kartu',
 '┃ .streak latar-nama cyan — warna nama',
@@ -147,11 +159,13 @@ async function runStreak(ctx) {
     r.recoveries=(r.recoveries||0)+1; r.streak=Math.max(1,r.previousStreak||r.streak||1); r.lastActive=today; r.brokenAt=null; save()
     return replyStreak('Streak berhasil dipulihkan. Sisa jatah: '+(3-r.recoveries)+'x.')
   }
-  if(sub==='nama') {
+  if(sub==='nama'||sub==='namabot') {
     const r=s.duo[user], name=args.slice(1).join(' ').trim()
     if(!r) return replyStreak('Mulai Streak dahulu dengan .streak.')
-    if(!name) return replyStreak('Gunakan .streak nama <nama>.')
-    r.displayName=name.slice(0,32); save(); return replyStreak('Nama kartu berhasil diperbarui.')
+    if(!name) return replyStreak(sub==='namabot'?'Gunakan .streak namabot <nama>.':'Gunakan .streak nama <nama>.')
+    if(sub==='namabot') r.botDisplayName=name.slice(0,32)
+    else r.displayName=name.slice(0,32)
+    save(); return replyStreak(sub==='namabot'?'Nama bot di kartu berhasil diperbarui.':'Nama kamu di kartu berhasil diperbarui.')
   }
   if(sub==='foto'||sub==='bg') {
     const src=m.quoted?.type==='imageMessage'?m.quoted:(m.type==='imageMessage'?m:null)
