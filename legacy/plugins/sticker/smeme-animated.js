@@ -66,7 +66,7 @@ function errorSummary(error) {
 async function handler(m, { sock }) {
   const text = String(m.text || '').trim();
   if (!text.includes('|')) {
-    return m.reply(`▲ Format: teks_atas|teks_bawah\\nContoh: ${m.prefix}${m.command} atas|bawah (reply gambar)`);
+    return m.reply(`▲ Format: teks_atas|teks_bawah\nContoh: ${m.prefix}${m.command} atas|bawah (reply gambar)`);
   }
 
   const [top, bottom] = text.split('|', 2).map(value => value.trim());
