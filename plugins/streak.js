@@ -60,7 +60,7 @@ async function profileImageData(sock,jid) {
   } catch {}
   try {
     const url = await sock.profilePictureUrl(jid,'image')
-    if (typeof url === 'string' && /^https?:\\/\\//i.test(url)) {
+    if (typeof url === 'string' && /^https?:\/\//i.test(url)) {
       const response = await fetch(url,{signal:AbortSignal.timeout(12000)})
       if (response.ok) {
         const buffer = Buffer.from(await response.arrayBuffer())
