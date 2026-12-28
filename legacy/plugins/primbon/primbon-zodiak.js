@@ -98,4 +98,3 @@ let handler = async (m, { dinomd, text, command, isCreator, Reply }) => {
 
 handler.command = ['zodiak'];
 module.exports = handler;
-export default (typeof handler !== 'undefined' ? handler : (module.exports && Object.keys(module.exports).length ? module.exports : null));
