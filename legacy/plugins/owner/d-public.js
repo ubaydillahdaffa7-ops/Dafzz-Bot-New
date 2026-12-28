@@ -60,10 +60,16 @@ module.exports = __vx.plugin("owner/public", __meta, async function () {
           if (!isRealOwner) {
               return await m.reply('✕ *ᴀᴋsᴇs ᴅɪᴛᴏʟᴀᴋ*\n\n> Hanya owner yang bisa mengubah mode bot!');
           }
-          const currentMode = config.mode;
+          // Sinkronkan dengan database utama yang dibaca handler.js.
+          const mainDatabase = await import('../../../lib/database.js');
+          const settings = mainDatabase.getSettings();
+          const currentMode = settings.mode || 'public';
           if (currentMode === 'public') {
               return await m.reply('[i] Bot sudah dalam mode *public*');
           }
+          settings.mode = 'public';
+          mainDatabase.markDirty();
+          mainDatabase.saveDB(true);
           config.mode = 'public';
           const db = getDatabase();
           db.setting('botMode', 'public');
