@@ -37,7 +37,7 @@ function getDailyNote(sign) {
   return dailyNotes[(dayIndex + Object.keys(zodiacData).indexOf(sign)) % dailyNotes.length];
 }
 
-let handler = async (m, { dinomd, text, command, isCreator, Reply }) => {
+let handler = async (m, { dinomd, text, command, isCreator, Reply, checkLimit, addLimit }) => {
   if (!isRegistered(m.sender) && !isCreator)
     return Reply(global.mess.verifikasi);
 
