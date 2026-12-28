@@ -258,6 +258,10 @@ export default async function handler(sock, raw) {
   })
 
   if (user.banned && !isOwner) return
+
+  // Mode self harus membatasi semua pesan non-owner, termasuk hook dan typo command.
+  if (getSettings().mode === 'self' && !isOwner) return
+
   if (config.autoRead) sock.readMessages([m.key]).catch(() => {})
 
   // Pesan pribadi pada sesi confess diteruskan dua arah sebagai teks biasa.
@@ -304,9 +308,6 @@ export default async function handler(sock, raw) {
     return
   }
   const { cmd, command, prefix, text, args } = parsed
-
-  // ── Mode bot ──────────────────────────────────────────────
-  if (getSettings().mode === 'self' && !isOwner) return
 
   // ── Permission ────────────────────────────────────────────
   const deny = (txt) => m.reply(txt)
