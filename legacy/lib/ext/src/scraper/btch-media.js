@@ -1,33 +1,32 @@
 'use strict'
 
-// Shared media resolver for DAFZZ downloader commands.
-// Uses only the public methods documented by btch-downloader.
+// Shared resolver for public media URLs supported by btch-downloader.
 const btch = require('btch-downloader')
 
 const HOSTS = [
-  [/instagram\\.com$/i, 'instagram'],
-  [/tiktok\\.com$/i, 'tiktok'],
-  [/fb\\.watch$/i, 'facebook'],
-  [/facebook\\.com$/i, 'facebook'],
-  [/twitter\\.com$/i, 'twitter'],
-  [/x\\.com$/i, 'twitter'],
-  [/youtube\\.com$/i, 'youtube'],
-  [/youtu\\.be$/i, 'youtube'],
-  [/capcut\\.com$/i, 'capcut'],
-  [/drive\\.google\\.com$/i, 'gdrive'],
-  [/pinterest\\.com$/i, 'pinterest'],
-  [/pin\\.it$/i, 'pinterest'],
-  [/douyin\\.com$/i, 'douyin'],
-  [/iesdouyin\\.com$/i, 'douyin'],
-  [/xiaohongshu\\.com$/i, 'xiaohongshu'],
-  [/xhslink\\.com$/i, 'xiaohongshu'],
-  [/snackvideo\\.com$/i, 'snackvideo'],
-  [/cocofun\\.com$/i, 'cocofun'],
-  [/icocofun\\.com$/i, 'cocofun'],
-  [/spotify\\.com$/i, 'spotify'],
-  [/soundcloud\\.com$/i, 'soundcloud'],
-  [/threads\\.net$/i, 'threads'],
-  [/kuaishou\\.com$/i, 'kuaishou']
+  [/instagram\.com$/i, 'instagram'],
+  [/tiktok\.com$/i, 'tiktok'],
+  [/fb\.watch$/i, 'facebook'],
+  [/facebook\.com$/i, 'facebook'],
+  [/twitter\.com$/i, 'twitter'],
+  [/x\.com$/i, 'twitter'],
+  [/youtube\.com$/i, 'youtube'],
+  [/youtu\.be$/i, 'youtube'],
+  [/capcut\.com$/i, 'capcut'],
+  [/drive\.google\.com$/i, 'gdrive'],
+  [/pinterest\.com$/i, 'pinterest'],
+  [/pin\.it$/i, 'pinterest'],
+  [/douyin\.com$/i, 'douyin'],
+  [/iesdouyin\.com$/i, 'douyin'],
+  [/xiaohongshu\.com$/i, 'xiaohongshu'],
+  [/xhslink\.com$/i, 'xiaohongshu'],
+  [/snackvideo\.com$/i, 'snackvideo'],
+  [/cocofun\.com$/i, 'cocofun'],
+  [/icocofun\.com$/i, 'cocofun'],
+  [/spotify\.com$/i, 'spotify'],
+  [/soundcloud\.com$/i, 'soundcloud'],
+  [/threads\.net$/i, 'threads'],
+  [/kuaishou\.com$/i, 'kuaishou']
 ]
 
 function parseInput(input) {
@@ -38,7 +37,7 @@ function parseInput(input) {
   if (!['http:', 'https:'].includes(parsed.protocol) || parsed.username || parsed.password) {
     throw new Error('URL harus menggunakan http/https dan tidak boleh berisi kredensial.')
   }
-  const host = parsed.hostname.toLowerCase().replace(/^www\\./, '')
+  const host = parsed.hostname.toLowerCase().replace(/^www\./, '')
   const platform = HOSTS.find(([pattern]) => pattern.test(host))?.[1]
   if (!platform) throw new Error('Platform belum didukung oleh integrasi downloader ini.')
   return { url: parsed.href, platform, pathname: parsed.pathname.toLowerCase() }
@@ -55,7 +54,7 @@ function validMediaUrl(value) {
 function getTitle(data, fallback) {
   const r = data?.result && typeof data.result === 'object' ? data.result : {}
   return String(data?.title || r.title || r.caption || r.topic || data?.name || fallback || 'Media')
-    .replace(/[\\r\\n]+/g, ' ').trim().slice(0, 120)
+    .replace(/[\r\n]+/g, ' ').trim().slice(0, 120)
 }
 
 function resolveItems(platform, data, pathname) {
@@ -65,8 +64,7 @@ function resolveItems(platform, data, pathname) {
   const r = data.result && typeof data.result === 'object' ? data.result : {}
   const out = []
   const add = (url, type, name) => {
-    if (!validMediaUrl(url)) return
-    if (out.some(item => item.url === url)) return
+    if (!validMediaUrl(url) || out.some(item => item.url === url)) return
     out.push({ url, type, fileName: name || null })
   }
   const addMany = (values, type) => {
@@ -76,7 +74,7 @@ function resolveItems(platform, data, pathname) {
         const url = value.url || value.download_url || value.videoUrl || value.video_url || value.image_url
         const detected = String(value.type || value.mimeType || value.mimetype || '').toLowerCase()
         const itemType = detected.includes('audio') ? 'audio'
-          : detected.includes('video') || /\\.(mp4|mov|webm|m4v)(?:$|\\?)/i.test(url || '') ? 'video'
+          : detected.includes('video') || /\.(mp4|mov|webm|m4v)(?:$|\?)/i.test(url || '') ? 'video'
           : value.is_video ? 'video' : type
         add(url, itemType, value.fileName || value.filename || value.title)
       }
@@ -85,9 +83,9 @@ function resolveItems(platform, data, pathname) {
 
   switch (platform) {
     case 'instagram': {
-      const isReel = /\\/(reel|reels|tv)\\//i.test(pathname)
+      const isReel = /\/(reel|reels|tv)\//i.test(pathname)
       for (const item of Array.isArray(data.result) ? data.result : []) {
-        const extVideo = /\\.(mp4|mov|webm)(?:$|\\?)/i.test(item?.url || '')
+        const extVideo = /\.(mp4|mov|webm)(?:$|\?)/i.test(item?.url || '')
         const type = item?.type === 'video' || item?.is_video || extVideo || isReel ? 'video' : 'image'
         add(item?.url || item?.download_url, type)
       }
@@ -115,7 +113,7 @@ function resolveItems(platform, data, pathname) {
       const fileUrl = r.downloadUrl || data.downloadUrl
       const mime = String(r.mimetype || r.mimeType || data.mimetype || '').toLowerCase()
       const ext = String(r.filename || data.filename || '').toLowerCase()
-      add(fileUrl, mime.startsWith('video/') || /\\.(mp4|mov|webm|m4v)$/.test(ext) ? 'video' : 'file')
+      add(fileUrl, mime.startsWith('video/') || /\.(mp4|mov|webm|m4v)$/.test(ext) ? 'video' : 'file')
       break
     }
     case 'pinterest': {
@@ -123,9 +121,7 @@ function resolveItems(platform, data, pathname) {
       for (const pin of pins) {
         if (pin?.video_url || pin?.is_video) add(pin.video_url || pin.videos?.default?.url || pin.videos?.video?.url, 'video')
         else add(pin?.image_url || pin?.images?.original || pin?.images?.large, 'image')
-        if (pin?.images && typeof pin.images === 'object') {
-          add(pin.images.original || pin.images.large, 'image')
-        }
+        if (pin?.images && typeof pin.images === 'object') add(pin.images.original || pin.images.large, 'image')
       }
       if (r.video_url || r.is_video) add(r.video_url || r.videos?.default?.url, 'video')
       else add(r.image || r.images?.original?.url, 'image')
@@ -197,11 +193,7 @@ async function resolveMedia(input, options = {}) {
       ? 'Tautan valid, tetapi media video tidak ditemukan.'
       : 'Tidak ada media yang bisa dikirim.')
   }
-  return {
-    platform: parsed.platform,
-    title: getTitle(response, parsed.platform),
-    media
-  }
+  return { platform: parsed.platform, title: getTitle(response, parsed.platform), media }
 }
 
 module.exports = { resolveMedia, parseInput }
