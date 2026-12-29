@@ -23,7 +23,7 @@ module.exports = __vx.plugin("anime/anischedule", __meta, async function () {
   const __dirname = __vdir, __filename = __vdir + '/anischedule.js'
   const __vxDef = (m) => (m && m.__esModule ? m.default : m);
   const __vxExports = {};
-  const axios = __vxDef(require("axios"));
+  const animeApi = __vxDef(require("../../lib/anime-api.js"));
   const { createCanvas } = require("@napi-rs/canvas");
   const pluginConfig = {
       name: 'anischedule',
@@ -76,106 +76,28 @@ module.exports = __vx.plugin("anime/anischedule", __meta, async function () {
       'dingin': 'winter', 'semi': 'spring', 'panas': 'summer', 'gugur': 'fall'
   }
   
-  // ============ API ENDPOINTS ============
-  // 1. AniStation Schedule API (scrape dari livechart.me)
-  const ANISTATION_API = "https://ani-station-schedule-api.vercel.app"
-  
-  // 2. Jikan API (MyAnimeList) - buat fallback
-  const JIKAN_API = "https://api.jikan.moe/v4"
-  
-  // 3. Fallback data (kalo API mati)
-  const FALLBACK_SCHEDULES = {
-      'spring-2025': [
-          { title: "DAN DA DAN Season 2", time: "23:00", studio: "Science SARU", day: "thursday" },
-          { title: "Spy x Family Season 3", time: "23:00", studio: "Wit Studio/CloverWorks", day: "saturday" },
-          { title: "Jujutsu Kaisen: Shimetsu Kaiyuu", time: "23:56", studio: "MAPPA", day: "thursday" },
-          { title: "One Piece", time: "09:30", studio: "Toei Animation", day: "sunday" },
-          { title: "Solo Leveling Season 2", time: "00:00", studio: "A-1 Pictures", day: "saturday" }
-      ],
-      'summer-2025': [
-          { title: "Oshi no Ko Season 3", time: "23:00", studio: "Doga Kobo", day: "wednesday" },
-          { title: "Kaiju No. 8 Season 2", time: "23:00", studio: "Production I.G", day: "saturday" }
-      ]
-  }
-  
-  // ============ FUNGSI ============
-  
-  // Ambil jadwal dari API
+  // AniList menjadi sumber utama; Jikan dipakai otomatis jika AniList gagal.
   async function fetchScheduleFromAPI(seasonYear = null) {
+      let seasonQuery = seasonYear
+      if (!seasonQuery) {
+          const now = new Date()
+          const month = now.getMonth()
+          const year = now.getFullYear()
+          let season = 'winter'
+          if (month >= 3 && month <= 5) season = 'spring'
+          else if (month >= 6 && month <= 8) season = 'summer'
+          else if (month >= 9 && month <= 11) season = 'fall'
+          seasonQuery = season + '-' + year
+      }
       try {
-          // Tentukan musim & tahun
-          let seasonQuery = seasonYear
-          
-          if (!seasonQuery) {
-              const now = new Date()
-              const month = now.getMonth()
-              const year = now.getFullYear()
-              
-              let season = 'spring'
-              if (month >= 0 && month <= 2) season = 'winter'
-              else if (month >= 3 && month <= 5) season = 'spring'
-              else if (month >= 6 && month <= 8) season = 'summer'
-              else season = 'fall'
-              
-              seasonQuery = `${season}-${year}`
-          }
-          
-          console.log(`[AniSchedule] Fetching schedule for: ${seasonQuery}`)
-          
-          // Coba ke AniStation API
-          try {
-              const response = await axios.get(`${ANISTATION_API}/${seasonQuery}`, {
-                  timeout: 10000,
-                  headers: { 'User-Agent': 'DAFZZ BOT-Bot/1.0' }
-              })
-              
-              if (response.data && Array.isArray(response.data)) {
-                  return { success: true, data: response.data, source: 'anistation', season: seasonQuery }
-              }
-          } catch (e) {
-              console.log('[AniSchedule] AniStation API error:', e.message)
-          }
-          
-          // Fallback ke Jikan API (cari seasonal anime)
-          try {
-              const [season, year] = seasonQuery.split('-')
-              const response = await axios.get(`${JIKAN_API}/seasons/${year}/${season}`, {
-                  timeout: 10000,
-                  params: { limit: 50, sfw: true }
-              })
-              
-              if (response.data && response.data.data) {
-                  const schedules = response.data.data.map(anime => ({
-                      title: anime.title,
-                      english_title: anime.title_english || null,
-                      time: anime.broadcast?.time || "TBA",
-                      day: anime.broadcast?.day_of_week?.toLowerCase() || "unknown",
-                      studio: anime.studios?.[0]?.name || "Unknown",
-                      episodes: anime.episodes || "?",
-                      score: anime.score || "N/A",
-                      image: anime.images?.jpg?.image_url
-                  }))
-                  return { success: true, data: schedules, source: 'jikan', season: seasonQuery }
-              }
-          } catch (e) {
-              console.log('[AniSchedule] Jikan API error:', e.message)
-          }
-          
-          // Fallback terakhir: data hardcode
-          if (FALLBACK_SCHEDULES[seasonQuery]) {
-              return { success: true, data: FALLBACK_SCHEDULES[seasonQuery], source: 'fallback', season: seasonQuery }
-          }
-          
-          // Fallback default
-          return { success: true, data: FALLBACK_SCHEDULES['spring-2025'], source: 'fallback', season: 'spring-2025', isDefault: true }
-          
+          const result = await animeApi.getSeasonSchedule(seasonQuery)
+          return { success: true, data: result.data, source: result.source, season: result.season }
       } catch (err) {
-          console.error('[AniSchedule] Error:', err)
-          return { success: false, error: err.message }
+          console.error('[AniSchedule] AniList/Jikan error:', err.message)
+          return { success: false, error: err.message, season: seasonQuery }
       }
   }
-  
-  // Filter jadwal berdasarkan hari
+    // Filter jadwal berdasarkan hari
   function filterByDay(schedules, day) {
       if (!day) return schedules
       return schedules.filter(s => s.day && s.day.toLowerCase() === day)
@@ -333,8 +255,8 @@ module.exports = __vx.plugin("anime/anischedule", __meta, async function () {
           
           // Tampilkan source di caption
           let sourceName = 'API'
-          if (result.source === 'anistation') sourceName = 'LiveChart (AniStation)'
-          else if (result.source === 'jikan') sourceName = 'MyAnimeList (Jikan)'
+          if (result.source === 'AniList') sourceName = 'AniList'
+          else if (result.source === 'Jikan') sourceName = 'MyAnimeList (Jikan)'
           else if (result.source === 'fallback') sourceName = 'Database (Fallback)'
           if (result.isDefault) sourceName += ' (Default)'
           
