@@ -10,7 +10,7 @@ const __meta = {
   desc: "Membuat mockup postingan feed Instagram",
   usage: ".igpost username|like|comment|caption (reply foto)"
 }
-const __vdir = __dirname.split('\\\\').join('/')
+const __vdir = __dirname.split('\\').join('/')
 module.exports = __vx.plugin("vxnew/maker/igpost", __meta, async function () {
   const __dirname = __vdir, __filename = __vdir + "/igpost.js"
   const sharp = require("sharp")
