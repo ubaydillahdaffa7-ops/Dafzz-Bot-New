@@ -27,7 +27,7 @@ module.exports = __vx.plugin("vxnew/tools/cf-stats", __meta, async function () {
     const days = Math.floor(s / 86400); s %= 86400
     const hours = Math.floor(s / 3600); s %= 3600
     const minutes = Math.floor(s / 60); s %= 60
-    return [days && days + "h", hours && hours + "j", minutes && minutes + "m", s + "d"].filter(Boolean).join(" ")
+    return [days && days + " hari", hours && hours + " jam", minutes && minutes + " menit", s + " detik"].filter(Boolean).join(" ")
   }
 
   const handler = async (m) => {
