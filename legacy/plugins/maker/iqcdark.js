@@ -88,7 +88,7 @@ module.exports = __vx.plugin("vxnew/maker/iqcdark", __meta, async function () {
     // Koordinat crop mengikuti area bubble pada black.jpg (736 × 1600).
     const scale = base.width / 736
     const cropX = Math.round(40 * scale)
-    const cropY = Math.round(610 * scale)
+    const cropY = Math.round(330 * scale)
     const outputWidth = Math.round(560 * scale)
     const bubbleX = Math.round(35 * scale)
     const bubbleY = Math.round(32 * scale)
