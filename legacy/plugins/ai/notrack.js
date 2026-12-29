@@ -10,7 +10,7 @@ const __meta = {
   "desc": "Pisahkan vokal dan instrumental dari audio",
   "usage": ".notrack (reply audio)"
 }
-const __vdir = __dirname.split('\\\\').join('/')
+const __vdir = __dirname.split('\\').join('/')
 module.exports = __vx.plugin("vxnew/ai/notrack", __meta, async function () {
   const __dirname = __vdir, __filename = __vdir + "/notrack.js"
   const { separateDemucs } = require("../../lib/public-ai-media.js")
