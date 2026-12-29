@@ -10,14 +10,14 @@ const __meta = {
   desc: "Unggah media melalui Catbox.",
   usage: ".catbox (reply media)"
 }
-const __vdir = __dirname.split('\\\\').join('/')
+const __vdir = __dirname.split('\\').join('/')
 module.exports = __vx.plugin("vxnew/tools/catbox", __meta, async function () {
   const uploadPublicFile = require("../../lib/public-upload.js").uploadPublicFile
 
   const handler = async (m, { conn, usedPrefix, command }) => {
     const q = m.quoted || m
     const mime = (q.msg || q).mimetype || ""
-    if (!mime) return m.reply("Balas media/file yang ingin diunggah.\\nContoh: " + usedPrefix + command + " (reply media)")
+    if (!mime) return m.reply("Balas media/file yang ingin diunggah.\nContoh: " + usedPrefix + command + " (reply media)")
 
     try {
       await conn.sendMessage(m.chat, { react: { text: "◌", key: m.key } })
@@ -29,8 +29,8 @@ module.exports = __vx.plugin("vxnew/tools/catbox", __meta, async function () {
       const size = media.length < 1024 * 1024
         ? (media.length / 1024).toFixed(2) + " KB"
         : (media.length / (1024 * 1024)).toFixed(2) + " MB"
-      const expiry = false ? "\\nMasa simpan: 1 jam" : ""
-      await m.reply("⌜ UPLOAD BERHASIL ⌟\\n\\nURL: " + url + "\\nUkuran: " + size + "\\nTipe: " + mime + expiry + "\\nServer: Catbox\\n\\nTanpa VXAPI / API key.")
+      const expiry = false ? "\nMasa simpan: 1 jam" : ""
+      await m.reply("⌜ UPLOAD BERHASIL ⌟\n\nURL: " + url + "\nUkuran: " + size + "\nTipe: " + mime + expiry + "\nServer: Catbox\n\nTanpa VXAPI / API key.")
       await conn.sendMessage(m.chat, { react: { text: "✓", key: m.key } })
     } catch (error) {
       console.error("[CATBOX]", error)
