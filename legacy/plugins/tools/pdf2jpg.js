@@ -1,98 +1,127 @@
-// tools/pdf2jpg — fitur tambahan (plugins.zip), disesuaikan untuk DAFZZ BOT
+// DAFZZ BOT — PDF to JPG (local, no VXAPI)
 const __vx = require("../../lib/adapter/e2.js")
 const __meta = {
-  "command": [
-    "pdf2jpg"
-  ],
-  "category": "tools",
-  "owner": false,
-  "group": false,
-  "admin": false,
-  "botAdmin": false,
-  "desc": "Fitur pdf2jpg",
-  "usage": ".pdf2jpg (reply pdf)"
+  command: ["pdf2jpg"],
+  category: "tools",
+  owner: false,
+  group: false,
+  admin: false,
+  botAdmin: false,
+  desc: "Konversi seluruh halaman PDF menjadi JPG secara lokal.",
+  usage: ".pdf2jpg (reply PDF) [150|300]"
 }
-const __vdir = __dirname.split('\\').join('/')
+const __vdir = __dirname.split("\\").join("/")
 module.exports = __vx.plugin("vxnew/tools/pdf2jpg", __meta, async function () {
   const __dirname = __vdir, __filename = __vdir + "/pdf2jpg.js"
-  const __vxDef = (m) => (m && m.__esModule ? m.default : m);
-  const __vxImp = async (m) => { const r = require(m); return r && r.__esModule ? r : Object.assign({ default: r }, r) };
-  const __vxExports = {};
-  const FormData = __vxDef(require("form-data"));
-  const fetch = __vxDef(require("../../lib/newlib/fetch.js"));
-  
-  let handler = async (m, { conn, text, usedPrefix, command }) => {
-      let q = m.quoted ? m.quoted : m;
-      let mime = (q.msg || q).mimetype || '';
-  
-      if (!mime || (!mime.includes('pdf') && !mime.includes('document'))) {
-          return m.reply(`[doc] *PDF TO JPG CONVERTER*\n\nBalas file dokumen PDF dengan perintah: *${usedPrefix + command}*\n\nOpsi DPI:\n*${usedPrefix + command} 300* (Kualitas tinggi 300 DPI)`);
-      }
-  
-      try {
-          await conn.sendMessage(m.chat, { react: { text: "[wait]", key: m.key } });
-          m.reply("[wait] Mengonversi seluruh halaman PDF menjadi file gambar JPG... Mohon tunggu.");
-  
-          let media = await q.download();
-          if (!media) throw new Error("Gagal mengunduh berkas PDF.");
-  
-          let dpi = text && text.trim() === '300' ? '300' : '150';
-  
-          let form = new FormData();
-          form.append('file', media, { filename: 'document.pdf', contentType: 'application/pdf' });
-          form.append('dpi', dpi);
-  
-          let apiKey = global.apikey?.vxapi;
-          let apiUrl = `${global.web}/api/tools/pdf2jpg?apikey=${apiKey}`;
-  
-          let res = await fetch(apiUrl, {
-              method: 'POST',
-              body: form,
-              headers: form.getHeaders()
-          });
-  
-          let json = await res.json();
-          if (!json.status) throw new Error(json.error || json.detail || "Gagal mengonversi PDF ke JPG.");
-  
-          let result = json.result || {};
-          let downloadUrl = result.download_url;
-          if (!downloadUrl) throw new Error("Link unduhan file ZIP tidak ditemukan.");
-  
-          let caption = `[doc] *PDF TO JPG BERHASIL*\n\n`;
-          caption += `[dir] *File Asal:* ${result.original_file || 'document.pdf'}\n`;
-          caption += `[cari] *DPI:* ${result.dpi_applied || dpi}\n`;
-          caption += `[link] *Download Link:* ${downloadUrl}\n\n`;
-          caption += `✓ *Request by:* ${m.pushName || 'User'}`;
-  
-          let zipRes = await fetch(downloadUrl);
-          let zipBuffer = await zipRes.buffer();
-  
-          await conn.sendMessage(m.chat, {
-              document: zipBuffer,
-              fileName: (result.original_file || 'document').replace(/\.pdf$/i, '') + '_jpg.zip',
-              mimetype: 'application/zip',
-              caption: caption
-          }, { quoted: m });
-  
-          await conn.sendMessage(m.chat, { react: { text: "✓", key: m.key } });
-  
-      } catch (e) {
-          console.error(e);
-          await conn.sendMessage(m.chat, { react: { text: "✕", key: m.key } });
-          m.reply(`✕ *PDF2JPG Gagal*\nError: ${e.message}`);
-      }
-  };
-  
-  handler.help = ['pdf2jpg (reply pdf)', 'pdf2image (reply pdf)'];
-  handler.tags = ['tools'];
-  handler.command = /^(pdf2jpg|pdf2image|pdftojpg|pdf2img)$/i;
-  
-  handler.limit = 1;
-  
-  
-  const __vxDefault = handler
+  const fs = require("fs")
+  const path = require("path")
+  const os = require("os")
+  const archiver = require("archiver")
+  let enginePromise
 
-  Object.defineProperty(__vxExports, "default", { enumerable: true, get: () => __vxDefault });
-  for (const k of ['before', 'all']) { if (typeof __vxExports[k] === 'function' && typeof __vxDefault === 'function' && !__vxDefault[k]) __vxDefault[k] = __vxExports[k] }
-  return __vxExports
+  async function getEngine() {
+    if (!enginePromise) {
+      enginePromise = import("@noto-pdf-ts/core").then(async (mod) => {
+        const NotoPdf = mod.NotoPdf || mod.default?.NotoPdf
+        if (!NotoPdf?.init) throw new Error("API NotoPdf tidak ditemukan pada @noto-pdf-ts/core.")
+        return NotoPdf.init()
+      }).catch((error) => {
+        enginePromise = null
+        throw error
+      })
+    }
+    return enginePromise
+  }
+
+  function makeZip(pdf, scale) {
+    return new Promise(async (resolve, reject) => {
+      const archive = archiver("zip", { zlib: { level: 6 } })
+      const chunks = []
+      archive.on("data", (chunk) => chunks.push(chunk))
+      archive.on("error", reject)
+      archive.on("warning", (error) => {
+        if (error.code !== "ENOENT") reject(error)
+      })
+      archive.on("end", () => resolve(Buffer.concat(chunks)))
+
+      try {
+        let count = 0
+        for await (const page of pdf.renderPages({ format: "jpeg", scale })) {
+          count++
+          const pageNo = String(page.pageNumber || count).padStart(3, "0")
+          archive.append(Buffer.from(page.buffer), { name: "page-" + pageNo + ".jpg" })
+        }
+        if (!count) throw new Error("PDF tidak menghasilkan halaman JPG.")
+        await archive.finalize()
+      } catch (error) {
+        reject(error)
+      }
+    })
+  }
+
+  const handler = async (m, { conn, text, usedPrefix, command }) => {
+    const q = m.quoted || m
+    const mediaInfo = q.msg || q
+    const mime = String(mediaInfo.mimetype || "").toLowerCase()
+    const fileName = String(mediaInfo.fileName || mediaInfo.filename || "")
+    if (!mime.includes("pdf") && !/\.pdf$/i.test(fileName)) {
+      return m.reply(
+        "⌜ PDF TO JPG LOKAL ⌟\n\n" +
+        "Reply file PDF lalu jalankan:\n" +
+        usedPrefix + command + " 150\n\n" +
+        "DPI: 150 (standar) atau 300 (lebih tajam)."
+      )
+    }
+
+    let tempDir
+    let pdf
+    try {
+      await conn.sendMessage(m.chat, { react: { text: "◌", key: m.key } })
+      const media = await q.download()
+      if (!media?.length) throw new Error("File PDF tidak berhasil diunduh.")
+      if (media.length > 25 * 1024 * 1024) throw new Error("Ukuran PDF maksimal 25 MB.")
+
+      const requestedDpi = Number(String(text || "").trim())
+      const dpi = requestedDpi === 300 ? 300 : 150
+      const scale = dpi / 72
+      tempDir = await fs.promises.mkdtemp(path.join(os.tmpdir(), "dafzz-pdf2jpg-"))
+      const inputPath = path.join(tempDir, "input.pdf")
+      await fs.promises.writeFile(inputPath, media)
+
+      const engine = await getEngine()
+      pdf = await engine.openPdf(inputPath)
+      const totalPages = Number(pdf.pageCount || 0)
+      if (!totalPages) throw new Error("PDF kosong atau formatnya tidak valid.")
+      if (totalPages > 40) throw new Error("PDF memiliki " + totalPages + " halaman. Batas konversi lokal adalah 40 halaman.")
+
+      await m.reply("◌ Mengonversi " + totalPages + " halaman PDF ke JPG (" + dpi + " DPI)...")
+      const zipBuffer = await makeZip(pdf, scale)
+      const safeName = (fileName || "document.pdf").replace(/[^\w.-]+/g, "_").replace(/\.pdf$/i, "") || "document"
+
+      await conn.sendMessage(m.chat, {
+        document: zipBuffer,
+        fileName: safeName + "_jpg.zip",
+        mimetype: "application/zip",
+        caption:
+          "⌜ PDF TO JPG SELESAI ⌟\n\n" +
+          "Halaman: " + totalPages + "\n" +
+          "Resolusi: " + dpi + " DPI\n" +
+          "Pemrosesan: lokal • tanpa VXAPI"
+      }, { quoted: m })
+      await conn.sendMessage(m.chat, { react: { text: "✓", key: m.key } })
+    } catch (error) {
+      console.error("[PDF2JPG LOCAL]", error)
+      await conn.sendMessage(m.chat, { react: { text: "✕", key: m.key } }).catch(() => {})
+      await m.reply("✕ PDF2JPG gagal: " + (error?.message || error))
+    } finally {
+      try { await pdf?.close?.() } catch {}
+      if (tempDir) await fs.promises.rm(tempDir, { recursive: true, force: true }).catch(() => {})
+    }
+  }
+
+  handler.help = ["pdf2jpg (reply PDF) [150|300]"]
+  handler.tags = ["tools"]
+  handler.command = /^(pdf2jpg|pdftojpg)$/i
+  handler.limit = 1
+  return handler
 })
