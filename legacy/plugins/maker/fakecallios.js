@@ -8,7 +8,7 @@ const __meta = {
   "admin": false,
   "botAdmin": false,
   "desc": "Membuat tampilan fake call WhatsApp bergaya iOS secara lokal",
-  "usage": ".fakecallios <nama>|<durasi> (opsional reply foto)"
+  "usage": ".fakecallios <nama>|<durasi>|atas/bawah (opsional reply foto)"
 }
 const __vdir = __dirname
 module.exports = __vx.plugin("vxnew/maker/fakecallios", __meta, async function () {
@@ -48,7 +48,7 @@ module.exports = __vx.plugin("vxnew/maker/fakecallios", __meta, async function (
     return fs.readFileSync(FALLBACK_AVATAR)
   }
 
-  async function renderFakeCall({ nama, durasi, avatar }) {
+  async function renderFakeCall({ nama, durasi, avatar, posisi }) {
     const sharp = __vxDef(require("sharp"))
     if (!fs.existsSync(TEMPLATE)) throw new Error("Template fakecall_template.png tidak ditemukan.")
     if (!fs.existsSync(FONT_REGULAR) || !fs.existsSync(FONT_SEMIBOLD)) {
@@ -74,7 +74,7 @@ module.exports = __vx.plugin("vxnew/maker/fakecallios", __meta, async function (
     const safeName = escapeXml(nama)
     const safeDuration = escapeXml(durasi)
     const nameSize = Math.max(25, Math.min(42, Math.floor(42 * Math.min(1, 30 / Math.max(1, [...nama].length)))))
-    const durationSize = Math.max(22, Math.min(30, Math.floor(30 * Math.min(1, 24 / Math.max(1, [...durasi].length)))))
+    const durationSize = Math.max(22, Math.min(30, Math.floor(30 * Math.min(1, 24 / Math.max(1, [...durasi].length)))))\n    const nameY = posisi === "atas" ? 432 : 982\n    const durationY = posisi === "atas" ? 480 : 1030
 
     const textOverlay = Buffer.from(`
       <svg width="864" height="1821" viewBox="0 0 864 1821" xmlns="http://www.w3.org/2000/svg">
@@ -84,10 +84,10 @@ module.exports = __vx.plugin("vxnew/maker/fakecallios", __meta, async function (
             @font-face { font-family: 'SFPro'; src: url(data:font/ttf;base64,${semiboldFont}) format('truetype'); font-weight: 600; }
           </style>
         </defs>
-        <text x="432" y="982" text-anchor="middle" dominant-baseline="middle"
+        <text x="432" y="${nameY}" text-anchor="middle" dominant-baseline="middle"
           font-family="SFPro, Arial, sans-serif" font-size="${nameSize}" font-weight="600"
           fill="#FFFFFF" stroke="#000000" stroke-opacity=".18" stroke-width="1.2" paint-order="stroke">${safeName}</text>
-        <text x="432" y="1030" text-anchor="middle" dominant-baseline="middle"
+        <text x="432" y="${durationY}" text-anchor="middle" dominant-baseline="middle"
           font-family="SFPro, Arial, sans-serif" font-size="${durationSize}" font-weight="400"
           fill="#E4E4E4" stroke="#000000" stroke-opacity=".2" stroke-width=".8" paint-order="stroke">${safeDuration}</text>
       </svg>
@@ -103,7 +103,7 @@ module.exports = __vx.plugin("vxnew/maker/fakecallios", __meta, async function (
   }
 
   const handler = async (m, { conn, text, usedPrefix, command }) => {
-    const [namaInput, durasiInput] = String(text || "").split("|")
+    const [namaInput, durasiInput, posisiInput] = String(text || "").split("|")\n    const posisi = (posisiInput || "bawah").trim().toLowerCase()
     const nama = (namaInput || "").trim()
     const durasi = (durasiInput || "").trim()
 
@@ -112,7 +112,7 @@ module.exports = __vx.plugin("vxnew/maker/fakecallios", __meta, async function (
         `Format penggunaan:\n${usedPrefix}${command} Nama Kontak|00:01:23\n\nBalas foto untuk menggunakannya sebagai foto kontak. Jika tidak, foto profil WhatsApp pengirim akan digunakan.`
       )
     }
-    if (nama.length > 48 || durasi.length > 24) {
+    if (!["atas", "bawah"].includes(posisi)) {\n      return m.reply("Posisi teks harus atas atau bawah. Contoh: .fakecallios DAFZZ BOT|00:01:23|atas")\n    }\n    if (nama.length > 48 || durasi.length > 24) {
       return m.reply("Nama maksimal 48 karakter dan durasi maksimal 24 karakter.")
     }
 
@@ -120,7 +120,7 @@ module.exports = __vx.plugin("vxnew/maker/fakecallios", __meta, async function (
     try {
       const q = m.quoted || m
       const avatar = await getAvatarBuffer(m, conn, q)
-      const result = await renderFakeCall({ nama, durasi, avatar })
+      const result = await renderFakeCall({ nama, durasi, avatar, posisi })
       await conn.sendMessage(
         m.chat,
         {
@@ -137,7 +137,7 @@ module.exports = __vx.plugin("vxnew/maker/fakecallios", __meta, async function (
     }
   }
 
-  handler.help = ["fakecallios <nama>|<durasi>"]
+  handler.help = ["fakecallios <nama>|<durasi>|atas/bawah"]
   handler.tags = ["maker"]
   handler.command = /^fakecallios$/i
   handler.limit = 1
