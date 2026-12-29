@@ -11,7 +11,7 @@ const __meta = {
   "group": false,
   "admin": false,
   "botAdmin": false,
-  "desc": "Chat AI OpenRouter; analisis gambar tetap memakai layanan lama",
+  "desc": "Chat AI OpenRouter untuk teks dan analisis gambar",
   "usage": ".chatai <teks/gambar>"
 }
 const __vdir = __dirname.split('\\').join('/')
@@ -20,9 +20,7 @@ module.exports = __vx.plugin("vxnew/ai/chatai", __meta, async function () {
   const __vxDef = (m) => (m && m.__esModule ? m.default : m);
   const __vxImp = async (m) => { const r = require(m); return r && r.__esModule ? r : Object.assign({ default: r }, r) };
   const __vxExports = {};
-  const axios = __vxDef(require("axios"));
-  const FormData = __vxDef(require("form-data"));
-  
+
   let handler = async (m, { conn, text, usedPrefix, command }) => {
     try {
       const q = m.quoted ? m.quoted : m;
@@ -37,25 +35,14 @@ module.exports = __vx.plugin("vxnew/ai/chatai", __meta, async function () {
   
       if (isImage) {
         const imgBuffer = await q.download();
-        const form = new FormData();
-        form.append('file', imgBuffer, {
-          filename: 'image.jpg',
-          contentType: 'image/jpeg'
+        if (!imgBuffer || !imgBuffer.length) throw new Error("Gagal mengunduh gambar dari pesan.")
+        const answer = await openRouterChat(text || "Jelaskan gambar ini secara mendalam", {
+          model: process.env.OPENROUTER_VISION_MODEL || process.env.OPENROUTER_MODEL || "openrouter/free",
+          imageData: imgBuffer,
+          imageMimeType: mime || "image/jpeg",
+          systemPrompt: "Kamu adalah asisten AI DAFZZ BOT. Analisis gambar dengan teliti, jawab akurat, jelas, dan gunakan bahasa Indonesia kecuali pengguna meminta bahasa lain."
         });
-        form.append('prompt', text || 'Jelaskan gambar ini secara mendalam');
-        form.append('model', 'gpt-4o');
-  
-        const response = await axios.post(`${global.web}/api/ai/chatvision?apikey=${global.apikey?.vxapi}`, form, {
-          headers: form.getHeaders(),
-          timeout: 60000
-        });
-  
-        const data = response.data;
-        if (!data.status) throw new Error(data.error || data.message || "Gagal menganalisis gambar");
-        
-        let answer = data.result?.answer || data.result?.response || data.result?.text || data.result || data.answer || data.data;
-        if (typeof answer === 'object') answer = JSON.stringify(answer, null, 2);
-        
+
         await m.reply(String(answer).trim());
         await conn.sendMessage(m.chat, { react: { text: "✓", key: m.key } });
       } else {
