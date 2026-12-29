@@ -47,8 +47,13 @@ module.exports = __vx.plugin("vxnew/tools/web2apk_v2", __meta, async function ()
     }
     try {
       const result = await execFileAsync("gradle", ["--version"], { timeout: 20000, maxBuffer: 1024 * 1024 })
-      if (!/Gradle 8\.[9-9]|Gradle 9\./.test(result.stdout || "")) {
+      const gradleVersion = (result.stdout || "").match(/Gradle\s+(\d+)\.(\d+)/)
+      if (!gradleVersion || Number(gradleVersion[1]) < 8 || (Number(gradleVersion[1]) === 8 && Number(gradleVersion[2]) < 9)) {
         throw new Error("Gradle 8.9 atau lebih baru diperlukan.")
+      }
+      const javaVersion = (result.stdout || "").match(/JVM:\s*(\d+)/)
+      if (javaVersion && Number(javaVersion[1]) < 17) {
+        throw new Error("JDK 17 atau lebih baru diperlukan.")
       }
     } catch (error) {
       if (error.code === "ENOENT") throw new Error("Perintah gradle tidak ditemukan. Pasang Gradle 8.9+ dan JDK 17 terlebih dahulu.")
@@ -70,7 +75,7 @@ module.exports = __vx.plugin("vxnew/tools/web2apk_v2", __meta, async function ()
     await fs.promises.writeFile(path.join(dir, "build.gradle"),
       "plugins { id 'com.android.application' version '8.7.3' apply false }\n")
     await fs.promises.writeFile(path.join(dir, "gradle.properties"),
-      "org.gradle.jvmargs=-Xmx1536m -Dfile.encoding=UTF-8\nandroid.useAndroidX=true\n")
+      "org.gradle.jvmargs=-Xmx768m -XX:MaxMetaspaceSize=384m -Dfile.encoding=UTF-8\nandroid.useAndroidX=true\n")
     await fs.promises.writeFile(path.join(dir, "app", "build.gradle"), [
       "plugins { id 'com.android.application' }",
       "android {",
@@ -168,6 +173,10 @@ module.exports = __vx.plugin("vxnew/tools/web2apk_v2", __meta, async function ()
       workspace = await fs.promises.mkdtemp(path.join(os.tmpdir(), "dafzz-web2apk-"))
       await writeProject(workspace, parsedUrl.href, appName, appId)
 
+      const freeRam = os.freemem()
+      if (freeRam < 1100 * 1024 * 1024) {
+        throw new Error("RAM bebas kurang dari 1.1 GB. Build Android membutuhkan resource besar; hentikan aplikasi lain atau jalankan build pada mesin yang lebih kuat.")
+      }
       await m.reply("◌ Toolchain tersedia. Memulai build APK lokal; proses pertama bisa memerlukan waktu untuk mengunduh komponen Gradle.")
       let buildResult
       try {
