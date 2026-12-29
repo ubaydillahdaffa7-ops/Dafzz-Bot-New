@@ -34,6 +34,22 @@ module.exports = __vx.plugin("tts/ttsai", __meta, async function () {
   const { promisify } = require("util");
   
   const exec = promisify(execCallback)
+
+  // DNS EAI_AGAIN pada shared hosting biasanya sementara; retry request sebelum gagal.
+  async function fetchWithRetry(url, options = {}, retries = 3) {
+    let lastError
+    for (let attempt = 0; attempt <= retries; attempt++) {
+      try {
+        return await fetch(url, { timeout: 60000, ...options })
+      } catch (error) {
+        lastError = error
+        const retryable = ['EAI_AGAIN', 'ECONNRESET', 'ETIMEDOUT', 'EHOSTUNREACH'].includes(error?.code)
+        if (!retryable || attempt === retries) throw error
+        await new Promise(resolve => setTimeout(resolve, 800 * (2 ** attempt)))
+      }
+    }
+    throw lastError
+  }
   
   const AvailableVoices = {
     nahida: 'nahida',
@@ -96,7 +112,7 @@ module.exports = __vx.plugin("tts/ttsai", __meta, async function () {
       // Gunakan endpoint TTS yang juga dipakai command TTS Goku/Elon/Nahida.
       // Endpoint api-faa lama mengembalikan halaman HTML, bukan JSON.
       const api = `https://api.emiliabot.my.id/tools/text-to-speech?text=${encodeURIComponent(message)}`
-      const res = await fetch(api)
+      const res = await fetchWithRetry(api)
       if (!res.ok) throw new Error(`Provider TTS HTTP ${res.status}`)
       const contentType = res.headers?.get?.('content-type') || ''
       if (contentType && !contentType.includes('json')) {
@@ -109,7 +125,7 @@ module.exports = __vx.plugin("tts/ttsai", __meta, async function () {
       const audioUrl = voice?.[voiceKey]
       if (!audioUrl) throw new Error(`Suara ${model} tidak tersedia dari provider.`)
 
-      const audioRes = await fetch(audioUrl)
+      const audioRes = await fetchWithRetry(audioUrl)
       if (!audioRes.ok) throw new Error(`Gagal mengambil audio TTS (HTTP ${audioRes.status})`)
       const wav = Buffer.from(await audioRes.arrayBuffer())
       if (!wav.length) throw new Error('Provider TTS mengirim audio kosong.')
