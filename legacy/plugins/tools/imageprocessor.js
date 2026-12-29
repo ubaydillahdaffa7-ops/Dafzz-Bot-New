@@ -52,11 +52,17 @@ module.exports = __vx.plugin("vxnew/tools/imageprocessor", __meta, async functio
   }
 
   function encode(pipeline, format) {
-    if (format === "jpeg") return pipeline.flatten({ background: "#ffffff" }).jpeg({ quality: 95, mozjpeg: true, chromaSubsampling: "4:4:4" })
+    if (format === "jpeg") return pipeline.flatten({ background: "#ffffff" }).jpeg({ quality: 100, mozjpeg: true, chromaSubsampling: "4:4:4" })
     if (format === "png") return pipeline.png({ compressionLevel: 9, adaptiveFiltering: true, palette: false })
-    if (format === "webp") return pipeline.webp({ quality: 95, effort: 5, smartSubsample: true })
-    if (format === "avif") return pipeline.avif({ quality: 90, effort: 6, chromaSubsampling: "4:4:4" })
+    if (format === "webp") return pipeline.webp({ lossless: true, effort: 6, nearLossless: false })
+    if (format === "avif") return pipeline.avif({ quality: 100, effort: 6, chromaSubsampling: "4:4:4" })
     throw new Error("Format keluaran tidak didukung.")
+  }
+
+  function losslessFormat(meta) {
+    // Resize/crop must not introduce a second lossy encode: PNG for JPEG/AVIF,
+    // lossless WebP for WebP, and PNG for all other supported source formats.
+    return meta.format === "webp" ? "webp" : "png"
   }
 
   function wrapText(value, maxChars = 30, maxLines = 12) {
@@ -165,7 +171,7 @@ module.exports = __vx.plugin("vxnew/tools/imageprocessor", __meta, async functio
         if (!match) throw new Error("Format: " + usedPrefix + command + " 1280x720 [inside|contain|cover|fill]")
         const width = Number(match[1]), height = Number(match[2]), fit = (match[3] || "inside").toLowerCase()
         if (width < 1 || height < 1 || width > 12000 || height > 12000) throw new Error("Ukuran harus 1–12000 px.")
-        const format = outputFormat(null, meta)
+        const format = losslessFormat(meta)
         const output = await encode(image.resize({ width, height, fit, withoutEnlargement: true, kernel: sharp.kernel.lanczos3 }), format).toBuffer()
         const actual = await sharp(output).metadata()
         const mime = format === "jpeg" ? "image/jpeg" : "image/" + format
@@ -178,7 +184,7 @@ module.exports = __vx.plugin("vxnew/tools/imageprocessor", __meta, async functio
         const left = values.length === 4 ? leftArg : Math.floor((meta.width - width) / 2)
         const top = values.length === 4 ? topArg : Math.floor((meta.height - height) / 2)
         if (left + width > meta.width || top + height > meta.height) throw new Error("Koordinat crop berada di luar gambar.")
-        const format = outputFormat(null, meta)
+        const format = losslessFormat(meta)
         const output = await encode(image.extract({ left, top, width, height }), format).toBuffer()
         const mime = format === "jpeg" ? "image/jpeg" : "image/" + format
         await sendImage(conn, m, output, mime, "⌜ CROP BERHASIL ⌟\nArea: " + width + "×" + height + " px\nPosisi: " + left + "," + top + "\nSharp lokal • kualitas format dipertahankan", "dafzz-crop." + (format === "jpeg" ? "jpg" : format))
