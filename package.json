@@ -67,7 +67,8 @@
     "zapo-js": "^1.12.2",
     "@zapo-js/store-sqlite": "latest",
     "@zapo-js/voip": "^1.4.0",
-    "ws": "^8.18.0"
+    "ws": "^8.18.0",
+    "@noto-pdf-ts/core": "0.1.0-alpha.2"
   },
   "optionalDependencies": {
     "playwright": "^1.65.2",
