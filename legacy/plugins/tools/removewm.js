@@ -7,6 +7,7 @@ const __meta = {
   group: false,
   admin: false,
   botAdmin: false,
+  cooldown: 30,
   desc: "Inpainting lokal untuk area gambar yang ditentukan pengguna.",
   usage: ".removewm x,y,w,h (reply gambar; nilai dalam persen)"
 }
