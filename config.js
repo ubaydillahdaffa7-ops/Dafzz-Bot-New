@@ -16,6 +16,17 @@ import { fileURLToPath } from 'url'
 
 const env = process.env
 export const ROOT = path.dirname(fileURLToPath(import.meta.url))
+
+const readApiEnv = (key) => {
+  const name = String(key).replace(/([a-z0-9])([A-Z])/g, '$1_$2').replace(/[^a-zA-Z0-9]+/g, '_').toUpperCase()
+  return env[`${name}_API_KEY`] || env[`${name}_APIKEY`] || env[`${name}_KEY`] || env[`API_KEY_${name}`] || ''
+}
+const apiKeyMap = (initial = {}) => new Proxy(initial, {
+  get(target, key) {
+    if (typeof key !== 'string') return target[key]
+    return target[key] || readApiEnv(key) || ''
+  }
+})
 // Path relatif dihitung dari folder bot (modul legacy memakai cwd = ./legacy)
 const abs = (p) => (!p || /^https?:\/\//i.test(p) || path.isAbsolute(p) ? p : path.resolve(ROOT, p))
 
@@ -148,7 +159,7 @@ const config = {
   // ── 9. KUNCI API & KREDENSIAL ───────────────────────────
   // 9a. Kunci API fitur tambahan. Contoh: apiKeys: { firefly: 'xxx', cuki: 'xxx' }
   //     Fitur yang butuh kunci akan memberi tahu nama kuncinya saat dipakai.
-  apiKeys: { truescrape: env.TRUESCRAPE_API_KEY || '' },
+  apiKeys: apiKeyMap({ truescrape: env.TRUESCRAPE_API_KEY || '' }),
 
   // 9b. Dibaca plugin lama sebagai global.* (lihat lib/legacy.js). Ganti dengan milikmu sendiri.
   credentials: {
@@ -163,18 +174,18 @@ const config = {
       dinonic: { url: env.DINONIC_API_URL || 'https://api.dinonic.web.id', key: env.DINONIC_API_KEY || '' }
     },
     // API key tunggal
-    keys: {
-      AmPremApikey: 'beli bg',
+    keys: apiKeyMap({
+      AmPremApikey: env.AMPREM_API_KEY || env.AMPREM_APIKEY || '',
       jakyKey: env.JAKY_API_KEY || '',
       imgbbKey: env.IMGBB_API_KEY || '',
-      tokengh: '',
-      neoxr: '',
-      lolhuman: '',
-      betabotz: '',
-      google: '',
-      groq: '',
-      obscura: ''
-    },
+      tokengh: env.GITHUB_TOKEN || env.TOKEN_GH || '',
+      neoxr: env.NEOXR_API_KEY || '',
+      lolhuman: env.LOLHUMAN_API_KEY || '',
+      betabotz: env.BETABOTZ_API_KEY || '',
+      google: env.GOOGLE_API_KEY || '',
+      groq: env.GROQ_API_KEY || '',
+      obscura: env.OBSCURA_API_KEY || ''
+    }),
     // Saluran (otomatis dari bagian 1)
     channel: {
       linkSaluran: 'https://whatsapp.com/channel/0029Vb93ACfISTkOOZTWHD0Z',
@@ -190,9 +201,9 @@ const config = {
       canvas: 'https://cdn.yasha.web.id/api/u/mx3bfj6c8a05.png'
     },
     // Panel Pterodactyl
-    pterodactyl: { egg: '15', nestid: '5', loc: '1', domain: 'https://', apikey: '-', capikey: '-' },
+    pterodactyl: { egg: env.PTERODACTYL_EGG || '15', nestid: env.PTERODACTYL_NEST_ID || '5', loc: env.PTERODACTYL_LOCATION_ID || '1', domain: env.PTERODACTYL_DOMAIN || 'https://', apikey: env.PTERODACTYL_API_KEY || '', capikey: env.PTERODACTYL_CLIENT_API_KEY || '' },
     // Cloudflare (fitur subdomain)
-    cloudflare: { cloudflareZoneId: 'zode token', cloudflareApiToken: 'token cf', cloudflareDomain: 'domain.com' },
+    cloudflare: { cloudflareZoneId: env.CLOUDFLARE_ZONE_ID || '', cloudflareApiToken: env.CLOUDFLARE_API_TOKEN || '', cloudflareDomain: env.CLOUDFLARE_DOMAIN || '' },
     // Telegram
     telegram: {
       botToken: env.TELEGRAM_BOT_TOKEN || '',
