@@ -23,7 +23,7 @@ module.exports = __vx.plugin("anime/animeseason", __meta, async function () {
   const __dirname = __vdir, __filename = __vdir + '/animeseason.js'
   const __vxDef = (m) => (m && m.__esModule ? m.default : m);
   const __vxExports = {};
-  const axios = __vxDef(require("axios"));
+  const animeApi = __vxDef(require("../../lib/anime-api.js"));
   const { createCanvas } = require("@napi-rs/canvas");
   const pluginConfig = {
       name: 'animeseason',
@@ -79,61 +79,37 @@ module.exports = __vx.plugin("anime/animeseason", __meta, async function () {
   }
   
   async function getSeasonalAnime(season, year) {
-      const cacheKey = `season_${season}_${year}`
-      if (cache.has(cacheKey)) {
-          const cached = cache.get(cacheKey)
-          if (Date.now() - cached.timestamp < CACHE_DURATION) return cached.data
-          cache.delete(cacheKey)
-      }
-  
       try {
-          const response = await axios.get(`${JIKAN_API}/seasons/${year}/${season}`, {
-              params: { limit: 100, sfw: true },
-              timeout: 15000,
-              headers: { 'User-Agent': 'DAFZZ BOT-Bot/1.0' }
-          })
-  
-          if (!response.data.data) {
-              return { success: false, error: 'Gagal mengambil data' }
-          }
-  
-          const animes = response.data.data.map(anime => ({
+          const rows = await animeApi.getAnimeSeason(season, year, 50);
+          const animes = rows.map(anime => ({
               title: anime.title,
-              score: anime.score || 'N/A',
-              members: anime.members || 0,
+              score: anime.score === "N/A" ? "N/A" : Number(anime.score),
+              members: anime.popularity || 0,
               episodes: anime.episodes || '?',
               status: anime.status,
               year: anime.year,
-              genres: anime.genres?.slice(0, 2).map(g => g.name) || [],
-              image: anime.images?.jpg?.image_url
-          }))
-  
-          // Hitung statistik
-          const totalAnime = animes.length
-          const avgScore = (animes.reduce((sum, a) => sum + (a.score !== 'N/A' ? a.score : 0), 0) / animes.filter(a => a.score !== 'N/A').length).toFixed(1)
-          const topRated = [...animes].sort((a, b) => (b.score !== 'N/A' ? b.score : 0) - (a.score !== 'N/A' ? a.score : 0)).slice(0, 5)
-          const mostPopular = [...animes].sort((a, b) => b.members - a.members).slice(0, 5)
-          
-          const result = { 
-              success: true, 
-              data: animes, 
-              season, 
+              genres: (anime.genres || []).slice(0, 2),
+              image: anime.image
+          }));
+          const rated = animes.filter(a => a.score !== "N/A");
+          const avgScore = rated.length
+              ? (rated.reduce((sum, a) => sum + a.score, 0) / rated.length).toFixed(1)
+              : "N/A";
+          return {
+              success: true,
+              data: animes,
+              season,
               year,
               stats: {
-                  total: totalAnime,
-                  avgScore: avgScore,
-                  topRated,
-                  mostPopular
+                  total: animes.length,
+                  avgScore,
+                  topRated: [...rated].sort((a, b) => b.score - a.score).slice(0, 5),
+                  mostPopular: [...animes].sort((a, b) => b.members - a.members).slice(0, 5)
               }
-          }
-          cache.set(cacheKey, { data: result, timestamp: Date.now() })
-          return result
+          };
       } catch (err) {
-          console.error('[AnimeSeason] Error:', err.message)
-          if (err.response?.status === 429) {
-              return { success: false, error: 'Terlalu banyak request, coba lagi nanti darling~' }
-          }
-          return { success: false, error: err.message }
+          console.error('[AnimeSeason] AniList error:', err.message);
+          return { success: false, error: err.message };
       }
   }
   
@@ -236,7 +212,7 @@ module.exports = __vx.plugin("anime/animeseason", __meta, async function () {
   
       ctx.fillStyle = `${THEME.primary}80`
       ctx.font = '9px "Segoe UI"'
-      ctx.fillText('❥ DAFZZ BOT | Data from MyAnimeList (Jikan API)', w/2, h - 18)
+      ctx.fillText('❥ DAFZZ BOT | Data from AniList', w/2, h - 18)
   
       return canvas.toBuffer('image/png')
   }
@@ -279,7 +255,7 @@ module.exports = __vx.plugin("anime/animeseason", __meta, async function () {
           caption += `${i+1}. *${anime.title}* — [mata] ${formatNumber(anime.members)}\n`
       }
       
-      caption += `\n<3 *DAFZZ BOT:* ${seasonData.emoji} Musim ${seasonData.name} penuh anime keren nih darling~ jangan sampai ketinggalan! [kupu]`
+      caption += `\n<3 *DAFZZ BOT:* ${seasonData.emoji} Musim ${seasonData.name} penuh anime keren nih  jangan sampai ketinggalan! [kupu]`
       
       return caption
   }
@@ -312,7 +288,7 @@ module.exports = __vx.plugin("anime/animeseason", __meta, async function () {
           
           if (!result.success) {
               await m.react('✕')
-              return m.reply(`✕ *Gagal mengambil data!*\n\n${result.error}\n\nCoba musim atau tahun lain ya darling~ [kupu]`)
+              return m.reply(`✕ *Gagal mengambil data!*\n\n${result.error}\n\nCoba musim atau tahun lain ya [kupu]`)
           }
           
           try {
