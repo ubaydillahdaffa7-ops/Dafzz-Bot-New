@@ -1,110 +1,99 @@
-// tools/aceimg — fitur tambahan (plugins.zip), disesuaikan untuk DAFZZ BOT
+// DAFZZ BOT — ACEIMG local image processor (Sharp, no upload API)
 const __vx = require("../../lib/adapter/e2.js")
 const __meta = {
-  "command": [
-    "aceimg"
-  ],
-  "category": "tools",
-  "owner": false,
-  "group": false,
-  "admin": false,
-  "botAdmin": false,
-  "desc": "Fitur aceimg",
-  "usage": ".aceimg (reply media)"
+  command: ["aceimg"],
+  category: "tools",
+  owner: false,
+  group: false,
+  admin: false,
+  botAdmin: false,
+  desc: "Optimasi dan konversi gambar secara lokal menggunakan Sharp.",
+  usage: ".aceimg (reply gambar) [auto|jpg|png|webp]"
 }
-const __vdir = __dirname.split('\\').join('/')
+const __vdir = __dirname.split("\\").join("/")
 module.exports = __vx.plugin("vxnew/tools/aceimg", __meta, async function () {
-  const __dirname = __vdir, __filename = __vdir + "/aceimg.js"
-  const __vxDef = (m) => (m && m.__esModule ? m.default : m);
-  const __vxImp = async (m) => { const r = require(m); return r && r.__esModule ? r : Object.assign({ default: r }, r) };
-  const __vxExports = {};
-  const FormData = __vxDef(require("form-data"));
-  const fetch = __vxDef(require("../../lib/newlib/fetch.js"));
-  
-  let handler = async (m, { conn, usedPrefix, command }) => {
-      let q = m.quoted ? m.quoted : m;
-      let mime = (q.msg || q).mimetype || '';
-  
-      if (!mime) {
-          return m.reply(`[!] *Balas atau kirim file/media* yang ingin diunggah!\n\nContoh:\n${usedPrefix + command} (sambil reply media)`);
-      }
-  
-      try {
-          await conn.sendMessage(m.chat, { react: { text: "[wait]", key: m.key } });
-  
-          let media = await q.download();
-          if (!media) throw new Error("Gagal mengunduh berkas media.");
-  
-          let ext = mime.split('/')[1] || 'bin';
-          let filename = `upload_${Date.now()}.${ext}`;
-  
-          let form = new FormData();
-          form.append('file', media, { filename, contentType: mime });
-  
-          let apiKey = global.apikey?.vxapi;
-          let apiUrl = `${global.web}/api/tools/aceimg?apikey=${apiKey}`;
-  
-          let res = await fetch(apiUrl, {
-              method: 'POST',
-              body: form,
-              headers: form.getHeaders()
-          });
-  
-          let json = await res.json();
-          if (!json.status) {
-              throw new Error(json.error || json.message || "Gagal mengunggah file.");
-          }
-  
-          let resData = json.result || json.data || {};
-          let fileUrl = '';
-          if (typeof resData === 'string') {
-              fileUrl = resData;
-          } else {
-              fileUrl = resData.Result_url || resData.result_url || resData.url || resData.download_url || resData.Link || resData.link || resData.raw_url || resData.direct_url || (resData.files && resData.files[0]?.url) || '';
-          }
-  
-          if (!fileUrl && typeof resData === 'object') {
-              for (let k of ['url', 'link', 'download', 'Result_url', 'result_url', 'direct_link']) {
-                  if (resData[k]) { fileUrl = resData[k]; break; }
-              }
-          }
-  
-          let sizeFormatted = (media.length / (1024 * 1024)).toFixed(2) + ' MB';
-          if (media.length < 1024 * 1024) {
-              sizeFormatted = (media.length / 1024).toFixed(2) + ' KB';
-          }
-  
-          let caption = `[up] *UPLOAD BERHASIL (AceImg)*\n\n`;
-          caption += `[link] *URL:* ${fileUrl || 'Lihat respon API'}\n`;
-          caption += `[box] *Ukuran:* ${sizeFormatted}\n`;
-          caption += `[dir] *Tipe:* ${mime}\n`;
-          caption += `[web] *Server:* AceImg\n\n`;
-          caption += `✓ *Request by:* ${m.pushName || 'User'}`;
-  
-          await m.reply(caption);
-          await conn.sendMessage(m.chat, { react: { text: "✓", key: m.key } });
-  
-      } catch (e) {
-          console.error(e);
-          await conn.sendMessage(m.chat, { react: { text: "✕", key: m.key } });
-          m.reply(`✕ *Gagal Upload (AceImg)*\nError: ${e.message}`);
-      } finally {
-          setTimeout(() => {
-              conn.sendMessage(m.chat, { react: { text: "", key: m.key } }).catch(() => {});
-          }, 3000);
-      }
-  };
-  
-  handler.help = ["aceimg (reply media)"];
-  handler.command = ["aceimg"];
-  handler.tags = ['tools'];
-  
-  handler.limit = 1;
-  
-  
-  const __vxDefault = handler
+  const sharp = require("sharp")
 
-  Object.defineProperty(__vxExports, "default", { enumerable: true, get: () => __vxDefault });
-  for (const k of ['before', 'all']) { if (typeof __vxExports[k] === 'function' && typeof __vxDefault === 'function' && !__vxDefault[k]) __vxDefault[k] = __vxExports[k] }
-  return __vxExports
+  const handler = async (m, { conn, text, usedPrefix, command }) => {
+    const q = m.quoted || m
+    const info = q.msg || q
+    const mime = String(info.mimetype || "").toLowerCase()
+    if (!mime.startsWith("image/")) {
+      return m.reply(
+        "⌜ ACEIMG LOCAL ⌟\n\n" +
+        "Reply gambar lalu gunakan:\n" +
+        usedPrefix + command + "\n\n" +
+        "Format opsional: auto, jpg, png, atau webp.\n" +
+        "Contoh: " + usedPrefix + command + " webp"
+      )
+    }
+
+    try {
+      await conn.sendMessage(m.chat, { react: { text: "◌", key: m.key } })
+      const input = await q.download()
+      if (!input?.length) throw new Error("Gambar tidak berhasil diunduh.")
+      if (input.length > 20 * 1024 * 1024) throw new Error("Ukuran gambar maksimal 20 MB.")
+
+      const requested = String(text || "auto").trim().toLowerCase()
+      if (!["auto", "jpg", "jpeg", "png", "webp"].includes(requested)) {
+        throw new Error("Format tidak dikenal. Pilih auto, jpg, png, atau webp.")
+      }
+
+      const image = sharp(input, { limitInputPixels: 40000000, failOn: "error" }).rotate()
+      const metadata = await image.metadata()
+      const format = requested === "auto"
+        ? (metadata.hasAlpha ? "png" : "jpeg")
+        : requested === "jpg" ? "jpeg" : requested
+      const pipeline = image.resize({
+        width: 2560,
+        height: 2560,
+        fit: "inside",
+        withoutEnlargement: true
+      })
+
+      let output
+      let extension
+      let outputMime
+      if (format === "png") {
+        output = await pipeline.png({ compressionLevel: 8, palette: false }).toBuffer()
+        extension = "png"
+        outputMime = "image/png"
+      } else if (format === "webp") {
+        output = await pipeline.webp({ quality: 86, effort: 4 }).toBuffer()
+        extension = "webp"
+        outputMime = "image/webp"
+      } else {
+        output = await pipeline.flatten({ background: "#ffffff" }).jpeg({ quality: 86, mozjpeg: true }).toBuffer()
+        extension = "jpg"
+        outputMime = "image/jpeg"
+      }
+
+      const before = (input.length / 1024).toFixed(1)
+      const after = (output.length / 1024).toFixed(1)
+      const saved = input.length ? Math.max(0, (1 - output.length / input.length) * 100).toFixed(1) : "0.0"
+
+      await conn.sendMessage(m.chat, {
+        image: output,
+        mimetype: outputMime,
+        caption:
+          "⌜ ACEIMG • LOCAL PROCESSING ⌟\n\n" +
+          "Format: " + extension.toUpperCase() + "\n" +
+          "Dimensi asal: " + (metadata.width || "?") + " × " + (metadata.height || "?") + "\n" +
+          "Ukuran: " + before + " KB → " + after + " KB\n" +
+          "Pengurangan ukuran: " + saved + "%\n" +
+          "Engine: Sharp • tanpa API eksternal"
+      }, { quoted: m })
+      await conn.sendMessage(m.chat, { react: { text: "✓", key: m.key } })
+    } catch (error) {
+      console.error("[ACEIMG LOCAL]", error)
+      await conn.sendMessage(m.chat, { react: { text: "✕", key: m.key } }).catch(() => {})
+      await m.reply("✕ ACEIMG gagal: " + (error?.message || error))
+    }
+  }
+
+  handler.help = ["aceimg (reply gambar) [auto|jpg|png|webp]"]
+  handler.tags = ["tools"]
+  handler.command = ["aceimg"]
+  handler.limit = 1
+  return handler
 })
