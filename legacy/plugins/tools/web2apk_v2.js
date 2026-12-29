@@ -163,7 +163,8 @@ module.exports = __vx.plugin("vxnew/tools/web2apk_v2", __meta, async function ()
       if (parsedUrl.protocol !== "https:") throw new Error("URL harus menggunakan HTTPS.")
       if (!rawName) throw new Error("Nama aplikasi belum diisi.")
       const appName = safeName(rawName)
-      const slug = appName.toLowerCase().replace(/[^a-z0-9]+/g, ".").replace(/^\.+|\.+$/g, "") || "webapp"
+      const slugBase = appName.toLowerCase().replace(/[^a-z0-9]+/g, ".").replace(/^\.+|\.+$/g, "") || "webapp"
+      const slug = /^[a-z]/.test(slugBase) ? slugBase : "app." + slugBase
       const appId = "id.dafzz.webapp." + slug
 
       await conn.sendMessage(m.chat, { react: { text: "◌", key: m.key } })
