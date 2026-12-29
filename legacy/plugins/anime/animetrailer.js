@@ -23,7 +23,7 @@ module.exports = __vx.plugin("anime/animetrailer", __meta, async function () {
   const __dirname = __vdir, __filename = __vdir + '/animetrailer.js'
   const __vxDef = (m) => (m && m.__esModule ? m.default : m);
   const __vxExports = {};
-  const axios = __vxDef(require("axios"));
+  const animeApi = __vxDef(require("../../lib/anime-api.js"));
   const yts = __vxDef(require("yt-search"));
   const { createCanvas, loadImage } = require("@napi-rs/canvas");
   const pluginConfig = {
@@ -71,47 +71,31 @@ module.exports = __vx.plugin("anime/animetrailer", __meta, async function () {
   const CACHE_DURATION = 24 * 60 * 60 * 1000 // 24 jam
   
   async function searchAnime(query) {
-      const cacheKey = `anime_${query.toLowerCase()}`
-      if (cache.has(cacheKey)) {
-          const cached = cache.get(cacheKey)
-          if (Date.now() - cached.timestamp < CACHE_DURATION) return cached.data
-          cache.delete(cacheKey)
-      }
-  
       try {
-          const searchRes = await axios.get(`${JIKAN_API}/anime`, {
-              params: { q: query, limit: 1, sfw: true },
-              timeout: 10000,
-              headers: { 'User-Agent': 'DAFZZ BOT-Bot/1.0' }
-          })
-  
-          if (!searchRes.data.data || searchRes.data.data.length === 0) {
-              return { success: false, error: 'Anime tidak ditemukan' }
-          }
-  
-          const anime = searchRes.data.data[0]
-          const result = {
+          const rows = await animeApi.searchAnime(query, 1);
+          if (!rows || !rows.length) return { success: false, error: 'Anime tidak ditemukan di AniList' };
+          const anime = rows[0];
+          return {
               success: true,
               data: {
-                  id: anime.mal_id,
+                  id: anime.id,
                   title: anime.title,
-                  titleEnglish: anime.title_english,
-                  titleJapanese: anime.title_japanese,
-                  synopsis: anime.synopsis?.substring(0, 200) || '',
-                  type: anime.type,
+                  titleEnglish: anime.titleEnglish,
+                  titleJapanese: anime.titleNative,
+                  synopsis: anime.synopsis || '',
+                  type: anime.format,
                   episodes: anime.episodes || '?',
                   status: anime.status,
                   year: anime.year,
                   score: anime.score || 'N/A',
-                  trailer: anime.trailer?.url || anime.trailer?.embed_url,
-                  image: anime.images?.jpg?.image_url
+                  trailer: null,
+                  image: anime.image,
+                  url: anime.url
               }
-          }
-          cache.set(cacheKey, { data: result, timestamp: Date.now() })
-          return result
+          };
       } catch (err) {
-          console.error('[AnimeTrailer] Error:', err.message)
-          return { success: false, error: err.message }
+          console.error('[AnimeTrailer] AniList error:', err.message);
+          return { success: false, error: err.message };
       }
   }
   
