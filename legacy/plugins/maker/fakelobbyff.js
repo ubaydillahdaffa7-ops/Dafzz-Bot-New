@@ -1,57 +1,87 @@
-// maker/fakelobbyff — fitur tambahan (plugins.zip), disesuaikan untuk DAFZZ BOT
+// maker/fakelobbyff — generator lokal memakai package fake-ff yang sudah digunakan oleh .fakeff
 const __vx = require("../../lib/adapter/e2.js")
 const __meta = {
-  "command": [
-    "fakelobbyff"
-  ],
+  "command": ["fakelobbyff"],
   "category": "maker",
   "owner": false,
   "group": false,
   "admin": false,
   "botAdmin": false,
-  "desc": "Fitur fakelobbyff",
-  "usage": ".fakelobbyff <nama>|<lobby>"
+  "desc": "Membuat gambar Free Fire lobby secara lokal",
+  "usage": ".fakelobbyff <nama>|<lobby 1-30>"
 }
 const __vdir = __dirname.split('\\').join('/')
 module.exports = __vx.plugin("vxnew/maker/fakelobbyff", __meta, async function () {
-  const __dirname = __vdir, __filename = __vdir + "/fakelobbyff.js"
-  const __vxDef = (m) => (m && m.__esModule ? m.default : m);
-  const __vxImp = async (m) => { const r = require(m); return r && r.__esModule ? r : Object.assign({ default: r }, r) };
-  const __vxExports = {};
-  const fetch = __vxDef(require("../../lib/newlib/fetch.js"));
-  
-  let handler = async (m, { conn, text, usedPrefix, command }) => {
-      if (!text) return m.reply(`teks belum diisi\ncontoh: ${usedPrefix}${command} nama | lobby`)
-      
-      m.reply('mohon tunggu sebentar, sedang diproses')
-      try {
-          await conn.sendMessage(m.chat, { react: { text: "[wait]", key: m.key } });
-          let [nama, lobby] = text.split('|').map(v => v.trim())
-          if (!nama) return m.reply(`nama wajib diisi\ncontoh: ${usedPrefix}${command} nama | 5`)
-  
-          let url = `${global.web}/api/maker/fakelobbyff?apikey=${global.apikey?.vxapi}&nama=${encodeURIComponent(nama)}`
-          if (lobby) url += `&lobby=${encodeURIComponent(lobby)}`
-          
-          let res = await fetch(url)
-          if (!res.ok) throw new Error('API error')
-          
-          let buffer = await res.arrayBuffer()
-          
-          await conn.sendFile(m.chat, Buffer.from(buffer), 'result.jpg', `*DAFZZ BOT - MAKER*`, m)
-          await conn.sendMessage(m.chat, { react: { text: "✓", key: m.key } });
-      } catch (e) {
-          await conn.sendMessage(m.chat, { react: { text: "✕", key: m.key } });
-          m.reply('server sedang error, coba lagi nanti')
-      }
-  }
-  handler.help = ['fakelobbyff <nama>|<lobby>']
-  handler.tags = ['maker']
-  handler.command = /^fakelobbyff$/i
-  handler.limit = true;handler.limit = 1;
-  
-  const __vxDefault = handler
+  const generateFFModule = require("fake-ff")
+  const generateFF = generateFFModule.default || generateFFModule
+  const fs = require("fs")
+  const path = require("path")
 
-  Object.defineProperty(__vxExports, "default", { enumerable: true, get: () => __vxDefault });
-  for (const k of ['before', 'all']) { if (typeof __vxExports[k] === 'function' && typeof __vxDefault === 'function' && !__vxDefault[k]) __vxDefault[k] = __vxExports[k] }
-  return __vxExports
+  let handler = async (m, { conn, text, usedPrefix, command }) => {
+    const input = String(text || "").trim()
+    if (!input) {
+      return m.reply(
+        `[game] *FAKE LOBBY FREE FIRE*\n\n` +
+        `Cara penggunaan:\n${usedPrefix + command} <nama>|<lobby 1-30>\n\n` +
+        `Contoh:\n${usedPrefix + command} DAFZZ BOT|3\n\n` +
+        `Lobby dikosongkan = dipilih secara acak.`
+      )
+    }
+
+    const [nameInput, lobbyInput] = input.split("|")
+    const nama = (nameInput || "").trim()
+    const lobby = lobbyInput && lobbyInput.trim()
+      ? Number.parseInt(lobbyInput.trim(), 10)
+      : Math.floor(Math.random() * 30) + 1
+
+    if (!nama) return m.reply("✕ Nama tidak boleh kosong.")
+    if (!Number.isInteger(lobby) || lobby < 1 || lobby > 30) {
+      return m.reply("✕ Lobby harus berupa angka 1 sampai 30.")
+    }
+
+    let generatedPath = null
+    await conn.sendMessage(m.chat, { react: { text: "[wait]", key: m.key } }).catch(() => null)
+
+    try {
+      const result = await generateFF({ username: nama, lobby })
+      if (!result || !result.result) throw new Error("Generator tidak mengembalikan file gambar.")
+
+      generatedPath = path.resolve(result.result)
+      if (!fs.existsSync(generatedPath)) throw new Error("File hasil render tidak ditemukan.")
+
+      const buffer = fs.readFileSync(generatedPath)
+      if (!buffer.length) throw new Error("File hasil render kosong.")
+
+      await conn.sendMessage(m.chat, {
+        image: buffer,
+        caption:
+          `*— FAKE FF LOBBY —*\n\n` +
+          `❀ Username : ${nama}\n` +
+          `❀ Lobby ID : #${lobby}\n\n` +
+          `✦ Generated locally by DAFZZ BOT`
+      }, { quoted: m })
+
+      await conn.sendMessage(m.chat, { react: { text: "✓", key: m.key } }).catch(() => null)
+    } catch (e) {
+      console.error("[FAKELOBBYFF LOCAL ERROR]", e)
+      await conn.sendMessage(m.chat, { react: { text: "✕", key: m.key } }).catch(() => null)
+      return m.reply(`✕ Gagal membuat fake lobby lokal: ${e.message || e}`)
+    } finally {
+      if (generatedPath && fs.existsSync(generatedPath)) {
+        try { fs.unlinkSync(generatedPath) } catch {}
+        const generatedDir = path.dirname(generatedPath)
+        try {
+          if (fs.existsSync(generatedDir) && fs.readdirSync(generatedDir).length === 0) {
+            fs.rmdirSync(generatedDir)
+          }
+        } catch {}
+      }
+    }
+  }
+
+  handler.help = ["fakelobbyff <nama>|<lobby>"]
+  handler.tags = ["maker"]
+  handler.command = /^fakelobbyff$/i
+  handler.limit = true
+  return handler
 })
