@@ -9,7 +9,7 @@ const feature = async ({ rbG, rbLib }) => {
       name: 'anischedule',
       alias: [],
       category: 'anime',
-      description: 'Menampilkan jadwal tayang anime musim ini (ambil dari API livechart)',
+      description: 'Menampilkan jadwal tayang anime musim ini (AniList, fallback Jikan)',
       usage: '.anischedule [hari] [musim]',
       example: '.anischedule\n.anischedule senin\n.anischedule spring-2025',
       isOwner: false,
@@ -221,7 +221,7 @@ const feature = async ({ rbG, rbLib }) => {
           let sourceName = 'API'
           if (result.source === 'AniList') sourceName = 'AniList'
           else if (result.source === 'Jikan') sourceName = 'MyAnimeList (Jikan)'
-          if (result.isDefault) sourceName += ' (Default)'
+          
           
           try {
               const imgBuffer = await renderSchedule(filteredSchedules, result.season, dayFilter, sourceName)
@@ -258,7 +258,7 @@ let handler = (m, ctx) => rbRun("anime/anischedule", m, ctx)
 handler.command = ['anischedule']
 handler.help = ['.anischedule [hari] [musim]']
 handler.tags = ['anime']
-handler.description = 'Menampilkan jadwal tayang anime musim ini (ambil dari API livechart)'
+handler.description = 'Menampilkan jadwal tayang anime musim ini (AniList, fallback Jikan)'
 handler.example = '.anischedule\n.anischedule senin\n.anischedule spring-2025'
 handler.group = true
 handler.limit = true
