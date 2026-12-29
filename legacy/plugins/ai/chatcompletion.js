@@ -1,4 +1,4 @@
-// ai/chatcompletion — OpenRouter
+// ai/chatcompletion — Groq
 const __vx = require("../../lib/adapter/e2.js")
 const __meta = {
   "command": ["chatcompletion"],
@@ -7,7 +7,7 @@ const __meta = {
   "group": false,
   "admin": false,
   "botAdmin": false,
-  "desc": "Chat AI melalui OpenRouter",
+  "desc": "Chat AI melalui Groq",
   "usage": ".chatcompletion <teks>"
 }
 const __vdir = __dirname.split('\\\\').join('/')
@@ -15,12 +15,12 @@ module.exports = __vx.plugin("vxnew/ai/chatcompletion", __meta, async function (
   const __dirname = __vdir, __filename = __vdir + "/chatcompletion.js"
   const __vxDef = (m) => (m && m.__esModule ? m.default : m)
   const __vxExports = {}
-  const openRouterChat = require("../../lib/openrouter")
+  const groqChat = require("../../lib/groq")
   let handler = async (m, { conn, usedPrefix, command, text }) => {
     try {
       if (!text) return m.reply(`[!] Masukkan pertanyaan/prompt!\\nContoh: ${usedPrefix + command} halo`)
       await conn.sendMessage(m.chat, { react: { text: "⌛", key: m.key } })
-      const resultText = await openRouterChat(text, { systemPrompt: "Kamu adalah asisten AI yang menjawab jelas dan akurat dalam bahasa pengguna." })
+      const resultText = await groqChat(text, { systemPrompt: "Kamu adalah asisten AI yang menjawab jelas dan akurat dalam bahasa pengguna." })
       await m.reply(resultText)
       await conn.sendMessage(m.chat, { react: { text: "✓", key: m.key } })
     } catch (e) {
