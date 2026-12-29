@@ -28,7 +28,7 @@ module.exports = __vx.plugin("tools/gepeng", __meta, async function () {
   const module = { exports: {} }; const exports = module.exports;
   const fs = require('fs')
   const path = require('path')
-  const Jimp = require('jimp') // pastikan sudah install jimp: npm i jimp
+  const sharp = require('sharp')
   
   const pluginConfig = {
       name: 'gepeng',
@@ -85,8 +85,8 @@ module.exports = __vx.plugin("tools/gepeng", __meta, async function () {
           const caption =
   `╭━─❖「 [img] GEPENG IMAGE 」❖─━╮
   ┃ [txt] Dari: ${m.quoted?.filename || 'gambar'}
-  ┃ [penggaris] Ukuran asli: ${image.bitmap.width}x${image.bitmap.height}
-  ┃ [penggaris] Ukuran gepeng: ${image.bitmap.width}x${newHeight}
+  ┃ [penggaris] Ukuran asli: ${oldWidth}x${oldHeight}
+  ┃ [penggaris] Ukuran gepeng: ${oldWidth}x${newHeight}
   ╰─❖ Selamat menikmati hasil gepeng! ❖─╯
   ✦ Powered by DAFZZ BOT Idol ✦`
   
