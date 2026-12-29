@@ -1,7 +1,7 @@
 // DAFZZ BOT — conservative Lua minifier/obfuscation-lite, fully local (no API key).
 const __vx = require("../../lib/adapter/e2.js")
 const __meta = {
-  command: ["obflua", "encodelua", "obfuscatelua"],
+  command: ["obflua", "encodelua", "obfuscatelua", "obfuscate"],
   category: "tools",
   owner: false, group: false, admin: false, botAdmin: false,
   desc: "Minify kode Lua secara lokal dengan mempertahankan literal dan token.",
