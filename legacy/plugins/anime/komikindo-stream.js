@@ -31,8 +31,8 @@ module.exports = __vx.plugin("vxnew/komik/komikindo-stream", __meta, async funct
         "*Metadata AniList:* " + (manga.url || "-"),
         "*Katalog komik Elex Media:* https://www.elexmedia.id/catalogs",
         "",
-        "Catatan: Katalog penerbit menampilkan edisi/volume resmi yang diterbitkan Elex. AniList tidak menyediakan urutan chapter, jumlah halaman, atau gambar halaman. Bot tidak mengarang tautan chapter yang tidak tersedia."
-      ].join("\\n");
+        "Catatan: Katalog penerbit menampilkan edisi/volume resmi yang diterbitkan Elex. AniList tidak menyediakan urutan chapter, jumlah halaman, atau gambar halaman."
+      ].join("\n");
       if (manga.image) await conn.sendMessage(m.chat, { image: { url: manga.image }, caption: out }, { quoted: m });
       else await m.reply(out);
     } catch (error) {
