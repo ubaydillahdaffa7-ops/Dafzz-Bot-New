@@ -32,7 +32,7 @@ let handler = async (m, { text, prefix, reply }) => {
         return reply('✕ Reaksi harus berupa satu emoji atau satu karakter reaksi.')
     }
 
-    const apiKey = config?.apiKeys?.izzxd || process.env.IZZXD_API_KEY || ''
+    const apiKey = process.env.IZZXD_API_KEY || ''
     if (!apiKey) {
         return reply('✕ API key belum diatur. Isi IZZXD_API_KEY di file .env, lalu restart bot.')
     }
