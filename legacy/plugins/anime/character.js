@@ -23,7 +23,7 @@ module.exports = __vx.plugin("anime/character", __meta, async function () {
   const __dirname = __vdir, __filename = __vdir + '/character.js'
   const __vxDef = (m) => (m && m.__esModule ? m.default : m);
   const __vxExports = {};
-  const axios = __vxDef(require("axios"));
+  const animeApi = __vxDef(require("../../lib/anime-api.js"));
   const { createCanvas } = require("@napi-rs/canvas");
   const pluginConfig = {
       name: 'character',
@@ -53,78 +53,20 @@ module.exports = __vx.plugin("anime/character", __meta, async function () {
       gold: '#ffd700'
   }
   
-  // API Jikan (MyAnimeList)
-  const JIKAN_API = "https://api.jikan.moe/v4"
+  // Character metadata is provided by AniList.
   
   // Cache
   const cache = new Map()
   const CACHE_DURATION = 60 * 60 * 1000 // 1 jam
   
   async function searchCharacter(query) {
-      const cacheKey = query.toLowerCase()
-      if (cache.has(cacheKey)) {
-          const cached = cache.get(cacheKey)
-          if (Date.now() - cached.timestamp < CACHE_DURATION) {
-              return cached.data
-          }
-          cache.delete(cacheKey)
-      }
-  
       try {
-          // Search karakter
-          const searchRes = await axios.get(`${JIKAN_API}/characters`, {
-              params: { q: query, limit: 1, order_by: 'favorites', sort: 'desc' },
-              timeout: 10000,
-              headers: { 'User-Agent': 'DAFZZ BOT-Bot/1.0' }
-          })
-  
-          if (!searchRes.data.data || searchRes.data.data.length === 0) {
-              return { success: false, error: 'Karakter tidak ditemukan' }
-          }
-  
-          const char = searchRes.data.data[0]
-          const charId = char.mal_id
-  
-          // Ambil detail lengkap
-          const detailRes = await axios.get(`${JIKAN_API}/characters/${charId}/full`, {
-              timeout: 10000,
-              headers: { 'User-Agent': 'DAFZZ BOT-Bot/1.0' }
-          })
-  
-          const data = detailRes.data.data
-  
-          // Ambil anime tempat karakter muncul
-          const animeList = data.anime?.slice(0, 3).map(a => a.anime?.title) || []
-          
-          // Ambil voice actor (pengisi suara)
-          const voiceActors = data.voices?.filter(v => v.language === 'Japanese').slice(0, 2) || []
-          const seiyuu = voiceActors.map(v => v.person?.name).join(', ') || 'Tidak diketahui'
-  
-          const result = {
-              success: true,
-              data: {
-                  id: data.mal_id,
-                  name: data.name,
-                  nameJapanese: data.name_kanji || null,
-                  nicknames: data.nicknames || [],
-                  about: data.about?.replace(/\[[^\]]+\]/g, '').substring(0, 800) || 'Tidak ada deskripsi',
-                  favorites: data.favorites || 0,
-                  image: data.images?.jpg?.image_url,
-                  animeAppear: animeList,
-                  seiyuu: seiyuu,
-                  url: data.url
-              }
-          }
-  
-          cache.set(cacheKey, { data: result, timestamp: Date.now() })
-          return result
-  
+          const data = await animeApi.searchCharacter(query);
+          if (!data) return { success: false, error: 'Karakter tidak ditemukan di AniList' };
+          return { success: true, data };
       } catch (err) {
-          console.error('[Character] Error:', err.message)
-          if (err.response?.status === 429) {
-              return { success: false, error: 'Terlalu banyak request, coba lagi nanti darling~' }
-          }
-          return { success: false, error: err.message }
+          console.error('[Character] AniList error:', err.message);
+          return { success: false, error: err.message };
       }
   }
   
@@ -276,7 +218,7 @@ module.exports = __vx.plugin("anime/character", __meta, async function () {
       // Footer
       ctx.fillStyle = `${THEME.primary}80`
       ctx.font = '9px "Segoe UI"'
-      ctx.fillText('❥ DAFZZ BOT | Data from MyAnimeList (Jikan API)', w/2, h - 18)
+      ctx.fillText('❥ DAFZZ BOT | Data from AniList', w/2, h - 18)
   
       return canvas.toBuffer('image/png')
   }
