@@ -6,7 +6,7 @@
   "main": "index.js",
   "scripts": {
     "start": "node --env-file-if-exists=.env --expose-gc --max-old-space-size=384 index.js",
-    "dev": "node --watch --expose-gc index.js",
+    "dev": "node --env-file-if-exists=.env --watch --expose-gc index.js",
     "start:panel": "node --env-file-if-exists=.env --expose-gc --max-old-space-size=480 index.js"
   },
   "engines": {
