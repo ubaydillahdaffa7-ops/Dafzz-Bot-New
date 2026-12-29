@@ -1,5 +1,6 @@
 // ai/fixcode — fitur tambahan (plugins.zip), disesuaikan untuk DAFZZ BOT
 const __vx = require("../../lib/adapter/e2.js")
+const openRouterChat = require("../../lib/openrouter.js")
 const __meta = {
   "command": [
     "fixcode",
@@ -10,7 +11,7 @@ const __meta = {
   "group": false,
   "admin": false,
   "botAdmin": false,
-  "desc": "Fitur fixcode",
+  "desc": "Perbaiki kode menggunakan OpenRouter",
   "usage": ".fixcode <kode>"
 }
 const __vdir = __dirname.split('\\').join('/')
@@ -27,17 +28,7 @@ module.exports = __vx.plugin("vxnew/ai/fixcode", __meta, async function () {
       
       await conn.sendMessage(m.chat, { react: { text: "[wait]", key: m.key } });
       
-      const response = await fetch(`${global.web}/api/ai/fixcode?apikey=${global.apikey?.vxapi}&code=${encodeURIComponent(codeText)}&model=gpt-4o`);
-      const json = await response.json();
-      
-      let resultText = '';
-      if (json.status && json.result) {
-        resultText = typeof json.result === 'object' ? (json.result.code || json.result.fixed || json.result.response || json.result.result || json.result.message || JSON.stringify(json.result, null, 2)) : json.result;
-      } else if (json.status && json.data) {
-        resultText = typeof json.data === 'object' ? (json.data.code || json.data.fixed || json.data.response || json.data.result || json.data.message || JSON.stringify(json.data, null, 2)) : json.data;
-      } else {
-        throw new Error(json.error || json.message || "Gagal memperbaiki kode");
-      }
+      const resultText = await openRouterChat(codeText, { systemPrompt: "Kamu adalah senior software engineer. Perbaiki kode yang diberikan, pertahankan tujuan dan perilaku aslinya, lalu jelaskan perubahan penting secara singkat. Sajikan kode hasil perbaikan dalam code fence." });
       
       await m.reply(String(resultText).trim());
       await conn.sendMessage(m.chat, { react: { text: "✓", key: m.key } });
