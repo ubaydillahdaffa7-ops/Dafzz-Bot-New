@@ -80,7 +80,30 @@ module.exports = __vx.plugin("vxnew/maker/qcwa", __meta, async function () {
         throw new Error('Data dari HeyFake bukan file PNG yang valid.')
       }
 
-      await conn.sendMessage(m.chat, { image, mimetype: 'image/png', caption: '*DAFZZ BOT - QCWA*' }, { quoted: m })
+      // Crop only the incoming message bubble; remove the WhatsApp frame and wallpaper.
+      const sharp = require('sharp')
+      const dimensions = await sharp(image).metadata()
+      const imageWidth = Number(dimensions.width)
+      const imageHeight = Number(dimensions.height)
+      if (!imageWidth || !imageHeight) throw new Error('Ukuran gambar HeyFake tidak valid.')
+
+      const estimatedLines = Math.max(1, Math.ceil(messageText.length / 25))
+      const cropLeft = Math.round(imageWidth * 0.035)
+      const cropTop = Math.round(imageHeight * 0.116)
+      const cropWidth = Math.min(
+        imageWidth - cropLeft,
+        Math.round(imageWidth * Math.min(0.94, Math.max(0.25, 0.18 + messageText.length * 0.024)))
+      )
+      const cropHeight = Math.min(
+        imageHeight - cropTop,
+        Math.round(imageHeight * Math.min(0.22, 0.065 + (estimatedLines - 1) * 0.045))
+      )
+      const bubbleImage = await sharp(image)
+        .extract({ left: cropLeft, top: cropTop, width: cropWidth, height: cropHeight })
+        .png()
+        .toBuffer()
+
+      await conn.sendMessage(m.chat, { image: bubbleImage, mimetype: 'image/png' }, { quoted: m })
     } catch (error) {
       console.error('[QCWA/HEYFAKE]', error)
       const message = String(error?.message || error)
