@@ -1,81 +1,51 @@
-// tools/genius — fitur tambahan (plugins.zip), disesuaikan untuk DAFZZ BOT
+// DAFZZ BOT — Genius metadata search via public geniURL service (no API key).
 const __vx = require("../../lib/adapter/e2.js")
 const __meta = {
-  "command": [
-    "genius",
-    "geniuslyrics"
-  ],
-  "category": "tools",
-  "owner": false,
-  "group": false,
-  "admin": false,
-  "botAdmin": false,
-  "desc": "Fitur genius",
-  "usage": ".genius <query>"
+  command: ["genius", "geniuslyrics"],
+  category: "tools",
+  owner: false, group: false, admin: false, botAdmin: false,
+  desc: "Cari metadata lagu dan tautan Genius melalui endpoint publik.",
+  usage: ".genius <judul lagu / artis>"
 }
-const __vdir = __dirname.split('\\').join('/')
 module.exports = __vx.plugin("vxnew/tools/genius", __meta, async function () {
-  const __dirname = __vdir, __filename = __vdir + "/genius.js"
-  const __vxDef = (m) => (m && m.__esModule ? m.default : m);
-  const __vxImp = async (m) => { const r = require(m); return r && r.__esModule ? r : Object.assign({ default: r }, r) };
-  const __vxExports = {};
-  const fetch = __vxDef(require("../../lib/newlib/fetch.js"));
-  
-  let handler = async (m, { conn, text, usedPrefix, command }) => {
-    if (!text) return m.reply(`[!] *Masukkan judul lagu atau lirik Genius!*\nContoh: ${usedPrefix + command} Bohemian Rhapsody`);
-  
-    await conn.sendMessage(m.chat, { react: { text: "[wait]", key: m.key } });
+  const handler = async (m, { conn, text, usedPrefix, command }) => {
+    const query = String(text || "").trim()
+    if (!query) return m.reply("⌜ GENIUS SEARCH ⌟\n\nContoh: " + usedPrefix + command + " Coldplay Yellow")
+    if (query.length > 180) return m.reply("Query maksimal 180 karakter.")
     try {
-      const apiKey = global.apikey?.vxapi;
-      const res = await fetch(`${global.web}/api/tools/genius?apikey=${apiKey}&query=${encodeURIComponent(text)}`);
-      const json = await res.json();
-  
-      const songs = json.result || [];
-      if (!json.status || !songs.length) {
-        await conn.sendMessage(m.chat, { react: { text: "✕", key: m.key } });
-        return m.reply(`✕ Lagu tidak ditemukan di Genius untuk: "${text}"`);
+      await conn.sendMessage(m.chat, { react: { text: "◌", key: m.key } })
+      const url = "https://api.sv443.net/geniurl/search?q=" + encodeURIComponent(query) + "&format=json"
+      const response = await fetch(url, { headers: { accept: "application/json", "user-agent": "DAFZZ-BOT/1.0" }, signal: AbortSignal.timeout(15000) })
+      if (!response.ok) throw new Error("Layanan publik Genius merespons HTTP " + response.status + ".")
+      const data = await response.json()
+      if (data.error || !Array.isArray(data.all) || !data.all.length) throw new Error(data.message || "Lagu tidak ditemukan.")
+      const results = data.all.slice(0, 5)
+      let output = "♪ *GENIUS MUSIC SEARCH*\nQuery: " + query + "\n\n"
+      for (let i = 0; i < results.length; i++) {
+        const item = results[i] || {}
+        const meta = item.meta || {}
+        const artist = meta.artists || (meta.primaryArtist && meta.primaryArtist.name) || "Artis tidak tersedia"
+        output += "*" + (i + 1) + ". " + (meta.title || meta.fullTitle || "Judul tidak tersedia") + "*\n"
+        output += "• Artis: " + artist + "\n"
+        if (meta.releaseDate && meta.releaseDate.year) output += "• Rilis: " + meta.releaseDate.year + "\n"
+        if (item.url) output += "• Genius: " + item.url + "\n"
+        output += "\n"
       }
-  
-      const list = songs.slice(0, 5);
-      let output = `♪ *GENIUS MUSIC SEARCH*\n[cari] *Query:* ${text}\n\n`;
-  
-      list.forEach((s, i) => {
-        output += `*${i + 1}. ${s.title || '-' }*\n`;
-        if (s.artist) output += `• [user] *Artis:* ${s.artist}\n`;
-        if (s.url) output += `• [link] *Lirik Lengkap:* ${s.url}\n`;
-        output += `\n`;
-      });
-  
-      output += `✦ *Genius Lyrics Knowledge Gateway*`;
-  
-      const firstHeader = list.find(s => s.header_image_url)?.header_image_url;
-      if (firstHeader) {
-        await conn.sendMessage(m.chat, {
-          image: { url: firstHeader },
-          caption: output.trim()
-        }, { quoted: m }).catch(() => m.reply(output.trim()));
-      } else {
-        await m.reply(output.trim());
-      }
-  
-      await conn.sendMessage(m.chat, { react: { text: "✓", key: m.key } });
+      output += "_Metadata dan tautan saja; lirik lengkap tetap dibaca di situs Genius._\nSumber: geniURL public endpoint."
+      const imageUrl = results[0] && results[0].resources && results[0].resources.thumbnail
+      if (imageUrl && /^https:\/\//i.test(imageUrl)) {
+        await conn.sendMessage(m.chat, { image: { url: imageUrl }, caption: output.trim() }, { quoted: m }).catch(() => m.reply(output.trim()))
+      } else await m.reply(output.trim())
+      await conn.sendMessage(m.chat, { react: { text: "✓", key: m.key } })
     } catch (e) {
-      console.error(e);
-      await conn.sendMessage(m.chat, { react: { text: "✕", key: m.key } });
-      m.reply("✕ Gagal mencari di Genius: " + e.message);
+      console.error("[GENIUS PUBLIC]", e)
+      await conn.sendMessage(m.chat, { react: { text: "✕", key: m.key } }).catch(() => {})
+      await m.reply("✕ Genius search gagal: " + (e.message || e) + "\nLayanan publik dapat membatasi request.")
     }
-  };
-  
-  handler.help = ['genius <query>'];
-  handler.tags = ['tools', 'search'];
-  handler.command = /^(genius|geniuslyrics)$/i;
-  
-  handler.limit = 1;
-  
-  
-  const __vxDefault = handler
-
-  Object.defineProperty(__vxExports, "default", { enumerable: true, get: () => __vxDefault });
-  for (const k of ['before', 'all']) { if (typeof __vxExports[k] === 'function' && typeof __vxDefault === 'function' && !__vxDefault[k]) __vxDefault[k] = __vxExports[k] }
-  return __vxExports
+  }
+  handler.help = ["genius <judul lagu / artis>"]
+  handler.tags = ["tools", "search"]
+  handler.command = /^(genius|geniuslyrics)$/i
+  handler.limit = 1
+  return handler
 })
