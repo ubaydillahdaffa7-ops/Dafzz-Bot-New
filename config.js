@@ -9,7 +9,7 @@
 //  dan lib/legacy.js — folder legacy/plugins/owner = Owner, premium = Premium.
 //  Beberapa nilai bisa diisi lewat ENV panel:
 //    OWNER_NUMBER, PAIRING_NUMBER, MENU_THUMBNAIL, REPLY_IMAGE,
-//    AI_API_KEY, AI_BASE_URL, AI_MODEL, LEGACY_ENABLED
+//    AI_API_KEY, AI_BASE_URL, AI_MODEL, IZZXD_API_KEY, LEGACY_ENABLED
 // ═══════════════════════════════════════════════════════════
 import path from 'path'
 import { fileURLToPath } from 'url'
@@ -159,7 +159,7 @@ const config = {
   // ── 9. KUNCI API & KREDENSIAL ───────────────────────────
   // 9a. Kunci API fitur tambahan. Contoh: apiKeys: { firefly: 'xxx', cuki: 'xxx' }
   //     Fitur yang butuh kunci akan memberi tahu nama kuncinya saat dipakai.
-  apiKeys: apiKeyMap({ truescrape: env.TRUESCRAPE_API_KEY || '' }),
+  apiKeys: apiKeyMap({ truescrape: env.TRUESCRAPE_API_KEY || '', izzxd: env.IZZXD_API_KEY || '' }),
 
   // 9b. Dibaca plugin lama sebagai global.* (lihat lib/legacy.js). Ganti dengan milikmu sendiri.
   credentials: {
