@@ -17,7 +17,7 @@ module.exports = __vx.plugin("vxnew/downloader/stickertele", __meta, async funct
   const axios = require("axios")
 
   const botToken = () => String(global.botToken || global.telegramToken || "").trim()
-  const api = (token, method) => `https://api.telegram.org/bot${token}/${method}`
+  const api = (token, method) => \`https://api.telegram.org/bot\${token}/\${method}\`
 
   async function telegramCall(token, method, params) {
     const { data } = await axios.get(api(token, method), {
@@ -25,15 +25,15 @@ module.exports = __vx.plugin("vxnew/downloader/stickertele", __meta, async funct
       timeout: 20000,
       maxContentLength: 1024 * 1024
     })
-    if (!data?.ok) throw new Error(data?.description || `Telegram API gagal (${method})`)
+    if (!data?.ok) throw new Error(data?.description || \`Telegram API gagal (\${method})\`)
     return data.result
   }
 
   async function downloadSticker(token, fileId) {
     const file = await telegramCall(token, "getFile", { file_id: fileId })
     if (!file?.file_path) throw new Error("Lokasi file stiker tidak ditemukan")
-    if (/\\.tgs$/i.test(file.file_path)) return null
-    const url = `https://api.telegram.org/file/bot${token}/${file.file_path}`
+    if (/\.tgs$/i.test(file.file_path)) return null
+    const url = \`https://api.telegram.org/file/bot\${token}/\${file.file_path}\`
     const { data } = await axios.get(url, {
       responseType: "arraybuffer",
       timeout: 30000,
@@ -44,9 +44,9 @@ module.exports = __vx.plugin("vxnew/downloader/stickertele", __meta, async funct
 
   const handler = async (m, { conn, text, usedPrefix, command }) => {
     const input = String(text || "").trim()
-    if (!input) return m.reply(`Format: ${usedPrefix + command} https://t.me/addstickers/NAMA_PACK`)
+    if (!input) return m.reply(\`Format: \${usedPrefix + command} https://t.me/addstickers/NAMA_PACK\`)
 
-    const match = input.match(/^(?:https?:\\/\\/)?(?:www\\.)?(?:t\\.me|telegram\\.me)\\/addstickers\\/([A-Za-z0-9_]+)(?:[/?#].*)?$/i)
+    const match = input.match(/^(?:https?:\/\/)?(?:www\.)?(?:t\.me|telegram\.me)\/addstickers\/([A-Za-z0-9_]+)(?:[/?#].*)?$/i)
     if (!match) return m.reply("Link tidak valid. Gunakan link pack publik Telegram: https://t.me/addstickers/NAMA_PACK")
 
     const token = botToken()
@@ -83,16 +83,16 @@ module.exports = __vx.plugin("vxnew/downloader/stickertele", __meta, async funct
         packname: packName,
         publisher: global.botname || "DAFZZ BOT",
         author: global.botname || "DAFZZ BOT",
-        description: `Sticker pack Telegram: ${packName}`,
+        description: \`Sticker pack Telegram: \${packName}\`,
         emojis: ["✨"]
       })
 
       await m.react("✓").catch(() => {})
-      return m.reply(`✓ *Sticker Telegram berhasil dikirim sebagai sticker pack WhatsApp.*\\n\\n▸ Pack: ${packName}\\n▸ Berhasil diproses: ${buffers.length}\\n▸ Dilewati: ${skipped}\\n▸ Batas proses: 20 stiker pertama`)
+      return m.reply(\`✓ *Sticker Telegram berhasil dikirim sebagai sticker pack WhatsApp.*\n\n▸ Pack: \${packName}\n▸ Berhasil diproses: \${buffers.length}\n▸ Dilewati: \${skipped}\n▸ Batas proses: 20 stiker pertama\`)
     } catch (error) {
       console.error("[STICKERTELE]", error?.message || error)
       await m.react("✕").catch(() => {})
-      return m.reply(`✕ *Gagal mengambil sticker Telegram:* ${error?.message || "Terjadi kesalahan."}`)
+      return m.reply(\`✕ *Gagal mengambil sticker Telegram:* \${error?.message || "Terjadi kesalahan."}\`)
     }
   }
 
