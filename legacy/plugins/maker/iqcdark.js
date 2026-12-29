@@ -1,5 +1,5 @@
-// DAFZZ BOT — IQC Dark
-// Menggunakan black.jpg sebagai wallpaper/template, hanya area bubble chat yang dirender.
+// DAFZZ BOT — IQWA DARK
+// Render menggunakan sharp agar tidak bergantung pada native binding @napi-rs/canvas.
 const __vx = require("../../lib/adapter/e2.js")
 const __meta = {
   "command": ["iqwadark"],
@@ -13,63 +13,42 @@ const __meta = {
 }
 const __vdir = __dirname.split('\\\\').join('/')
 module.exports = __vx.plugin("vxnew/maker/iqcdark", __meta, async function () {
-  const __dirname = __vdir, __filename = __vdir + "/iqcdark.js"
-  const __vxExports = {}
+  const __dirname = __vdir
   const fs = require("node:fs")
   const path = require("node:path")
-  const { createCanvas, loadImage, GlobalFonts } = require("@napi-rs/canvas")
+  const sharp = require("sharp")
 
   const TEMPLATE_PATH = path.join(__dirname, "../../assets/iqcv2/black.jpg")
-  let templateCache = null
-  let fontsLoaded = false
+  const escapeXml = (value) => String(value).replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;"
+  })[char])
 
-  function loadFonts() {
-    if (fontsLoaded) return
-    const candidates = [
-      [path.join(__dirname, "../../assets/fonts/kalender/Inter-Regular.woff2"), "Inter"],
-      [path.join(__dirname, "../../assets/fonts/kalender/Inter-Medium.woff2"), "Inter"],
-      [path.join(__dirname, "../../data/Roboto_Medium.ttf"), "Roboto"]
-    ]
-    for (const [file, family] of candidates) {
-      if (fs.existsSync(file)) {
-        try { GlobalFonts.registerFromPath(file, family) } catch {}
-      }
-    }
-    fontsLoaded = true
-  }
-
-  function roundedRect(ctx, x, y, w, h, r) {
-    const radius = Math.min(r, w / 2, h / 2)
-    ctx.beginPath()
-    ctx.moveTo(x + radius, y)
-    ctx.arcTo(x + w, y, x + w, y + h, radius)
-    ctx.arcTo(x + w, y + h, x, y + h, radius)
-    ctx.arcTo(x, y + h, x, y, radius)
-    ctx.arcTo(x, y, x + w, y, radius)
-    ctx.closePath()
-  }
-
-  function wrapText(ctx, value, maxWidth) {
+  function wrapText(value, maxChars = 42) {
     const lines = []
-    for (const paragraph of String(value).replace(/\\r/g, "").split("\\n")) {
-      const words = paragraph.split(/\\s+/).filter(Boolean)
-      if (!words.length) { lines.push(""); continue }
+    for (const paragraph of String(value).replace(/\r/g, "").split("\n")) {
+      const words = paragraph.split(/\s+/).filter(Boolean)
+      if (!words.length) {
+        lines.push("")
+        continue
+      }
       let line = ""
       for (const word of words) {
         const candidate = line ? line + " " + word : word
-        if (ctx.measureText(candidate).width <= maxWidth) line = candidate
-        else {
-          if (line) lines.push(line)
-          if (ctx.measureText(word).width <= maxWidth) line = word
-          else {
-            line = ""
-            for (const char of [...word]) {
-              if (line && ctx.measureText(line + char).width > maxWidth) {
-                lines.push(line)
-                line = char
-              } else line += char
-            }
-          }
+        if ([...candidate].length <= maxChars) {
+          line = candidate
+          continue
+        }
+        if (line) lines.push(line)
+        if ([...word].length <= maxChars) {
+          line = word
+          continue
+        }
+        line = ""
+        for (const char of [...word]) {
+          if (line && [...line].length >= maxChars) {
+            lines.push(line)
+            line = char
+          } else line += char
         }
       }
       if (line) lines.push(line)
@@ -78,15 +57,10 @@ module.exports = __vx.plugin("vxnew/maker/iqcdark", __meta, async function () {
   }
 
   async function renderQuote(message, timeText) {
-    loadFonts()
-    if (!templateCache) {
-      if (!fs.existsSync(TEMPLATE_PATH)) throw new Error("Template black.jpg tidak ditemukan")
-      templateCache = await loadImage(TEMPLATE_PATH)
-    }
+    if (!fs.existsSync(TEMPLATE_PATH)) throw new Error("Template black.jpg tidak ditemukan")
 
-    const base = templateCache
-    // Koordinat crop mengikuti area bubble pada black.jpg (736 × 1600).
-    const scale = base.width / 736
+    const meta = await sharp(TEMPLATE_PATH).metadata()
+    const scale = meta.width / 736
     const cropX = Math.round(40 * scale)
     const cropY = Math.round(330 * scale)
     const outputWidth = Math.round(560 * scale)
@@ -96,73 +70,70 @@ module.exports = __vx.plugin("vxnew/maker/iqcdark", __meta, async function () {
     const padX = Math.round(20 * scale)
     const fontSize = Math.round(25 * scale)
     const lineHeight = Math.round(34 * scale)
-    const timeSize = Math.round(14 * scale)
-    const family = fontsLoaded ? "Inter" : "Arial"
-
-    const measureCanvas = createCanvas(2, 2)
-    const measure = measureCanvas.getContext("2d")
-    measure.font = "500 " + fontSize + "px " + family
-    const lines = wrapText(measure, message, bubbleWidth - padX * 2 - Math.round(12 * scale))
+    const lines = wrapText(message, Math.max(16, Math.floor(42 / scale)))
     const bubbleHeight = Math.round(18 * scale) + lines.length * lineHeight + Math.round(30 * scale)
-    const topPad = Math.round(22 * scale)
-    const bottomPad = Math.round(28 * scale)
-    const outputHeight = bubbleY + bubbleHeight + bottomPad
+    const outputHeight = bubbleY + bubbleHeight + Math.round(28 * scale)
+    const cropHeight = Math.min(outputHeight, meta.height - cropY)
 
-    const canvas = createCanvas(outputWidth, outputHeight)
-    const ctx = canvas.getContext("2d")
-
-    // Ambil wallpaper gelap dari black.jpg, tetapi jangan ikutkan reaction bar/menu.
-    ctx.drawImage(
-      base,
-      cropX, cropY, outputWidth, outputHeight,
-      0, 0, outputWidth, outputHeight
-    )
-
-    roundedRect(ctx, bubbleX, bubbleY, bubbleWidth, bubbleHeight, Math.round(32 * scale))
-    ctx.fillStyle = "#242525"
-    ctx.fill()
-
-    ctx.font = "500 " + fontSize + "px " + family
-    ctx.fillStyle = "#F4F4F5"
-    ctx.textAlign = "left"
-    ctx.textBaseline = "alphabetic"
-    let textY = bubbleY + topPad + fontSize
-    for (const line of lines) {
-      ctx.fillText(line, bubbleX + padX, textY)
-      textY += lineHeight
+    if (cropHeight <= 0 || cropX + outputWidth > meta.width) {
+      throw new Error("Ukuran template black.jpg tidak sesuai")
     }
 
-    ctx.font = "500 " + timeSize + "px " + family
-    ctx.fillStyle = "#A8A8AD"
-    ctx.textAlign = "right"
-    ctx.fillText(timeText, bubbleX + bubbleWidth - padX, bubbleY + bubbleHeight - Math.round(10 * scale))
+    const textNodes = lines.map((line, index) =>
+      '<text x="' + (bubbleX + padX) + '" y="' + (bubbleY + Math.round(22 * scale) + fontSize + index * lineHeight) +
+      '" font-family="Arial,sans-serif" font-size="' + fontSize +
+      '" font-weight="500" fill="#F4F4F5">' + escapeXml(line) + '</text>'
+    ).join("")
 
-    return await canvas.encode("png")
+    const svg = Buffer.from(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="' + outputWidth + '" height="' + outputHeight + '">' +
+      '<rect x="' + bubbleX + '" y="' + bubbleY + '" width="' + bubbleWidth + '" height="' + bubbleHeight +
+      '" rx="' + Math.round(32 * scale) + '" fill="#242525"/>' +
+      textNodes +
+      '<text x="' + (bubbleX + bubbleWidth - padX) + '" y="' + (bubbleY + bubbleHeight - Math.round(10 * scale)) +
+      '" text-anchor="end" font-family="Arial,sans-serif" font-size="' + Math.round(14 * scale) +
+      '" fill="#A8A8AD">' + escapeXml(timeText) + '</text></svg>'
+    )
+
+    let background = sharp(TEMPLATE_PATH).extract({
+      left: cropX, top: cropY, width: outputWidth, height: cropHeight
+    })
+    if (outputHeight > cropHeight) {
+      background = background.extend({
+        bottom: outputHeight - cropHeight,
+        background: { r: 25, g: 25, b: 25, alpha: 1 }
+      })
+    }
+
+    return await background
+      .composite([{ input: svg, left: 0, top: 0 }])
+      .png()
+      .toBuffer()
   }
 
   const handler = async (m, { conn, text, usedPrefix, command }) => {
     const targetText = String(text || (m.quoted && (m.quoted.text || m.quoted.caption)) || "").trim()
     if (!targetText) {
       return m.reply(
-        "*IQC DARK*\\n\\n" +
-        "Ketik: " + (usedPrefix || ".") + command + " <teks>\\n" +
+        "*IQWA DARK*\n\n" +
+        "Ketik: " + (usedPrefix || ".") + command + " <teks>\n" +
         "Atau reply pesan teks lalu ketik " + (usedPrefix || ".") + command
       )
     }
     if (targetText.length > 1200) return m.reply("Teks terlalu panjang. Maksimal 1200 karakter.")
+
     try {
       await conn.sendMessage(m.chat, { react: { text: "⏳", key: m.key } })
       const timeText = new Intl.DateTimeFormat("id-ID", {
         timeZone: "Asia/Jakarta", hour: "2-digit", minute: "2-digit", hour12: false
       }).format(new Date()).replace(":", ".")
       const image = await renderQuote(targetText, timeText)
-      // Kirim sebagai gambar langsung, tanpa caption tambahan.
       await conn.sendMessage(m.chat, { image, mimetype: "image/png" }, { quoted: m })
       await conn.sendMessage(m.chat, { react: { text: "✓", key: m.key } })
     } catch (error) {
-      console.error("[IQCDARK ERROR]", error)
+      console.error("[IQWADARK ERROR]", error)
       await conn.sendMessage(m.chat, { react: { text: "✕", key: m.key } }).catch(() => null)
-      return m.reply("Gagal membuat IQC Dark: " + (error.message || "Terjadi kesalahan."))
+      return m.reply("Gagal membuat IQWA Dark: " + (error.message || "Terjadi kesalahan."))
     }
   }
 
@@ -170,6 +141,6 @@ module.exports = __vx.plugin("vxnew/maker/iqcdark", __meta, async function () {
   handler.tags = ["maker"]
   handler.command = /^iqwadark$/i
   handler.limit = true
-  Object.defineProperty(__vxExports, "default", { enumerable: true, get: () => handler })
-  return __vxExports
+  Object.defineProperty({}, "unused", { value: true })
+  return { default: handler }
 })
