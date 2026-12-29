@@ -93,42 +93,48 @@ module.exports = __vx.plugin("tts/ttsai", __meta, async function () {
     await m.reply(`[mic] Membuat suara *${model}* ...`)
   
     try {
-      let api = `https://api-faa.my.id/faa/tts-legkap?text=${encodeURIComponent(message)}`
-      let res = await fetch(api)
-      let json = await res.json()
-  
-      if (!json?.result) throw 'Gagal ambil list suara.'
-  
-      // FIX: trim & case-insensitive
-      let selected = json.result.find(v => 
-        String(v.model).trim().toLowerCase() === AvailableVoices[model].toLowerCase()
-        && v.url
-      )
-  
-      if (!selected)
-        return m.reply(`✕ Suara *${model}* tidak tersedia.`)
-  
-      let audioRes = await fetch(selected.url)
-      let wav = Buffer.from(await audioRes.arrayBuffer())
-  
-      let input = `./tmp_${model}.wav`
-      let output = `./tmp_${model}.opus`
-  
-      writeFileSync(input, wav)
-  
-      await exec(`ffmpeg -y -i ${input} -c:a libopus -b:a 64k ${output}`)
-  
-      let opus = readFileSync(output)
-  
-      await conn.sendMessage(m.chat, {
-        audio: opus,
-        mimetype: 'audio/ogg; codecs=opus',
-        ptt: true,
-        caption: `[mic] *${selected.voice_name || model}*`
-      }, { quoted: m })
-  
-      unlinkSync(input)
-      unlinkSync(output)
+      // Gunakan endpoint TTS yang juga dipakai command TTS Goku/Elon/Nahida.
+      // Endpoint api-faa lama mengembalikan halaman HTML, bukan JSON.
+      const api = `https://api.emiliabot.my.id/tools/text-to-speech?text=${encodeURIComponent(message)}`
+      const res = await fetch(api)
+      if (!res.ok) throw new Error(`Provider TTS HTTP ${res.status}`)
+      const contentType = res.headers?.get?.('content-type') || ''
+      if (contentType && !contentType.includes('json')) {
+        const body = (await res.text()).slice(0, 180)
+        throw new Error(`Provider TTS tidak mengirim JSON: ${body}`)
+      }
+      const json = await res.json()
+      const voiceKey = AvailableVoices[model]
+      const voice = json?.result?.find(v => v?.[voiceKey] && !v?.error)
+      const audioUrl = voice?.[voiceKey]
+      if (!audioUrl) throw new Error(`Suara ${model} tidak tersedia dari provider.`)
+
+      const audioRes = await fetch(audioUrl)
+      if (!audioRes.ok) throw new Error(`Gagal mengambil audio TTS (HTTP ${audioRes.status})`)
+      const wav = Buffer.from(await audioRes.arrayBuffer())
+      if (!wav.length) throw new Error('Provider TTS mengirim audio kosong.')
+
+      const fs = require('fs')
+      const path = require('path')
+      const tempDir = path.join(process.cwd(), 'temp')
+      require('fs').mkdirSync(tempDir, { recursive: true })
+      const input = path.join(tempDir, `tts_${model}_${Date.now()}.wav`)
+      const output = path.join(tempDir, `tts_${model}_${Date.now()}.opus`)
+      try {
+        writeFileSync(input, wav)
+        await exec(`ffmpeg -y -i "${input}" -c:a libopus -b:a 64k "${output}"`)
+        const opus = readFileSync(output)
+        await conn.sendMessage(m.chat, {
+          audio: opus,
+          mimetype: 'audio/ogg; codecs=opus',
+          ptt: true,
+          caption: `[mic] *${voice.voice_name || model}*`
+        }, { quoted: m })
+      } finally {
+        for (const file of [input, output]) {
+          try { unlinkSync(file) } catch {}
+        }
+      }
   
     } catch (e) {
       console.error(e)
