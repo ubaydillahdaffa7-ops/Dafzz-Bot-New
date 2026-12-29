@@ -1,114 +1,58 @@
-// ai/img2video-v2 — fitur tambahan (plugins.zip), disesuaikan untuk DAFZZ BOT
+// ai/img2video-v2 — Wan 2.2 image-to-video melalui public NiftyVid Space
 const __vx = require("../../lib/adapter/e2.js")
 const __meta = {
-  "command": [
-    "img2video-v2",
-    "img2videov2",
-    "i2v-v2",
-    "i2vv2"
-  ],
+  "command": ["img2video-v2", "img2videov2", "i2v-v2", "i2vv2"],
   "category": "ai",
   "owner": false,
   "group": false,
   "admin": false,
   "botAdmin": false,
-  "desc": "Fitur img2video-v2",
-  "usage": ".img2video-v2 <prompt>"
+  "desc": "Animasi gambar Wan 2.2 (preset v2)",
+  "usage": ".img2video-v2 <prompt> (reply gambar)"
 }
 const __vdir = __dirname.split('\\').join('/')
 module.exports = __vx.plugin("vxnew/ai/img2video-v2", __meta, async function () {
   const __dirname = __vdir, __filename = __vdir + "/img2video-v2.js"
-  const __vxDef = (m) => (m && m.__esModule ? m.default : m);
-  const __vxImp = async (m) => { const r = require(m); return r && r.__esModule ? r : Object.assign({ default: r }, r) };
-  const __vxExports = {};
-  const axios = __vxDef(require("axios"));
-  const FormData = __vxDef(require("form-data"));
-  
-  let isProcessing = {};
+  const { generateWan22ImageVideo } = require("../../lib/public-video.js");
+
   let handler = async (m, { conn, text, usedPrefix, command }) => {
-    let q = m.quoted ? m.quoted : m;
-    let mime = (q.msg || q).mimetype || '';
-    if (!/image/.test(mime)) {
-      return m.reply(`[!] Kirim/reply sebuah gambar dengan caption:\n${usedPrefix + command} <prompt animasi>\n\nContoh:\n${usedPrefix + command} make camera zoom in smoothly --filter cyberpunk`);
+    const q = m.quoted ? m.quoted : m;
+    const mime = q?.msg?.mimetype || q?.mimetype || "";
+    if (!/^image\//i.test(mime)) {
+      return m.reply("[!] Kirim atau reply gambar dengan prompt animasi.\nContoh: " + usedPrefix + command + " camera slowly pans left, cinematic lighting");
     }
-    
-    const API_KEY = global.apikey?.vxapi;
-    if (!API_KEY || API_KEY === "MASUKAN_API_KEY_KAMU_DISINI") {
-      return m.reply("✕ API Key DAFZZ BOT API belum dikonfigurasi di config.js!");
-    }
-    
-    if (isProcessing[m.sender]) {
-      return m.reply('[wait] Kamu masih memiliki antrean Img2Video V2 yang sedang diproses. Mohon tunggu!');
-    }
-    
+    if (!text?.trim()) return m.reply("[!] Prompt gerakan dibutuhkan.");
+
     try {
-      isProcessing[m.sender] = true;
-      await conn.sendMessage(m.chat, { react: { text: "[wait]", key: m.key } });
-      
-      let imageBuffer = await q.download();
-      if (!imageBuffer) throw new Error("Gagal mengunduh gambar.");
-      
-      m.reply("[video] Sedang memproses animasi video dengan AI Wan2.2 & SVD... Mohon tunggu (estimasi 30-90 detik).");
-      
-      let filter = 'none';
-      let promptText = text || 'smooth cinematic motion, high quality';
-      if (text && text.includes('--filter')) {
-        const parts = text.split('--filter');
-        promptText = parts[0].trim();
-        filter = parts[1].trim().split(' ')[0] || 'none';
-      }
-      
-      let formData = new FormData();
-      formData.append('file', imageBuffer, {
-        filename: `image_${Date.now()}.jpg`,
-        contentType: 'image/jpeg'
+      await conn.sendMessage(m.chat, { react: { text: "⏳", key: m.key } }).catch(() => {});
+      await m.reply("🎬 *Wan 2.2 V2 sedang memproses gambar...*\nModel berjalan pada GPU publik bersama; tunggu antrean selesai.");
+      const imageBuffer = await q.download();
+      if (!imageBuffer?.length) throw new Error("Gagal mengunduh gambar.");
+      const videoUrl = await generateWan22ImageVideo({
+        imageBuffer,
+        prompt: text.trim(),
+        mimeType: mime,
+        filename: "dafzz-v2-" + Date.now() + ".jpg",
+        durationSeconds: 4,
+        steps: 8
       });
-      
-      const url = `${global.web}/api/ai/img2video-v2?apikey=${API_KEY}&prompt=${encodeURIComponent(promptText)}&filter=${encodeURIComponent(filter)}`;
-      const response = await axios.post(url, formData, {
-        headers: formData.getHeaders(),
-        timeout: 180000
-      });
-      
-      const data = response.data;
-      if (!data.status) {
-        throw new Error(data.error || data.detail || data.message || "Gagal memproses video.");
-      }
-      
-      let videoUrl = data.result?.video_url || data.result?.video || data.result?.url || data.data?.video_url || data.data?.video || data.data?.url || data.video_url || data.result || data.data;
-      if (typeof videoUrl === 'object' && videoUrl !== null) {
-        videoUrl = videoUrl.video_url || videoUrl.url || videoUrl.video || JSON.stringify(videoUrl);
-      }
-      
-      if (typeof videoUrl === 'string' && videoUrl.startsWith('http')) {
-        await conn.sendMessage(m.chat, {
-          video: { url: videoUrl },
-          caption: `[video] *Img2Video V2 (Wan2.2)*\n\n[txt] *Prompt:* ${promptText}\n[img] *Filter:* ${filter}\n[waktu] *Waktu:* ${data.result?.execution_time || data.data?.execution_time || 'Selesai'}`
-        }, { quoted: m }).catch(e => m.reply("Gagal mengirim media, ini linknya: " + videoUrl));
-        await conn.sendMessage(m.chat, { react: { text: "✓", key: m.key } });
-      } else {
-        throw new Error("Format URL video tidak valid dari server.");
-      }
+      await conn.sendMessage(m.chat, {
+        video: { url: videoUrl },
+        mimetype: "video/mp4",
+        caption: "✓ *IMG2VIDEO V2 — WAN 2.2*\n\n*Prompt:* " + text.trim()
+      }, { quoted: m });
+      await conn.sendMessage(m.chat, { react: { text: "✓", key: m.key } }).catch(() => {});
     } catch (e) {
-      console.error('Img2Video V2 Error:', e);
-      await conn.sendMessage(m.chat, { react: { text: "✕", key: m.key } });
-      m.reply(`✕ Error: ${e.response?.data?.error || e.message || "Gagal memproses video."}`);
-    } finally {
-      delete isProcessing[m.sender];
+      console.error("[Wan2.2 Img2Video V2]", e);
+      await conn.sendMessage(m.chat, { react: { text: "✕", key: m.key } }).catch(() => {});
+      await m.reply("✕ *Wan 2.2 V2:* " + (e.message || "Gagal membuat video."));
     }
   };
-  
+
   handler.help = ["img2video-v2 <prompt>", "i2v-v2 <prompt>"];
   handler.premium = true;
   handler.command = ["img2video-v2", "img2videov2", "i2v-v2", "i2vv2"];
   handler.tags = ["ai"];
   handler.limit = 5;
-  
-  
-  
-  const __vxDefault = handler
-
-  Object.defineProperty(__vxExports, "default", { enumerable: true, get: () => __vxDefault });
-  for (const k of ['before', 'all']) { if (typeof __vxExports[k] === 'function' && typeof __vxDefault === 'function' && !__vxDefault[k]) __vxDefault[k] = __vxExports[k] }
-  return __vxExports
+  return handler;
 })
