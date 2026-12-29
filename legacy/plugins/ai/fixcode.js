@@ -1,6 +1,6 @@
 // ai/fixcode — fitur tambahan (plugins.zip), disesuaikan untuk DAFZZ BOT
 const __vx = require("../../lib/adapter/e2.js")
-const openRouterChat = require("../../lib/openrouter.js")
+const groqChat = require("../../lib/groq.js")
 const __meta = {
   "command": [
     "fixcode",
@@ -11,7 +11,7 @@ const __meta = {
   "group": false,
   "admin": false,
   "botAdmin": false,
-  "desc": "Perbaiki kode menggunakan OpenRouter",
+  "desc": "Perbaiki kode menggunakan Groq",
   "usage": ".fixcode <kode>"
 }
 const __vdir = __dirname.split('\\').join('/')
@@ -28,7 +28,7 @@ module.exports = __vx.plugin("vxnew/ai/fixcode", __meta, async function () {
       
       await conn.sendMessage(m.chat, { react: { text: "[wait]", key: m.key } });
       
-      const resultText = await openRouterChat(codeText, { systemPrompt: "Kamu adalah senior software engineer. Perbaiki kode yang diberikan, pertahankan tujuan dan perilaku aslinya, lalu jelaskan perubahan penting secara singkat. Sajikan kode hasil perbaikan dalam code fence." });
+      const resultText = await groqChat(codeText, { systemPrompt: "Kamu adalah senior software engineer. Perbaiki kode yang diberikan, pertahankan tujuan dan perilaku aslinya, lalu jelaskan perubahan penting secara singkat. Sajikan kode hasil perbaikan dalam code fence." });
       
       await m.reply(String(resultText).trim());
       await conn.sendMessage(m.chat, { react: { text: "✓", key: m.key } });
