@@ -1,70 +1,87 @@
-// maker/lobbyff — fitur tambahan (plugins.zip), disesuaikan untuk DAFZZ BOT
+// maker/lobbyff — generator lokal memakai package fake-ff yang sudah digunakan oleh .fakeff
 const __vx = require("../../lib/adapter/e2.js")
 const __meta = {
-  "command": [
-    "lobbyff"
-  ],
+  "command": ["lobbyff"],
   "category": "maker",
   "owner": false,
   "group": false,
   "admin": false,
   "botAdmin": false,
-  "desc": "Fitur lobbyff",
-  "usage": ".lobbyff <nama>"
+  "desc": "Membuat gambar Free Fire lobby secara lokal",
+  "usage": ".lobbyff <nama>|<lobby 1-30>"
 }
 const __vdir = __dirname.split('\\').join('/')
 module.exports = __vx.plugin("vxnew/maker/lobbyff", __meta, async function () {
-  const __dirname = __vdir, __filename = __vdir + "/lobbyff.js"
-  const __vxDef = (m) => (m && m.__esModule ? m.default : m);
-  const __vxImp = async (m) => { const r = require(m); return r && r.__esModule ? r : Object.assign({ default: r }, r) };
-  const __vxExports = {};
-  const fetch = __vxDef(require("../../lib/newlib/fetch.js"));
-  
-  let handler = async (m, { conn, text, usedPrefix, command }) => {
-      try {
-          const API_KEY = global.apikey?.vxapi;
-          if (!API_KEY || API_KEY === "MASUKAN_API_KEY_KAMU_DISINI") {
-              return m.reply("✕ API Key DAFZZ BOT API belum dikonfigurasi di config.js!");
-          }
-  
-          if (!text) {
-              return m.reply(`[game] *Fake Lobby Free Fire*\n\nCara penggunaan:\n${usedPrefix + command} <nama>\n\nContoh:\n${usedPrefix + command} DAFZZ BOT`);
-          }
-  
-          await conn.sendMessage(m.chat, { react: { text: "[wait]", key: m.key } });
-  
-          const apiUrl = `${global.web}/api/maker/fakelobbyff?apikey=${global.apikey?.vxapi}&nama=${encodeURIComponent(text.trim())}`;
-  
-          const response = await fetch(apiUrl);
-          if (!response.ok) {
-              let errJson = await response.json().catch(() => ({}));
-              throw new Error(errJson.error || errJson.message || `Status HTTP ${response.status}`);
-          }
-  
-          const buffer = await response.arrayBuffer();
-          if (response.headers.get('content-type')?.includes('application/json')) {
-              let errJson = JSON.parse(Buffer.from(buffer).toString());
-              throw new Error(errJson.error || errJson.message || 'Gagal membuat fake lobby');
-          }
-  
-          await conn.sendFile(m.chat, Buffer.from(buffer), 'lobbyff.jpg', `[game] *Fake Lobby Free Fire*\n\n[user] Nama: ${text}\n✦ Request by: ${m.pushName || 'User'}`, m);
-          await conn.sendMessage(m.chat, { react: { text: "✓", key: m.key } });
-  
-      } catch (e) {
-          console.error('LobbyFF Error:', e);
-          await conn.sendMessage(m.chat, { react: { text: "✕", key: m.key } });
-          m.reply(`✕ Gagal membuat fake lobby: ${e.message || e}`);
-      }
-  };
-  
-  handler.help = ['lobbyff <nama>'];
-  handler.tags = ['maker'];
-  handler.command = /^(lobbyff)$/i;
-  handler.limit = true;
-  
-  const __vxDefault = handler
+  const generateFFModule = require("fake-ff")
+  const generateFF = generateFFModule.default || generateFFModule
+  const fs = require("fs")
+  const path = require("path")
 
-  Object.defineProperty(__vxExports, "default", { enumerable: true, get: () => __vxDefault });
-  for (const k of ['before', 'all']) { if (typeof __vxExports[k] === 'function' && typeof __vxDefault === 'function' && !__vxDefault[k]) __vxDefault[k] = __vxExports[k] }
-  return __vxExports
+  let handler = async (m, { conn, text, usedPrefix, command }) => {
+    const input = String(text || "").trim()
+    if (!input) {
+      return m.reply(
+        `[game] *FAKE LOBBY FREE FIRE*\n\n` +
+        `Cara penggunaan:\n${usedPrefix + command} <nama>|<lobby 1-30>\n\n` +
+        `Contoh:\n${usedPrefix + command} DAFZZ BOT|3\n\n` +
+        `Lobby dikosongkan = dipilih secara acak.`
+      )
+    }
+
+    const [nameInput, lobbyInput] = input.split("|")
+    const nama = (nameInput || "").trim()
+    const lobby = lobbyInput && lobbyInput.trim()
+      ? Number.parseInt(lobbyInput.trim(), 10)
+      : Math.floor(Math.random() * 30) + 1
+
+    if (!nama) return m.reply("✕ Nama tidak boleh kosong.")
+    if (!Number.isInteger(lobby) || lobby < 1 || lobby > 30) {
+      return m.reply("✕ Lobby harus berupa angka 1 sampai 30.")
+    }
+
+    let generatedPath = null
+    await conn.sendMessage(m.chat, { react: { text: "[wait]", key: m.key } }).catch(() => null)
+
+    try {
+      const result = await generateFF({ username: nama, lobby })
+      if (!result || !result.result) throw new Error("Generator tidak mengembalikan file gambar.")
+
+      generatedPath = path.resolve(result.result)
+      if (!fs.existsSync(generatedPath)) throw new Error("File hasil render tidak ditemukan.")
+
+      const buffer = fs.readFileSync(generatedPath)
+      if (!buffer.length) throw new Error("File hasil render kosong.")
+
+      await conn.sendMessage(m.chat, {
+        image: buffer,
+        caption:
+          `*— FAKE FF LOBBY —*\n\n` +
+          `❀ Username : ${nama}\n` +
+          `❀ Lobby ID : #${lobby}\n\n` +
+          `✦ Generated locally by DAFZZ BOT`
+      }, { quoted: m })
+
+      await conn.sendMessage(m.chat, { react: { text: "✓", key: m.key } }).catch(() => null)
+    } catch (e) {
+      console.error("[LOBBYFF LOCAL ERROR]", e)
+      await conn.sendMessage(m.chat, { react: { text: "✕", key: m.key } }).catch(() => null)
+      return m.reply(`✕ Gagal membuat fake lobby lokal: ${e.message || e}`)
+    } finally {
+      if (generatedPath && fs.existsSync(generatedPath)) {
+        try { fs.unlinkSync(generatedPath) } catch {}
+        const generatedDir = path.dirname(generatedPath)
+        try {
+          if (fs.existsSync(generatedDir) && fs.readdirSync(generatedDir).length === 0) {
+            fs.rmdirSync(generatedDir)
+          }
+        } catch {}
+      }
+    }
+  }
+
+  handler.help = ["lobbyff <nama>|<lobby>"]
+  handler.tags = ["maker"]
+  handler.command = /^lobbyff$/i
+  handler.limit = true
+  return handler
 })
