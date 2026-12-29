@@ -106,13 +106,28 @@ module.exports = __vx.plugin("vxnew/tools/removewm", __meta, async function () {
       const meta = await sharp(base).metadata()
       if (!meta.width || !meta.height) throw new Error("Dimensi gambar tidak valid.")
 
-      const resized = await sharp(base).removeAlpha().resize(512, 512, { fit: "fill" }).raw().toBuffer()
+      const scale = Math.min(512 / meta.width, 512 / meta.height)
+      const scaledWidth = Math.max(1, Math.round(meta.width * scale))
+      const scaledHeight = Math.max(1, Math.round(meta.height * scale))
+      const offsetX = Math.floor((512 - scaledWidth) / 2)
+      const offsetY = Math.floor((512 - scaledHeight) / 2)
+      const resized = await sharp(base).removeAlpha()
+        .resize(scaledWidth, scaledHeight, { fit: "fill" })
+        .extend({
+          left: offsetX,
+          right: 512 - scaledWidth - offsetX,
+          top: offsetY,
+          bottom: 512 - scaledHeight - offsetY,
+          background: { r: 255, g: 255, b: 255 }
+        })
+        .raw()
+        .toBuffer()
       const imageTensor = new Float32Array(3 * 512 * 512)
       const maskTensor = new Float32Array(512 * 512)
-      const x0 = Math.floor(mask.x / 100 * 512)
-      const y0 = Math.floor(mask.y / 100 * 512)
-      const x1 = Math.max(x0 + 1, Math.ceil((mask.x + mask.width) / 100 * 512))
-      const y1 = Math.max(y0 + 1, Math.ceil((mask.y + mask.height) / 100 * 512))
+      const x0 = offsetX + Math.floor(mask.x / 100 * scaledWidth)
+      const y0 = offsetY + Math.floor(mask.y / 100 * scaledHeight)
+      const x1 = Math.max(x0 + 1, offsetX + Math.ceil((mask.x + mask.width) / 100 * scaledWidth))
+      const y1 = Math.max(y0 + 1, offsetY + Math.ceil((mask.y + mask.height) / 100 * scaledHeight))
 
       for (let y = 0; y < 512; y++) {
         for (let x = 0; x < 512; x++) {
@@ -143,10 +158,14 @@ module.exports = __vx.plugin("vxnew/tools/removewm", __meta, async function () {
       }
 
       const overlay = await sharp(rgba, { raw: { width: 512, height: 512, channels: 4 } })
+        .extract({ left: offsetX, top: offsetY, width: scaledWidth, height: scaledHeight })
         .resize(meta.width, meta.height, { fit: "fill" })
         .png()
         .toBuffer()
-      const output = await sharp(base).composite([{ input: overlay }]).jpeg({ quality: 90 }).toBuffer()
+      const output = await sharp(base).flatten({ background: "#ffffff" })
+        .composite([{ input: overlay }])
+        .jpeg({ quality: 90 })
+        .toBuffer()
 
       await conn.sendMessage(m.chat, {
         image: output,
