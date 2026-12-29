@@ -1,81 +1,59 @@
-// ai/nanobanana2 — fitur tambahan (plugins.zip), disesuaikan untuk DAFZZ BOT
+// ai/nanobanana2 — pemrosesan gambar lokal menggunakan Sharp (bukan generasi AI)
 const __vx = require("../../lib/adapter/e2.js")
 const __meta = {
-  "command": [
-    "nanobanana2"
-  ],
+  "command": ["nanobanana2"],
   "category": "ai",
   "owner": false,
   "group": false,
   "admin": false,
   "botAdmin": false,
-  "desc": "Fitur nanobanana2",
-  "usage": ".nanobanana2 <prompt/reply image>"
+  "desc": "Enhance gambar lokal menggunakan Sharp",
+  "usage": ".nanobanana2 (reply/kirim gambar)"
 }
-const __vdir = __dirname.split('\\').join('/')
+const __vdir = __dirname.split('\\\\').join('/')
 module.exports = __vx.plugin("vxnew/ai/nanobanana2", __meta, async function () {
   const __dirname = __vdir, __filename = __vdir + "/nanobanana2.js"
   const __vxDef = (m) => (m && m.__esModule ? m.default : m);
-  const __vxImp = async (m) => { const r = require(m); return r && r.__esModule ? r : Object.assign({ default: r }, r) };
   const __vxExports = {};
-  const uploadImage = __vxDef(require("../../lib/newlib/upload.js"));
-  
-  let handler = async (m, { conn, usedPrefix, command, text }) => {
+  const sharp = __vxDef(require("sharp"));
+
+  let handler = async (m, { conn }) => {
+    const q = m.quoted ? m.quoted : m;
+    const mime = q?.msg?.mimetype || q?.mimetype || "";
+    if (!/^image\\//i.test(mime)) {
+      return m.reply("Kirim atau reply sebuah gambar, lalu jalankan *.nanobanana2*.");
+    }
+
     try {
-      const q = m.quoted ? m.quoted : m;
-      const mime = q?.msg?.mimetype || q?.mimetype || "";
-      let imgUrl = "";
-      let prompt = text ? text.trim() : "";
-      
-      if (/image/.test(mime)) {
-        await conn.sendMessage(m.chat, { react: { text: "[wait]", key: m.key } });
-        const media = await q.download();
-        imgUrl = await uploadImage(media);
-      }
-      
-      if (!prompt) return m.reply(`[!] Masukkan prompt editan Nano Banana 2!\nContoh: ${usedPrefix + command} futuristic cyberpunk girl`);
-      
-      if (!m.quoted || !/image/.test(mime)) {
-        await conn.sendMessage(m.chat, { react: { text: "[wait]", key: m.key } });
-      }
-      
-      const apiUrl = `${global.web}/api/ai/nanobanana2?apikey=${global.apikey?.vxapi}&url=${encodeURIComponent(imgUrl)}&prompt=${encodeURIComponent(prompt)}`;
-      const response = await fetch(apiUrl);
-      const json = await response.json();
-      
-      let resultUrl = json.data?.image || json.data?.url || json.data?.image_url || json.result?.image || json.result?.url || json.data || json.result;
-      if (Array.isArray(resultUrl)) resultUrl = resultUrl[0];
-      if (typeof resultUrl === 'object' && resultUrl !== null) {
-        resultUrl = resultUrl.url || resultUrl.image || JSON.stringify(resultUrl);
-      }
-      
-      if (json.status && typeof resultUrl === 'string' && resultUrl.startsWith('http')) {
-        await conn.sendMessage(m.chat, {
-          image: { url: resultUrl },
-          caption: `✓ *Nano Banana 2 Success!*\n[txt] *Prompt:* ${prompt}`
-        }, { quoted: m }).catch(e => m.reply("Gagal mengirim media, ini linknya: " + resultUrl));
-        await conn.sendMessage(m.chat, { react: { text: "✓", key: m.key } });
-      } else {
-        throw new Error(json.error || json.message || "Gagal memproses gambar");
-      }
+      await conn.sendMessage(m.chat, { react: { text: "⏳", key: m.key } }).catch(() => {});
+      const input = await q.download();
+      if (!input?.length) throw new Error("Gagal mengunduh gambar.");
+      if (input.length > 15 * 1024 * 1024) throw new Error("Ukuran gambar maksimal 15 MB.");
+
+      const output = await sharp(input, { failOn: "none" })
+        .rotate()
+        .resize({ width: 2048, height: 2048, fit: "inside", withoutEnlargement: true })
+        .sharpen({ sigma: 1.1 })
+        .png()
+        .toBuffer();
+
+      await conn.sendMessage(m.chat, {
+        image: output,
+        mimetype: "image/png",
+        caption: "✓ *LOCAL IMAGE ENHANCEMENT — SHARP*\\n\\nGambar diputar sesuai metadata, dipertajam, dan disimpan sebagai PNG. Ini pemrosesan lokal, bukan generasi/editing AI berbasis prompt."
+      }, { quoted: m });
+      await conn.sendMessage(m.chat, { react: { text: "✓", key: m.key } }).catch(() => {});
     } catch (e) {
-      console.error(e);
-      await conn.sendMessage(m.chat, { react: { text: "✕", key: m.key } });
-      m.reply("✕ Error: " + (e.message || e));
+      console.error("[NanoBanana2/Sharp]", e);
+      await conn.sendMessage(m.chat, { react: { text: "✕", key: m.key } }).catch(() => {});
+      await m.reply("✕ *Sharp:* " + (e.message || "Gagal memproses gambar."));
     }
   };
-  
-  handler.help = ["nanobanana2 <prompt/reply image>"];
+
+  handler.help = ["nanobanana2 (reply gambar)"];
   handler.premium = true;
   handler.command = ["nanobanana2"];
   handler.tags = ["ai"];
   handler.limit = 1;
-  
-  
-  
-  const __vxDefault = handler
-
-  Object.defineProperty(__vxExports, "default", { enumerable: true, get: () => __vxDefault });
-  for (const k of ['before', 'all']) { if (typeof __vxExports[k] === 'function' && typeof __vxDefault === 'function' && !__vxDefault[k]) __vxDefault[k] = __vxExports[k] }
-  return __vxExports
+  return handler;
 })
