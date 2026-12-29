@@ -10,15 +10,11 @@ const __meta = {
   "desc": "Membuat QR Code dari teks, opsional memakai foto sebagai logo tengah",
   "usage": ".photoqr <teks> (reply foto untuk menjadikannya logo QR)"
 }
-const __vdir = __dirname.split('\\\\').join('/')
+const __vdir = __dirname.split('\\').join('/')
 module.exports = __vx.plugin("vxnew/maker/photoqr", __meta, async function () {
   const __dirname = __vdir, __filename = __vdir + "/photoqr.js"
   const QRCode = require("qrcode")
   const sharp = require("sharp")
-
-  const escapeXml = (value) => String(value).replace(/[&<>"']/g, (c) => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;'
-  })[c])
 
   let handler = async (m, { conn, text, usedPrefix, command }) => {
     const payload = String(text || '').trim()
