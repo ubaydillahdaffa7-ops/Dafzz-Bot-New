@@ -10,7 +10,7 @@ import axios from 'axios'
 const API_URL = 'https://api.izzxd.com/api/whatsapp/reactch'
 const POST_RE = /^https?:\/\/(?:www\.)?whatsapp\.com\/channel\/[\w-]+\/\d+(?:[/?#].*)?$/i
 
-let handler = async (m, { text, prefix, reply, config }) => {
+let handler = async (m, { text, prefix, reply }) => {
     const p = prefix || '.'
     const input = String(text || '').trim()
     const match = input.match(/^(https?:\/\/\S+)\s+(\S+)$/)
