@@ -1,9 +1,9 @@
 // tts/ttsai — satu file: metadata + kode fitur (gabungan dari engine7/plugins/tts/ttsai.js)
 const __vx = require("../../lib/adapter/e7.js")
 const __meta = {
-  "name": "ttsvoice",
+  "name": "tts",
   "command": [
-    "ttsvoice"
+    "tts"
   ],
   "category": "audio",
   "desc": "Imported from DAFZZ BOT V4.6",
@@ -48,31 +48,31 @@ module.exports = __vx.plugin("tts/ttsai", __meta, async function () {
   };
 
   const pluginConfig = {
-    name: "ttsvoice", alias: [], category: "tts",
+    name: "tts", alias: [], category: "tts",
     description: "Text-to-speech Google dengan pilihan bahasa",
-    usage: ".ttsvoice [kode_bahasa] <teks>",
-    example: ".ttsvoice ja Konnichiwa!",
+    usage: ".tts [kode_bahasa] <teks>",
+    example: ".tts ja Konnichiwa!",
     isOwner: false, isPremium: false, isGroup: false, isPrivate: false,
     cooldown: 3, energi: 1, isEnabled: true
   };
 
   function getHelp(prefix, command) {
-    const cmd = prefix + (command || "ttsvoice");
+    const cmd = prefix + (command || "tts");
     return (
-      "[mic] *ᴛᴇxᴛ ᴛᴏ sᴘᴇᴇᴄʜ — ɢᴏᴏɢʟᴇ*\n\n" +
+      "⌜ ᴛᴇxᴛ ᴛᴏ ꜱᴘᴇᴇᴄʜ — ɢᴏᴏɢʟᴇ ⌟\n\n" +
       "Ubah teks menjadi audio menggunakan pengucapan bahasa Google TTS.\n" +
       "Jika kode bahasa tidak ditulis, bot otomatis memakai bahasa Indonesia.\n\n" +
-      "*Cara penggunaan:*\n" +
+      "> ⌜ ᴘᴇɴɢɢᴜɴᴀᴀɴ ⌟\n" +
       "> " + cmd + " <teks>\n" +
       "> " + cmd + " <kode_bahasa> <teks>\n\n" +
-      "*Contoh:*\n" +
+      "> ⌜ ᴄᴏɴᴛᴏʜ ⌟\n" +
       "> " + cmd + " Halo, apa kabar?\n" +
       "> " + cmd + " ja Konnichiwa, ogenki desu ka?\n" +
       "> " + cmd + " en Hello, how are you?\n" +
       "> " + cmd + " ko Annyeonghaseyo!\n\n" +
-      "*Kode bahasa tersedia:*\n" +
+      "> ⌜ ᴋᴏᴅᴇ ʙᴀʜᴀꜱᴀ ⌟\n" +
       Object.entries(LANGUAGES).map(([code, lang]) => "> " + code + " = " + lang.name).join("\n") +
-      "\n\nCatatan: kode bahasa mengubah bahasa dan pengucapan, bukan memilih karakter atau meniru suara orang tertentu."
+      "\n\n> ◦ ᴄᴀᴛᴀᴛᴀɴ : kode bahasa mengubah bahasa dan pengucapan, bukan memilih karakter atau meniru suara orang tertentu."
     );
   }
 
