@@ -18,7 +18,7 @@ module.exports = __vx.plugin("vxnew/tools/sitekey", __meta, async function () {
         (p[0] === 169 && p[1] === 254) || (p[0] === 172 && p[1] >= 16 && p[1] <= 31) ||
         (p[0] === 192 && p[1] === 168) || p[0] >= 224
     }
-    if (net.isIP(ip) === 6) return ip === "::1" || ip === "::" || ip.startsWith("fc") || ip.startsWith("fd") || ip.startsWith("fe80:") || ip.startsWith("::ffff:127.")
+    if (net.isIP(ip) === 6) return ip === "::1" || ip === "::" || ip.startsWith("fc") || ip.startsWith("fd") || ip.startsWith("fe80:") || ip.startsWith("ff") || ip.startsWith("::ffff:") || ip.startsWith("2001:db8:")
     return true
   }
   async function assertPublicHost(url) {
@@ -26,6 +26,7 @@ module.exports = __vx.plugin("vxnew/tools/sitekey", __meta, async function () {
     if (url.username || url.password) throw new Error("URL dengan kredensial tidak diizinkan.")
     const host = url.hostname.replace(/^\[|\]$/g, "")
     if (!host || host === "localhost" || host.endsWith(".localhost") || host.endsWith(".local")) throw new Error("Host lokal tidak diizinkan.")
+    if ((url.protocol === "http:" && url.port && url.port !== "80") || (url.protocol === "https:" && url.port && url.port !== "443")) throw new Error("Port nonstandar tidak diizinkan.")
     if (net.isIP(host)) {
       if (isPrivateAddress(host)) throw new Error("Alamat IP privat tidak diizinkan.")
       return
@@ -65,26 +66,31 @@ module.exports = __vx.plugin("vxnew/tools/sitekey", __meta, async function () {
       if (!key || key.length > 300 || found.some(item => item.key === key)) return
       found.push({ type, key, source })
     }
+    // Read data-sitekey only from actual HTML element attributes, then classify
+    // by the widget's public class/id so generic keys aren't mislabeled.
+    const tags = /<[a-z][^>]*>/gi
     let match
-    const patterns = [
-      { type: "Cloudflare Turnstile", regex: /<[^>]*(?:cf-turnstile|data-sitekey)[^>]*data-sitekey\s*=\s*["']([^"']+)["']/gi },
-      { type: "reCAPTCHA", regex: /<[^>]*(?:g-recaptcha|data-sitekey)[^>]*data-sitekey\s*=\s*["']([^"']+)["']/gi },
-      { type: "hCaptcha", regex: /<[^>]*(?:h-captcha|data-sitekey)[^>]*data-sitekey\s*=\s*["']([^"']+)["']/gi }
-    ]
-    for (const item of patterns) {
-      while ((match = item.regex.exec(html))) add(item.type, match[1], "atribut data-sitekey")
+    while ((match = tags.exec(html))) {
+      const tag = match[0]
+      const keyMatch = tag.match(/\\bdata-sitekey\\s*=\\s*["']([^"']+)["']/i)
+      if (!keyMatch) continue
+      const lower = tag.toLowerCase()
+      const type = /cf-turnstile|cloudflare/i.test(lower) ? "Cloudflare Turnstile" :
+        (/h-captcha|hcaptcha/i.test(lower) ? "hCaptcha" :
+          (/g-recaptcha|recaptcha/i.test(lower) ? "reCAPTCHA" : "Sitekey publik (widget tidak teridentifikasi)"))
+      add(type, keyMatch[1], "atribut data-sitekey")
     }
-    const recaptchaScripts = /(?:recaptcha|enterprise)\.js[^"'\s>]*[?&]render=([A-Za-z0-9_-]+)/gi
+    const recaptchaScripts = /(?:recaptcha|enterprise)\\.js[^"'\\s>]*[?&]render=([A-Za-z0-9_-]+)/gi
     while ((match = recaptchaScripts.exec(html))) add("reCAPTCHA v3/Enterprise", match[1], "parameter render pada script")
-    const iframe = /<iframe[^>]+src\s*=\s*["']([^"']+)["']/gi
+    const iframe = /<iframe[^>]+src\\s*=\\s*["']([^"']+)["']/gi
     while ((match = iframe.exec(html))) {
       try {
         const src = new URL(match[1], "https://placeholder.invalid")
         if (/recaptcha/i.test(src.href)) add("reCAPTCHA", src.searchParams.get("k") || src.searchParams.get("render"), "parameter iframe")
-        if (/challenges\.cloudflare\.com/i.test(src.hostname)) add("Cloudflare Turnstile", src.searchParams.get("sitekey") || src.searchParams.get("k"), "parameter iframe")
+        if (/challenges\\.cloudflare\\.com/i.test(src.hostname)) add("Cloudflare Turnstile", src.searchParams.get("sitekey") || src.searchParams.get("k"), "parameter iframe")
       } catch {}
     }
-    const config = /(?:sitekey|site_key)\s*[:=]\s*["']([A-Za-z0-9_-]{8,300})["']/gi
+    const config = /(?:sitekey|site_key)\\s*[:=]\\s*["']([A-Za-z0-9_-]{8,300})["']/gi
     while ((match = config.exec(html))) add("Sitekey (konfigurasi publik)", match[1], "konfigurasi JavaScript/HTML")
     return found
   }
