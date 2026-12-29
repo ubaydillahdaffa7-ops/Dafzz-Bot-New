@@ -387,11 +387,29 @@ async function getSeasonSchedule(seasonYear) {
   ));
 }
 
+
+async function getAnimeSeason(seasonName, year, limit) {
+  const season = String(seasonName || "").toUpperCase();
+  const valid = ["WINTER", "SPRING", "SUMMER", "FALL"];
+  if (!valid.includes(season)) throw new Error("Invalid AniList season");
+  const count = Math.min(50, Math.max(1, Number(limit) || 50));
+  return cached("season-list:" + season + ":" + year + ":" + count, async () => {
+    const data = await aniListRequest(
+      "query ($season: MediaSeason, $year: Int, $limit: Int) { Page(perPage: $limit) { media(type: ANIME, season: $season, seasonYear: $year, sort: POPULARITY_DESC, isAdult: false) { " + MEDIA_FIELDS + " } } }",
+      { season, year: Number(year), limit: count }
+    );
+    const rows = data.Page && data.Page.media ? data.Page.media : [];
+    if (!rows.length) throw new Error("AniList has no anime for this season");
+    return rows.map(mapAniList);
+  });
+}
+
 module.exports = {
   searchAnime,
   getAnimeDetail,
   getTrendingAnime,
   getTopAnime,
   getAnimeByGenre,
-  getSeasonSchedule
+  getSeasonSchedule,
+  getAnimeSeason
 };
