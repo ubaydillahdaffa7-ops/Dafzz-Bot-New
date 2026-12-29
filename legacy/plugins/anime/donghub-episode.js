@@ -10,7 +10,7 @@ module.exports = __vx.plugin("vxnew/donghua/donghub-episode", __meta, async func
   const MUSE_CHANNEL_ID = "UCxxnxya_32jcKj4yN1_kD7A";
   const MUSE_CHANNEL_URL = "https://www.youtube.com/@MuseIndonesia";
   const decodeXml = (value) => String(value || "").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
-  const tokens = (value) => String(value || "").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, " ").trim().split(/\\s+/).filter((x) => x.length > 2);
+  const tokens = (value) => String(value || "").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, " ").trim().split(/\s+/).filter((x) => x.length > 2);
   const handler = async (m, { conn, text, usedPrefix, command }) => {
     const query = String(text || "").trim();
     if (!query) return m.reply("Masukkan judul anime. Contoh: " + usedPrefix + command + " soul land");
@@ -25,15 +25,14 @@ module.exports = __vx.plugin("vxnew/donghua/donghub-episode", __meta, async func
           headers: { "User-Agent": "Mozilla/5.0 DAFZZ-Bot" }
         });
         const xml = String(feed.data || "");
-        const entries = xml.match(/<entry>[\\s\\S]*?<\\/entry>/g) || [];
+        const entries = xml.match(/<entry>[\s\S]*?<\/entry>/g) || [];
         const wanted = tokens(anime.titleRomaji || anime.title);
         videos = entries.map((entry) => {
-          const title = decodeXml((entry.match(/<title>([\\s\\S]*?)<\\/title>/) || [])[1] || "");
-          const id = (entry.match(/<yt:videoId>([^<]+)<\\/yt:videoId>/) || [])[1];
-          const published = (entry.match(/<published>([^<]+)<\\/published>/) || [])[1] || "";
+          const title = decodeXml((entry.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || "");
+          const id = (entry.match(/<yt:videoId>([^<]+)<\/yt:videoId>/) || [])[1];
           const normalized = tokens(title);
           const overlap = wanted.filter((word) => normalized.includes(word)).length;
-          return { title, id, published, overlap };
+          return { title, id, overlap };
         }).filter((item) => item.id && item.overlap >= Math.min(2, wanted.length))
           .sort((a, b) => b.overlap - a.overlap).slice(0, 5);
       } catch (error) {
@@ -51,11 +50,11 @@ module.exports = __vx.plugin("vxnew/donghua/donghub-episode", __meta, async func
         "*Sumber metadata:* AniList",
         "",
         "*Video dari kanal resmi Muse Indonesia:*",
-        videos.length ? videos.map((item, index) => (index + 1) + ". " + item.title + "\\nhttps://youtu.be/" + item.id).join("\\n\\n") : "Belum ditemukan pada unggahan terbaru Muse Indonesia. Cek katalog resmi: " + MUSE_CHANNEL_URL,
+        videos.length ? videos.map((item, index) => (index + 1) + ". " + item.title + "\nhttps://youtu.be/" + item.id).join("\n\n") : "Belum ditemukan pada unggahan terbaru Muse Indonesia. Cek katalog resmi: " + MUSE_CHANNEL_URL,
         "",
-        "Catatan: RSS kanal hanya memuat unggahan terbaru; hasil kosong bukan berarti anime tidak tersedia di platform resmi."
+        "Catatan: RSS kanal hanya memuat unggahan terbaru; hasil kosong bukan berarti anime tidak tersedia pada layanan resmi."
       ];
-      await m.reply(lines.join("\\n"));
+      await m.reply(lines.join("\n"));
     } catch (error) {
       console.error("[Donghub Episode]", error);
       await m.reply("Data episode gagal dimuat: " + error.message);
