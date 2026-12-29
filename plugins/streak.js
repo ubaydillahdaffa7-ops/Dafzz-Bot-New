@@ -145,8 +145,6 @@ const help = () => [
 '┃ .streak — mulai Streak Duo dengan bot',
 '┃ .streak wib / wita — pilih zona waktu',
 '┃ .streak group — buat Streak Grup',
-'┃ .streak invite @tag — undang anggota grup',
-'┃ .streak terima group — terima undangan grup',
 '┃ .streak pulihkan — pulihkan Streak Duo',
 '┃ .streak pulihkan group — pulihkan Streak Grup',
 '┃ .streak nama <nama> — ubah nama akun kamu sendiri di kartu',
