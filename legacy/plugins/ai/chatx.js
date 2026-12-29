@@ -1,6 +1,6 @@
 // ai/chatx — fitur tambahan (plugins.zip), disesuaikan untuk DAFZZ BOT
 const __vx = require("../../lib/adapter/e2.js")
-const openRouterChat = require("../../lib/openrouter.js")
+const groqChat = require("../../lib/groq.js")
 const __meta = {
   "command": [
     "chatx"
@@ -10,7 +10,7 @@ const __meta = {
   "group": false,
   "admin": false,
   "botAdmin": false,
-  "desc": "Chat AI menggunakan OpenRouter",
+  "desc": "Chat AI menggunakan Groq",
   "usage": ".chatx <teks>"
 }
 const __vdir = __dirname.split('\\').join('/')
@@ -24,7 +24,7 @@ module.exports = __vx.plugin("vxnew/ai/chatx", __meta, async function () {
       if (!text) return m.reply(`[!] Masukkan pertanyaan/prompt!\nContoh: ${usedPrefix + command} halo`);
       await conn.sendMessage(m.chat, { react: { text: "[wait]", key: m.key } });
       
-      const resultText = await openRouterChat(text, { systemPrompt: "Kamu adalah asisten AI DAFZZ BOT. Jawab akurat, jelas, dan gunakan bahasa Indonesia kecuali pengguna meminta bahasa lain." });
+      const resultText = await groqChat(text, { systemPrompt: "Kamu adalah asisten AI DAFZZ BOT. Jawab akurat, jelas, dan gunakan bahasa Indonesia kecuali pengguna meminta bahasa lain." });
       
       await m.reply(String(resultText).trim());
       await conn.sendMessage(m.chat, { react: { text: "✓", key: m.key } });
