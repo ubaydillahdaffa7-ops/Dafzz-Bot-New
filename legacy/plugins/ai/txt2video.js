@@ -1,64 +1,100 @@
-// ai/txt2video — fitur tambahan (plugins.zip), disesuaikan untuk DAFZZ BOT
+// ai/txt2video — LTX-Video public Hugging Face Space (tanpa API key wajib)
 const __vx = require("../../lib/adapter/e2.js")
 const __meta = {
-  "command": [
-    "txt2video",
-    "text2video"
-  ],
+  "command": ["txt2video", "text2video"],
   "category": "ai",
   "owner": false,
   "group": false,
   "admin": false,
   "botAdmin": false,
-  "desc": "Fitur txt2video",
-  "usage": ".txt2video <teks>"
+  "desc": "Text-to-video menggunakan LTX-Video",
+  "usage": ".txt2video <prompt>"
 }
-const __vdir = __dirname.split('\\').join('/')
+const __vdir = __dirname.split('\\\\').join('/')
 module.exports = __vx.plugin("vxnew/ai/txt2video", __meta, async function () {
   const __dirname = __vdir, __filename = __vdir + "/txt2video.js"
   const __vxDef = (m) => (m && m.__esModule ? m.default : m);
-  const __vxImp = async (m) => { const r = require(m); return r && r.__esModule ? r : Object.assign({ default: r }, r) };
   const __vxExports = {};
+  const SPACE_BASE_URL = "https://lightricks-ltx-video-distilled.hf.space";
+  const API_NAME = "text_to_video";
+
+  async function generateVideo(prompt) {
+    const headers = { "Content-Type": "application/json" };
+    if (process.env.HF_TOKEN) headers.Authorization = "Bearer " + process.env.HF_TOKEN;
+
+    const data = [
+      prompt.trim(),
+      "worst quality, blurry, distorted, watermark",
+      "",
+      "",
+      512,
+      704,
+      "text-to-video",
+      3,
+      9,
+      42,
+      true,
+      1,
+      true
+    ];
+
+    const submit = await fetch(SPACE_BASE_URL + "/gradio_api/call/" + API_NAME, {
+      method: "POST",
+      headers,
+      body: JSON.stringify({ data }),
+      signal: AbortSignal.timeout(45000)
+    });
+    if (!submit.ok) throw new Error("Gagal mengirim tugas ke LTX-Video (HTTP " + submit.status + "). Space mungkin sedang sibuk.");
+    const queued = await submit.json();
+    if (!queued?.event_id) throw new Error("Space LTX-Video tidak mengembalikan ID antrean.");
+
+    const result = await fetch(SPACE_BASE_URL + "/gradio_api/call/" + API_NAME + "/" + encodeURIComponent(queued.event_id), {
+      headers: process.env.HF_TOKEN ? { Authorization: "Bearer " + process.env.HF_TOKEN } : {},
+      signal: AbortSignal.timeout(300000)
+    });
+    if (!result.ok || !result.body) throw new Error("Koneksi hasil LTX-Video terputus (HTTP " + result.status + ").");
+
+    const raw = await result.text();
+    for (const block of raw.split(/\\r?\\n\\r?\\n/).reverse()) {
+      const event = block.match(/^event:\\s*(\\S+)/m)?.[1];
+      const dataLine = block.split(/\\r?\\n/).filter(line => line.startsWith("data:")).map(line => line.slice(5).trim()).join("\\n");
+      if (!event || !dataLine) continue;
+      if (event === "error") throw new Error(dataLine);
+      if (event !== "complete") continue;
+      let payload;
+      try { payload = JSON.parse(dataLine); } catch { throw new Error("Format hasil LTX-Video tidak valid."); }
+      const videoField = Array.isArray(payload) ? payload[0] : payload;
+      const videoUrl = videoField?.video?.url || videoField?.url || videoField?.video_url;
+      if (typeof videoUrl !== "string" || !/^https?:\\/\\//i.test(videoUrl)) {
+        throw new Error("LTX-Video selesai tetapi URL video tidak ditemukan.");
+      }
+      return videoUrl;
+    }
+    throw new Error("Antrean LTX-Video berakhir tanpa hasil. Coba lagi nanti.");
+  }
+
   let handler = async (m, { conn, usedPrefix, command, text }) => {
+    if (!text?.trim()) return m.reply("[!] Masukkan prompt video.\\nContoh: " + usedPrefix + command + " a small boat sailing through a quiet misty lake at sunrise");
     try {
-      if (!text) return m.reply(`[!] Masukkan prompt video!\nContoh: ${usedPrefix + command} sunset over futuristic neo tokyo`);
-      await conn.sendMessage(m.chat, { react: { text: "[wait]", key: m.key } });
-      m.reply("[video] Sedang memproses Text to Video AI... Mohon tunggu (estimasi 1 - 2 menit).");
-  
-      const response = await fetch(`${global.web}/api/ai/txt2video?apikey=${global.apikey?.vxapi}&prompt=${encodeURIComponent(text)}&model=Anime`);
-      const json = await response.json();
-      
-      let videoUrl = json.result?.video_url || json.result?.video || json.result?.url || json.data?.video_url || json.data?.video || json.data?.url || json.video_url || json.result || json.data;
-      if (typeof videoUrl === 'object' && videoUrl !== null) {
-        videoUrl = videoUrl.video_url || videoUrl.url || videoUrl.video || JSON.stringify(videoUrl);
-      }
-  
-      if (json.status && typeof videoUrl === 'string' && videoUrl.startsWith('http')) {
-        await conn.sendMessage(m.chat, {
-          video: { url: videoUrl },
-          caption: `[video] *Text to Video AI Success!*\n\n[txt] *Prompt:* ${text}`
-        }, { quoted: m }).catch(e => m.reply("Gagal mengirim video, ini linknya: " + videoUrl));
-        await conn.sendMessage(m.chat, { react: { text: "✓", key: m.key } });
-      } else {
-        throw new Error(json.error || json.message || "Gagal menghasilkan video AI dari prompt");
-      }
+      await conn.sendMessage(m.chat, { react: { text: "⏳", key: m.key } }).catch(() => {});
+      await m.reply("🎬 *LTX-Video sedang membuat video...*\\nModel publik dapat antre atau cold-start; proses bisa memerlukan beberapa menit.");
+      const videoUrl = await generateVideo(text);
+      await conn.sendMessage(m.chat, {
+        video: { url: videoUrl },
+        mimetype: "video/mp4",
+        caption: "✓ *TEXT TO VIDEO — LTX-VIDEO*\\n\\n*Prompt:* " + text.trim()
+      }, { quoted: m });
+      await conn.sendMessage(m.chat, { react: { text: "✓", key: m.key } }).catch(() => {});
     } catch (e) {
-      console.error(e);
-      await conn.sendMessage(m.chat, { react: { text: "✕", key: m.key } });
-      m.reply("✕ Error: " + (e.message || e));
+      console.error("[LTX Text2Video]", e);
+      await conn.sendMessage(m.chat, { react: { text: "✕", key: m.key } }).catch(() => {});
+      await m.reply("✕ *LTX-Video:* " + (e.message || "Gagal membuat video."));
     }
   };
-  
-  handler.help = ["txt2video <teks>"];
+
+  handler.help = ["txt2video <prompt>", "text2video <prompt>"];
   handler.tags = ["ai"];
   handler.command = ["txt2video", "text2video"];
   handler.limit = 3;
-  
-  
-  
-  const __vxDefault = handler
-
-  Object.defineProperty(__vxExports, "default", { enumerable: true, get: () => __vxDefault });
-  for (const k of ['before', 'all']) { if (typeof __vxExports[k] === 'function' && typeof __vxDefault === 'function' && !__vxDefault[k]) __vxDefault[k] = __vxExports[k] }
-  return __vxExports
+  return handler;
 })
