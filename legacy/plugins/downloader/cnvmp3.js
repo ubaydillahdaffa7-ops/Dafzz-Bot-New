@@ -19,12 +19,14 @@ module.exports = __vx.plugin("vxnew/downloader/cnvmp3", __meta, async function (
   const { execFile } = require("child_process")
   const { promisify } = require("util")
   const run = promisify(execFile)
-  const axios = require("axios")
 
   function findFFmpeg() {
     const candidates = [process.env.FFMPEG_PATH, process.env.FFMPEG_BIN]
     try { candidates.push(require("@ffmpeg-installer/ffmpeg").path) } catch {}
-    try { candidates.push(require("ffmpeg-static")) } catch {}
+    try {
+      const binary = require("ffmpeg-static")
+      candidates.push(typeof binary === "string" ? binary : binary?.path)
+    } catch {}
     candidates.push("ffmpeg")
     return candidates.find((v) => typeof v === "string" && v.trim()) || "ffmpeg"
   }
@@ -54,7 +56,7 @@ module.exports = __vx.plugin("vxnew/downloader/cnvmp3", __meta, async function (
     return null
   }
 
-  const handler = async (m, { conn, usedPrefix, command }) => {
+  const handler = async (m, { conn, command }) => {
     const format = String(command || "").toLowerCase() === "cnvmp4" ? "mp4" : "mp3"
     const q = m.quoted || m
     const mime = String(q?.mimetype || q?.msg?.mimetype || q?.mediaType || "").toLowerCase()
