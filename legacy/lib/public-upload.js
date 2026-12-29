@@ -4,6 +4,7 @@ const fetch = require('./newlib/fetch.js')
 
 async function uploadPublicFile(buffer, filename, mime, temporary = false) {
   if (!Buffer.isBuffer(buffer) || !buffer.length) throw new Error('File kosong atau tidak valid.')
+  if (buffer.length > 100 * 1024 * 1024) throw new Error('Ukuran file melebihi batas aman bot (100 MB).')
   const form = new FormData()
   form.append('reqtype', 'fileupload')
   if (temporary) form.append('time', '1h')
