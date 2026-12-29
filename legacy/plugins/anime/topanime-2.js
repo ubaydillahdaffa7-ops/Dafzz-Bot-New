@@ -1,7 +1,7 @@
 // DAFZZ BOT
 import { rbRun, rbRegister } from '../../lib/dinomd-shim.mjs'
 import { wrapPlugin } from '../../lib/dinomd-shim.mjs'
-import axios from "axios";
+import animeApi from "../../lib/anime-api.js";
 
 const feature = async ({ rbG, rbLib }) => {
   const pluginConfig = {
@@ -21,45 +21,34 @@ const feature = async ({ rbG, rbLib }) => {
 
   async function run(m, { sock }) {
     await m.react("🕕");
-    
     try {
-      const response = await axios.get("https://my.izuka-api.xyz/api/anime/top-anime");
-      const data = response.data;
-      
-      if (!data.status || !data.result || !data.result.result) {
+      const list = await animeApi.getTopAnime(10);
+      if (!Array.isArray(list) || !list.length) {
         await m.react("❌");
-        return m.reply(`Maaf, sistem gagal mengambil daftar Top Anime.`);
+        return m.reply("Daftar Top Anime dari AniList belum tersedia.");
       }
-
-      const list = data.result.result;
-      
-      let txt = `🏆 *TOP ANIME CHARACTERS (WAIFU LIST)* 🏆\n\n`;
-      txt += `Berikut adalah daftar karakter terpopuler dan paling dicintai saat ini:\n\n`;
-      
-      const maxItems = Math.min(list.length, 10);
-      
-      for (let i = 0; i < maxItems; i++) {
-        const char = list[i];
-        txt += `*${char.rank} - ${char.name}*\n`;
-        txt += `- *Jepang:* ${char.japanese}\n`;
-        txt += `- *Anime:* ${char.anime}\n`;
-        txt += `- *Favorit:* ${char.favorites} | *Votes:* ${char.votes}\n\n`;
+      let txt = "🏆 *TOP 10 ANIME — ANILIST* 🏆\n\n";
+      txt += "Peringkat berdasarkan popularitas AniList.\n\n";
+      for (let i = 0; i < Math.min(list.length, 10); i++) {
+        const anime = list[i];
+        txt += `*#${i + 1} ${anime.title}*\n`;
+        txt += `- Score: ${anime.score ?? "N/A"}\n`;
+        txt += `- Tahun: ${anime.year ?? "N/A"}\n`;
+        txt += `- Episode: ${anime.episodes ?? "?"}\n`;
+        if (anime.url) txt += `- AniList: ${anime.url}\n`;
+        txt += "\n";
       }
-      
-      txt += `_Menampilkan ${maxItems} karakter teratas._`;
-      
       await m.react("✅");
-      
-      if (list.length > 0 && list[0].image) {
-        await sock.sendMessage(m.chat, { image: { url: list[0].image }, caption: txt }, { quoted: m });
+      const cover = list[0]?.image;
+      if (cover && /^https?:\\/\\//i.test(cover)) {
+        await sock.sendMessage(m.chat, { image: { url: cover }, caption: txt }, { quoted: m });
       } else {
         await m.reply(txt);
       }
-      
     } catch (error) {
       console.error("[TOPANIME Plugin Error]", error);
       await m.react("❌");
-      m.reply(`Maaf, terjadi kesalahan saat menghubungi server. Silakan coba lagi.`);
+      await m.reply("Gagal mengambil Top Anime dari AniList. Coba lagi nanti.");
     }
   }
 
