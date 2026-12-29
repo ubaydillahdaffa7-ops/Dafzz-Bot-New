@@ -17,7 +17,26 @@ async function openRouterChat(prompt, options = {}) {
   const model = options.model || process.env.OPENROUTER_MODEL || "openrouter/free"
   const messages = []
   if (options.systemPrompt) messages.push({ role: "system", content: String(options.systemPrompt) })
-  messages.push({ role: "user", content: input })
+  let userContent = input
+  if (options.imageData) {
+    const imageBuffer = Buffer.isBuffer(options.imageData)
+      ? options.imageData
+      : Buffer.from(options.imageData)
+    if (!imageBuffer.length) throw new Error("Data gambar kosong.")
+    const maxImageBytes = Number(options.maxImageBytes) || 10 * 1024 * 1024
+    if (imageBuffer.length > maxImageBytes) {
+      throw new Error("Ukuran gambar terlalu besar. Maksimal " + Math.round(maxImageBytes / 1024 / 1024) + " MB.")
+    }
+    const mimeType = String(options.imageMimeType || "image/jpeg").toLowerCase()
+    if (!/^image\/(jpeg|jpg|png|webp|gif)$/.test(mimeType)) {
+      throw new Error("Format gambar tidak didukung: " + mimeType)
+    }
+    userContent = [
+      { type: "text", text: input || "Jelaskan gambar ini secara mendalam." },
+      { type: "image_url", image_url: { url: "data:" + mimeType + ";base64," + imageBuffer.toString("base64") } }
+    ]
+  }
+  messages.push({ role: "user", content: userContent })
   const controller = new AbortController()
   const timeout = setTimeout(() => controller.abort(), Number(options.timeout) || 60000)
   try {
