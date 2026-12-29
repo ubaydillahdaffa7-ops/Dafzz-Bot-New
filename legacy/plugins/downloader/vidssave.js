@@ -17,23 +17,28 @@ module.exports = __vx.plugin("vxnew/downloader/vidssave", __meta, async function
 
   const handler = async (m, { conn, text, usedPrefix, command }) => {
     if (!text) return m.reply(
-      \`*VIDSSAVE DOWNLOADER*\n\nGunakan: \${usedPrefix + command} <url>\nContoh: \${usedPrefix + command} https://www.tiktok.com/@user/video/123>\`
+      '*VIDSSAVE DOWNLOADER*\n\n' +
+      'Gunakan: ' + usedPrefix + command + ' <url>\n' +
+      'Contoh: ' + usedPrefix + command + ' https://www.tiktok.com/@user/video/123'
     )
     await m.react('[wait]').catch(() => {})
     try {
       const result = await resolveMedia(text.trim(), { videoOnly: true })
-      const caption = \`*DAFZZ BOT — \${result.platform.toUpperCase()} VIDEO*\n\n*Judul:* \${result.title}\n*Request:* \${m.pushName || 'User'}\n\nPastikan Anda memiliki izin untuk mengunduh dan membagikan video ini.\`
+      const caption = '*DAFZZ BOT — ' + result.platform.toUpperCase() + ' VIDEO*\n\n' +
+        '*Judul:* ' + result.title + '\n' +
+        '*Request:* ' + (m.pushName || 'User') + '\n\n' +
+        'Pastikan Anda memiliki izin untuk mengunduh dan membagikan video ini.'
       for (const item of result.media) {
         await conn.sendMessage(m.chat, {
           video: { url: item.url },
           caption,
-          fileName: \`\${result.title.slice(0, 60) || 'video'}.mp4\`
+          fileName: (result.title.slice(0, 60) || 'video') + '.mp4'
         }, { quoted: m })
       }
       await m.react('✓').catch(() => {})
     } catch (error) {
       await m.react('✕').catch(() => {})
-      return m.reply(\`✕ *VidsSave gagal:* \${error.message || 'Video tidak tersedia.'}\`)
+      return m.reply('✕ *VidsSave gagal:* ' + (error.message || 'Video tidak tersedia.'))
     }
   }
   handler.help = ['vidssave <url>', 'vidssavedl <url>']
