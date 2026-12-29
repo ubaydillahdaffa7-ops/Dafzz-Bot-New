@@ -10,7 +10,7 @@ const __meta = {
   desc: "Membuat QR yang dapat dipindai dari teks, link, atau foto",
   usage: ".photoqr <teks/link> atau reply foto dengan .photoqr"
 }
-const __vdir = __dirname.split('\\\\').join('/')
+const __vdir = __dirname.split('\\').join('/')
 module.exports = __vx.plugin("vxnew/maker/photoqr", __meta, async function () {
   const __dirname = __vdir, __filename = __vdir + "/photoqr.js"
   const QRCode = require("qrcode")
