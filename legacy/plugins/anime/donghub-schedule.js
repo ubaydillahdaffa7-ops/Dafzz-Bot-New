@@ -10,7 +10,7 @@ module.exports = __vx.plugin("vxnew/donghua/donghub-schedule", __meta, async fun
     try {
       const now = new Date(), month = now.getUTCMonth();
       const season = month<3?"winter":month<6?"spring":month<9?"summer":"fall";
-      const year = now.getUTCFullYear() + (month===11?1:0);
+      const year = now.getUTCFullYear();
       const result = await animeApi.getSeasonSchedule(season+"-"+year), list = result.data||[];
       await m.reply("*JADWAL TAYANG ANIME — ANILIST*\nMusim: "+season.toUpperCase()+" "+year+"\n\n"+
         list.slice(0,25).map((x,i)=>(i+1)+". *"+x.title+"*\nHari: "+x.day+" | Jam WIB: "+x.time+" | Episode berikutnya: "+(x.episode||"-")+"\n"+(x.url||"")).join("\n\n")+
