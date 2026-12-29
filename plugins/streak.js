@@ -68,12 +68,12 @@ function cardHtml(r, names, photos, today, group) {
     const done=(r.history||[]).includes(key)
     days.push('<div class="day"><b>'+esc(label)+'</b><span class="'+(done?'on':'')+'"></span></div>')
   }
-  const profile=names.map((name,i)=>'<div class="person"><img src="'+esc(photos[i]||'')+'" onerror="this.style.opacity=.12"><b>'+esc(name)+'</b><small>'+(group?'ANGGOTA':'PENGGUNA')+'</small></div>'); const people=(profile[0]||'')+'<div class="flame">'+(r.streak||0)+'<small>HARI</small></div>'+(profile[1]||'')
+  const profile=names.map((name,i)=>'<div class="person"><img src="'+esc(photos[i]||'')+'" onerror="this.style.opacity=.12"><b>'+esc(name)+'</b><small>PENGGUNA</small></div>'); const people=group?'<div class="group-profile"><img src="'+esc(photos[0]||'')+'" onerror="this.style.opacity=.12"><b>'+esc(names[0]||'Grup WhatsApp')+'</b><small>GRUP</small></div><div class="flame">'+(r.streak||0)+'<small>HARI</small></div>':(profile[0]||'')+'<div class="flame">'+(r.streak||0)+'<small>HARI</small></div>'+(profile[1]||'')
   const activeMembers=group?(r.members||[]).filter(j=>r.activity?.[j]===today).length:((r.lastActive===today)?1:0)
   const activitySummary=group?(activeMembers+'/'+(r.members||[]).length+' anggota aktif hari ini'):(r.lastActive===today?'Aktivitas hari ini sudah tercatat.':'Menunggu aktivitas hari ini.')
   const score=Math.max(Number(r.score)||0,(Number(r.streak)||0)*100)
   const html='<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>Streak DAFZZ</title><style>'+
-  '*{box-sizing:border-box}body{margin:0;padding:14px;background:#08090e;color:#f5f5f7;font-family:Arial,system-ui,sans-serif}.card{max-width:560px;margin:auto;border:1px solid #55545d;border-radius:22px;overflow:hidden;background:linear-gradient(145deg,#29272d,#111116 65%,#292333);box-shadow:0 18px 50px #0009;animation:cardIn .75s cubic-bezier(.2,.8,.2,1) both}.head{margin:14px;padding:14px 16px;border:1px solid #77727e;border-radius:16px;background:linear-gradient(110deg,#37343c,#17161c);display:flex;justify-content:space-between;align-items:center}.brand{font-size:22px;font-weight:900;letter-spacing:1px}.muted{font-size:11px;color:#aaa6b1;margin-top:4px}.date{font-size:10px;color:#d3ced8;border:1px solid #6b6670;padding:7px 9px;border-radius:20px}.people{margin:12px 14px;padding:18px 10px;border:1px solid #706a76;border-radius:18px;background:linear-gradient(120deg,#3c3942,#1c1a20);display:grid;grid-template-columns:1fr 72px 1fr;align-items:center;gap:5px}.person{text-align:center;min-width:0}.person img{width:88px;height:88px;max-width:100%;border-radius:50%;object-fit:cover;border:3px solid #eee;background:#29252d}.person b{display:block;margin-top:8px;font-size:13px;overflow-wrap:anywhere;color:'+esc(r.nameColor||'#f5f5f7')+'}.person small{font-size:9px;color:#aaa}.flame{text-align:center;font-size:32px;font-weight:900;color:#ff9d42;animation:flamePulse 1.8s ease-in-out infinite;text-shadow:0 0 12px #ff8a2a88}.flame small{display:block;font-size:9px;letter-spacing:1px;color:#ddd}.calendar{margin:12px 14px;padding:13px;border:1px solid #66616d;border-radius:16px;background:#1c1a21}.week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.day{text-align:center;font-size:10px;color:#ccc}.day span{display:block;width:28px;height:28px;margin:9px auto 0;border-radius:50%;background:#494650;border:1px solid #6c6871}.day span.on{background:linear-gradient(145deg,#ffb34e,#ed6b24);border-color:#ffc16b;box-shadow:0 0 12px #ff9d4288;animation:dayPop .45s ease both}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:12px 14px}.stat{padding:12px 6px;text-align:center;border:1px solid #66616d;border-radius:13px;background:#242129;animation:statIn .55s ease both}.stat:nth-child(2){animation-delay:.08s}.stat:nth-child(3){animation-delay:.16s}.stat:nth-child(4){animation-delay:.24s}.stat small{display:block;color:#aaa;font-size:10px}.stat b{display:block;margin-top:6px;font-size:20px}.status{margin:0 14px 12px;padding:10px;border-left:3px solid #ff9d42;background:#ffffff09;font-size:11px;color:#ddd}.note{margin:12px 14px 15px;padding:12px;border:1px solid #615c67;border-radius:12px;text-align:center;color:#d4d0d8;font-size:11px;line-height:1.6}.foot{text-align:center;padding:0 12px 15px;color:#817d87;font-size:9px;letter-spacing:1.2px}@keyframes cardIn{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes flamePulse{0%,100%{transform:scale(1);filter:brightness(1)}50%{transform:scale(1.1);filter:brightness(1.3)}}@keyframes dayPop{from{transform:scale(.55);opacity:.4}to{transform:scale(1);opacity:1}}@keyframes statIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}@media(max-width:390px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.person img{width:68px;height:68px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}</style></head><body><main class="card"'+cardStyle+'><header class="head"><div><div class="brand">STREAK</div><div class="muted">'+(group?'STREAK GRUP':'STREAK DUO')+'</div></div><div class="date">SEJAK '+esc(r.startedAt||today)+'</div></header><section class="people">'+people+'</section><section class="calendar"><div class="week">'+days.join('')+'</div></section><section class="stats"><div class="stat"><small>Skor</small><b>'+score.toLocaleString('id-ID')+'</b></div><div class="stat"><small>Rekor</small><b>'+(r.best||r.streak||0)+' hari</b></div><div class="stat"><small>Total pesan</small><b>'+(r.totalMessages||0)+'</b></div><div class="stat"><small>Sisa pulih</small><b>'+Math.max(0,3-(r.recoveries||0))+'x</b></div></section><div class="status">'+esc(activitySummary)+'</div><div class="note">'+(group?'Seluruh anggota wajib aktif setiap hari.':'Kirim pesan setiap hari ke akun bot agar streak bertambah.')+'</div><footer class="foot">DAFZZ BOT — STREAK SYSTEM</footer></main></body></html>'
+  '*{box-sizing:border-box}body{margin:0;padding:14px;background:#08090e;color:#f5f5f7;font-family:Arial,system-ui,sans-serif}.card{max-width:560px;margin:auto;border:1px solid #55545d;border-radius:22px;overflow:hidden;background:linear-gradient(145deg,#29272d,#111116 65%,#292333);box-shadow:0 18px 50px #0009;animation:cardIn .75s cubic-bezier(.2,.8,.2,1) both}.head{margin:14px;padding:14px 16px;border:1px solid #77727e;border-radius:16px;background:linear-gradient(110deg,#37343c,#17161c);display:flex;justify-content:space-between;align-items:center}.brand{font-size:22px;font-weight:900;letter-spacing:1px}.muted{font-size:11px;color:#aaa6b1;margin-top:4px}.date{font-size:10px;color:#d3ced8;border:1px solid #6b6670;padding:7px 9px;border-radius:20px}.people{margin:12px 14px;padding:18px 10px;border:1px solid #706a76;border-radius:18px;background:linear-gradient(120deg,#3c3942,#1c1a20);display:grid;grid-template-columns:1fr 72px 1fr;align-items:center;gap:5px}.people.group-view{grid-template-columns:1fr;justify-items:center;text-align:center}.group-profile{text-align:center;min-width:0}.group-profile img{width:104px;height:104px;max-width:100%;border-radius:50%;object-fit:cover;border:3px solid #eee;background:#29252d}.group-profile b{display:block;margin-top:8px;font-size:14px;overflow-wrap:anywhere;color:'+esc(r.nameColor||'#f5f5f7')+'}.group-profile small{font-size:9px;color:#aaa}.person{text-align:center;min-width:0}.person img{width:88px;height:88px;max-width:100%;border-radius:50%;object-fit:cover;border:3px solid #eee;background:#29252d}.person b{display:block;margin-top:8px;font-size:13px;overflow-wrap:anywhere;color:'+esc(r.nameColor||'#f5f5f7')+'}.person small{font-size:9px;color:#aaa}.flame{text-align:center;font-size:32px;font-weight:900;color:#ff9d42;animation:flamePulse 1.8s ease-in-out infinite;text-shadow:0 0 12px #ff8a2a88}.flame small{display:block;font-size:9px;letter-spacing:1px;color:#ddd}.calendar{margin:12px 14px;padding:13px;border:1px solid #66616d;border-radius:16px;background:#1c1a21}.week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.day{text-align:center;font-size:10px;color:#ccc}.day span{display:block;width:28px;height:28px;margin:9px auto 0;border-radius:50%;background:#494650;border:1px solid #6c6871}.day span.on{background:linear-gradient(145deg,#ffb34e,#ed6b24);border-color:#ffc16b;box-shadow:0 0 12px #ff9d4288;animation:dayPop .45s ease both}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:12px 14px}.stat{padding:12px 6px;text-align:center;border:1px solid #66616d;border-radius:13px;background:#242129;animation:statIn .55s ease both}.stat:nth-child(2){animation-delay:.08s}.stat:nth-child(3){animation-delay:.16s}.stat:nth-child(4){animation-delay:.24s}.stat small{display:block;color:#aaa;font-size:10px}.stat b{display:block;margin-top:6px;font-size:20px}.status{margin:0 14px 12px;padding:10px;border-left:3px solid #ff9d42;background:#ffffff09;font-size:11px;color:#ddd}.note{margin:12px 14px 15px;padding:12px;border:1px solid #615c67;border-radius:12px;text-align:center;color:#d4d0d8;font-size:11px;line-height:1.6}.foot{text-align:center;padding:0 12px 15px;color:#817d87;font-size:9px;letter-spacing:1.2px}@keyframes cardIn{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes flamePulse{0%,100%{transform:scale(1);filter:brightness(1)}50%{transform:scale(1.1);filter:brightness(1.3)}}@keyframes dayPop{from{transform:scale(.55);opacity:.4}to{transform:scale(1);opacity:1}}@keyframes statIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}@media(max-width:390px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.person img{width:68px;height:68px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}</style></head><body><main class="card"'+cardStyle+'><header class="head"><div><div class="brand">STREAK</div><div class="muted">'+(group?'STREAK GRUP':'STREAK DUO')+'</div></div><div class="date">SEJAK '+esc(r.startedAt||today)+'</div></header><section class="people'+(group?' group-view':'')+'">'+people+'</section><section class="calendar"><div class="week">'+days.join('')+'</div></section><section class="stats"><div class="stat"><small>Skor</small><b>'+score.toLocaleString('id-ID')+'</b></div><div class="stat"><small>Rekor</small><b>'+(r.best||r.streak||0)+' hari</b></div><div class="stat"><small>Total pesan</small><b>'+(r.totalMessages||0)+'</b></div><div class="stat"><small>Sisa pulih</small><b>'+Math.max(0,3-(r.recoveries||0))+'x</b></div></section><div class="status">'+esc(activitySummary)+'</div><div class="note">'+(group?'Seluruh anggota wajib aktif setiap hari.':'Kirim pesan setiap hari ke akun bot agar streak bertambah.')+'</div><footer class="foot">DAFZZ BOT — STREAK SYSTEM</footer></main></body></html>'
   return html
 }
 
@@ -114,8 +114,8 @@ async function sendCard(sock,m,r,group) {
   const today=day(r.timezone||'WIB')
   let names, photos=[]
   if(group) {
-    names=(r.members||[]).slice(0,2).map((j,i)=>r.memberNames?.[j]||('Anggota '+(i+1)))
-    for(const j of (r.members||[]).slice(0,2)) photos.push(await profileImageData(sock,j))
+    names=[r.groupName||'Grup WhatsApp']
+    photos=[await profileImageData(sock,m.chat)]
   } else {
     const chatJid = await normalizeProfileJid(sock,m.chat)
     const selfJid = await normalizeProfileJid(sock,sock.user?.id)
@@ -164,7 +164,9 @@ async function runStreak(ctx) {
   if(sub==='help') return replyStreak(help())
   if(sub==='group') {
     if(!m.isGroup) return replyStreak('Streak Grup hanya dapat dibuat di grup WhatsApp.')
+    if(!ctx.isAdmin && !ctx.isOwner) return replyStreak('Hanya admin grup atau owner bot yang dapat memulai Streak Grup.')
     const actorJid=await normalizeProfileJid(sock,m.sender)
+    const meta=await sock.groupMetadata(m.chat).catch(()=>null)
     let r=s.groups[m.chat]
     if(!r) {
       r=s.groups[m.chat]={members:[],pending:[],activity:{},streak:0,score:0,totalMessages:0,recoveries:0,timezone:'WIB',startedAt:day('WIB'),memberNames:{},owner:actorJid}
@@ -172,10 +174,26 @@ async function runStreak(ctx) {
       // One-time migration for older records that predate immutable group ownership.
       r.owner=actorJid
     }
-    if(!r.members.includes(actorJid)) r.members.push(actorJid)
-    r.memberNames[actorJid]=r.memberNames[actorJid]||m.pushName||user
+    r.members ||= []
+    r.pending ||= []
+    r.activity ||= {}
+    r.memberNames ||= {}
+    const botJid=await normalizeProfileJid(sock,sock.user?.id)
+    const participants=(meta?.participants||[]).map(p=>p.id||p.jid).filter(Boolean)
+    const allMembers=[]
+    for(const rawJid of participants) {
+      const jid=await normalizeProfileJid(sock,rawJid)
+      if(jid && jid!==botJid && !allMembers.includes(jid)) allMembers.push(jid)
+    }
+    if(actorJid && !allMembers.includes(actorJid)) allMembers.push(actorJid)
+    r.members=allMembers
+    r.groupName=meta?.subject||r.groupName||'Grup WhatsApp'
+    for(const jid of r.members) {
+      const contact=sock.store?.contacts?.[jid]||{}
+      r.memberNames[jid]=r.memberNames[jid]||contact.name||contact.notify||(jid===actorJid?(m.pushName||user):num(jid))
+    }
     save()
-    return replyStreak('╭┈┈⬡「 STREAK GRUP 」\n┃ Grup berhasil disiapkan.\n┃ Undang anggota: .streak invite @tag\n┃ Minimal 3 dan maksimal 10 anggota.\n╰┈┈┈┈┈┈┈┈⬡')
+    return replyStreak('╭┈┈⬡「 STREAK GRUP 」\n┃ Streak Grup berhasil dimulai.\n┃ '+r.members.length+' anggota terdaftar otomatis.\n┃ Semua anggota perlu aktif setiap hari.\n┃ Ketik .cekstreak untuk melihat kartu.\n╰┈┈┈┈┈┈┈┈⬡')
   }
   if(sub==='invite') {
     if(!m.isGroup) return replyStreak('Undangan hanya tersedia di grup.')
@@ -309,7 +327,7 @@ async function onStreakMessage({sock,m,parsed}) {
   r.totalMessages=(r.totalMessages||0)+1
   if(r.activity[memberKey]===today) { save(); return false }
   r.activity[memberKey]=today
-  if(r.members.length>=3&&r.members.every(j=>r.activity[j]===today)&&r.lastActive!==today) {
+  if(r.members.length>0&&r.members.every(j=>r.activity[j]===today)&&r.lastActive!==today) {
     if(r.score==null) r.score=(Number(r.streak)||0)*100
     if(!r.lastActive) r.streak=1
     else if(r.lastActive===prevDay(today)) r.streak=(r.streak||0)+1
