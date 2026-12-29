@@ -80,7 +80,7 @@ module.exports = __vx.plugin("vxnew/maker/qcwa", __meta, async function () {
         throw new Error('Data dari HeyFake bukan file PNG yang valid.')
       }
 
-      await conn.sendFile(m.chat, image, 'qcwa.png', '*DAFZZ BOT - QCWA*', m)
+      await conn.sendMessage(m.chat, { image, mimetype: 'image/png', caption: '*DAFZZ BOT - QCWA*' }, { quoted: m })
     } catch (error) {
       console.error('[QCWA/HEYFAKE]', error)
       const message = String(error?.message || error)
