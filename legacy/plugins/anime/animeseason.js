@@ -53,8 +53,6 @@ module.exports = __vx.plugin("anime/animeseason", __meta, async function () {
       cyan: '#00ffff'
   }
   
-  // API Jikan
-  const JIKAN_API = "https://api.jikan.moe/v4"
   
   // Season mapping
   const SEASONS = {
