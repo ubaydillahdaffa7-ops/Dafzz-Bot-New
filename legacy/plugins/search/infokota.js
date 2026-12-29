@@ -16,7 +16,7 @@ module.exports = __vx.plugin("vxnew/search/infokota", __meta, async function () 
 
   const handler = async (m, { text, usedPrefix, command, conn }) => {
     const query = String(text || "").trim()
-    if (!query) return m.reply("Masukkan nama kota/daerah.\\nContoh: " + usedPrefix + command + " Bondowoso")
+    if (!query) return m.reply("Masukkan nama kota/daerah.\nContoh: " + usedPrefix + command + " Bondowoso")
     try {
       await conn.sendMessage(m.chat, { react: { text: "◌", key: m.key } })
       const searchUrl = "https://id.wikipedia.org/w/api.php?action=query&list=search&srnamespace=0&srlimit=1&format=json&srsearch=" + encodeURIComponent(query)
@@ -30,12 +30,12 @@ module.exports = __vx.plugin("vxnew/search/infokota", __meta, async function () 
       if (!summaryRes.ok) throw new Error("Ringkasan Wikipedia HTTP " + summaryRes.status)
       const data = await summaryRes.json()
       if (!data.extract) throw new Error("Ringkasan wilayah tidak tersedia.")
-      let output = "⌜ INFORMASI WILAYAH ⌟\\n\\n"
-      output += "Nama: " + (data.title || title) + "\\n"
-      if (data.description) output += "Kategori: " + data.description + "\\n"
-      output += "\\n" + data.extract.slice(0, 3000)
-      output += "\\n\\nSumber: " + (data.content_urls?.desktop?.page || "Wikipedia Indonesia")
-      output += "\\n\\nCatatan: ringkasan ensiklopedia; data administratif dapat berubah."
+      let output = "⌜ INFORMASI WILAYAH ⌟\n\n"
+      output += "Nama: " + (data.title || title) + "\n"
+      if (data.description) output += "Kategori: " + data.description + "\n"
+      output += "\n" + data.extract.slice(0, 3000)
+      output += "\n\nSumber: " + (data.content_urls?.desktop?.page || "Wikipedia Indonesia")
+      output += "\n\nCatatan: ringkasan ensiklopedia; data administratif dapat berubah."
       await m.reply(output)
       await conn.sendMessage(m.chat, { react: { text: "✓", key: m.key } })
     } catch (error) {
