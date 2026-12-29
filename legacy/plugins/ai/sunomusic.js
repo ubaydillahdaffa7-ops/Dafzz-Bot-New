@@ -28,7 +28,6 @@ module.exports = __vx.plugin("vxnew/ai/sunomusic", __meta, async function () {
         mimetype: "audio/wav",
         fileName: "dafzz-musicgen.wav",
         ptt: false,
-        caption: "✓ *MUSICGEN — AI GENERATED MUSIC*\\n\\n*Prompt:* " + text.trim()
       }, { quoted: m })
       await conn.sendMessage(m.chat, { react: { text: "✓", key: m.key } }).catch(() => {})
     } catch (e) {
