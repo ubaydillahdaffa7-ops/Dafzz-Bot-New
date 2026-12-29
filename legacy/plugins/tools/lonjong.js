@@ -32,7 +32,7 @@ module.exports = __vx.plugin("tools/lonjong", __meta, async function () {
   
   const fs = require('fs')
   const path = require('path')
-  const Jimp = require('jimp')
+  const sharp = require('sharp')
   
   const pluginConfig = {
       name: 'lonjong',
