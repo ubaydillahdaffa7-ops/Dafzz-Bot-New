@@ -10,7 +10,7 @@ const __meta = {
   "desc": "Generasi musik dari prompt menggunakan MusicGen",
   "usage": ".sunomusic <deskripsi musik>"
 }
-const __vdir = __dirname.split('\\\\').join('/')
+const __vdir = __dirname.split('\\').join('/')
 module.exports = __vx.plugin("vxnew/ai/sunomusic", __meta, async function () {
   const __dirname = __vdir, __filename = __vdir + "/sunomusic.js"
   const { generateMusicGen } = require("../../lib/public-ai-media.js")
