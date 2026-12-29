@@ -2,6 +2,7 @@
 //  DAFZZ BOT • index.js
 //  Koneksi Baileys • Pairing Code • Auto-Reconnect • Anti-Crash
 // ═══════════════════════════════════════════════════════════
+import './lib/load-env.js'
 import './lib/esmfix.js'
 import fs from 'fs'
 import readline from 'readline'
