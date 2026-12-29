@@ -84,10 +84,10 @@ module.exports = __vx.plugin("vxnew/maker/fakecallios", __meta, async function (
             @font-face { font-family: 'SFPro'; src: url(data:font/ttf;base64,${semiboldFont}) format('truetype'); font-weight: 600; }
           </style>
         </defs>
-        <text x="432" y="716" text-anchor="middle" dominant-baseline="middle"
+        <text x="432" y="982" text-anchor="middle" dominant-baseline="middle"
           font-family="SFPro, Arial, sans-serif" font-size="${nameSize}" font-weight="600"
           fill="#FFFFFF" stroke="#000000" stroke-opacity=".18" stroke-width="1.2" paint-order="stroke">${safeName}</text>
-        <text x="432" y="765" text-anchor="middle" dominant-baseline="middle"
+        <text x="432" y="1030" text-anchor="middle" dominant-baseline="middle"
           font-family="SFPro, Arial, sans-serif" font-size="${durationSize}" font-weight="400"
           fill="#E4E4E4" stroke="#000000" stroke-opacity=".2" stroke-width=".8" paint-order="stroke">${safeDuration}</text>
       </svg>
