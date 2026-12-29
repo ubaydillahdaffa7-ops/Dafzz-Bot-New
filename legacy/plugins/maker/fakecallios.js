@@ -8,7 +8,7 @@ const __meta = {
   "admin": false,
   "botAdmin": false,
   "desc": "Membuat tampilan fake call WhatsApp bergaya iOS secara lokal",
-  "usage": ".fakecallios <nama>|<durasi>|atas/bawah (opsional reply foto)"
+  "usage": ".fakecallios <nama>|<durasi>|bawah (default atas, opsional reply foto)"
 }
 const __vdir = __dirname
 module.exports = __vx.plugin("vxnew/maker/fakecallios", __meta, async function () {
@@ -103,16 +103,20 @@ module.exports = __vx.plugin("vxnew/maker/fakecallios", __meta, async function (
   }
 
   const handler = async (m, { conn, text, usedPrefix, command }) => {
-    const [namaInput, durasiInput, posisiInput] = String(text || "").split("|")\n    const posisi = (posisiInput || "bawah").trim().toLowerCase()
+    const [namaInput, durasiInput, posisiInput] = String(text || "").split("|")
+    const posisi = (posisiInput || "atas").trim().toLowerCase()
     const nama = (namaInput || "").trim()
     const durasi = (durasiInput || "").trim()
 
     if (!nama || !durasi) {
       return m.reply(
-        `Format penggunaan:\n${usedPrefix}${command} Nama Kontak|00:01:23\n\nBalas foto untuk menggunakannya sebagai foto kontak. Jika tidak, foto profil WhatsApp pengirim akan digunakan.`
+        `Format penggunaan:\n${usedPrefix}${command} Nama Kontak|00:01:23\n${usedPrefix}${command} Nama Kontak|00:01:23|bawah\n\nPosisi default: atas. Balas foto untuk menggunakannya sebagai foto kontak.`
       )
     }
-    if (!["atas", "bawah"].includes(posisi)) {\n      return m.reply("Posisi teks harus atas atau bawah. Contoh: .fakecallios DAFZZ BOT|00:01:23|atas")\n    }\n    if (nama.length > 48 || durasi.length > 24) {
+    if (!["atas", "bawah"].includes(posisi)) {
+      return m.reply("Posisi teks harus atas atau bawah. Contoh: .fakecallios DAFZZ BOT|00:01:23|bawah")
+    }
+    if (nama.length > 48 || durasi.length > 24) {
       return m.reply("Nama maksimal 48 karakter dan durasi maksimal 24 karakter.")
     }
 
@@ -125,7 +129,7 @@ module.exports = __vx.plugin("vxnew/maker/fakecallios", __meta, async function (
         m.chat,
         {
           image: result,
-          caption: `*FAKE CALL iOS*\n\n✧ Nama: ${nama}\n✧ Durasi: ${durasi}`
+          caption: `*FAKE CALL iOS*\n\n✧ Nama: ${nama}\n✧ Durasi: ${durasi}\n✧ Posisi: ${posisi}`
         },
         { quoted: m }
       )
@@ -137,7 +141,7 @@ module.exports = __vx.plugin("vxnew/maker/fakecallios", __meta, async function (
     }
   }
 
-  handler.help = ["fakecallios <nama>|<durasi>|atas/bawah"]
+  handler.help = ["fakecallios <nama>|<durasi>|bawah (opsional)"]
   handler.tags = ["maker"]
   handler.command = /^fakecallios$/i
   handler.limit = 1
