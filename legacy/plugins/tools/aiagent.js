@@ -131,14 +131,14 @@ module.exports = __vx.plugin("ai/aiagent", __meta, async function () {
         {
           name: 'Groq',
           baseURL: 'https://api.groq.com/openai/v1',
-          apiKey: ((global.apiKeys && global.apiKeys.groq) || ''),
+          apiKey: process.env.GROQ_API_KEY || ((global.apiKeys && global.apiKeys.groq) || ''),
           model: 'llama-3.3-70b-versatile'
         },
         {
           name: 'OpenRouter',
           baseURL: 'https://openrouter.ai/api/v1',
-          apiKey: 'sk-or-v1-ISI_API_KEY_OPENROUTER_KAMU_DISINI',
-          model: 'openai/gpt-4o-mini'
+          apiKey: process.env.OPENROUTER_API_KEY || '',
+          model: process.env.OPENROUTER_MODEL || 'openrouter/free'
         }
       ]
       fs.writeFileSync(PROVIDERS_FILE, JSON.stringify(defaultProviders, null, 2), 'utf8')
@@ -207,13 +207,19 @@ module.exports = __vx.plugin("ai/aiagent", __meta, async function () {
       if (!Array.isArray(configured)) return []
   
       // Filter provider yang valid (mencegah load jika masih pakai placeholder bawaan)
-      const providers = configured.filter(provider =>
-        provider &&
-        provider.apiKey &&
-        !provider.apiKey.includes('ISI_API_KEY') && 
-        provider.baseURL &&
-        provider.model
-      )
+      const providers = configured.map(provider => {
+        if (!provider || typeof provider !== 'object') return null
+        const name = String(provider.name || '').toLowerCase()
+        const apiKey = name === 'groq'
+          ? (process.env.GROQ_API_KEY || provider.apiKey)
+          : name === 'openrouter'
+            ? (process.env.OPENROUTER_API_KEY || provider.apiKey)
+            : provider.apiKey
+        const model = name === 'openrouter'
+          ? (process.env.OPENROUTER_MODEL || provider.model || 'openrouter/free')
+          : provider.model
+        return { ...provider, apiKey, model }
+      }).filter(provider => provider && provider.apiKey && !String(provider.apiKey).includes('ISI_API_KEY') && provider.baseURL && provider.model)
   
       return providers
     } catch (error) {
