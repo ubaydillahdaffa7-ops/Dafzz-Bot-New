@@ -25,84 +25,93 @@ module.exports = __vx.plugin("tts/ttsai", __meta, async function () {
   const __dirname = __vdir, __filename = __vdir + '/ttsai.js'
   const __vxDef = (m) => (m && m.__esModule ? m.default : m);
   const __vxExports = {};
-  const FEATURE_CREDIT = "Fitur By: DAFZZ BOT\\nFitur SC Bot DAFZZ BOT [owner]";
+  const FEATURE_CREDIT = "Fitur By: DAFZZ BOT\nFitur SC Bot DAFZZ BOT [owner]";
 
   const fetch = __vxDef(require("node-fetch"));
 
-  const pluginConfig = {
-    name: "ttsvoice",
-    alias: [],
-    category: "tts",
-    description: "Text-to-speech bahasa Indonesia dengan suara standar",
-    usage: ".ttsvoice <teks>",
-    example: ".ttsvoice Halo, apa kabar hari ini?",
-    isOwner: false,
-    isPremium: false,
-    isGroup: false,
-    isPrivate: false,
-    cooldown: 3,
-    energi: 1,
-    isEnabled: true,
+  const LANGUAGES = {
+    id: { name: "Indonesia", code: "id" },
+    ja: { name: "Jepang", code: "ja" },
+    en: { name: "Inggris", code: "en" },
+    ko: { name: "Korea", code: "ko" },
+    "zh-cn": { name: "Mandarin (China)", code: "zh-CN" },
+    "zh-tw": { name: "Mandarin (Taiwan)", code: "zh-TW" },
+    fr: { name: "Prancis", code: "fr" },
+    de: { name: "Jerman", code: "de" },
+    es: { name: "Spanyol", code: "es" },
+    pt: { name: "Portugis", code: "pt" },
+    ru: { name: "Rusia", code: "ru" },
+    ar: { name: "Arab", code: "ar" },
+    th: { name: "Thailand", code: "th" },
+    vi: { name: "Vietnam", code: "vi" },
+    it: { name: "Italia", code: "it" }
   };
+
+  const pluginConfig = {
+    name: "ttsvoice", alias: [], category: "tts",
+    description: "Text-to-speech Google dengan pilihan bahasa",
+    usage: ".ttsvoice [kode_bahasa] <teks>",
+    example: ".ttsvoice ja Konnichiwa!",
+    isOwner: false, isPremium: false, isGroup: false, isPrivate: false,
+    cooldown: 3, energi: 1, isEnabled: true
+  };
+
+  function getHelp(prefix, command) {
+    const cmd = prefix + (command || "ttsvoice");
+    return (
+      "[mic] *ᴛᴇxᴛ ᴛᴏ sᴘᴇᴇᴄʜ — ɢᴏᴏɢʟᴇ*\n\n" +
+      "Ubah teks menjadi audio menggunakan pengucapan bahasa Google TTS.\n" +
+      "Jika kode bahasa tidak ditulis, bot otomatis memakai bahasa Indonesia.\n\n" +
+      "*Cara penggunaan:*\n" +
+      "> " + cmd + " <teks>\n" +
+      "> " + cmd + " <kode_bahasa> <teks>\n\n" +
+      "*Contoh:*\n" +
+      "> " + cmd + " Halo, apa kabar?\n" +
+      "> " + cmd + " ja Konnichiwa, ogenki desu ka?\n" +
+      "> " + cmd + " en Hello, how are you?\n" +
+      "> " + cmd + " ko Annyeonghaseyo!\n\n" +
+      "*Kode bahasa tersedia:*\n" +
+      Object.entries(LANGUAGES).map(([code, lang]) => "> " + code + " = " + lang.name).join("\n") +
+      "\n\nCatatan: kode bahasa mengubah bahasa dan pengucapan, bukan memilih karakter atau meniru suara orang tertentu."
+    );
+  }
 
   async function handler(m, { sock, text, prefix, command }) {
     const conn = sock || m.conn;
     const usedPrefix = prefix || m.prefix || ".";
-    const message = String(text || "").trim();
+    const input = String(text || "").trim();
+    if (!input) return m.reply(getHelp(usedPrefix, command));
 
-    if (!message) {
-      return m.reply(
-        `[mic] *ᴛᴇxᴛ ᴛᴏ sᴘᴇᴇᴄʜ*\\n\\n` +
-        `> Gunakan: ${usedPrefix}${command || "ttsvoice"} <teks>\\n\\n` +
-        `> Contoh: ${usedPrefix}${command || "ttsvoice"} Halo, apa kabar hari ini?`
-      );
-    }
-
-    if (message.length > 200) {
-      return m.reply("✕ Teks maksimal 200 karakter untuk satu proses TTS.");
-    }
+    const firstSpace = input.search(/\s/);
+    const firstToken = firstSpace === -1 ? input : input.slice(0, firstSpace);
+    const requestedLanguage = LANGUAGES[firstToken.toLowerCase()];
+    const language = requestedLanguage || LANGUAGES.id;
+    const message = requestedLanguage ? input.slice(firstSpace).trim() : input;
+    if (!message) return m.reply(getHelp(usedPrefix, command));
+    if (message.length > 200) return m.reply("✕ Teks maksimal 200 karakter untuk satu proses TTS.");
 
     await m.react?.("[wait]");
     try {
-      const url = "https://translate.google.com/translate_tts?" +
-        new URLSearchParams({
-          ie: "UTF-8",
-          client: "tw-ob",
-          tl: "id",
-          q: message
-        }).toString();
-
+      const url = "https://translate.google.com/translate_tts?" + new URLSearchParams({
+        ie: "UTF-8", client: "tw-ob", tl: language.code, q: message
+      }).toString();
       const response = await fetch(url, {
         timeout: 30000,
-        headers: {
-          "User-Agent": "Mozilla/5.0",
-          "Referer": "https://translate.google.com/"
-        }
+        headers: { "User-Agent": "Mozilla/5.0", "Referer": "https://translate.google.com/" }
       });
-
-      if (!response.ok) {
-        throw new Error(`Google TTS HTTP ${response.status}`);
-      }
-
+      if (!response.ok) throw new Error("Google TTS HTTP " + response.status);
       const contentType = response.headers?.get?.("content-type") || "";
       if (contentType && !contentType.toLowerCase().includes("audio")) {
-        throw new Error(`Google TTS mengirim respons non-audio (${contentType}).`);
+        throw new Error("Google TTS mengirim respons non-audio (" + contentType + ").");
       }
-
       const audio = Buffer.from(await response.arrayBuffer());
       if (!audio.length) throw new Error("Google TTS mengirim audio kosong.");
-
-      await conn.sendMessage(m.chat, {
-        audio,
-        mimetype: "audio/mpeg",
-        ptt: false
-      }, { quoted: m });
-
+      await conn.sendMessage(m.chat, { audio, mimetype: "audio/mpeg", ptt: false }, { quoted: m });
       await m.react?.("✓");
     } catch (error) {
       console.error("[ttsvoice] Error:", error);
       await m.react?.("✕");
-      return m.reply(`✕ TTS gagal: ${String(error.message || error).slice(0, 180)}`);
+      return m.reply("✕ TTS gagal: " + String(error.message || error).slice(0, 180));
     }
   }
 
