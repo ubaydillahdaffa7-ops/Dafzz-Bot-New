@@ -42,7 +42,7 @@ const configHelper = {
             author: global.author || 'DAFZZ BOT Bot WhatsApp'
         };
     },
-    imgbbKey: '2e2bcb7d6e18dc7c69e35fd50b6dfd84'
+    imgbbKey: process.env.IMGBB_API_KEY || ''
 };
 
 configHelper.config = configHelper;
