@@ -1,15 +1,15 @@
-// DAFZZ BOT — IQWA DARK
+// DAFZZ BOT — QCWA DARK
 // Render menggunakan sharp agar tidak bergantung pada native binding @napi-rs/canvas.
 const __vx = require("../../lib/adapter/e2.js")
 const __meta = {
-  "command": ["iqwadark"],
+  "command": ["qcwadark"],
   "category": "maker",
   "owner": false,
   "group": false,
   "admin": false,
   "botAdmin": false,
   "desc": "Membuat iOS Quote Chat tema gelap.",
-  "usage": ".iqwadark <teks> atau reply pesan"
+  "usage": ".qcwadark <teks> atau reply pesan"
 }
 const __vdir = __dirname.split('\\\\').join('/')
 module.exports = __vx.plugin("vxnew/maker/iqcdark", __meta, async function () {
@@ -115,7 +115,7 @@ module.exports = __vx.plugin("vxnew/maker/iqcdark", __meta, async function () {
     const targetText = String(text || (m.quoted && (m.quoted.text || m.quoted.caption)) || "").trim()
     if (!targetText) {
       return m.reply(
-        "*IQWA DARK*\n\n" +
+        "*QCWA DARK*\n\n" +
         "Ketik: " + (usedPrefix || ".") + command + " <teks>\n" +
         "Atau reply pesan teks lalu ketik " + (usedPrefix || ".") + command
       )
@@ -131,15 +131,15 @@ module.exports = __vx.plugin("vxnew/maker/iqcdark", __meta, async function () {
       await conn.sendMessage(m.chat, { image, mimetype: "image/png" }, { quoted: m })
       await conn.sendMessage(m.chat, { react: { text: "✓", key: m.key } })
     } catch (error) {
-      console.error("[IQWADARK ERROR]", error)
+      console.error("[QCWADARK ERROR]", error)
       await conn.sendMessage(m.chat, { react: { text: "✕", key: m.key } }).catch(() => null)
       return m.reply("Gagal membuat IQWA Dark: " + (error.message || "Terjadi kesalahan."))
     }
   }
 
-  handler.help = ["iqwadark <teks>"]
+  handler.help = ["qcwadark <teks>"]
   handler.tags = ["maker"]
-  handler.command = /^iqwadark$/i
+  handler.command = /^qcwadark$/i
   handler.limit = true
   return { default: handler }
 })
