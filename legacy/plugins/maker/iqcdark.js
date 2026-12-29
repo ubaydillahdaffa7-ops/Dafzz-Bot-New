@@ -141,6 +141,5 @@ module.exports = __vx.plugin("vxnew/maker/iqcdark", __meta, async function () {
   handler.tags = ["maker"]
   handler.command = /^iqwadark$/i
   handler.limit = true
-  Object.defineProperty({}, "unused", { value: true })
   return { default: handler }
 })
