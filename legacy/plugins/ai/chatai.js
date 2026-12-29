@@ -1,5 +1,6 @@
 // ai/chatai — fitur tambahan (plugins.zip), disesuaikan untuk DAFZZ BOT
 const __vx = require("../../lib/adapter/e2.js")
+const openRouterChat = require("../../lib/openrouter.js")
 const __meta = {
   "command": [
     "chatai",
@@ -10,7 +11,7 @@ const __meta = {
   "group": false,
   "admin": false,
   "botAdmin": false,
-  "desc": "Fitur chatai",
+  "desc": "Chat AI OpenRouter; analisis gambar tetap memakai layanan lama",
   "usage": ".chatai <teks/gambar>"
 }
 const __vdir = __dirname.split('\\').join('/')
@@ -58,14 +59,7 @@ module.exports = __vx.plugin("vxnew/ai/chatai", __meta, async function () {
         await m.reply(String(answer).trim());
         await conn.sendMessage(m.chat, { react: { text: "✓", key: m.key } });
       } else {
-        const apiUrl = `${global.web}/api/ai/chatai?apikey=${global.apikey?.vxapi}&prompt=${encodeURIComponent(text)}`;
-        const response = await axios.get(apiUrl, { timeout: 60000 });
-        const data = response.data;
-        
-        if (!data.status) throw new Error(data.error || data.message || "Gagal mendapatkan respon AI");
-        
-        let answer = data.result?.answer || data.result?.response || data.result?.text || data.result || data.answer || data.data;
-        if (typeof answer === 'object') answer = JSON.stringify(answer, null, 2);
+        const answer = await openRouterChat(text, { systemPrompt: "Kamu adalah asisten AI DAFZZ BOT. Jawab akurat, jelas, dan gunakan bahasa Indonesia kecuali pengguna meminta bahasa lain." });
         
         await m.reply(String(answer).trim());
         await conn.sendMessage(m.chat, { react: { text: "✓", key: m.key } });
