@@ -1,57 +1,35 @@
-// maker/timpateks — fitur tambahan (plugins.zip), disesuaikan untuk DAFZZ BOT
 const __vx = require("../../lib/adapter/e2.js")
 const __meta = {
-  "command": [
-    "timpateks"
-  ],
-  "category": "maker",
-  "owner": false,
-  "group": false,
-  "admin": false,
-  "botAdmin": false,
-  "desc": "Fitur timpateks",
-  "usage": ".timpateks"
+  command: ["timpateks"], category: "maker",
+  owner: false, group: false, admin: false, botAdmin: false,
+  desc: "Membuat kartu teks secara lokal tanpa API eksternal.",
+  usage: ".timpateks Nama|Teks"
 }
-const __vdir = __dirname.split('\\').join('/')
 module.exports = __vx.plugin("vxnew/maker/timpateks", __meta, async function () {
-  const __dirname = __vdir, __filename = __vdir + "/timpateks.js"
-  const __vxDef = (m) => (m && m.__esModule ? m.default : m);
-  const __vxImp = async (m) => { const r = require(m); return r && r.__esModule ? r : Object.assign({ default: r }, r) };
-  const __vxExports = {};
-  const fetch = __vxDef(require("../../lib/newlib/fetch.js"));
-  
-  let handler = async (m, { conn, text, usedPrefix, command }) => {
-      if (!text) return m.reply(`teks belum diisi\ncontoh: ${usedPrefix}${command} Rin|Katanya...`)
-      if (!text.includes('|')) return m.reply(`format salah, gunakan pemisah |\ncontoh: ${usedPrefix}${command} Rin|Katanya...`)
-      
-      m.reply('mohon tunggu sebentar, sedang diproses')
-      try {
-          await conn.sendMessage(m.chat, { react: { text: "[wait]", key: m.key } });
-          let url = `${global.web}/api/maker/timpateks?apikey=${(global.apikey?.vxapi)}&text=${encodeURIComponent(text)}`
-          
-          let res = await fetch(url)
-          let buffer = await res.arrayBuffer()
-          
-          try {
-              await conn.sendFile(m.chat, Buffer.from(buffer), 'result.png', `*DAFZZ BOT - MAKER*`, m)
-              await conn.sendMessage(m.chat, { react: { text: "✓", key: m.key } });
-          } catch (e) {
-              await conn.sendMessage(m.chat, { react: { text: "✕", key: m.key } });
-              m.reply('gagal mengirim atau memproses medianya')
-          }
-      } catch (e) {
-          await conn.sendMessage(m.chat, { react: { text: "✕", key: m.key } });
-          m.reply('server sedang error, coba lagi nanti')
-      }
+  const { renderTextCard } = require("../../lib/local-maker.js")
+  const handler = async (m, { conn, text, usedPrefix, command }) => {
+    const input = String(text || "")
+    const split = input.indexOf("|")
+    if (split < 1 || !input.slice(split + 1).trim()) {
+      return m.reply("Format salah.\nContoh: " + usedPrefix + command + " Rin|Katanya jangan menyerah...")
+    }
+    const name = input.slice(0, split).trim()
+    const quote = input.slice(split + 1).trim()
+    if (name.length > 40 || quote.length > 180) return m.reply("Nama maksimal 40 karakter dan teks maksimal 180 karakter.")
+    try {
+      await conn.sendMessage(m.chat, { react: { text: "⏳", key: m.key } })
+      const image = await renderTextCard({ title: name.toUpperCase(), text: quote, accent: "#f0abfc", footer: "TIMPA TEKS • DAFZZ BOT LOCAL" })
+      await conn.sendMessage(m.chat, { image, mimetype: "image/png", caption: "⌜ TIMPA TEKS • LOCAL ⌟\nDibuat langsung di perangkat bot tanpa VXAPI." }, { quoted: m })
+      await conn.sendMessage(m.chat, { react: { text: "✓", key: m.key } })
+    } catch (error) {
+      console.error("[TIMPA TEKS LOCAL]", error)
+      await conn.sendMessage(m.chat, { react: { text: "✕", key: m.key } }).catch(() => {})
+      await m.reply("✕ Gagal membuat gambar teks: " + (error.message || error))
+    }
   }
-  handler.help = ['timpateks']
-  handler.tags = ['maker']
+  handler.help = ["timpateks Nama|Teks"]
+  handler.tags = ["maker"]
   handler.command = /^timpateks$/i
-  handler.limit = true;handler.limit = 1;
-  
-  const __vxDefault = handler
-
-  Object.defineProperty(__vxExports, "default", { enumerable: true, get: () => __vxDefault });
-  for (const k of ['before', 'all']) { if (typeof __vxExports[k] === 'function' && typeof __vxDefault === 'function' && !__vxDefault[k]) __vxDefault[k] = __vxExports[k] }
-  return __vxExports
+  handler.limit = 1
+  return handler
 })
