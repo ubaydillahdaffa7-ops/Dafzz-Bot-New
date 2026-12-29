@@ -2,14 +2,14 @@
 // Menggunakan black.jpg sebagai wallpaper/template, hanya area bubble chat yang dirender.
 const __vx = require("../../lib/adapter/e2.js")
 const __meta = {
-  "command": ["iqcdark"],
+  "command": ["iqwadark"],
   "category": "maker",
   "owner": false,
   "group": false,
   "admin": false,
   "botAdmin": false,
   "desc": "Membuat iOS Quote Chat tema gelap.",
-  "usage": ".iqcdark <teks> atau reply pesan"
+  "usage": ".iqwadark <teks> atau reply pesan"
 }
 const __vdir = __dirname.split('\\\\').join('/')
 module.exports = __vx.plugin("vxnew/maker/iqcdark", __meta, async function () {
@@ -166,9 +166,9 @@ module.exports = __vx.plugin("vxnew/maker/iqcdark", __meta, async function () {
     }
   }
 
-  handler.help = ["iqcdark <teks>"]
+  handler.help = ["iqwadark <teks>"]
   handler.tags = ["maker"]
-  handler.command = /^iqcdark$/i
+  handler.command = /^iqwadark$/i
   handler.limit = true
   Object.defineProperty(__vxExports, "default", { enumerable: true, get: () => handler })
   return __vxExports
