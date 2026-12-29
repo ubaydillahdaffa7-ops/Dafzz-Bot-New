@@ -24,6 +24,7 @@ module.exports = __vx.plugin("anime/animereco", __meta, async function () {
   const __vxDef = (m) => (m && m.__esModule ? m.default : m);
   const __vxExports = {};
   const axios = __vxDef(require("axios"));
+  const animeApi = __vxDef(require("../../lib/anime-api.js"));
   const { createCanvas, loadImage } = require("@napi-rs/canvas");
   const pluginConfig = {
       name: 'animereco',
@@ -60,12 +61,9 @@ module.exports = __vx.plugin("anime/animereco", __meta, async function () {
       slice: '[bunga]', sports: '[bola]', top: '[juara]'
   }
   
-  // API Jikan
-  const JIKAN_API = "https://api.jikan.moe/v4"
-  
   // Daftar genre
   const GENRES = {
-      action: 1, adventure: 2, comedy: 4, drama: 8, ecchi: 9,
+      action: 1, adventure: 2, comedy: 4, drama: 8,
       fantasy: 10, horror: 14, mystery: 7, romance: 22, scifi: 24,
       seinen: 42, shounen: 27, slice: 36, sports: 30, thriller: 41
   }
@@ -142,26 +140,13 @@ module.exports = __vx.plugin("anime/animereco", __meta, async function () {
           if (Date.now() - cached.timestamp < CACHE_DURATION) return cached.data
           cache.delete(cacheKey)
       }
-  
       try {
-          const response = await axios.get(`${JIKAN_API}/top/anime`, {
-              params: { limit, filter: 'bypopularity' },
-              timeout: 15000,
-              headers: { 'User-Agent': 'DAFZZ BOT-Bot/2.0' }
-          })
-  
-          const animes = response.data.data.map(anime => ({
-              title: anime.title,
-              score: anime.score || 'N/A',
-              episodes: anime.episodes || '?',
-              genres: anime.genres?.slice(0, 2).map(g => g.name) || [],
-              synopsis: anime.synopsis?.substring(0, 120) || '',
-              image: anime.images?.jpg?.large_image_url || anime.images?.jpg?.image_url,
-              url: anime.url,
-              year: anime.year || '?',
-              rank: anime.rank || 'N/A'
+          const rows = await animeApi.getTopAnime(limit)
+          const animes = rows.map(anime => ({
+              title: anime.title, score: anime.score || 'N/A', episodes: anime.episodes || '?',
+              genres: anime.genres?.slice(0, 2) || [], synopsis: anime.synopsis?.substring(0, 120) || '',
+              image: anime.image, url: anime.url, year: anime.year || '?', rank: anime.rank || 'N/A'
           }))
-  
           const result = { success: true, data: animes, type: 'top' }
           cache.set(cacheKey, { data: result, timestamp: Date.now() })
           return result
@@ -170,37 +155,21 @@ module.exports = __vx.plugin("anime/animereco", __meta, async function () {
           return { success: false, error: err.message }
       }
   }
-  
+
   async function getAnimeByGenre(genreName, limit = 5) {
-      const genreId = GENRES[genreName.toLowerCase()]
-      if (!genreId) return { success: false, error: `Genre "${genreName}" tidak ditemukan` }
-  
-      const cacheKey = `genre_reco_${genreName}`
+      const cacheKey = 'genre_reco_' + genreName.toLowerCase()
       if (cache.has(cacheKey)) {
           const cached = cache.get(cacheKey)
           if (Date.now() - cached.timestamp < CACHE_DURATION) return cached.data
           cache.delete(cacheKey)
       }
-  
       try {
-          const response = await axios.get(`${JIKAN_API}/anime`, {
-              params: { genres: genreId, order_by: 'score', sort: 'desc', limit, sfw: true },
-              timeout: 15000,
-              headers: { 'User-Agent': 'DAFZZ BOT-Bot/2.0' }
-          })
-  
-          const animes = response.data.data.map(anime => ({
-              title: anime.title,
-              score: anime.score || 'N/A',
-              episodes: anime.episodes || '?',
-              genres: anime.genres?.slice(0, 2).map(g => g.name) || [],
-              synopsis: anime.synopsis?.substring(0, 120) || '',
-              image: anime.images?.jpg?.large_image_url || anime.images?.jpg?.image_url,
-              url: anime.url,
-              year: anime.year || '?',
-              rank: anime.rank || 'N/A'
+          const rows = await animeApi.getAnimeByGenre(genreName, limit)
+          const animes = rows.map(anime => ({
+              title: anime.title, score: anime.score || 'N/A', episodes: anime.episodes || '?',
+              genres: anime.genres?.slice(0, 2) || [], synopsis: anime.synopsis?.substring(0, 120) || '',
+              image: anime.image, url: anime.url, year: anime.year || '?', rank: anime.rank || 'N/A'
           }))
-  
           const result = { success: true, data: animes, type: 'genre', genre: genreName }
           cache.set(cacheKey, { data: result, timestamp: Date.now() })
           return result
@@ -209,7 +178,6 @@ module.exports = __vx.plugin("anime/animereco", __meta, async function () {
           return { success: false, error: err.message }
       }
   }
-  
   async function renderRecommendationCard(animes, type, genre = null) {
       const W = 920
       const H = 680
