@@ -59,20 +59,34 @@ module.exports = __vx.plugin("tts/ttsai", __meta, async function () {
   function getHelp(prefix, command) {
     const cmd = prefix + (command || "tts");
     return (
-      "⌜ ᴛᴇxᴛ ᴛᴏ ꜱᴘᴇᴇᴄʜ — ɢᴏᴏɢʟᴇ ⌟\n\n" +
+      "`⌜ ᴛᴇxᴛ ᴛᴏ ꜱᴘᴇᴇᴄʜ — ɢᴏᴏɢʟᴇ ⌟`\n\n" +
       "Ubah teks menjadi audio menggunakan pengucapan bahasa Google TTS.\n" +
       "Jika kode bahasa tidak ditulis, bot otomatis memakai bahasa Indonesia.\n\n" +
-      "> ⌜ ᴘᴇɴɢɢᴜɴᴀᴀɴ ⌟\n" +
+      "> `⌜ ᴘᴇɴɢɢᴜɴᴀᴀɴ ⌟`\n" +
       "> " + cmd + " <teks>\n" +
       "> " + cmd + " <kode_bahasa> <teks>\n\n" +
-      "> ⌜ ᴄᴏɴᴛᴏʜ ⌟\n" +
+      "> `⌜ ᴄᴏɴᴛᴏʜ ⌟`\n" +
       "> " + cmd + " Halo, apa kabar?\n" +
       "> " + cmd + " ja Konnichiwa, ogenki desu ka?\n" +
       "> " + cmd + " en Hello, how are you?\n" +
       "> " + cmd + " ko Annyeonghaseyo!\n\n" +
-      "> ⌜ ᴋᴏᴅᴇ ʙᴀʜᴀꜱᴀ ⌟\n" +
-      Object.entries(LANGUAGES).map(([code, lang]) => "> " + code + " = " + lang.name).join("\n") +
-      "\n\n> ◦ ᴄᴀᴛᴀᴛᴀɴ : kode bahasa mengubah bahasa dan pengucapan, bukan memilih karakter atau meniru suara orang tertentu."
+      "> `⌜ ᴋᴏᴅᴇ ʙᴀʜᴀꜱᴀ ⌟`\n" +
+      "> id = Indonesia\n" +
+      "> ja = Jepang\n" +
+      "> en = Inggris\n" +
+      "> ko = Korea\n" +
+      "> zh-cn = Mandarin (China)\n" +
+      "> zh-tw = Mandarin (Taiwan)\n" +
+      "> fr = Prancis\n" +
+      "> de = Jerman\n" +
+      "> es = Spanyol\n" +
+      "> pt = Portugis\n" +
+      "> ru = Rusia\n" +
+      "> ar = Arab\n" +
+      "> th = Thailand\n" +
+      "> vi = Vietnam\n" +
+      "> it = Italia\n\n" +
+      "> ◦ ᴄᴀᴛᴀᴛᴀɴ : kode bahasa mengubah bahasa dan pengucapan, bukan memilih karakter atau meniru suara orang tertentu."
     );
   }
 
