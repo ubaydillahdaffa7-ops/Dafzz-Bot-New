@@ -404,6 +404,30 @@ async function getAnimeSeason(seasonName, year, limit) {
   });
 }
 
+
+async function searchCharacter(query) {
+  const term = clean(query);
+  if (!term) return null;
+  return cached("character:" + term.toLowerCase(), async () => {
+    const data = await aniListRequest(
+      "query ($search: String) { Character(search: $search) { id name { full native } image { large } description(asHtml: false) favourites media(perPage: 5, sort: POPULARITY_DESC) { nodes { title { romaji english } } } } }",
+      { search: term }
+    );
+    const item = data.Character;
+    if (!item) return null;
+    return {
+      id: item.id,
+      name: clean(item.name && item.name.full, "Unknown"),
+      nameJapanese: clean(item.name && item.name.native),
+      image: clean(item.image && item.image.large),
+      favorites: item.favourites || 0,
+      seiyuu: "N/A",
+      animeAppear: (item.media && item.media.nodes || []).map(x => clean(x.title && (x.title.english || x.title.romaji))).filter(Boolean),
+      about: clean(item.description).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").slice(0, 1200)
+    };
+  });
+}
+
 module.exports = {
   searchAnime,
   getAnimeDetail,
@@ -411,5 +435,6 @@ module.exports = {
   getTopAnime,
   getAnimeByGenre,
   getSeasonSchedule,
-  getAnimeSeason
+  getAnimeSeason,
+  searchCharacter
 };
