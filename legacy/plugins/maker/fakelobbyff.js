@@ -12,8 +12,15 @@ const __meta = {
 }
 const __vdir = __dirname.split('\\').join('/')
 module.exports = __vx.plugin("vxnew/maker/fakelobbyff", __meta, async function () {
-  const generateFFModule = require("fake-ff")
-  const generateFF = generateFFModule.default || generateFFModule
+  let generateFF
+  const getGenerator = () => {
+    if (!generateFF) {
+      const mod = require("fake-ff")
+      generateFF = mod.default || mod
+      if (typeof generateFF !== "function") throw new Error("Package fake-ff tidak menyediakan generator yang valid.")
+    }
+    return generateFF
+  }
   const fs = require("fs")
   const path = require("path")
 
@@ -43,7 +50,7 @@ module.exports = __vx.plugin("vxnew/maker/fakelobbyff", __meta, async function (
     await conn.sendMessage(m.chat, { react: { text: "[wait]", key: m.key } }).catch(() => null)
 
     try {
-      const result = await generateFF({ username: nama, lobby })
+      const result = await getGenerator()({ username: nama, lobby })
       if (!result || !result.result) throw new Error("Generator tidak mengembalikan file gambar.")
 
       generatedPath = path.resolve(result.result)
