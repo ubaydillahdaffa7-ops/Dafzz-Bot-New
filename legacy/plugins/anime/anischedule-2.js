@@ -1,7 +1,7 @@
 // DAFZZ BOT
 import { rbRun, rbRegister } from '../../lib/dinomd-shim.mjs'
 import { wrapPlugin } from '../../lib/dinomd-shim.mjs'
-import axios from 'axios';
+import animeApi from '../../lib/anime-api.js';
 import { createCanvas } from '@napi-rs/canvas';
 
 const feature = async ({ rbG, rbLib }) => {
@@ -53,68 +53,27 @@ const feature = async ({ rbG, rbLib }) => {
       'dingin': 'winter', 'semi': 'spring', 'panas': 'summer', 'gugur': 'fall'
   }
 
-  const ANISTATION_API = "https://ani-station-schedule-api.vercel.app"
-
-  const FALLBACK_SCHEDULES = {
-      'spring-2025': [
-          { title: "DAN DA DAN Season 2", time: "23:00", studio: "Science SARU", day: "thursday" },
-          { title: "Spy x Family Season 3", time: "23:00", studio: "Wit Studio/CloverWorks", day: "saturday" },
-          { title: "Jujutsu Kaisen: Shimetsu Kaiyuu", time: "23:56", studio: "MAPPA", day: "thursday" },
-          { title: "One Piece", time: "09:30", studio: "Toei Animation", day: "sunday" },
-          { title: "Solo Leveling Season 2", time: "00:00", studio: "A-1 Pictures", day: "saturday" }
-      ],
-      'summer-2025': [
-          { title: "Oshi no Ko Season 3", time: "23:00", studio: "Doga Kobo", day: "wednesday" },
-          { title: "Kaiju No. 8 Season 2", time: "23:00", studio: "Production I.G", day: "saturday" }
-      ]
-  }
-
-
+  // AniList menjadi sumber utama; Jikan dipakai otomatis jika AniList gagal.
   async function fetchScheduleFromAPI(seasonYear = null) {
+      let seasonQuery = seasonYear
+      if (!seasonQuery) {
+          const now = new Date()
+          const month = now.getMonth()
+          const year = now.getFullYear()
+          let season = 'winter'
+          if (month >= 3 && month <= 5) season = 'spring'
+          else if (month >= 6 && month <= 8) season = 'summer'
+          else if (month >= 9 && month <= 11) season = 'fall'
+          seasonQuery = season + '-' + year
+      }
       try {
-          let seasonQuery = seasonYear
-          
-          if (!seasonQuery) {
-              const now = new Date()
-              const month = now.getMonth()
-              const year = now.getFullYear()
-              
-              let season = 'spring'
-              if (month >= 0 && month <= 2) season = 'winter'
-              else if (month >= 3 && month <= 5) season = 'spring'
-              else if (month >= 6 && month <= 8) season = 'summer'
-              else season = 'fall'
-              
-              seasonQuery = `${season}-${year}`
-          }
-          
-          console.log(`[AniSchedule] Fetching schedule for: ${seasonQuery}`)
-          
-          try {
-              const response = await axios.get(`${ANISTATION_API}/${seasonQuery}`, {
-                  timeout: 10000,
-                  headers: { 'User-Agent': 'Mozilla/5.0' }
-              })
-              
-              if (response.data && Array.isArray(response.data)) {
-                  return { success: true, data: response.data, source: 'anistation', season: seasonQuery }
-              }
-          } catch (e) {
-              console.log('[AniSchedule] AniStation API error:', e.message)
-          }
-          
-          if (FALLBACK_SCHEDULES[seasonQuery]) {
-              return { success: true, data: FALLBACK_SCHEDULES[seasonQuery], source: 'fallback', season: seasonQuery }
-          }
-          
-          return { success: true, data: FALLBACK_SCHEDULES['spring-2025'], source: 'fallback', season: 'spring-2025', isDefault: true }
-          
+          const result = await animeApi.getSeasonSchedule(seasonQuery)
+          return { success: true, data: result.data, source: result.source, season: result.season }
       } catch (err) {
-          console.error('[AniSchedule] Error:', err)
-          return { success: false, error: err.message }
+          console.error('[AniSchedule] AniList/Jikan error:', err.message)
+          return { success: false, error: err.message, season: seasonQuery }
       }
   }
-
   function filterByDay(schedules, day) {
       if (!day) return schedules
       return schedules.filter(s => s.day && s.day.toLowerCase() === day)
@@ -260,8 +219,8 @@ const feature = async ({ rbG, rbLib }) => {
           }
           
           let sourceName = 'API'
-          if (result.source === 'anistation') sourceName = 'LiveChart (AniStation)'
-          else if (result.source === 'fallback') sourceName = 'Database (Fallback)'
+          if (result.source === 'AniList') sourceName = 'AniList'
+          else if (result.source === 'Jikan') sourceName = 'MyAnimeList (Jikan)'
           if (result.isDefault) sourceName += ' (Default)'
           
           try {
