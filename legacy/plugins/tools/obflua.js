@@ -89,7 +89,7 @@ module.exports = __vx.plugin("vxnew/tools/obflua", __meta, async function () {
   }
   handler.help = ["obflua (reply file .lua / kode)", "encodelua (reply file .lua)"]
   handler.tags = ["tools"]
-  handler.command = /^(obflua|encodelua|obfuscatelua)$/i
+  handler.command = /^(obflua|encodelua|obfuscatelua|obfuscate)$/i
   handler.limit = 1
   return handler
 })
