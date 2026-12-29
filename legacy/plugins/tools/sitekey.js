@@ -72,7 +72,7 @@ module.exports = __vx.plugin("vxnew/tools/sitekey", __meta, async function () {
     let match
     while ((match = tags.exec(html))) {
       const tag = match[0]
-      const keyMatch = tag.match(/\\bdata-sitekey\\s*=\\s*["']([^"']+)["']/i)
+      const keyMatch = tag.match(/\bdata-sitekey\s*=\s*["']([^"']+)["']/i)
       if (!keyMatch) continue
       const lower = tag.toLowerCase()
       const type = /cf-turnstile|cloudflare/i.test(lower) ? "Cloudflare Turnstile" :
@@ -80,17 +80,17 @@ module.exports = __vx.plugin("vxnew/tools/sitekey", __meta, async function () {
           (/g-recaptcha|recaptcha/i.test(lower) ? "reCAPTCHA" : "Sitekey publik (widget tidak teridentifikasi)"))
       add(type, keyMatch[1], "atribut data-sitekey")
     }
-    const recaptchaScripts = /(?:recaptcha|enterprise)\\.js[^"'\\s>]*[?&]render=([A-Za-z0-9_-]+)/gi
+    const recaptchaScripts = /(?:recaptcha|enterprise)\.js[^"'\s>]*[?&]render=([A-Za-z0-9_-]+)/gi
     while ((match = recaptchaScripts.exec(html))) add("reCAPTCHA v3/Enterprise", match[1], "parameter render pada script")
-    const iframe = /<iframe[^>]+src\\s*=\\s*["']([^"']+)["']/gi
+    const iframe = /<iframe[^>]+src\s*=\s*["']([^"']+)["']/gi
     while ((match = iframe.exec(html))) {
       try {
         const src = new URL(match[1], "https://placeholder.invalid")
         if (/recaptcha/i.test(src.href)) add("reCAPTCHA", src.searchParams.get("k") || src.searchParams.get("render"), "parameter iframe")
-        if (/challenges\\.cloudflare\\.com/i.test(src.hostname)) add("Cloudflare Turnstile", src.searchParams.get("sitekey") || src.searchParams.get("k"), "parameter iframe")
+        if (/challenges\.cloudflare\.com/i.test(src.hostname)) add("Cloudflare Turnstile", src.searchParams.get("sitekey") || src.searchParams.get("k"), "parameter iframe")
       } catch {}
     }
-    const config = /(?:sitekey|site_key)\\s*[:=]\\s*["']([A-Za-z0-9_-]{8,300})["']/gi
+    const config = /(?:sitekey|site_key)\s*[:=]\s*["']([A-Za-z0-9_-]{8,300})["']/gi
     while ((match = config.exec(html))) add("Sitekey (konfigurasi publik)", match[1], "konfigurasi JavaScript/HTML")
     return found
   }
