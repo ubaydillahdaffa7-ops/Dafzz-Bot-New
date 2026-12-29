@@ -10,14 +10,14 @@ const __meta = {
   desc: "Unggah file melalui Catbox (alias kompatibilitas).",
   usage: ".poneuploader (reply media)"
 }
-const __vdir = __dirname.split('\\\\').join('/')
+const __vdir = __dirname.split('\\').join('/')
 module.exports = __vx.plugin("vxnew/tools/poneuploader", __meta, async function () {
   const uploadPublicFile = require("../../lib/public-upload.js").uploadPublicFile
 
   const handler = async (m, { conn, usedPrefix, command }) => {
     const q = m.quoted || m
     const mime = (q.msg || q).mimetype || ""
-    if (!mime) return m.reply("Balas media/file yang ingin diunggah.\\nContoh: " + usedPrefix + command + " (reply media)")
+    if (!mime) return m.reply("Balas media/file yang ingin diunggah.\nContoh: " + usedPrefix + command + " (reply media)")
     try {
       await conn.sendMessage(m.chat, { react: { text: "◌", key: m.key } })
       const media = await q.download()
@@ -26,7 +26,7 @@ module.exports = __vx.plugin("vxnew/tools/poneuploader", __meta, async function 
       const filename = "dafzz_" + Date.now() + "." + ext
       const url = await uploadPublicFile(media, filename, mime, false)
       const size = media.length < 1024 * 1024 ? (media.length / 1024).toFixed(2) + " KB" : (media.length / (1024 * 1024)).toFixed(2) + " MB"
-      await m.reply("⌜ UPLOAD BERHASIL ⌟\\n\\nURL: " + url + "\\nUkuran: " + size + "\\nTipe: " + mime + "\\nServer: Catbox" + (false ? "\\nMasa simpan: 1 jam" : "") + "\\n\\nAlias upload publik • tanpa VXAPI/API key.")
+      await m.reply("⌜ UPLOAD BERHASIL ⌟\n\nURL: " + url + "\nUkuran: " + size + "\nTipe: " + mime + "\nServer: Catbox" + (false ? "\nMasa simpan: 1 jam" : "") + "\n\nAlias upload publik • tanpa VXAPI/API key.")
       await conn.sendMessage(m.chat, { react: { text: "✓", key: m.key } })
     } catch (error) {
       console.error("[PONEUPLOADER]", error)
