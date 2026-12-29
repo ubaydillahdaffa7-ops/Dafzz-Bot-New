@@ -6,7 +6,8 @@ const __meta = {
     "summarize",
     "sum",
     "tldr",
-    "rangkum"
+    "rangkum",
+    "ringkas"
   ],
   "category": "ai",
   "desc": "Rangkum artikel dari URL, teks panjang, atau reply pesan",
@@ -27,7 +28,7 @@ const __vdir = require('path').join(__dirname, "../../lib/ext/plugins/ai").split
 module.exports = __vx.plugin("ai/summarize", __meta, async function () {
   const __dirname = __vdir, __filename = __vdir + '/summarize.js'
   const module = { exports: {} }; const exports = module.exports;
-  const { f } = require("../../lib/ext/src/lib/undici.js")
+  const groqChat = require("../../lib/groq.js")
   const axios = require('axios')
   
   const pluginConfig = {
@@ -89,35 +90,24 @@ module.exports = __vx.plugin("ai/summarize", __meta, async function () {
       return text
   }
   
-  // ── Panggil AI buat rangkum ───────────────────────────────────────────────────
+  // ── Panggil Groq buat rangkum ────────────────────────────────────────────────
   async function callAI(content, sourceType) {
-      const prompt = `Kamu adalah DAFZZ BOT, idol cerdas yang bisa merangkum konten dengan baik~
-  
-  Rangkum ${sourceType} berikut dalam format yang menarik:
-  - [pin] Topik utama (1 kalimat)
-  - [key] Poin-poin penting (3-5 poin, tiap poin 1-2 kalimat)
-  - [ide] Kesimpulan singkat (1-2 kalimat)
-  
-  Gunakan bahasa Indonesia yang natural dan mudah dipahami. Jangan terlalu formal~
-  
-  Konten:
-  ${content}`
-  
-      // Coba nexray GPT-4o dulu
-      try {
-          const data = await f(`https://api.nexray.web.id/ai/chatgpt?text=${encodeURIComponent(prompt)}&model=gpt-4o`)
-          if (data?.result) return data.result
-      } catch {}
-  
-      // Fallback DeepSeek
-      try {
-          const data = await f(`https://api.nexray.web.id/ai/deepseek?text=${encodeURIComponent(prompt)}`)
-          if (data?.result) return data.result
-      } catch {}
-  
-      throw new Error('Semua AI endpoint gagal')
+      const prompt = `Kamu adalah DAFZZ BOT, asisten yang merangkum konten dengan akurat dan mudah dipahami.
+
+Rangkum ${sourceType} berikut dalam format:
+- Topik utama (1 kalimat)
+- Poin-poin penting (3-5 poin, tiap poin 1-2 kalimat)
+- Kesimpulan singkat (1-2 kalimat)
+
+Gunakan bahasa Indonesia yang natural. Jangan menambahkan fakta yang tidak ada di sumber.
+
+Konten:
+${content}`
+      return groqChat(prompt, {
+          systemPrompt: "Kamu adalah asisten peringkas teks yang teliti. Pertahankan fakta, angka, nama, dan konteks dari sumber. Jika sumber tidak lengkap, nyatakan keterbatasannya."
+      })
   }
-  
+
   async function handler(m, { sock }) {
       const args   = m.args || []
       const text   = args.join(' ').trim()
