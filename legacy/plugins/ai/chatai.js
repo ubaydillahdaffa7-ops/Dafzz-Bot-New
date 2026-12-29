@@ -1,6 +1,6 @@
 // ai/chatai — fitur tambahan (plugins.zip), disesuaikan untuk DAFZZ BOT
 const __vx = require("../../lib/adapter/e2.js")
-const openRouterChat = require("../../lib/openrouter.js")
+const groqChat = require("../../lib/groq.js")
 const __meta = {
   "command": [
     "chatai",
@@ -11,7 +11,7 @@ const __meta = {
   "group": false,
   "admin": false,
   "botAdmin": false,
-  "desc": "Chat AI OpenRouter untuk teks dan analisis gambar",
+  "desc": "Chat AI Groq untuk teks dan analisis gambar",
   "usage": ".chatai <teks/gambar>"
 }
 const __vdir = __dirname.split('\\').join('/')
@@ -36,8 +36,8 @@ module.exports = __vx.plugin("vxnew/ai/chatai", __meta, async function () {
       if (isImage) {
         const imgBuffer = await q.download();
         if (!imgBuffer || !imgBuffer.length) throw new Error("Gagal mengunduh gambar dari pesan.")
-        const answer = await openRouterChat(text || "Jelaskan gambar ini secara mendalam", {
-          model: process.env.OPENROUTER_VISION_MODEL || process.env.OPENROUTER_MODEL || "openrouter/free",
+        const answer = await groqChat(text || "Jelaskan gambar ini secara mendalam", {
+          model: process.env.GROQ_VISION_MODEL || "qwen/qwen3.8-27b",
           imageData: imgBuffer,
           imageMimeType: mime || "image/jpeg",
           systemPrompt: "Kamu adalah asisten AI DAFZZ BOT. Analisis gambar dengan teliti, jawab akurat, jelas, dan gunakan bahasa Indonesia kecuali pengguna meminta bahasa lain."
@@ -46,7 +46,7 @@ module.exports = __vx.plugin("vxnew/ai/chatai", __meta, async function () {
         await m.reply(String(answer).trim());
         await conn.sendMessage(m.chat, { react: { text: "✓", key: m.key } });
       } else {
-        const answer = await openRouterChat(text, { systemPrompt: "Kamu adalah asisten AI DAFZZ BOT. Jawab akurat, jelas, dan gunakan bahasa Indonesia kecuali pengguna meminta bahasa lain." });
+        const answer = await groqChat(text, { systemPrompt: "Kamu adalah asisten AI DAFZZ BOT. Jawab akurat, jelas, dan gunakan bahasa Indonesia kecuali pengguna meminta bahasa lain." });
         
         await m.reply(String(answer).trim());
         await conn.sendMessage(m.chat, { react: { text: "✓", key: m.key } });
