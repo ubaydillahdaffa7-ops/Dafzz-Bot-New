@@ -52,8 +52,6 @@ module.exports = __vx.plugin("anime/animedate", __meta, async function () {
       gold: '#ffd700'
   }
   
-  // API Jikan
-  const JIKAN_API = "https://api.jikan.moe/v4"
   
   // Season mapping
   const SEASONS = {
