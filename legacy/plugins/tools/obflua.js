@@ -1,100 +1,95 @@
-// tools/obflua — fitur tambahan (plugins.zip), disesuaikan untuk DAFZZ BOT
+// DAFZZ BOT — conservative Lua minifier/obfuscation-lite, fully local (no API key).
 const __vx = require("../../lib/adapter/e2.js")
 const __meta = {
-  "command": [
-    "obflua",
-    "encodelua",
-    "obfuscatelua"
-  ],
-  "category": "tools",
-  "owner": false,
-  "group": false,
-  "admin": false,
-  "botAdmin": false,
-  "desc": "Fitur obflua",
-  "usage": ".obflua (reply file / kode)"
+  command: ["obflua", "encodelua", "obfuscatelua"],
+  category: "tools",
+  owner: false, group: false, admin: false, botAdmin: false,
+  desc: "Minify kode Lua secara lokal dengan mempertahankan literal dan token.",
+  usage: ".obflua (reply file .lua / ketik kode)"
 }
-const __vdir = __dirname.split('\\').join('/')
 module.exports = __vx.plugin("vxnew/tools/obflua", __meta, async function () {
-  const __dirname = __vdir, __filename = __vdir + "/obflua.js"
-  const __vxDef = (m) => (m && m.__esModule ? m.default : m);
-  const __vxImp = async (m) => { const r = require(m); return r && r.__esModule ? r : Object.assign({ default: r }, r) };
-  const __vxExports = {};
-  const FormData = __vxDef(require("form-data"));
-  const fetch = __vxDef(require("../../lib/newlib/fetch.js"));
-  
-  let handler = async (m, { conn, text, usedPrefix, command }) => {
-      let q = m.quoted ? m.quoted : m;
-      let mime = (q.msg || q).mimetype || '';
-  
-      try {
-          await conn.sendMessage(m.chat, { react: { text: "[wait]", key: m.key } });
-  
-          let scriptCode = '';
-          let originalName = 'script.lua';
-  
-          if (mime && (mime.includes('text') || mime.includes('octet-stream') || mime.includes('document'))) {
-              let media = await q.download();
-              scriptCode = media.toString('utf8');
-              originalName = (q.msg || q).filename || 'script.lua';
-          } else if (text) {
-              scriptCode = text;
-          } else {
-              return m.reply(`[lock] *LUA CODE OBFUSCATOR*\n\nBalas file .lua atau ketik teks kode script dengan perintah: *${usedPrefix + command}*`);
-          }
-  
-          if (!scriptCode.trim()) throw new Error("Kode script kosong.");
-  
-          let form = new FormData();
-          form.append('file', Buffer.from(scriptCode), { filename: originalName, contentType: 'text/plain' });
-  
-          let apiKey = global.apikey?.vxapi;
-          let apiUrl = `${global.web}/api/tools/obflua?apikey=${apiKey}`;
-  
-          let res = await fetch(apiUrl, {
-              method: 'POST',
-              body: form,
-              headers: form.getHeaders()
-          });
-  
-          if (!res.ok) {
-              let json = await res.json().catch(() => ({}));
-              throw new Error(json.error || "Gagal mengobfuscate script.");
-          }
-  
-          let obfBuffer = await res.buffer();
-          let outName = originalName.replace(/\.lua$/i, '') + '_obfuscated.lua';
-  
-          let caption = `[lock] *OBFUSCATE SCRIPT BERHASIL*\n\n`;
-          caption += `[dir] *File:* ${outName}\n`;
-          caption += `✓ *Request by:* ${m.pushName || 'User'}`;
-  
-          await conn.sendMessage(m.chat, {
-              document: obfBuffer,
-              fileName: outName,
-              mimetype: 'text/plain',
-              caption: caption
-          }, { quoted: m });
-  
-          await conn.sendMessage(m.chat, { react: { text: "✓", key: m.key } });
-  
-      } catch (e) {
-          console.error(e);
-          await conn.sendMessage(m.chat, { react: { text: "✕", key: m.key } });
-          m.reply(`✕ *Obfuscate Gagal*\nError: ${e.message}`);
+  function longBracketEnd(source, start) {
+    if (source[start] !== "[") return -1
+    let i = start + 1
+    while (source[i] === "=") i++
+    if (source[i] !== "[") return -1
+    const close = "]" + "=".repeat(i - start - 1) + "]"
+    const end = source.indexOf(close, i + 1)
+    return end < 0 ? source.length : end + close.length
+  }
+  function minifyLua(source) {
+    let out = "", i = 0
+    const pushSpace = () => { if (out && !out.endsWith(" ")) out += " " }
+    while (i < source.length) {
+      const ch = source[i]
+      if (/\s/.test(ch)) { pushSpace(); i++; continue }
+      if (ch === "-" && source[i + 1] === "-") {
+        const longEnd = longBracketEnd(source, i + 2)
+        if (longEnd >= 0) { pushSpace(); i = longEnd; continue }
+        pushSpace()
+        i += 2
+        while (i < source.length && source[i] !== "\n" && source[i] !== "\r") i++
+        continue
       }
-  };
-  
-  handler.help = ['obflua (reply file / kode)', 'obfuscate (reply file)'];
-  handler.tags = ['tools'];
-  handler.command = /^(obflua|obfuscate|encodelua|obfuscatelua)$/i;
-  
-  handler.limit = 1;
-  
-  
-  const __vxDefault = handler
-
-  Object.defineProperty(__vxExports, "default", { enumerable: true, get: () => __vxDefault });
-  for (const k of ['before', 'all']) { if (typeof __vxExports[k] === 'function' && typeof __vxDefault === 'function' && !__vxDefault[k]) __vxDefault[k] = __vxExports[k] }
-  return __vxExports
+      if (ch === "'" || ch === '"') {
+        const quote = ch, start = i++
+        while (i < source.length) {
+          if (source[i] === "\\") { i += 2; continue }
+          if (source[i] === quote) { i++; break }
+          i++
+        }
+        out += source.slice(start, Math.min(i, source.length))
+        continue
+      }
+      if (ch === "[") {
+        const end = longBracketEnd(source, i)
+        if (end >= 0) { out += source.slice(i, end); i = end; continue }
+      }
+      // Keep all other source characters exactly; whitespace is only collapsed,
+      // never removed between tokens, so identifiers/operators cannot merge.
+      out += ch
+      i++
+    }
+    return out.trim().replace(/[ \t]+\n/g, "\n")
+  }
+  const handler = async (m, { conn, text, usedPrefix, command }) => {
+    const q = m.quoted || m
+    const info = q.msg || q
+    const mime = String(info.mimetype || q.mimetype || "").toLowerCase()
+    let source = String(text || "")
+    let filename = "script.lua"
+    try {
+      if (mime && (mime.includes("text") || mime.includes("octet-stream") || mime.includes("document"))) {
+        const buffer = await q.download()
+        if (!Buffer.isBuffer(buffer) || !buffer.length) throw new Error("File tidak dapat dibaca.")
+        if (buffer.length > 1024 * 1024) throw new Error("Ukuran file maksimal 1 MB.")
+        source = buffer.toString("utf8")
+        filename = String(info.fileName || info.filename || "script.lua").replace(/[^a-zA-Z0-9._-]/g, "_")
+      }
+      if (!source.trim()) return m.reply("⌜ LUA MINIFIER • LOCAL ⌟\n\nReply file .lua atau ketik kode setelah command.\nContoh: " + usedPrefix + command + " print('Hello')")
+      if (Buffer.byteLength(source, "utf8") > 1024 * 1024) throw new Error("Kode maksimal 1 MB.")
+      await conn.sendMessage(m.chat, { react: { text: "◌", key: m.key } })
+      const output = minifyLua(source)
+      if (!output) throw new Error("Kode kosong setelah diproses.")
+      const outName = filename.toLowerCase().endsWith(".lua") ? filename.replace(/\.lua$/i, "") + "_min.lua" : filename + "_min.lua"
+      const before = Buffer.byteLength(source, "utf8")
+      const after = Buffer.byteLength(output, "utf8")
+      await conn.sendMessage(m.chat, {
+        document: Buffer.from(output, "utf8"),
+        fileName: outName,
+        mimetype: "text/plain",
+        caption: "⌜ LUA MINIFY BERHASIL ⌟\n\nFile: " + outName + "\nUkuran: " + before + " → " + after + " byte\nMode: whitespace/comment reduction • lokal\nCatatan: ini minifikasi konservatif, bukan enkripsi atau pengacak nama variabel."
+      }, { quoted: m })
+      await conn.sendMessage(m.chat, { react: { text: "✓", key: m.key } })
+    } catch (e) {
+      console.error("[OBFLUA LOCAL]", e)
+      await conn.sendMessage(m.chat, { react: { text: "✕", key: m.key } }).catch(() => {})
+      await m.reply("✕ Obflua gagal: " + (e.message || e))
+    }
+  }
+  handler.help = ["obflua (reply file .lua / kode)", "encodelua (reply file .lua)"]
+  handler.tags = ["tools"]
+  handler.command = /^(obflua|encodelua|obfuscatelua)$/i
+  handler.limit = 1
+  return handler
 })
