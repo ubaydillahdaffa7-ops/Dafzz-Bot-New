@@ -1,4 +1,4 @@
-// ai/manus — OpenRouter text assistant
+// ai/manus — Groq text assistant
 const __vx = require("../../lib/adapter/e2.js")
 const __meta = {
   "command": ["manus", "manusai"],
@@ -7,19 +7,19 @@ const __meta = {
   "group": false,
   "admin": false,
   "botAdmin": false,
-  "desc": "Asisten AI melalui OpenRouter",
+  "desc": "Asisten AI melalui Groq",
   "usage": ".manus <teks>"
 }
 const __vdir = __dirname.split('\\\\').join('/')
 module.exports = __vx.plugin("vxnew/ai/manus", __meta, async function () {
   const __dirname = __vdir, __filename = __vdir + "/manus.js"
   const __vxExports = {}
-  const openRouterChat = require("../../lib/openrouter")
+  const groqChat = require("../../lib/groq")
   let handler = async (m, { conn, usedPrefix, command, text }) => {
     try {
       if (!text) return m.reply(`[!] Masukkan pertanyaan untuk Manus AI!\\nContoh: ${usedPrefix + command} halo, siapa kamu?`)
       await conn.sendMessage(m.chat, { react: { text: "⌛", key: m.key } })
-      const resultText = await openRouterChat(text, { systemPrompt: "Kamu adalah asisten AI serbaguna. Bantu pengguna menyelesaikan tugas secara runtut dan jujur tentang batas kemampuanmu.", maxTokens: 2200 })
+      const resultText = await groqChat(text, { systemPrompt: "Kamu adalah asisten AI serbaguna. Bantu pengguna menyelesaikan tugas secara runtut dan jujur tentang batas kemampuanmu.", maxTokens: 2200 })
       await m.reply(resultText)
       await conn.sendMessage(m.chat, { react: { text: "✓", key: m.key } })
     } catch (e) {
