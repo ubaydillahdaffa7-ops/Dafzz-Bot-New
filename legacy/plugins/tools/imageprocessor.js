@@ -35,14 +35,17 @@ module.exports = __vx.plugin("vxnew/tools/imageprocessor", __meta, async functio
     if (!Buffer.isBuffer(input) || !input.length) throw new Error("Gambar gagal diunduh.")
     if (input.length > MAX_BYTES) throw new Error("Ukuran gambar maksimal 25 MB.")
     const image = sharp(input, { limitInputPixels: MAX_PIXELS, failOn: "error" }).rotate()
-    const meta = await image.metadata()
-    if (!meta.width || !meta.height) throw new Error("Dimensi gambar tidak valid.")
-    if ((meta.pages || 1) > 1) throw new Error("Gambar animasi tidak diproses agar frame/animasi tidak hilang.")
+    const rawMeta = await image.metadata()
+    if (!rawMeta.width || !rawMeta.height) throw new Error("Dimensi gambar tidak valid.")
+    if ((rawMeta.pages || 1) > 1) throw new Error("Gambar animasi tidak diproses agar frame/animasi tidak hilang.")
+    const swap = [5, 6, 7, 8].includes(rawMeta.orientation)
+    const meta = { ...rawMeta, width: swap ? rawMeta.height : rawMeta.width, height: swap ? rawMeta.width : rawMeta.height }
     return { q, input, image, meta }
   }
 
   function outputFormat(format, meta) {
-    const selected = format || meta.format || "png"
+    const source = String(meta.format || "").toLowerCase()
+    const selected = String(format || (["jpeg", "png", "webp", "avif"].includes(source) ? source : "png")).toLowerCase()
     if (["jpg", "jpeg"].includes(selected)) return "jpeg"
     if (["png", "webp", "avif"].includes(selected)) return selected
     throw new Error("Format tidak didukung. Pilih jpg, png, webp, atau avif.")
@@ -80,7 +83,11 @@ module.exports = __vx.plugin("vxnew/tools/imageprocessor", __meta, async functio
   }
 
   async function sendImage(conn, m, buffer, mime, caption, filename) {
-    await conn.sendMessage(m.chat, { image: buffer, mimetype: mime, caption, ...(filename ? { fileName: filename } : {}) }, { quoted: m })
+    if (mime === "image/avif") {
+      await conn.sendMessage(m.chat, { document: buffer, mimetype: mime, fileName: filename || "dafzz-image.avif", caption }, { quoted: m })
+      return
+    }
+    await conn.sendMessage(m.chat, { image: buffer, mimetype: mime, caption }, { quoted: m })
   }
 
   const handler = async (m, { conn, text, command, usedPrefix }) => {
@@ -139,7 +146,7 @@ module.exports = __vx.plugin("vxnew/tools/imageprocessor", __meta, async functio
       await conn.sendMessage(m.chat, { react: { text: "◌", key: m.key } })
 
       if (cmd === "imginfo") {
-        const info = await image.metadata()
+        const info = meta
         const pixels = (info.width || 0) * (info.height || 0)
         const details =
           "⌜ IMAGE INFO • SHARP ⌟\n\n" +
@@ -158,8 +165,11 @@ module.exports = __vx.plugin("vxnew/tools/imageprocessor", __meta, async functio
         if (!match) throw new Error("Format: " + usedPrefix + command + " 1280x720 [inside|contain|cover|fill]")
         const width = Number(match[1]), height = Number(match[2]), fit = (match[3] || "inside").toLowerCase()
         if (width < 1 || height < 1 || width > 12000 || height > 12000) throw new Error("Ukuran harus 1–12000 px.")
-        const output = await encode(image.resize({ width, height, fit, withoutEnlargement: true, kernel: sharp.kernel.lanczos3 }), outputFormat(null, meta)).toBuffer()
-        await sendImage(conn, m, output, "image/" + outputFormat(null, meta), "⌜ RESIZE BERHASIL ⌟\n" + meta.width + "×" + meta.height + " → " + width + "×" + height + "\nFit: " + fit + " • Lanczos3 • Sharp lokal")
+        const format = outputFormat(null, meta)
+        const output = await encode(image.resize({ width, height, fit, withoutEnlargement: true, kernel: sharp.kernel.lanczos3 }), format).toBuffer()
+        const actual = await sharp(output).metadata()
+        const mime = format === "jpeg" ? "image/jpeg" : "image/" + format
+        await sendImage(conn, m, output, mime, "⌜ RESIZE BERHASIL ⌟\n" + meta.width + "×" + meta.height + " → " + actual.width + "×" + actual.height + " px\nFit: " + fit + " • Lanczos3 • Sharp lokal", "dafzz-resized." + (format === "jpeg" ? "jpg" : format))
       } else if (cmd === "cropimg") {
         const values = args.split(/[x,\s]+/).filter(Boolean).map(Number)
         if (![2, 4].includes(values.length) || values.some(v => !Number.isInteger(v) || v < 0)) throw new Error("Format: " + usedPrefix + command + " lebar,tinggi[,kiri,atas]")
@@ -168,15 +178,17 @@ module.exports = __vx.plugin("vxnew/tools/imageprocessor", __meta, async functio
         const left = values.length === 4 ? leftArg : Math.floor((meta.width - width) / 2)
         const top = values.length === 4 ? topArg : Math.floor((meta.height - height) / 2)
         if (left + width > meta.width || top + height > meta.height) throw new Error("Koordinat crop berada di luar gambar.")
-        const output = await encode(image.extract({ left, top, width, height }), outputFormat(null, meta)).toBuffer()
-        await sendImage(conn, m, output, "image/" + outputFormat(null, meta), "⌜ CROP BERHASIL ⌟\nArea: " + width + "×" + height + " px\nPosisi: " + left + "," + top + "\nSharp lokal • kualitas format dipertahankan")
+        const format = outputFormat(null, meta)
+        const output = await encode(image.extract({ left, top, width, height }), format).toBuffer()
+        const mime = format === "jpeg" ? "image/jpeg" : "image/" + format
+        await sendImage(conn, m, output, mime, "⌜ CROP BERHASIL ⌟\nArea: " + width + "×" + height + " px\nPosisi: " + left + "," + top + "\nSharp lokal • kualitas format dipertahankan", "dafzz-crop." + (format === "jpeg" ? "jpg" : format))
       } else if (cmd === "convertimg") {
         const requested = args.toLowerCase().replace(/^\./, "")
         if (!requested) throw new Error("Format: " + usedPrefix + command + " jpg|png|webp|avif")
         const format = outputFormat(requested, meta)
         const output = await encode(image, format).toBuffer()
         const mime = format === "jpeg" ? "image/jpeg" : "image/" + format
-        await sendImage(conn, m, output, mime, "⌜ KONVERSI BERHASIL ⌟\n" + String(meta.format).toUpperCase() + " → " + format.toUpperCase() + "\nDimensi tetap: " + meta.width + "×" + meta.height + "\nSharp lokal • kualitas tinggi")
+        await sendImage(conn, m, output, mime, "⌜ KONVERSI BERHASIL ⌟\n" + String(meta.format).toUpperCase() + " → " + format.toUpperCase() + "\nDimensi tetap: " + meta.width + "×" + meta.height + "\nSharp lokal • kualitas tinggi", "dafzz-converted." + (format === "jpeg" ? "jpg" : format))
       }
 
       await conn.sendMessage(m.chat, { react: { text: "✓", key: m.key } })
