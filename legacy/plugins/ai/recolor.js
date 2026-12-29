@@ -49,6 +49,7 @@ module.exports = __vx.plugin("vxnew/ai/recolor", __meta, async function () {
   handler.help = ["recolor (reply gambar) [hue 0-360]"]
   handler.tags = ["ai"]
   handler.command = ["recolor"]
+  handler.premium = true
   handler.limit = 1
   return handler
 })
