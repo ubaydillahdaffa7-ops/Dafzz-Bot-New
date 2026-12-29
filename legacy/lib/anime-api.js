@@ -132,15 +132,16 @@ function toSearchResult(item) {
   return Object.assign({}, item, { imageUrl: item.image, link: item.url });
 }
 
-async function searchAnime(query, limit) {
+async function searchAnime(query, limit, page) {
   const term = clean(query);
   const count = limit || 10;
+  const currentPage = Math.max(1, Number(page) || 1);
   if (!term) return [];
-  return cached("search:" + term.toLowerCase() + ":" + count, () => withFallback(
+  return cached("search:" + term.toLowerCase() + ":" + currentPage + ":" + count, () => withFallback(
     async () => {
       const data = await aniListRequest(
-        "query ($search: String, $perPage: Int) { Page(perPage: $perPage) { media(search: $search, type: ANIME, sort: SEARCH_MATCH, isAdult: false) { " + MEDIA_FIELDS + " } } }",
-        { search: term, perPage: count }
+        "query ($search: String, $page: Int, $perPage: Int) { Page(page: $page, perPage: $perPage) { media(search: $search, type: ANIME, sort: SEARCH_MATCH, isAdult: false) { " + MEDIA_FIELDS + " } } }",
+        { search: term, page: currentPage, perPage: count }
       );
       const rows = data.Page && data.Page.media ? data.Page.media : [];
       if (!rows.length) throw new Error("AniList search returned no results");
@@ -305,15 +306,16 @@ const JIKAN_GENRES = {
   shounen: 27, slice: 36, sports: 30, thriller: 41
 };
 
-async function getAnimeByGenre(genreName, limit) {
+async function getAnimeByGenre(genreName, limit, page) {
   const raw = clean(genreName).toLowerCase();
   const count = limit || 5;
+  const currentPage = Math.max(1, Number(page) || 1);
   const genre = raw === "scifi" ? "Sci-Fi" : raw.replace(/\b\w/g, (char) => char.toUpperCase());
   return cached("genre:" + raw + ":" + count, () => withFallback(
     async () => {
       const data = await aniListRequest(
-        "query ($genre: String, $limit: Int) { Page(perPage: $limit) { media(type: ANIME, genre_in: [$genre], sort: SCORE_DESC, isAdult: false) { " + MEDIA_FIELDS + " } } }",
-        { genre, limit: count }
+        "query ($genre: String, $page: Int, $limit: Int) { Page(page: $page, perPage: $limit) { media(type: ANIME, genre_in: [$genre], sort: SCORE_DESC, isAdult: false) { " + MEDIA_FIELDS + " } } }",
+        { genre, page: currentPage, limit: count }
       );
       const rows = data.Page && data.Page.media ? data.Page.media : [];
       if (!rows.length) throw new Error("AniList genre returned no results");
@@ -428,6 +430,61 @@ async function searchCharacter(query) {
   });
 }
 
+const MANGA_FIELDS = "id idMal title { romaji english native } coverImage { large extraLarge } siteUrl description(asHtml: false) format chapters volumes status averageScore popularity rank genres";
+
+function mapManga(media) {
+  return { id: media.id, idMal: media.idMal,
+    title: clean(media.title && media.title.english, clean(media.title && media.title.romaji, "Unknown title")),
+    titleRomaji: clean(media.title && media.title.romaji), titleEnglish: clean(media.title && media.title.english),
+    titleNative: clean(media.title && media.title.native), score: media.averageScore ? media.averageScore / 10 : "N/A",
+    chapters: media.chapters || "?", volumes: media.volumes || "?", genres: Array.isArray(media.genres) ? media.genres : [],
+    synopsis: clean(media.description).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").slice(0, 700),
+    image: clean(media.coverImage && media.coverImage.extraLarge, clean(media.coverImage && media.coverImage.large)),
+    url: clean(media.siteUrl), format: clean(media.format, "N/A"), status: clean(media.status, "N/A"), popularity: media.popularity || 0 };
+}
+
+async function searchManga(query, limit, page) {
+  const term = clean(query), count = Math.min(25, Math.max(1, Number(limit) || 10)), currentPage = Math.max(1, Number(page) || 1);
+  if (!term) return [];
+  return cached("manga-search:" + term.toLowerCase() + ":" + currentPage + ":" + count, async () => {
+    const data = await aniListRequest("query ($search: String, $page: Int, $perPage: Int) { Page(page: $page, perPage: $perPage) { media(search: $search, type: MANGA, sort: SEARCH_MATCH, isAdult: false) { " + MANGA_FIELDS + " } } }", { search: term, page: currentPage, perPage: count });
+    return (data.Page && data.Page.media || []).map(mapManga);
+  });
+}
+
+async function getMangaDetail(input) {
+  const value = clean(input);
+  const match = value.match(/anilist\.co\/manga\/(\d+)/i);
+  const id = /^\d+$/.test(value) ? Number(value) : (match ? Number(match[1]) : null);
+  if (!value) throw new Error("Masukkan judul, ID, atau URL AniList manga.");
+  return cached("manga-detail:" + value.toLowerCase(), async () => {
+    let media = null;
+    if (id) { const data = await aniListRequest("query ($id: Int) { Media(id: $id, type: MANGA) { " + MANGA_FIELDS + " } }", { id }); media = data.Media; }
+    else { const data = await aniListRequest("query ($search: String) { Page(perPage: 1) { media(search: $search, type: MANGA, sort: SEARCH_MATCH, isAdult: false) { " + MANGA_FIELDS + " } } }", { search: value.replace(/[-_]+/g, " ") }); media = data.Page && data.Page.media && data.Page.media[0]; }
+    if (!media) throw new Error("Data manga tidak ditemukan di AniList.");
+    return mapManga(media);
+  });
+}
+
+async function listManga(sort, limit, page) {
+  const count = Math.min(25, Math.max(1, Number(limit) || 10)), currentPage = Math.max(1, Number(page) || 1);
+  return cached("manga-list:" + sort + ":" + currentPage + ":" + count, async () => {
+    const data = await aniListRequest("query ($page: Int, $perPage: Int) { Page(page: $page, perPage: $perPage) { media(type: MANGA, sort: " + sort + ", isAdult: false) { " + MANGA_FIELDS + " } } }", { page: currentPage, perPage: count });
+    const rows = data.Page && data.Page.media || [];
+    if (!rows.length) throw new Error("Data katalog manga AniList tidak tersedia.");
+    return rows.map(mapManga);
+  });
+}
+const getTopManga = (limit, page) => listManga("POPULARITY_DESC", limit, page);
+const getLatestManga = (limit, page) => listManga("ID_DESC", limit, page);
+
+async function getGenres() {
+  return cached("anilist-genres", async () => {
+    const data = await aniListRequest("{ GenreCollection }", {});
+    return (data.GenreCollection || []).filter((name) => typeof name === "string" && !/hentai|ecchi/i.test(name));
+  });
+}
+
 module.exports = {
   searchAnime,
   getAnimeDetail,
@@ -436,5 +493,10 @@ module.exports = {
   getAnimeByGenre,
   getSeasonSchedule,
   getAnimeSeason,
-  searchCharacter
+  searchCharacter,
+  searchManga,
+  getMangaDetail,
+  getTopManga,
+  getLatestManga,
+  getGenres
 };

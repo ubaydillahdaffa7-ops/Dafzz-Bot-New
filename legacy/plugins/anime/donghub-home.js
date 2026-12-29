@@ -1,124 +1,34 @@
-// anime/donghub-home — fitur tambahan (plugins.zip), disesuaikan untuk DAFZZ BOT
-const __vx = require("../../lib/adapter/e2.js")
-const __meta = {
-  "command": [
-    "donghub-home",
-    "donghubhome",
-    "donghuahome"
-  ],
-  "category": "anime",
-  "owner": false,
-  "group": false,
-  "admin": false,
-  "botAdmin": false,
-  "desc": "Fitur donghub-home",
-  "usage": ".donghub-home"
-}
-const __vdir = __dirname.split('\\').join('/')
+// DAFZZ BOT — AniList metadata integration
+const __vx = require("../../lib/adapter/e2.js");
+const __meta = { command: ["donghub-home","donghubhome","donghuahome"], category: "anime", owner: false, group: false, admin: false, botAdmin: false, desc: "Beranda anime/donghua dari AniList", usage: ".donghub-home" };
+const __vdir = __dirname.split('\\\\').join('/');
 module.exports = __vx.plugin("vxnew/donghua/donghub-home", __meta, async function () {
-  const __dirname = __vdir, __filename = __vdir + "/donghub-home.js"
-  const __vxDef = (m) => (m && m.__esModule ? m.default : m);
-  const __vxImp = async (m) => { const r = require(m); return r && r.__esModule ? r : Object.assign({ default: r }, r) };
+  const __dirname = __vdir, __filename = __vdir + "/" + "donghub-home.js";
   const __vxExports = {};
-  const fetch = __vxDef(require("../../lib/newlib/fetch.js"));
-  
-  let handler = async (m, { conn, usedPrefix, command }) => {
-      await conn.sendMessage(m.chat, { react: { text: "[wait]", key: m.key } });
-      try {
-          let apiKey = global.apikey?.vxapi || global.apiKey;
-          let url = `${global.web}/api/donghua/donghub-home?apikey=${apiKey}`;
-          
-          let res = await fetch(url);
-          let json = await res.json();
-          
-          if (json.status && json.result) {
-              let data = json.result;
-              const botName = (global.botname || 'BOT').toUpperCase();
-              let txt = `[naga] *${botName} - DONGHUB BERANDA*\n\n`;
-  
-              // Recommendations
-              if (Array.isArray(data.recommendations) && data.recommendations.length > 0) {
-                  txt += `[populer] *REKOMENDASI TERBAIK:*
-  `;
-                  data.recommendations.slice(0, 5).forEach((item, idx) => {
-                      txt += `*${idx + 1}. ${item.title}* (★ ${item.rating || '-' })\n`;
-                      txt += `  [video] ${item.episode || '-'} | [link] Slug: \`${item.slug}\`\n`;
-                  });
-                  txt += `\n`;
-              }
-  
-              // Popular Today
-              if (Array.isArray(data.popularToday) && data.popularToday.length > 0) {
-                  txt += `★ *POPULER HARI INI:*
-  `;
-                  data.popularToday.slice(0, 5).forEach((item, idx) => {
-                      txt += `*${idx + 1}. ${item.title}*\n`;
-                      txt += `  [video] ${item.episode || '-'} | [link] Slug: \`${item.slug}\`\n`;
-                  });
-                  txt += `\n`;
-              }
-  
-              // Latest Releases
-              if (Array.isArray(data.latestRelease) && data.latestRelease.length > 0) {
-                  txt += `[baru] *RILIS TERBARU:*
-  `;
-                  data.latestRelease.slice(0, 6).forEach((item, idx) => {
-                      txt += `*${idx + 1}. ${item.title || item.seriesTitle}*\n`;
-                      txt += `  [video] ${item.episode || '-'} (${item.subStatus || '-'}) | [link] \`${item.slug}\`\n`;
-                  });
-                  txt += `\n`;
-              }
-  
-              // Top All Time
-              if (data.donghuaPopular?.allTime && Array.isArray(data.donghuaPopular.allTime)) {
-                  txt += `[juara] *TOP POPULAR (ALL TIME):*
-  `;
-                  data.donghuaPopular.allTime.slice(0, 5).forEach((item, idx) => {
-                      txt += `*${idx + 1}. ${item.title}* (★ ${item.rating || '-' })\n`;
-                      txt += `  [link] Slug: \`${item.slug}\`\n`;
-                  });
-                  txt += `\n`;
-              }
-  
-              txt += `[ide] *Tips:*\n- Gunakan *${usedPrefix}donghub-detail <slug>* untuk melihat detail donghua.\n- Gunakan *${usedPrefix}donghub-episode <slug>* untuk nonton/streaming.`;
-  
-              let cover = data.recommendations?.[0]?.cover || data.popularToday?.[0]?.cover;
-              if (cover && typeof cover === 'string' && cover.startsWith('http')) {
-                  try {
-                      await conn.sendMessage(m.chat, {
-                          image: { url: cover },
-                          caption: txt.trim()
-                      }, { quoted: m });
-                  } catch (e) {
-                      await m.reply(txt.trim());
-                  }
-              } else {
-                  await m.reply(txt.trim());
-              }
-  
-              await conn.sendMessage(m.chat, { react: { text: "✓", key: m.key } });
-          } else {
-              await conn.sendMessage(m.chat, { react: { text: "✕", key: m.key } }).catch(() => {});
-              m.reply(json.error || 'Gagal memuat beranda Donghub.');
-          }
-      } catch (e) {
-          console.error('[Donghub Home Error]', e);
-          await conn.sendMessage(m.chat, { react: { text: "✕", key: m.key } }).catch(() => {});
-          m.reply('Terjadi kesalahan: ' + (e.message || 'Server error.'));
+  const animeApi = require("../../lib/anime-api.js");
+  const handler = async (m, { conn, text, usedPrefix, command }) => {
+    try {
+      const data = await animeApi.getTrendingAnime(8);
+      const groups = [["TRENDING", data.trending], ["POPULER", data.populer], ["MUSIM MENDATANG", data.upcoming], ["TOP RATING", data.top]];
+      let out = "*DAFZZ BOT — ANILIST ANIME CATALOG*\nKatalog metadata anime/donghua publik.\n\n";
+      for (const [label, list] of groups) {
+        if (!Array.isArray(list) || !list.length) continue;
+        out += "*" + label + "*\n" + list.slice(0,5).map((x,i)=>(i+1)+". *"+x.title+"* — ★ "+x.score+"\n"+(x.url||"")).join("\n") + "\n\n";
       }
-  }
-  
-  handler.help = ['donghub-home']
-  handler.tags = ['donghua']
-  handler.command = /^(donghub-home|donghubhome|donghuahome)$/i
-  handler.premium = false
+      out += "Detail: " + usedPrefix + "donghub-detail <judul/ID/URL AniList>\nSumber: AniList.";
+      const cover = data.trending && data.trending[0] && data.trending[0].image;
+      if (cover) await conn.sendMessage(m.chat,{image:{url:cover},caption:out.trim()},{quoted:m}); else await m.reply(out.trim());
+    } catch (error) {
+      console.error("[Donghub Home/AniList]",error);
+      await m.reply("Gagal mengambil katalog AniList: "+error.message);
+    }
+  };
+  handler.help = [".donghub-home"];
+  handler.tags = ["donghua"];
+  handler.command = /^(donghub-home|donghubhome|donghuahome)$/i;
+  handler.premium = false;
   handler.limit = 1;
-  
-  
-  
-  const __vxDefault = handler
-
+  const __vxDefault = handler;
   Object.defineProperty(__vxExports, "default", { enumerable: true, get: () => __vxDefault });
-  for (const k of ['before', 'all']) { if (typeof __vxExports[k] === 'function' && typeof __vxDefault === 'function' && !__vxDefault[k]) __vxDefault[k] = __vxExports[k] }
-  return __vxExports
-})
+  return __vxExports;
+});
