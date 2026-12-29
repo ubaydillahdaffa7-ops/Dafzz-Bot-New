@@ -60,7 +60,7 @@ module.exports = __vx.plugin("vxnew/maker/igpost", __meta, async function () {
       const safeReposts = xml(reposts)
 
       const overlay = Buffer.from(`<svg width="1080" height="1350" viewBox="0 0 1080 1350" xmlns="http://www.w3.org/2000/svg">
-        <rect width="1080" height="1350" fill="#ffffff"/>
+        
         <rect x="0" y="0" width="1080" height="110" fill="#ffffff"/>
         <circle cx="62" cy="55" r="34" fill="#d62976"/>
         <circle cx="62" cy="55" r="29" fill="#ffffff"/>
