@@ -23,7 +23,7 @@ module.exports = __vx.plugin("anime/animedate", __meta, async function () {
   const __dirname = __vdir, __filename = __vdir + '/animedate.js'
   const __vxDef = (m) => (m && m.__esModule ? m.default : m);
   const __vxExports = {};
-  const axios = __vxDef(require("axios"));
+  const animeApi = __vxDef(require("../../lib/anime-api.js"));
   const { createCanvas } = require("@napi-rs/canvas");
   const pluginConfig = {
       name: 'animedate',
@@ -99,57 +99,22 @@ module.exports = __vx.plugin("anime/animedate", __meta, async function () {
   }
   
   async function getSeasonalAnime(season, year) {
-      const cacheKey = `${season}_${year}`
-      if (cache.has(cacheKey)) {
-          const cached = cache.get(cacheKey)
-          if (Date.now() - cached.timestamp < CACHE_DURATION) return cached.data
-          cache.delete(cacheKey)
-      }
-  
       try {
-          const response = await axios.get(`${JIKAN_API}/seasons/${year}/${season}`, {
-              params: { limit: 100, sfw: true },
-              timeout: 15000,
-              headers: { 'User-Agent': 'DAFZZ BOT-Bot/1.0' }
-          })
-  
-          if (!response.data.data) {
-              return { success: false, error: 'Gagal mengambil data' }
-          }
-  
-          const animes = response.data.data.map(anime => {
-              let broadcastDay = null
-              let broadcastTime = null
-              
-              if (anime.broadcast && anime.broadcast.day_of_week) {
-                  broadcastDay = anime.broadcast.day_of_week.toLowerCase()
-                  broadcastTime = anime.broadcast.time || 'TBA'
-              }
-              
-              return {
-                  title: anime.title,
-                  score: anime.score || 'N/A',
-                  episodes: anime.episodes || '?',
-                  aired: anime.aired?.string?.split(' to ')[0] || 'TBA',
-                  broadcastDay,
-                  broadcastTime,
-                  status: anime.status,
-                  image: anime.images?.jpg?.image_url
-              }
-          })
-  
-          // Filter yang sudah tayang
-          const filtered = animes.filter(a => a.status !== 'Not yet aired')
-          
-          const result = { success: true, data: filtered, season, year }
-          cache.set(cacheKey, { data: result, timestamp: Date.now() })
-          return result
+          const result = await animeApi.getSeasonSchedule(`${season}-${year}`);
+          const animes = (result.data || []).map(anime => ({
+              title: anime.title,
+              score: anime.score,
+              episodes: anime.episodes || '?',
+              aired: 'TBA',
+              broadcastDay: anime.day,
+              broadcastTime: anime.time,
+              status: 'RELEASING',
+              image: anime.image
+          }));
+          return { success: true, data: animes, season, year };
       } catch (err) {
-          console.error('[AnimeDate] Error:', err.message)
-          if (err.response?.status === 429) {
-              return { success: false, error: 'Terlalu banyak request, coba lagi nanti darling~' }
-          }
-          return { success: false, error: err.message }
+          console.error('[AnimeDate] AniList error:', err.message);
+          return { success: false, error: err.message };
       }
   }
   
@@ -258,7 +223,7 @@ module.exports = __vx.plugin("anime/animedate", __meta, async function () {
   
       ctx.fillStyle = `${THEME.primary}80`
       ctx.font = '9px "Segoe UI"'
-      ctx.fillText('❥ DAFZZ BOT | Data from MyAnimeList (Jikan API)', w/2, h - 18)
+      ctx.fillText('❥ DAFZZ BOT | Data from AniList', w/2, h - 18)
   
       return canvas.toBuffer('image/png')
   }
@@ -297,7 +262,7 @@ module.exports = __vx.plugin("anime/animedate", __meta, async function () {
           caption += `\n`
       }
       
-      caption += `<3 *DAFZZ BOT:* ${seasonData.emoji} Jangan lupa nonton anime musim ini ya darling~ [kupu]`
+      caption += `<3 *DAFZZ BOT:* ${seasonData.emoji} Jangan lupa nonton anime musim ini ya  [kupu]`
       
       return caption
   }
@@ -325,7 +290,7 @@ module.exports = __vx.plugin("anime/animedate", __meta, async function () {
           
           if (!result.success || !result.data || result.data.length === 0) {
               await m.react('✕')
-              return m.reply(`✕ *Gagal mengambil data!*\n\nData anime ${SEASONS[season].name} ${year} tidak ditemukan.\n\nCoba musim lain ya darling~ [kupu]`)
+              return m.reply(`✕ *Gagal mengambil data!*\n\nData anime ${SEASONS[season].name} ${year} tidak ditemukan.\n\nCoba musim lain ya [kupu]`)
           }
           
           try {
