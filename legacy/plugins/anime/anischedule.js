@@ -4,7 +4,7 @@ const __meta = {
   "name": "anischedule",
   "command": ["animejadwal","jadwalanime","animeday"],
   "category": "anime",
-  "desc": "Menampilkan jadwal tayang anime musim ini (ambil dari API livechart)",
+  "desc": "Menampilkan jadwal tayang anime musim ini (AniList, fallback Jikan)",
   "usage": ".anischedule [hari] [musim]",
   "owner": false,
   "group": true,
@@ -29,7 +29,7 @@ module.exports = __vx.plugin("anime/anischedule", __meta, async function () {
       name: 'anischedule',
       alias: ['animejadwal', 'jadwalanime', 'animeday', ],
       category: 'anime',
-      description: 'Menampilkan jadwal tayang anime musim ini (ambil dari API livechart)',
+      description: 'Menampilkan jadwal tayang anime musim ini (AniList, fallback Jikan)',
       usage: '.anischedule [hari] [musim]',
       example: '.anischedule\n.anischedule senin\n.anischedule spring-2025',
       isOwner: false,
@@ -257,8 +257,8 @@ module.exports = __vx.plugin("anime/anischedule", __meta, async function () {
           let sourceName = 'API'
           if (result.source === 'AniList') sourceName = 'AniList'
           else if (result.source === 'Jikan') sourceName = 'MyAnimeList (Jikan)'
-          else if (result.source === 'fallback') sourceName = 'Database (Fallback)'
-          if (result.isDefault) sourceName += ' (Default)'
+          
+          
           
           // Coba bikin gambar
           try {
