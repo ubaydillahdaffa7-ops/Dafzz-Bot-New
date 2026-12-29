@@ -10,7 +10,7 @@ const __meta = {
   "desc": "Text-to-video menggunakan Wan 2.2",
   "usage": ".sora2-video <prompt>"
 }
-const __vdir = __dirname.split('\\\\').join('/')
+const __vdir = __dirname.split('\\').join('/')
 module.exports = __vx.plugin("vxnew/ai/sora2-video", __meta, async function () {
   const __dirname = __vdir, __filename = __vdir + "/sora2-video.js"
   const { generateWan22TextVideo } = require("../../lib/public-ai-media.js")
