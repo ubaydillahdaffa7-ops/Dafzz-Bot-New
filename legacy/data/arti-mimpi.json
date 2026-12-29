@@ -1,0 +1,505 @@
+[
+  {
+    "title": "Ular",
+    "keywords": [
+      "ular",
+      "ular besar",
+      "ular kecil"
+    ],
+    "meaning": "Dalam sebagian tradisi tafsir, ular sering dikaitkan dengan rasa waspada, perubahan, atau konflik yang sedang dipikirkan. Maknanya sangat bergantung pada suasana mimpi dan pengalaman pribadi."
+  },
+  {
+    "title": "Air jernih",
+    "keywords": [
+      "air jernih",
+      "air bersih",
+      "berenang di air jernih"
+    ],
+    "meaning": "Air jernih kerap ditafsirkan sebagai ketenangan, kejernihan pikiran, atau keinginan untuk memulai sesuatu dengan lebih baik."
+  },
+  {
+    "title": "Air keruh",
+    "keywords": [
+      "air keruh",
+      "banjir keruh"
+    ],
+    "meaning": "Air keruh sering dimaknai sebagai gambaran kebingungan atau banyaknya hal yang sedang memenuhi pikiran."
+  },
+  {
+    "title": "Banjir",
+    "keywords": [
+      "banjir",
+      "rumah kebanjiran",
+      "terendam banjir"
+    ],
+    "meaning": "Banjir dapat menjadi simbol perasaan kewalahan atau perubahan besar yang terasa sulit dikendalikan."
+  },
+  {
+    "title": "Hujan",
+    "keywords": [
+      "hujan",
+      "kehujanan",
+      "hujan deras"
+    ],
+    "meaning": "Hujan sering dihubungkan dengan pelepasan emosi, suasana hati, atau kebutuhan untuk beristirahat."
+  },
+  {
+    "title": "Laut",
+    "keywords": [
+      "laut",
+      "ombak",
+      "pantai",
+      "tenggelam di laut"
+    ],
+    "meaning": "Laut dapat menggambarkan emosi yang luas, ketidakpastian, atau keinginan menjelajahi pengalaman baru."
+  },
+  {
+    "title": "Ikan",
+    "keywords": [
+      "ikan",
+      "menangkap ikan",
+      "ikan besar"
+    ],
+    "meaning": "Ikan dalam tradisi tafsir sering dikaitkan dengan peluang, harapan, atau sesuatu yang sedang ingin dicapai."
+  },
+  {
+    "title": "Kucing",
+    "keywords": [
+      "kucing",
+      "anak kucing",
+      "digigit kucing"
+    ],
+    "meaning": "Kucing dapat dikaitkan dengan kemandirian, kenyamanan, atau hubungan dengan orang di sekitar."
+  },
+  {
+    "title": "Anjing",
+    "keywords": [
+      "anjing",
+      "digigit anjing",
+      "dikejar anjing"
+    ],
+    "meaning": "Anjing sering dimaknai sebagai simbol kesetiaan, perlindungan, atau rasa percaya dalam hubungan."
+  },
+  {
+    "title": "Burung",
+    "keywords": [
+      "burung",
+      "burung terbang",
+      "burung masuk rumah"
+    ],
+    "meaning": "Burung terbang dapat melambangkan kebebasan, cita-cita, atau keinginan keluar dari rutinitas."
+  },
+  {
+    "title": "Kupu-kupu",
+    "keywords": [
+      "kupu kupu",
+      "kupu-kupu"
+    ],
+    "meaning": "Kupu-kupu sering dikaitkan dengan perubahan, pertumbuhan, dan proses menjadi lebih matang."
+  },
+  {
+    "title": "Gigi copot",
+    "keywords": [
+      "gigi copot",
+      "gigi tanggal",
+      "gigi lepas"
+    ],
+    "meaning": "Mimpi gigi copot kerap dikaitkan dengan kecemasan, perubahan, atau kekhawatiran tentang sesuatu yang penting."
+  },
+  {
+    "title": "Rambut rontok",
+    "keywords": [
+      "rambut rontok",
+      "rambut botak"
+    ],
+    "meaning": "Rambut rontok dapat mencerminkan rasa tidak percaya diri, perubahan, atau tekanan yang sedang dirasakan."
+  },
+  {
+    "title": "Terbang",
+    "keywords": [
+      "terbang",
+      "bisa terbang",
+      "melayang"
+    ],
+    "meaning": "Terbang sering ditafsirkan sebagai keinginan untuk bebas, mencapai tujuan, atau melihat masalah dari sudut pandang baru."
+  },
+  {
+    "title": "Jatuh",
+    "keywords": [
+      "jatuh",
+      "jatuh dari ketinggian",
+      "terpeleset"
+    ],
+    "meaning": "Mimpi jatuh dapat berhubungan dengan rasa kehilangan kendali, gugup, atau takut gagal dalam suatu hal."
+  },
+  {
+    "title": "Dikejar",
+    "keywords": [
+      "dikejar",
+      "dikejar orang",
+      "dikejar hewan"
+    ],
+    "meaning": "Dikejar dalam mimpi sering dikaitkan dengan sesuatu yang sedang dihindari atau tanggung jawab yang terasa menekan."
+  },
+  {
+    "title": "Menikah",
+    "keywords": [
+      "menikah",
+      "pernikahan",
+      "akad nikah"
+    ],
+    "meaning": "Pernikahan dapat melambangkan komitmen, perubahan tahap kehidupan, atau keputusan yang sedang dipertimbangkan."
+  },
+  {
+    "title": "Bayi",
+    "keywords": [
+      "bayi",
+      "menggendong bayi",
+      "melahirkan bayi"
+    ],
+    "meaning": "Bayi sering dihubungkan dengan awal baru, ide yang sedang tumbuh, atau tanggung jawab baru."
+  },
+  {
+    "title": "Hamil",
+    "keywords": [
+      "hamil",
+      "kehamilan"
+    ],
+    "meaning": "Kehamilan dalam tafsir simbolis dapat menggambarkan rencana, kreativitas, atau sesuatu yang sedang berkembang."
+  },
+  {
+    "title": "Sekolah",
+    "keywords": [
+      "sekolah",
+      "kembali sekolah",
+      "ujian sekolah"
+    ],
+    "meaning": "Sekolah dapat mencerminkan proses belajar, tuntutan, atau keinginan untuk meningkatkan kemampuan."
+  },
+  {
+    "title": "Ujian",
+    "keywords": [
+      "ujian",
+      "tes",
+      "tidak bisa mengerjakan soal"
+    ],
+    "meaning": "Ujian sering menggambarkan tekanan untuk membuktikan kemampuan atau kekhawatiran menghadapi penilaian."
+  },
+  {
+    "title": "Rumah",
+    "keywords": [
+      "rumah",
+      "rumah baru",
+      "rumah lama"
+    ],
+    "meaning": "Rumah sering dikaitkan dengan rasa aman, keluarga, identitas, atau kondisi batin seseorang."
+  },
+  {
+    "title": "Pindah rumah",
+    "keywords": [
+      "pindah rumah",
+      "rumah pindah"
+    ],
+    "meaning": "Pindah rumah dapat melambangkan transisi, perubahan kebiasaan, atau keinginan memulai babak baru."
+  },
+  {
+    "title": "Kehilangan barang",
+    "keywords": [
+      "kehilangan barang",
+      "barang hilang",
+      "kehilangan tas"
+    ],
+    "meaning": "Kehilangan barang dapat mencerminkan kekhawatiran tentang tanggung jawab, kesempatan, atau hal yang dianggap penting."
+  },
+  {
+    "title": "Uang",
+    "keywords": [
+      "uang",
+      "menemukan uang",
+      "uang hilang"
+    ],
+    "meaning": "Uang dapat mewakili rasa aman, penghargaan terhadap diri, atau perhatian terhadap kebutuhan sehari-hari."
+  },
+  {
+    "title": "Emas",
+    "keywords": [
+      "emas",
+      "cincin emas",
+      "kalung emas"
+    ],
+    "meaning": "Emas sering dikaitkan dengan nilai, pencapaian, atau sesuatu yang dianggap berharga."
+  },
+  {
+    "title": "Mobil",
+    "keywords": [
+      "mobil",
+      "mengendarai mobil",
+      "mobil rusak"
+    ],
+    "meaning": "Mobil dapat melambangkan arah hidup, kendali, dan cara seseorang bergerak menuju tujuan."
+  },
+  {
+    "title": "Motor",
+    "keywords": [
+      "motor",
+      "sepeda motor",
+      "naik motor"
+    ],
+    "meaning": "Motor dapat menggambarkan kemandirian, kecepatan mengambil keputusan, atau perjalanan yang sedang dijalani."
+  },
+  {
+    "title": "Pesawat",
+    "keywords": [
+      "pesawat",
+      "naik pesawat",
+      "pesawat jatuh"
+    ],
+    "meaning": "Pesawat sering dikaitkan dengan ambisi, rencana besar, atau perubahan yang terasa cepat."
+  },
+  {
+    "title": "Kereta",
+    "keywords": [
+      "kereta",
+      "naik kereta",
+      "ketinggalan kereta"
+    ],
+    "meaning": "Kereta dapat melambangkan perjalanan yang terencana, rutinitas, atau kekhawatiran melewatkan kesempatan."
+  },
+  {
+    "title": "Orang meninggal",
+    "keywords": [
+      "orang meninggal",
+      "orang mati",
+      "melihat jenazah"
+    ],
+    "meaning": "Mimpi tentang kematian tidak berarti hal buruk akan terjadi. Secara simbolis, mimpi ini sering dikaitkan dengan akhir suatu fase atau perubahan."
+  },
+  {
+    "title": "Bertemu orang yang sudah tiada",
+    "keywords": [
+      "bertemu orang meninggal",
+      "bertemu almarhum",
+      "bertemu almarhumah"
+    ],
+    "meaning": "Mimpi ini bisa muncul karena kenangan, rasa rindu, atau pikiran tentang seseorang yang pernah dekat."
+  },
+  {
+    "title": "Menangis",
+    "keywords": [
+      "menangis",
+      "menangis tersedu",
+      "air mata"
+    ],
+    "meaning": "Menangis dapat mencerminkan emosi yang sedang diproses atau kebutuhan untuk mengekspresikan perasaan."
+  },
+  {
+    "title": "Tertawa",
+    "keywords": [
+      "tertawa",
+      "tertawa bersama",
+      "bercanda"
+    ],
+    "meaning": "Tertawa sering dikaitkan dengan kebutuhan akan suasana ringan, kedekatan, atau rasa lega."
+  },
+  {
+    "title": "Bertemu teman lama",
+    "keywords": [
+      "teman lama",
+      "bertemu teman",
+      "sahabat lama"
+    ],
+    "meaning": "Teman lama dapat mewakili kenangan, nilai dari masa lalu, atau bagian diri yang ingin diingat kembali."
+  },
+  {
+    "title": "Bertemu keluarga",
+    "keywords": [
+      "keluarga",
+      "bertemu ibu",
+      "bertemu ayah"
+    ],
+    "meaning": "Keluarga dalam mimpi sering berkaitan dengan rasa aman, dukungan, hubungan, atau hal yang sedang dipikirkan tentang rumah."
+  },
+  {
+    "title": "Api",
+    "keywords": [
+      "api",
+      "kebakaran",
+      "rumah terbakar"
+    ],
+    "meaning": "Api dapat menjadi simbol energi, semangat, kemarahan, atau perubahan yang berlangsung cepat."
+  },
+  {
+    "title": "Gempa",
+    "keywords": [
+      "gempa",
+      "gempa bumi"
+    ],
+    "meaning": "Gempa dapat menggambarkan perubahan mendadak atau perasaan bahwa keadaan sedang tidak stabil."
+  },
+  {
+    "title": "Gunung",
+    "keywords": [
+      "gunung",
+      "mendaki gunung",
+      "puncak gunung"
+    ],
+    "meaning": "Gunung sering ditafsirkan sebagai tantangan, tujuan besar, dan proses mencapai sesuatu secara bertahap."
+  },
+  {
+    "title": "Hutan",
+    "keywords": [
+      "hutan",
+      "tersesat di hutan"
+    ],
+    "meaning": "Hutan dapat menggambarkan ketidakpastian, pencarian arah, atau kebutuhan memahami pilihan yang tersedia."
+  },
+  {
+    "title": "Kebun",
+    "keywords": [
+      "kebun",
+      "menanam tanaman",
+      "memetik buah"
+    ],
+    "meaning": "Kebun sering dikaitkan dengan kesabaran, usaha yang dirawat, dan hasil yang berkembang seiring waktu."
+  },
+  {
+    "title": "Buah",
+    "keywords": [
+      "buah",
+      "memetik buah",
+      "makan buah"
+    ],
+    "meaning": "Buah dapat menjadi simbol hasil usaha, kepuasan, atau sesuatu yang sedang dinantikan."
+  },
+  {
+    "title": "Makan",
+    "keywords": [
+      "makan",
+      "makan bersama",
+      "makanan"
+    ],
+    "meaning": "Makan dapat mencerminkan kebutuhan energi, kenyamanan, atau keinginan mendapatkan dukungan."
+  },
+  {
+    "title": "Minum",
+    "keywords": [
+      "minum",
+      "minum air",
+      "kehausan"
+    ],
+    "meaning": "Minum sering dikaitkan dengan kebutuhan pemulihan, ketenangan, atau mencari hal yang membuat pikiran lebih segar."
+  },
+  {
+    "title": "Darah",
+    "keywords": [
+      "darah",
+      "berdarah",
+      "melihat darah"
+    ],
+    "meaning": "Darah dapat melambangkan energi, emosi kuat, atau kekhawatiran. Tafsirnya tidak menunjukkan kejadian nyata."
+  },
+  {
+    "title": "Pakaian baru",
+    "keywords": [
+      "pakaian baru",
+      "baju baru",
+      "memakai baju baru"
+    ],
+    "meaning": "Pakaian baru sering dihubungkan dengan perubahan citra diri, peran baru, atau keinginan memulai sesuatu."
+  },
+  {
+    "title": "Pakaian hilang",
+    "keywords": [
+      "pakaian hilang",
+      "baju hilang"
+    ],
+    "meaning": "Mimpi ini dapat mencerminkan rasa canggung, khawatir dinilai, atau merasa belum siap menghadapi situasi tertentu."
+  },
+  {
+    "title": "Kunci",
+    "keywords": [
+      "kunci",
+      "kehilangan kunci",
+      "menemukan kunci"
+    ],
+    "meaning": "Kunci sering menjadi simbol solusi, akses, atau kesempatan untuk membuka jalan baru."
+  },
+  {
+    "title": "Pintu",
+    "keywords": [
+      "pintu",
+      "pintu terbuka",
+      "pintu tertutup"
+    ],
+    "meaning": "Pintu dapat melambangkan pilihan, batas pribadi, atau kesempatan yang sedang dipertimbangkan."
+  },
+  {
+    "title": "Telepon",
+    "keywords": [
+      "telepon",
+      "hp",
+      "ponsel",
+      "handphone"
+    ],
+    "meaning": "Telepon dapat mencerminkan komunikasi, kabar yang ditunggu, atau keinginan terhubung dengan seseorang."
+  },
+  {
+    "title": "Jam",
+    "keywords": [
+      "jam",
+      "jam tangan",
+      "jam berhenti"
+    ],
+    "meaning": "Jam sering dikaitkan dengan waktu, tenggat, dan kesadaran terhadap perubahan yang sedang berlangsung."
+  },
+  {
+    "title": "Bersepeda",
+    "keywords": [
+      "sepeda",
+      "bersepeda"
+    ],
+    "meaning": "Bersepeda dapat melambangkan keseimbangan, usaha mandiri, dan kemajuan yang dilakukan dengan ritme sendiri."
+  },
+  {
+    "title": "Menyanyi",
+    "keywords": [
+      "menyanyi",
+      "bernyanyi",
+      "karaoke"
+    ],
+    "meaning": "Menyanyi dapat mencerminkan ekspresi diri, kreativitas, atau keinginan menyampaikan sesuatu."
+  },
+  {
+    "title": "Menari",
+    "keywords": [
+      "menari",
+      "menari bersama"
+    ],
+    "meaning": "Menari sering dikaitkan dengan ekspresi, kebebasan, dan kebutuhan menikmati proses."
+  },
+  {
+    "title": "Membaca",
+    "keywords": [
+      "membaca",
+      "membaca buku"
+    ],
+    "meaning": "Membaca dapat melambangkan rasa ingin tahu, proses memahami masalah, atau kebutuhan mencari informasi."
+  },
+  {
+    "title": "Menulis",
+    "keywords": [
+      "menulis",
+      "menulis surat"
+    ],
+    "meaning": "Menulis dapat mencerminkan keinginan menyampaikan pikiran, menyusun rencana, atau menyimpan kenangan."
+  },
+  {
+    "title": "Berjalan",
+    "keywords": [
+      "berjalan",
+      "jalan kaki",
+      "tersesat"
+    ],
+    "meaning": "Berjalan sering menggambarkan proses, pilihan arah, atau langkah kecil menuju tujuan."
+  }
+]
