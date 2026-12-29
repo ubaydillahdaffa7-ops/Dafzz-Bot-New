@@ -1,76 +1,53 @@
-// search/wallpaper — fitur tambahan (plugins.zip), disesuaikan untuk DAFZZ BOT
+// Wallpaper search via Wikimedia Commons public API — no VXAPI/API key.
 const __vx = require("../../lib/adapter/e2.js")
 const __meta = {
-  "command": [
-    "wallpaper",
-    "wallpapers"
-  ],
-  "category": "search",
-  "owner": false,
-  "group": false,
-  "admin": false,
-  "botAdmin": false,
-  "desc": "Fitur wallpaper",
-  "usage": ""
+  command: ["wallpaper", "wallpapers"],
+  category: "search",
+  owner: false,
+  group: false,
+  admin: false,
+  botAdmin: false,
+  desc: "Cari wallpaper dari Wikimedia Commons.",
+  usage: ".wallpaper <kata kunci>"
 }
-const __vdir = __dirname.split('\\').join('/')
+const __vdir = __dirname.split('\\\\').join('/')
 module.exports = __vx.plugin("vxnew/search/wallpaper", __meta, async function () {
-  const __dirname = __vdir, __filename = __vdir + "/wallpaper.js"
-  const __vxDef = (m) => (m && m.__esModule ? m.default : m);
-  const __vxImp = async (m) => { const r = require(m); return r && r.__esModule ? r : Object.assign({ default: r }, r) };
-  const __vxExports = {};
-  const fetch = __vxDef(require("../../lib/newlib/fetch.js"));
-  
-  let handler = async (m, { conn, text, usedPrefix, command }) => {
-    await conn.sendMessage(m.chat, { react: { text: "[wait]", key: m.key } });
-    try {
-      const apiKey = global.apikey?.vxapi;
-      const res = await fetch(`${global.web}/api/search/wallpaper?apikey=${apiKey}&query=${encodeURIComponent(text || '')}`);
-      const json = await res.json();
-  
-      if (!json.status || !json.result || json.result.length === 0) {
-        await conn.sendMessage(m.chat, { react: { text: "✕", key: m.key } });
-        return m.reply(`✕ Wallpaper tidak ditemukan${text ? ' untuk query: ' + text : ''}.`);
-      }
-  
-      const randomWallpaper = json.result[Math.floor(Math.random() * json.result.length)];
-      const imgUrl = randomWallpaper.image || randomWallpaper.url;
-  
-      if (!imgUrl) {
-        await conn.sendMessage(m.chat, { react: { text: "✕", key: m.key } });
-        return m.reply("✕ URL wallpaper tidak valid.");
-      }
-  
-      let caption = `[img] *HD WALLPAPER SEARCH*\n\n`;
-      if (randomWallpaper.title) caption += `[pin] *Judul:* ${randomWallpaper.title}\n`;
-      if (randomWallpaper.resolution) caption += `[segitiga] *Resolusi:* ${randomWallpaper.resolution}\n`;
-      if (randomWallpaper.category) caption += `[label] *Kategori:* ${randomWallpaper.category}\n`;
-      if (randomWallpaper.source) caption += `[link] *Sumber:* ${randomWallpaper.source}\n`;
-      caption += `\n✦ *Wallhaven High Resolution Wallpapers*`;
-  
-      await conn.sendMessage(m.chat, {
-        image: { url: imgUrl },
-        caption: caption.trim()
-      }, { quoted: m }).catch(() => m.reply(`Gagal mengirim media, ini linknya: ${imgUrl}`));
-  
-      await conn.sendMessage(m.chat, { react: { text: "✓", key: m.key } });
-    } catch (e) {
-      console.error(e);
-      await conn.sendMessage(m.chat, { react: { text: "✕", key: m.key } });
-      m.reply("✕ Gagal mencari wallpaper: " + e.message);
-    }
-  };
-  
-  handler.help = ['wallpaper [query]'];
-  handler.tags = ['search'];
-  handler.command = /^(wallpaper|wallpapers)$/i;
-  
-  handler.limit = 1;
-  
-  
-  const __vxDefault = handler
+  const fetch = require("../../lib/newlib/fetch.js")
 
-  Object.defineProperty(__vxExports, "default", { enumerable: true, get: () => __vxDefault });
-  for (const k of ['before', 'all']) { if (typeof __vxExports[k] === 'function' && typeof __vxDefault === 'function' && !__vxDefault[k]) __vxDefault[k] = __vxExports[k] }
-  return __vxExports
+  const handler = async (m, { conn, text, usedPrefix, command }) => {
+    const query = String(text || "wallpaper nature").trim()
+    try {
+      await conn.sendMessage(m.chat, { react: { text: "◌", key: m.key } })
+      const endpoint = "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrnamespace=6&gsrlimit=15&gsrsearch=" + encodeURIComponent(query) + "&prop=imageinfo&iiprop=url%7Cextmetadata&iiurlwidth=1600"
+      const response = await fetch(endpoint, { headers: { "User-Agent": "DAFZZBot/1.0 (Wikimedia Commons wallpaper search)" }, timeout: 20000 })
+      if (!response.ok) throw new Error("Wikimedia HTTP " + response.status)
+      const data = await response.json()
+      const pages = (data?.query?.pages || []).filter(page => page.imageinfo?.[0]?.thumburl || page.imageinfo?.[0]?.url)
+      if (!pages.length) throw new Error("Wallpaper tidak ditemukan untuk: " + query)
+      const page = pages[Math.floor(Math.random() * pages.length)]
+      const info = page.imageinfo[0]
+      const meta = info.extmetadata || {}
+      const clean = value => String(value?.value || "").replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").trim()
+      const artist = clean(meta.Artist)
+      const license = clean(meta.LicenseShortName)
+      const source = "https://commons.wikimedia.org/wiki/" + encodeURIComponent(page.title.replace(/ /g, "_"))
+      let caption = "⌜ WALLPAPER SEARCH ⌟\n\n"
+      caption += "Judul: " + page.title.replace(/^File:/, "") + "\n"
+      if (artist) caption += "Kreator: " + artist.slice(0, 220) + "\n"
+      if (license) caption += "Lisensi: " + license + "\n"
+      caption += "Sumber: " + source + "\n\nWikimedia Commons • kata kunci: " + query
+      await conn.sendMessage(m.chat, { image: { url: info.thumburl || info.url }, caption }, { quoted: m })
+      await conn.sendMessage(m.chat, { react: { text: "✓", key: m.key } })
+    } catch (error) {
+      console.error("[WALLPAPER]", error)
+      await conn.sendMessage(m.chat, { react: { text: "✕", key: m.key } }).catch(() => {})
+      await m.reply("✕ Gagal mencari wallpaper: " + (error?.message || error))
+    }
+  }
+
+  handler.help = ["wallpaper [query]"]
+  handler.tags = ["search"]
+  handler.command = /^(wallpaper|wallpapers)$/i
+  handler.limit = 1
+  return handler
 })
