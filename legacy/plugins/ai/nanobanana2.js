@@ -10,17 +10,16 @@ const __meta = {
   "desc": "Enhance gambar lokal menggunakan Sharp",
   "usage": ".nanobanana2 (reply/kirim gambar)"
 }
-const __vdir = __dirname.split('\\\\').join('/')
+const __vdir = __dirname.split('\\').join('/')
 module.exports = __vx.plugin("vxnew/ai/nanobanana2", __meta, async function () {
   const __dirname = __vdir, __filename = __vdir + "/nanobanana2.js"
   const __vxDef = (m) => (m && m.__esModule ? m.default : m);
-  const __vxExports = {};
   const sharp = __vxDef(require("sharp"));
 
   let handler = async (m, { conn }) => {
     const q = m.quoted ? m.quoted : m;
     const mime = q?.msg?.mimetype || q?.mimetype || "";
-    if (!/^image\\//i.test(mime)) {
+    if (!/^image\//i.test(mime)) {
       return m.reply("Kirim atau reply sebuah gambar, lalu jalankan *.nanobanana2*.");
     }
 
@@ -40,7 +39,7 @@ module.exports = __vx.plugin("vxnew/ai/nanobanana2", __meta, async function () {
       await conn.sendMessage(m.chat, {
         image: output,
         mimetype: "image/png",
-        caption: "✓ *LOCAL IMAGE ENHANCEMENT — SHARP*\\n\\nGambar diputar sesuai metadata, dipertajam, dan disimpan sebagai PNG. Ini pemrosesan lokal, bukan generasi/editing AI berbasis prompt."
+        caption: "✓ *LOCAL IMAGE ENHANCEMENT — SHARP*\n\nGambar diputar sesuai metadata, dipertajam, dan disimpan sebagai PNG. Ini pemrosesan lokal, bukan generasi/editing AI berbasis prompt."
       }, { quoted: m });
       await conn.sendMessage(m.chat, { react: { text: "✓", key: m.key } }).catch(() => {});
     } catch (e) {
