@@ -75,8 +75,8 @@ module.exports = __vx.plugin("vxnew/maker/fakecallios", __meta, async function (
     const safeDuration = escapeXml(durasi)
     const nameSize = Math.max(25, Math.min(42, Math.floor(42 * Math.min(1, 30 / Math.max(1, [...nama].length)))))
     const durationSize = Math.max(22, Math.min(30, Math.floor(30 * Math.min(1, 24 / Math.max(1, [...durasi].length)))))
-    const nameY = posisi === "atas" ? 432 : 982
-    const durationY = posisi === "atas" ? 480 : 1030
+    const nameY = posisi === "atas" ? 400 : 982
+    const durationY = posisi === "atas" ? 448 : 1030
 
     const textOverlay = Buffer.from(`
       <svg width="864" height="1821" viewBox="0 0 864 1821" xmlns="http://www.w3.org/2000/svg">
