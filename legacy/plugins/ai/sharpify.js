@@ -52,6 +52,7 @@ module.exports = __vx.plugin("vxnew/ai/sharpify", __meta, async function () {
   handler.help = ["sharpify (reply gambar) [sigma]"]
   handler.tags = ["ai"]
   handler.command = ["sharpify", "pertajamgambar"]
+  handler.premium = true
   handler.limit = 1
   return handler
 })
