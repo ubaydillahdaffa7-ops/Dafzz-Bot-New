@@ -1,4 +1,4 @@
-// DAFZZ BOT — Sfile Link Info. Tidak memakai API key atau mengambil file di luar alur resmi.
+// DAFZZ BOT — Sfile Link Info. Tanpa API key dan tanpa mengambil file di luar alur resmi.
 const __vx = require("../../lib/adapter/e2.js")
 const __meta = {
   command: ["sfilemobidl", "sfile2"],
@@ -16,25 +16,24 @@ module.exports = __vx.plugin("vxnew/downloader/sfilemobidl", __meta, async funct
 
   const handler = async (m, { conn, text, usedPrefix, command }) => {
     if (!text) return m.reply(
-      `*SFILE LINK INFO*\\n\\nGunakan: ${usedPrefix + command} <url>\\nContoh: ${usedPrefix + command} https://sfile.co/xxxx`
+      \`*SFILE LINK INFO*\n\nGunakan: \${usedPrefix + command} <url>\nContoh: \${usedPrefix + command} https://sfile.co/xxxx\`
     )
     let parsed
     try { parsed = new URL(text.trim()) } catch {
       return m.reply('✕ URL Sfile tidak valid. Masukkan tautan lengkap http/https.')
     }
-    const host = parsed.hostname.toLowerCase().replace(/^www\\./, '')
+    const host = parsed.hostname.toLowerCase().replace(/^www\./, '')
     if (!['sfile.co', 'sfile.mobi'].includes(host) || !['http:', 'https:'].includes(parsed.protocol) || parsed.username || parsed.password) {
       return m.reply('✕ Domain tidak dikenali. Gunakan tautan resmi sfile.co atau sfile.mobi.')
     }
-    const officialUrl = parsed.href
     await conn.sendMessage(m.chat, {
       text:
-        `*SFILE LINK INFO*\\n\\n` +
-        `• Status: Format tautan dikenali\\n` +
-        `• Domain: ${host}\\n` +
-        `• API key: Tidak diperlukan\\n\\n` +
-        `*Buka halaman resmi untuk melihat informasi file dan mengikuti proses unduhan:*\\n${officialUrl}\\n\\n` +
-        `Bot tidak mengambil file secara otomatis atau melewati halaman unduhan Sfile.`
+        \`*SFILE LINK INFO*\n\n\` +
+        \`• Status: Format tautan dikenali\n\` +
+        \`• Domain: \${host}\n\` +
+        \`• API key: Tidak diperlukan\n\n\` +
+        \`*Buka halaman resmi untuk melihat informasi file dan mengikuti proses unduhan:*\n\${parsed.href}\n\n\` +
+        \`Bot tidak mengambil file secara otomatis atau melewati halaman unduhan Sfile.\`
     }, { quoted: m })
   }
   handler.help = ['sfile2 <url>', 'sfilemobidl <url>']
