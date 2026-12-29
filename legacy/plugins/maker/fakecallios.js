@@ -10,7 +10,7 @@ const __meta = {
   "desc": "Membuat tampilan fake call WhatsApp bergaya iOS secara lokal",
   "usage": ".fakecallios <nama>|<durasi> (opsional reply foto)"
 }
-const __vdir = __dirname.split('\\\\').join('/')
+const __vdir = __dirname
 module.exports = __vx.plugin("vxnew/maker/fakecallios", __meta, async function () {
   const __dirname = __vdir, __filename = __vdir + "/fakecallios.js"
   const __vxDef = (m) => (m && m.__esModule ? m.default : m)
