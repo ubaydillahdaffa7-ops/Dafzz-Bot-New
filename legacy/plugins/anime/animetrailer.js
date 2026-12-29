@@ -23,6 +23,7 @@ module.exports = __vx.plugin("anime/animetrailer", __meta, async function () {
   const __dirname = __vdir, __filename = __vdir + '/animetrailer.js'
   const __vxDef = (m) => (m && m.__esModule ? m.default : m);
   const __vxExports = {};
+  const axios = __vxDef(require("axios"));
   const animeApi = __vxDef(require("../../lib/anime-api.js"));
   const yts = __vxDef(require("yt-search"));
   const { createCanvas, loadImage } = require("@napi-rs/canvas");
@@ -63,8 +64,7 @@ module.exports = __vx.plugin("anime/animetrailer", __meta, async function () {
       yellow: '#fbbf24'        // kuning buat aksen
   }
   
-  // API Jikan buat cari info anime
-  const JIKAN_API = "https://api.jikan.moe/v4"
+  // Anime metadata: AniList. Trailer discovery: YouTube search.
   
   // Cache
   const cache = new Map()
