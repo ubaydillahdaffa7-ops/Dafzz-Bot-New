@@ -459,6 +459,7 @@
   "plugins/cek/cekwibu.js",
   "plugins/cek/cekyandere.js",
   "plugins/channel/cvidch.js",
+  "plugins/channel/reactch.js",
   "plugins/channel/stalkch.js",
   "plugins/channel/votech.js",
   "plugins/convert/apulsator.js",
