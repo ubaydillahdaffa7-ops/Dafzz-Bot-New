@@ -121,12 +121,13 @@ module.exports = __vx.plugin("vxnew/maker/fakecallios", __meta, async function (
       const q = m.quoted || m
       const avatar = await getAvatarBuffer(m, conn, q)
       const result = await renderFakeCall({ nama, durasi, avatar })
-      await conn.sendFile(
+      await conn.sendMessage(
         m.chat,
-        result,
-        "fakecallios.png",
-        `*FAKE CALL iOS*\n\n✧ Nama: ${nama}\n✧ Durasi: ${durasi}`,
-        m
+        {
+          image: result,
+          caption: `*FAKE CALL iOS*\n\n✧ Nama: ${nama}\n✧ Durasi: ${durasi}`
+        },
+        { quoted: m }
       )
       await conn.sendMessage(m.chat, { react: { text: "✓", key: m.key } })
     } catch (error) {
