@@ -35,7 +35,6 @@ module.exports = __vx.plugin("vxnew/maker/igpost", __meta, async function () {
       const photo = await sharp(media).rotate().resize(1080, 1080, { fit:'cover', position:'centre' }).jpeg({quality:92}).toBuffer()
       const safeUser=xml(username), safeLikes=xml(likes), safeComments=xml(comments), safeCaption=xml(caption)
       const svg = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1510" viewBox="0 0 1080 1510">
-        <rect width="1080" height="1510" fill="#fff"/>
         <rect x="0" y="0" width="1080" height="112" fill="#fff"/>
         <circle cx="64" cy="56" r="38" fill="none" stroke="#d62976" stroke-width="5"/>
         <circle cx="64" cy="56" r="31" fill="#f77737"/>
