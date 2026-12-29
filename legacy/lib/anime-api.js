@@ -116,16 +116,15 @@ function mapJikan(anime) {
 const MEDIA_FIELDS = "id idMal title { romaji english native } coverImage { large extraLarge } siteUrl description(asHtml: false) format episodes status season seasonYear averageScore popularity rank genres studios { nodes { name } } nextAiringEpisode { airingAt episode timeUntilAiring }";
 
 async function withFallback(primary, fallback, label) {
+  // AniList is the only active anime metadata provider.
+  // Keep the legacy parameter for call-site compatibility; never request Jikan.
+  void fallback;
   try {
     const value = await primary();
     if (value !== null && value !== undefined) return value;
     throw new Error(label + " returned no data");
-  } catch (primaryError) {
-    try {
-      return await fallback();
-    } catch (fallbackError) {
-      throw new Error(label + " failed: " + primaryError.message + "; Jikan fallback failed: " + fallbackError.message);
-    }
+  } catch (error) {
+    throw new Error(label + " failed: " + error.message);
   }
 }
 
