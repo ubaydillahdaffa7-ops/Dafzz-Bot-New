@@ -173,6 +173,7 @@ function titleFromInput(input) {
 
 function toDetail(item) {
   return {
+    url: item.url,
     title: {
       romaji: item.titleRomaji || item.title,
       english: item.titleEnglish || item.title,
@@ -311,7 +312,7 @@ async function getAnimeByGenre(genreName, limit, page) {
   const count = limit || 5;
   const currentPage = Math.max(1, Number(page) || 1);
   const genre = raw === "scifi" ? "Sci-Fi" : raw.replace(/\b\w/g, (char) => char.toUpperCase());
-  return cached("genre:" + raw + ":" + count, () => withFallback(
+  return cached("genre:" + raw + ":" + currentPage + ":" + count, () => withFallback(
     async () => {
       const data = await aniListRequest(
         "query ($genre: String, $page: Int, $limit: Int) { Page(page: $page, perPage: $limit) { media(type: ANIME, genre_in: [$genre], sort: SCORE_DESC, isAdult: false) { " + MEDIA_FIELDS + " } } }",
