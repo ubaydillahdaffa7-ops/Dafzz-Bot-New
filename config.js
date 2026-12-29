@@ -184,7 +184,8 @@ const config = {
       betabotz: env.BETABOTZ_API_KEY || '',
       google: env.GOOGLE_API_KEY || '',
       groq: env.GROQ_API_KEY || '',
-      obscura: env.OBSCURA_API_KEY || ''
+      obscura: env.OBSCURA_API_KEY || '',
+      vxapi: env.VXAPI_API_KEY || env.VXAPI_KEY || ''
     }),
     // Saluran (otomatis dari bagian 1)
     channel: {
