@@ -82,9 +82,7 @@ async function groqChat(prompt, options = {}) {
       const openRouterChat = require("./openrouter")
       return await openRouterChat(prompt, {
         ...options,
-        model: options.openRouterModel || (options.imageData
-          ? process.env.OPENROUTER_VISION_MODEL || process.env.OPENROUTER_MODEL
-          : process.env.OPENROUTER_MODEL)
+        model: options.openRouterModel
       })
     } catch (routerError) {
       throw new Error("Groq gagal: " + groqError.message + " | OpenRouter fallback gagal: " + routerError.message)
