@@ -9,7 +9,7 @@ function extractContent(content) {
   return ""
 }
 
-async function groqChat(prompt, options = {}) {
+async function groqChatPrimary(prompt, options = {}) {
   const apiKey = process.env.GROQ_API_KEY
   if (!apiKey) throw new Error("GROQ_API_KEY belum diatur pada environment panel.")
   const input = String(prompt ?? "").trim()
@@ -70,6 +70,25 @@ async function groqChat(prompt, options = {}) {
     throw error
   } finally {
     clearTimeout(timeout)
+  }
+}
+
+async function groqChat(prompt, options = {}) {
+  try {
+    return await groqChatPrimary(prompt, options)
+  } catch (groqError) {
+    if (!process.env.OPENROUTER_API_KEY) throw groqError
+    try {
+      const openRouterChat = require("./openrouter")
+      return await openRouterChat(prompt, {
+        ...options,
+        model: options.openRouterModel || (options.imageData
+          ? process.env.OPENROUTER_VISION_MODEL || process.env.OPENROUTER_MODEL
+          : process.env.OPENROUTER_MODEL)
+      })
+    } catch (routerError) {
+      throw new Error("Groq gagal: " + groqError.message + " | OpenRouter fallback gagal: " + routerError.message)
+    }
   }
 }
 
