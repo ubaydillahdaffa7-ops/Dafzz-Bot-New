@@ -563,16 +563,16 @@ module.exports = __vx.plugin("downloader/down-yt", __meta, async function () {
           if (!isOwner) return m.reply('✕ Perintah ini khusus Owner.')
           try {
               const store = getYtdlmProfileStore()
-              const mapping = await store.getUserMapping(YTDLM_OWNER_USER_ID)
+              const mapping = await store.getUserProfile(YTDLM_OWNER_USER_ID)
 
               if (cmd === 'ytlogout') {
-                  if (!mapping?.profile_id) return m.reply('ℹ️ Akun YouTube belum terhubung.')
-                  await store.deleteOwnProfile(YTDLM_OWNER_USER_ID, mapping.profile_id)
+                  if (!mapping?.profileId) return m.reply('ℹ️ Akun YouTube belum terhubung.')
+                  await store.deleteOwnProfile(YTDLM_OWNER_USER_ID, mapping.profileId)
                   await m.react('✓').catch(() => {})
                   return m.reply('✓ Akun YouTube berhasil diputus. Jalankan .ytlogin untuk menghubungkan kembali.')
               }
 
-              if (mapping?.profile_id) {
+              if (mapping?.profileId) {
                   return m.reply('✓ Akun YouTube sudah terhubung. Gunakan .ytlogout jika ingin mengganti akun.')
               }
 
@@ -622,8 +622,8 @@ module.exports = __vx.plugin("downloader/down-yt", __meta, async function () {
 
               // Use the owner's encrypted OAuth profile; never expose tokens in chat/logs.
               const store = getYtdlmProfileStore()
-              const mapping = await store.getUserMapping(YTDLM_OWNER_USER_ID)
-              if (!mapping?.profile_id) {
+              const mapping = await store.getUserProfile(YTDLM_OWNER_USER_ID)
+              if (!mapping?.profileId) {
                   throw new Error('Akun YouTube belum terhubung. Owner harus menjalankan .ytlogin terlebih dahulu.')
               }
               const { downloadVideo } = require('@ytdlm/ytdlm')
