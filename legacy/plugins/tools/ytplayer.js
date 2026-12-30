@@ -725,7 +725,7 @@ let handler = async (m, { dinomd, lena, conn, sock, text, Reply, reply, isRegist
     return replyMsg(global.mess?.verifikasi || '✕ Anda belum terdaftar.');
   }
   if (!String(text || '').trim()) {
-    return replyMsg('♫ Masukkan judul lagu atau link YouTube.\\n\\nContoh: *.ytplayer Silhouette KANA-BOON*');
+    return replyMsg('♫ Masukkan judul lagu atau link YouTube.\n\nContoh: *.ytplayer Silhouette KANA-BOON*');
   }
   if (typeof checkLimit === 'function' && checkLimit(m.sender, isPremium, isCreator)) {
     return replyMsg(global.mess?.limit || '✕ Limit command habis.');
@@ -745,7 +745,7 @@ let handler = async (m, { dinomd, lena, conn, sock, text, Reply, reply, isRegist
     const detail = e?.message || String(e) || 'Unknown error';
     await replyMsg(e?.message === 'NOT_FOUND'
       ? '✕ Lagunya tidak ditemukan. Coba judul atau link YouTube lain.'
-      : '✕ YTPlayer gagal diproses.\\n> ' + detail.slice(0, 700));
+      : '✕ YTPlayer gagal diproses.\n> ' + detail.slice(0, 700));
   }
 };
 
