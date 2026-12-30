@@ -1,6 +1,9 @@
 // DAFZZ BOT
 import { rbRun, rbRegister } from '../../lib/dinomd-shim.mjs'
 import axios from 'axios'
+import { createRequire } from 'node:module'
+
+const require = createRequire(import.meta.url)
 import { wrapClassic, oneCommand } from '../../lib/dinomd-shim.mjs'
 
 const feature = async ({ rbG, rbLib }) => {
@@ -167,8 +170,8 @@ const feature = async ({ rbG, rbLib }) => {
     if (!Buffer.isBuffer(result?.buffer) || !result.buffer.length) throw new Error('Stream audio tidak tersedia untuk lagu ini')
     return {
       buffer: result.buffer,
-      mime: result.info?.container === 'mp4' ? 'audio/mp4' : 'audio/ogg; codecs=opus',
-      ext: result.info?.ext || (result.info?.container === 'mp4' ? 'm4a' : 'opus'),
+      mime: result.info?.container === 'mp4' ? 'audio/mp4' : 'audio/webm',
+      ext: result.info?.ext || (result.info?.container === 'mp4' ? 'm4a' : 'webm'),
       title: result.info?.title || null
     }
   }
