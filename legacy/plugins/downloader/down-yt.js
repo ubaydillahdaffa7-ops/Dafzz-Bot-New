@@ -548,7 +548,7 @@ module.exports = __vx.plugin("downloader/down-yt", __meta, async function () {
           if (!text)
               throw "Contoh:\n" + usedPrefix + "yt chase atlantic\n" + usedPrefix + "yt https://youtu.be/xxx"
 
-          const { downloadPrexzyVideo } = require("../../lib/ext/src/scraper/newistydl.js")
+          const { downloadFlashDataVideo } = require("../../lib/ext/src/scraper/newistydl.js")
           await m.react('⬇️').catch(() => {})
 
           try {
@@ -559,7 +559,7 @@ module.exports = __vx.plugin("downloader/down-yt", __meta, async function () {
                   target = vid.url
               }
 
-              const result = await downloadPrexzyVideo(target)
+              const result = await downloadFlashDataVideo(target)
               const safeTitle = cleanName(result.title || 'YouTube')
               await conn.sendMessage(
                   m.chat,
@@ -573,7 +573,7 @@ module.exports = __vx.plugin("downloader/down-yt", __meta, async function () {
               )
               await m.react('✓').catch(() => {})
           } catch (e) {
-              console.error('[YT PREXZY]', e)
+              console.error('[YT FLASHDATA]', e)
               await m.react('✕').catch(() => {})
               return m.reply('✕ Gagal mengunduh video YouTube: ' + (e.message || e))
           }
