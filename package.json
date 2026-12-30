@@ -63,6 +63,7 @@
     "translate": "^3.1.0",
     "undici": "^6.29.1",
     "wa-sticker-formatter": "^4.4.4",
+    "@ytdlm/ytdlm": "github:yt-dlm/ytdlm#c20a58d2bd0d7e1370c8b7c4db1631d7e9319eb8",
     "yt-search": "^2.13.1",
     "zapo-js": "^1.12.2",
     "@zapo-js/store-sqlite": "latest",
