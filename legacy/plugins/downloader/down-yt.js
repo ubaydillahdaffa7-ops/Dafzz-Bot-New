@@ -37,6 +37,19 @@ module.exports = __vx.plugin("downloader/down-yt", __meta, async function () {
   
   const BOT_NAME = 'DAFZZ BOT'
   const BOT_AUTHOR = 'DAFZZ BOT'
+
+  // OAuth profile DAFZZ disimpan terenkripsi oleh ytdlm di database/ytdlm.
+  const YTDLM_OWNER_USER_ID = 'dafzz-bot-owner'
+  let ytdlmProfileStore = null
+  function getYtdlmProfileStore() {
+      if (!ytdlmProfileStore) {
+          const { ProfileStore } = require('@ytdlm/ytdlm')
+          ytdlmProfileStore = new ProfileStore({
+              configDir: path.join(process.cwd(), 'database', 'ytdlm')
+          })
+      }
+      return ytdlmProfileStore
+  }
   
   // ============================================================
   // FAKE QUOTED
@@ -539,11 +552,55 @@ module.exports = __vx.plugin("downloader/down-yt", __meta, async function () {
   // HANDLER
   // ============================================================
   
-  let handler = async (m, { conn, text, usedPrefix, command }) => {
+  let handler = async (m, { conn, text, usedPrefix, command, isOwner }) => {
       const cmd = (command || '').toLowerCase()
   
       // ==========================================
-      // YT — Download via ytdlm (pure JavaScript, anonymous guest)
+      // YOUTUBE TV OAUTH — owner only, token encrypted by ytdlm
+      if (cmd === 'ytlogin' || cmd === 'ytlogout') {
+          if (!isOwner) return m.reply('✕ Perintah ini khusus Owner.')
+          try {
+              const store = getYtdlmProfileStore()
+              const mapping = await store.getUserMapping(YTDLM_OWNER_USER_ID)
+
+              if (cmd === 'ytlogout') {
+                  if (!mapping?.profile_id) return m.reply('ℹ️ Akun YouTube belum terhubung.')
+                  await store.deleteOwnProfile(YTDLM_OWNER_USER_ID, mapping.profile_id)
+                  await m.react('✓').catch(() => {})
+                  return m.reply('✓ Akun YouTube berhasil diputus. Jalankan .ytlogin untuk menghubungkan kembali.')
+              }
+
+              if (mapping?.profile_id) {
+                  return m.reply('✓ Akun YouTube sudah terhubung. Gunakan .ytlogout jika ingin mengganti akun.')
+              }
+
+              const pending = await store.startProfileLogin({
+                  label: 'DAFZZ BOT YouTube',
+                  ownerUserId: YTDLM_OWNER_USER_ID
+              })
+              await m.reply(
+                  '╭┈┈⬡「 *ʏᴏᴜᴛᴜʙᴇ ᴀᴜᴛʜ* 」\n' +
+                  '┃ 1. Buka: ' + pending.activateUrl + '\n' +
+                  '┃ 2. Masukkan kode: *' + pending.userCode + '*\n' +
+                  '┃ 3. Login dan setujui di halaman Google resmi.\n' +
+                  '╰┈┈⬡\n\n' +
+                  'Bot menunggu konfirmasi maksimal 10 menit. Jangan kirim kode ini ke siapa pun.'
+              )
+              const profile = await store.completeProfileLogin(pending, {
+                  maxWaitSec: Math.min(Number(pending.expiresIn) || 600, 600),
+                  autoMapUser: true
+              })
+              await m.react('✓').catch(() => {})
+              return m.reply('✓ Akun YouTube berhasil terhubung dan token disimpan terenkripsi. Sekarang coba .yt <URL YouTube>.')
+          } catch (e) {
+              console.error('[YT OAUTH]', e)
+              await m.react('✕').catch(() => {})
+              return m.reply('✕ Gagal menghubungkan akun YouTube: ' + (e?.message || e))
+          }
+      }
+
+      // ==========================================
+      // YT — Download using encrypted YouTube OAuth profile
       if (cmd === 'yt') {
           if (!text)
               throw "Contoh:\n" + usedPrefix + "yt chase atlantic\n" + usedPrefix + "yt https://youtu.be/xxx"
@@ -561,10 +618,18 @@ module.exports = __vx.plugin("downloader/down-yt", __meta, async function () {
                   vid = await resolveVideo(target)
               }
 
-              // Lazy-load agar fitur lain tetap dapat berjalan bila dependensi belum terpasang.
+              // Use the owner's encrypted OAuth profile; never expose tokens in chat/logs.
+              const store = getYtdlmProfileStore()
+              const mapping = await store.getUserMapping(YTDLM_OWNER_USER_ID)
+              if (!mapping?.profile_id) {
+                  throw new Error('Akun YouTube belum terhubung. Owner harus menjalankan .ytlogin terlebih dahulu.')
+              }
               const { downloadVideo } = require('@ytdlm/ytdlm')
               const result = await downloadVideo(target, null, {
-                  guest: true,
+                  profileStore: store,
+                  userId: YTDLM_OWNER_USER_ID,
+                  guest: false,
+                  fallbackToGuest: false,
                   container: 'mp4',
                   quality: '720p',
                   maxHeight: 720,
@@ -801,9 +866,9 @@ module.exports = __vx.plugin("downloader/down-yt", __meta, async function () {
   // META
   // ============================================================
   
-  handler.help = ['yt','ytinfo']
+  handler.help = ['yt','ytinfo','ytlogin','ytlogout']
   handler.tags = ['downloader']
-  handler.command = /^(yt|ytinfo)$/i
+  handler.command = /^(yt|ytinfo|ytlogin|ytlogout)$/i
   handler.limit = true
   
   const __vxDefault = handler
