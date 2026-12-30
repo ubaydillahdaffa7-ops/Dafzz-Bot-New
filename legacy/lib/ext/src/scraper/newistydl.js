@@ -40,10 +40,11 @@ async function downloadNewistyVideo(input) {
   const videoId = extractVideoId(input)
   const url = 'https://www.youtube.com/watch?v=' + videoId
 
+  // The live route currently advertises GET/HEAD; send parameters in the query string.
   const started = await requestJson(BASE + '/start', {
-    method: 'POST',
-    data: { url, format: 'best-mp4' },
-    headers: { 'Content-Type': 'application/json' }
+    method: 'GET',
+    params: { url, format: 'best-mp4' },
+    timeout: 45000
   })
 
   if (started?.mode === 'direct' && started.download_url) {
