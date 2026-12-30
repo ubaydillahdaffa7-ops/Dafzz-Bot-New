@@ -21,37 +21,75 @@ module.exports = __vx.plugin("vxnew/downloader/reelsvideo", __meta, async functi
   const __vxExports = {};
   const fetch = __vxDef(require("../../lib/newlib/fetch.js"));
   
+  const parseEasyDown = require("../../lib/ext/src/scraper/easydown.js")
   let handler = async (m, { conn, text, usedPrefix, command }) => {
-      if (!text) return m.reply(`*Format salah!*` + '\n\n' + `[pin] *Contoh:* *${usedPrefix + command} https://www.instagram.com/reel/xxxx*`)
-      
-      await m.react('[wait]').catch(() => {})
-      try {
-          let apiKey = global.apikey?.vxapi
-          let url = `${global.web}/api/downloader/reelsvideo?apikey=${apiKey}&url=${encodeURIComponent(text.trim())}`
-          let res = await fetch(url)
-          let json = await res.json()
-          
-          if (!json.status || !json.result) throw new Error(json.error || 'Gagal memproses video Instagram Reels')
-          
-          let videoUrl = json.result.download_url || json.result.video_url || json.result.url || json.result
-          if (typeof videoUrl === 'object') videoUrl = videoUrl.url || videoUrl.download_url
-          if (!videoUrl) throw new Error('Link video Reels tidak ditemukan')
-          
-          let caption = `[video] *${global.botname || 'BOT'} - INSTAGRAM REELS DOWNLOADER*` + '\n\n' +
-              `✦ *Request by:* ${m.pushName || 'User'}`
-          
-          await conn.sendMessage(m.chat, {
-              video: { url: videoUrl },
-              caption: caption,
-              fileName: `reels_${Date.now()}.mp4`
-          }, { quoted: m })
-          
-          await m.react('✓').catch(() => {})
-      } catch (e) {
-          await m.react('✕').catch(() => {})
-          m.reply(`✕ *Error:* ${e.message || 'Terjadi kesalahan pada server'}`)
+    if (!text) return m.reply('*Format salah!*\n\nContoh: ' + usedPrefix + command + ' https://...')
+    await m.react('[wait]').catch(() => {})
+    try {
+      const result = await parseEasyDown(text.trim(), "instagram")
+      const media = result.media
+      const platformData = result.platformData
+      const videos = Array.isArray(media.videos) ? media.videos : []
+      const images = Array.isArray(media.images) ? media.images : []
+      const audios = Array.isArray(media.audios) ? media.audios : []
+      let selectedVideos = videos
+      if ("instagram" === 'tiktok' && videos.length > 1) {
+        const withAudio = videos.filter(item => item.hasAudio === true)
+        const pool = withAudio.length ? withAudio : videos
+        selectedVideos = [pool.slice().sort((a, b) =>
+          ((b.width || 0) * (b.height || 0)) - ((a.width || 0) * (a.height || 0))
+        )[0]]
       }
+      const items = [
+        ...images.map(item => ({ ...item, mediaType: 'image' })),
+        ...selectedVideos.map(item => ({ ...item, mediaType: 'video' }))
+      ]
+      if (!items.length && audios.length) items.push({ ...audios[0], mediaType: 'audio' })
+      const unique = []
+      const seen = new Set()
+      for (const item of items) {
+        let parsed
+        try { parsed = new URL(item.url) } catch { continue }
+        if (parsed.protocol !== 'https:' || seen.has(parsed.href)) continue
+        seen.add(parsed.href)
+        unique.push({ ...item, url: parsed.href })
+      }
+      if (!unique.length) throw new Error('EasyDown tidak mengembalikan URL media yang dapat dikirim.')
+      const title = String(media.title || platformData.desc || platformData.text || 'Media').replace(/[\r\n]+/g, ' ').slice(0, 160)
+      const author = platformData.author?.nickname || platformData.author?.unique_id ||
+        platformData.user?.username || platformData.user?.name ||
+        platformData.user?.screen_name || ''
+      const baseCaption = '*INSTAGRAM REELS*\n\n' + title +
+        (author ? '\n*Author:* ' + author : '') +
+        '\n✦ *Request by:* ' + (m.pushName || 'User')
+      for (let i = 0; i < unique.length; i++) {
+        const item = unique[i]
+        const caption = unique.length > 1 ? baseCaption + '\n\n*Media:* ' + (i + 1) + '/' + unique.length : baseCaption
+        const file = { url: item.url, ...(item.headers && typeof item.headers === 'object' ? { headers: item.headers } : {}) }
+        if (item.mediaType === 'video') {
+          await conn.sendMessage(m.chat, {
+            video: file,
+            caption,
+            mimetype: item.mimeType || 'video/mp4',
+            fileName: 'easydown_' + Date.now() + '_' + (i + 1) + '.mp4'
+          }, { quoted: m })
+        } else if (item.mediaType === 'audio') {
+          await conn.sendMessage(m.chat, {
+            audio: file,
+            mimetype: item.mimeType || 'audio/mpeg',
+            fileName: 'easydown_' + Date.now() + '_' + (i + 1) + '.mp3'
+          }, { quoted: m })
+        } else {
+          await conn.sendMessage(m.chat, { image: file, caption }, { quoted: m })
+        }
+      }
+      await m.react('✓').catch(() => {})
+    } catch (e) {
+      await m.react('✕').catch(() => {})
+      await m.reply('✕ *Error:* ' + (e.message || 'Gagal memproses media.'))
+    }
   }
+
   handler.help = ['reelsvideo <url>', 'reelsdl <url>']
   handler.tags = ['downloader']
   handler.command = /^(reelsvideo|reelsdl)$/i
