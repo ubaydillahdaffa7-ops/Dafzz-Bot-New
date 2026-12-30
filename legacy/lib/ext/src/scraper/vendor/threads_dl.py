@@ -59,6 +59,9 @@ DESKTOP_UA = (
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 )
+GOOGLEBOT_UA = (
+    "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"
+)
 MOBILE_UA = (
     "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 "
     "(KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
@@ -875,7 +878,9 @@ def process_threads_post(url: str, args, cookie_header: str | None) -> tuple[int
     extra = {"Cookie": cookie_header} if cookie_header else None
     # Reload with a desktop UA: the mobile redirect can land on an app banner
     # page instead of one carrying the SSR post data.
-    _, body = fetch(page_url, ua=DESKTOP_UA, extra=extra)
+    # Threads exposes the public post payload to link-preview crawlers.
+    # Match the crawler UA used by the verified yt-dlp-threads extractor.
+    _, body = fetch(page_url, ua=GOOGLEBOT_UA, extra=extra)
     blocks = load_ssr_blocks(body.decode("utf-8", "replace"))
     media = find_media(blocks, shortcode)
     items = media.get("carousel_media") or [media]
