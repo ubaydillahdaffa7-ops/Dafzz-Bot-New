@@ -1,136 +1,187 @@
 'use strict'
 
 const axios = require('axios')
+const crypto = require('node:crypto')
 
-const API = 'https://prexzyapis.com/download/ytmp4'
-const MAX_BYTES = 100 * 1024 * 1024
-const HEADERS = {
-  'User-Agent': 'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/124.0.0.0 Mobile Safari/537.36',
-  Accept: 'application/json, video/mp4, */*'
-}
+const API_BASE = 'https://youtube-download-flashdata.p.rapidapi.com'
+const API_HOST = 'youtube-download-flashdata.p.rapidapi.com'
+const MAX_BYTES = 50 * 1000 * 1000
+const REQUEST_TIMEOUT = 30000
+const DOWNLOAD_TIMEOUT = 120000
 
 function extractVideoId(input) {
   const value = String(input || '').trim()
-  const match = value.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?.*?v=|shorts\/|embed\/|live\/))([A-Za-z0-9_-]{11})/)
+  const match = value.match(/(?:youtu\\.be\\/|youtube(?:-nocookie)?\\.com\\/(?:watch\\?.*?v=|shorts\\/|embed\\/|live\\/))([A-Za-z0-9_-]{11})/)
   if (match) return match[1]
   if (/^[A-Za-z0-9_-]{11}$/.test(value)) return value
   throw new Error('Tautan YouTube tidak valid.')
 }
 
-function findMediaUrl(value, depth = 0) {
-  if (!value || depth > 6) return null
-  if (typeof value === 'string') {
-    if (/^https?:\/\//i.test(value) && /\.(mp4|m4v|webm)(?:[?#]|$)|download|video|media/i.test(value)) return value
-    return null
+function getPayload(response) {
+  const data = response?.data
+  if (data && typeof data === 'object' && data.data && typeof data.data === 'object') {
+    return { ...data, ...data.data }
   }
-  if (Array.isArray(value)) {
-    for (const item of value) {
-      const found = findMediaUrl(item, depth + 1)
-      if (found) return found
-    }
-    return null
-  }
-  if (typeof value !== 'object') return null
-
-  const preferred = [
-    'download_url', 'downloadUrl', 'direct_url', 'directUrl',
-    'video_url', 'videoUrl', 'mp4', 'download', 'url', 'link'
-  ]
-  for (const key of preferred) {
-    if (value[key] !== undefined) {
-      const found = findMediaUrl(value[key], depth + 1)
-      if (found) return found
-    }
-  }
-  for (const [key, child] of Object.entries(value)) {
-    if (preferred.includes(key)) continue
-    const found = findMediaUrl(child, depth + 1)
-    if (found) return found
-  }
-  return null
+  return data || {}
 }
 
-function findTitle(value, depth = 0) {
-  if (!value || typeof value !== 'object' || depth > 5) return ''
-  for (const key of ['title', 'video_title', 'videoTitle', 'name', 'filename', 'file_name']) {
-    if (typeof value[key] === 'string' && value[key].trim()) return value[key].trim()
-  }
-  for (const child of Object.values(value)) {
-    const found = findTitle(child, depth + 1)
-    if (found) return found
-  }
-  return ''
+function getErrorMessage(data, fallback) {
+  const payload = getPayload({ data })
+  const detail = payload.message || payload.error_description || payload.error || payload.detail
+  if (typeof detail === 'string') return detail.slice(0, 220)
+  if (detail && typeof detail === 'object') return String(detail.message || JSON.stringify(detail)).slice(0, 220)
+  return fallback
 }
 
-async function downloadPrexzyVideo(input) {
+function apiUrl(path) {
+  const url = new URL(path, API_BASE)
+  if (url.origin !== API_BASE) throw new Error('FlashData memberikan alamat API yang tidak valid.')
+  return url.toString()
+}
+
+function apiHeaders(apiKey, extra = {}) {
+  return {
+    'X-RapidAPI-Key': apiKey,
+    'X-RapidAPI-Host': API_HOST,
+    Accept: 'application/json',
+    ...extra
+  }
+}
+
+function retryDelay(response, attempt) {
+  const raw = response?.headers?.['retry-after']
+  const seconds = Number(raw)
+  if (Number.isFinite(seconds) && seconds > 0) return Math.min(seconds * 1000, 10000)
+  return Math.min(1500 + attempt * 500, 5000)
+}
+
+async function downloadFlashDataVideo(input) {
+  const apiKey = String(process.env.FLASHDATA_RAPIDAPI_KEY || process.env.RAPIDAPI_KEY || '').trim()
+  if (!apiKey) {
+    throw new Error('FLASHDATA_RAPIDAPI_KEY belum diisi pada Environment Pterodactyl.')
+  }
+
   const videoId = extractVideoId(input)
   const youtubeUrl = 'https://www.youtube.com/watch?v=' + videoId
-
-  const response = await axios.get(API, {
-    params: { url: youtubeUrl },
-    headers: HEADERS,
-    responseType: 'arraybuffer',
-    timeout: 120000,
-    maxContentLength: MAX_BYTES,
-    maxBodyLength: MAX_BYTES,
-    validateStatus: status => status >= 200 && status < 500
+  const headers = apiHeaders(apiKey, {
+    'Content-Type': 'application/json',
+    'Idempotency-Key': crypto.randomUUID()
   })
 
-  const contentType = String(response.headers?.['content-type'] || '').toLowerCase()
-  const raw = Buffer.from(response.data || [])
-
-  if (response.status < 200 || response.status >= 300) {
-    let detail = ''
-    try {
-      const body = JSON.parse(raw.toString('utf8'))
-      detail = body.message || body.error || body.msg || ''
-    } catch {}
-    throw new Error(detail ? 'Prexzy: ' + String(detail).slice(0, 180) : 'Prexzy mengembalikan HTTP ' + response.status)
+  let created
+  try {
+    const response = await axios.post(
+      apiUrl('/rapidapi/youtube-download/jobs'),
+      { url: youtubeUrl, quality: '1080' },
+      { headers, timeout: REQUEST_TIMEOUT, maxContentLength: 1024 * 1024 }
+    )
+    created = getPayload(response)
+  } catch (error) {
+    const body = error.response?.data
+    throw new Error('FlashData gagal membuat tugas: ' +
+      (body ? getErrorMessage(body, 'HTTP ' + error.response.status) : error.message))
   }
 
-  // Some endpoints return the MP4 stream directly; others return JSON containing a temporary URL.
-  if (contentType.includes('video/') || contentType.includes('application/octet-stream') ||
-      (raw.length > 12 && raw.toString('ascii', 4, 8) === 'ftyp')) {
-    if (!raw.length) throw new Error('Prexzy mengembalikan file kosong.')
-    return {
-      buffer: raw,
-      title: 'YouTube-' + videoId,
-      filename: 'YouTube-' + videoId + '.mp4',
-      videoId
+  const jobId = created.id || created.job_id || created.jobId
+  if (!jobId) {
+    throw new Error(getErrorMessage(created, 'FlashData tidak mengembalikan ID tugas.'))
+  }
+
+  const statusPath = created.links?.status || created.status_url ||
+    '/rapidapi/youtube-download/jobs/' + encodeURIComponent(jobId)
+  const filePath = created.links?.file || created.file_url ||
+    '/rapidapi/youtube-download/jobs/' + encodeURIComponent(jobId) + '/file'
+
+  let statusData = created
+  let completed = /^(completed|complete|done|success|succeeded)$/i.test(String(statusData.status || ''))
+  let failed = /^(failed|error|expired|cancelled|canceled)$/i.test(String(statusData.status || ''))
+
+  for (let attempt = 0; !completed && !failed && attempt < 90; attempt++) {
+    await new Promise(resolve => setTimeout(resolve, retryDelay(null, attempt)))
+    let response
+    try {
+      response = await axios.get(apiUrl(statusPath), {
+        headers: apiHeaders(apiKey),
+        timeout: REQUEST_TIMEOUT,
+        maxContentLength: 1024 * 1024
+      })
+    } catch (error) {
+      const body = error.response?.data
+      throw new Error('FlashData gagal memeriksa status: ' +
+        (body ? getErrorMessage(body, 'HTTP ' + error.response.status) : error.message))
+    }
+
+    statusData = getPayload(response)
+    const status = String(statusData.status || statusData.job?.status || '').toLowerCase()
+    completed = ['completed', 'complete', 'done', 'success', 'succeeded'].includes(status)
+    failed = ['failed', 'error', 'expired', 'cancelled', 'canceled'].includes(status)
+    if (failed) {
+      throw new Error('FlashData: ' + getErrorMessage(statusData, 'Tugas unduhan gagal.'))
     }
   }
 
-  let payload
+  if (!completed) throw new Error('FlashData: proses unduhan melewati batas waktu (90 pemeriksaan).')
+
+  let fileData
   try {
-    payload = JSON.parse(raw.toString('utf8'))
+    const response = await axios.get(apiUrl(filePath), {
+      headers: apiHeaders(apiKey),
+      timeout: REQUEST_TIMEOUT,
+      maxContentLength: 1024 * 1024
+    })
+    fileData = getPayload(response)
+  } catch (error) {
+    const body = error.response?.data
+    throw new Error('FlashData gagal mengambil tautan file: ' +
+      (body ? getErrorMessage(body, 'HTTP ' + error.response.status) : error.message))
+  }
+
+  const downloadUrl = fileData.download_url || fileData.downloadUrl ||
+    fileData.file?.download_url || fileData.result?.download_url
+  if (!downloadUrl) {
+    throw new Error(getErrorMessage(fileData, 'FlashData tidak memberikan tautan MP4.'))
+  }
+
+  let parsedDownloadUrl
+  try {
+    parsedDownloadUrl = new URL(downloadUrl)
   } catch {
-    throw new Error('Respons Prexzy bukan JSON atau file MP4 yang valid.')
+    throw new Error('FlashData memberikan tautan unduhan yang tidak valid.')
+  }
+  if (!['https:', 'http:'].includes(parsedDownloadUrl.protocol)) {
+    throw new Error('Protokol tautan unduhan FlashData tidak didukung.')
   }
 
-  const mediaUrl = findMediaUrl(payload)
-  if (!mediaUrl || mediaUrl === youtubeUrl || /youtube\.com\/(?:watch|shorts)/i.test(mediaUrl)) {
-    const message = payload?.message || payload?.error || payload?.msg
-    throw new Error(String(message || 'Prexzy tidak memberikan tautan video MP4.').slice(0, 220))
+  let fileResponse
+  try {
+    // Signed storage URL: do not forward RapidAPI credentials to the file host.
+    fileResponse = await axios.get(parsedDownloadUrl.toString(), {
+      responseType: 'arraybuffer',
+      headers: { 'User-Agent': 'DAFZZ-BOT/2.1' },
+      timeout: DOWNLOAD_TIMEOUT,
+      maxContentLength: MAX_BYTES,
+      maxBodyLength: MAX_BYTES
+    })
+  } catch (error) {
+    if (error.response?.status === 413 || error.message?.includes('maxContentLength')) {
+      throw new Error('Ukuran video melebihi batas gratis FlashData (50 MB).')
+    }
+    throw new Error('Gagal mengambil file dari FlashData: ' + error.message)
   }
 
-  const fileResponse = await axios.get(mediaUrl, {
-    responseType: 'arraybuffer',
-    headers: HEADERS,
-    timeout: 120000,
-    maxContentLength: MAX_BYTES,
-    maxBodyLength: MAX_BYTES
-  })
   const buffer = Buffer.from(fileResponse.data || [])
-  if (!buffer.length) throw new Error('File hasil unduhan Prexzy kosong.')
-  if (buffer.length > MAX_BYTES) throw new Error('Ukuran video melebihi batas 100 MB.')
-  if (buffer.toString('ascii', 4, 8) !== 'ftyp' &&
-      !String(fileResponse.headers?.['content-type'] || '').toLowerCase().includes('video/')) {
-    throw new Error('Tautan Prexzy tidak menghasilkan file video MP4.')
+  if (!buffer.length) throw new Error('File hasil FlashData kosong.')
+  if (buffer.length > MAX_BYTES) throw new Error('Ukuran video melebihi batas gratis FlashData (50 MB).')
+
+  const contentType = String(fileResponse.headers?.['content-type'] || fileData.content_type || '').toLowerCase()
+  const isMp4 = buffer.length > 12 && buffer.toString('ascii', 4, 8) === 'ftyp'
+  if (!isMp4 && !contentType.includes('video/')) {
+    throw new Error('Tautan FlashData tidak menghasilkan file video yang valid.')
   }
 
-  const title = findTitle(payload) || ('YouTube-' + videoId)
-  const filename = /\.mp4$/i.test(title) ? title : title + '.mp4'
-  return { buffer, title: title.replace(/\.mp4$/i, ''), filename, videoId }
+  const filename = fileData.filename || fileData.file_name || ('YouTube-' + videoId + '.mp4')
+  const title = String(filename).replace(/\\.mp4$/i, '') || ('YouTube-' + videoId)
+  return { buffer, title, filename: /\\.mp4$/i.test(filename) ? filename : filename + '.mp4', videoId }
 }
 
-module.exports = { downloadPrexzyVideo, extractVideoId }
+module.exports = { downloadFlashDataVideo, extractVideoId }
