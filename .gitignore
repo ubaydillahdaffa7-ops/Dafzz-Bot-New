@@ -7,3 +7,4 @@ database/
 
 .env.*
 !.env.example
+services/getdown/
