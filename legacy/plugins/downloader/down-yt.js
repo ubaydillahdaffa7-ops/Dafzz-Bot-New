@@ -548,34 +548,38 @@ module.exports = __vx.plugin("downloader/down-yt", __meta, async function () {
           if (!text)
               throw "Contoh:\n" + usedPrefix + "yt chase atlantic\n" + usedPrefix + "yt https://youtu.be/xxx"
 
-          const { downloadFlashDataVideo } = require("../../lib/ext/src/scraper/newistydl.js")
+          const { downloadSocial, cleanup: cleanupSocial } = require("../../lib/ext/src/scraper/socialdl.js")
           await m.react('⬇️').catch(() => {})
 
+          let result
           try {
               let target = text.trim()
-              const isUrl = /^(https?:\/\/)?(www\.)?(youtube\.com|youtu\.be)\//i.test(target)
+              const isUrl = /^(https?:\\/\\/)?(www\\.)?(youtube\\.com|youtu\\.be)\\//i.test(target)
               if (!isUrl) {
                   const vid = await resolveVideo(target)
                   target = vid.url
               }
 
-              const result = await downloadFlashDataVideo(target)
+              result = await downloadSocial(target, "youtube")
               const safeTitle = cleanName(result.title || 'YouTube')
+              const buffer = fs.readFileSync(result.file)
               await conn.sendMessage(
                   m.chat,
                   {
-                      video: result.buffer,
-                      mimetype: 'video/mp4',
-                      fileName: cleanName(result.filename || safeTitle + '.mp4'),
-                      caption: '❖ ' + safeTitle + '\n✦ DAFZZ BOT ᴍᴅ\n✧ Source: FlashData API'
+                      video: buffer,
+                      mimetype: result.ext === 'webm' ? 'video/webm' : 'video/mp4',
+                      fileName: 'dafzz_youtube_' + Date.now() + '.' + (result.ext || 'mp4'),
+                      caption: '❖ ' + safeTitle + '\\n✦ DAFZZ BOT ᴍᴅ\\n✧ Source: same engine as .savett'
                   },
                   { quoted: m }
               )
               await m.react('✓').catch(() => {})
           } catch (e) {
-              console.error('[YT FLASHDATA]', e)
+              console.error('[YT SOCIALDL]', e)
               await m.react('✕').catch(() => {})
               return m.reply('✕ Gagal mengunduh video YouTube: ' + (e.message || e))
+          } finally {
+              cleanupSocial(result)
           }
           return
       }
