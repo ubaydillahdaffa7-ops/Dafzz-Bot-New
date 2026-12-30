@@ -24,7 +24,6 @@ import log from './lib/logger.js'
 import { autoJoinChannels, channelsChecksum } from './lib/channels.js'
 import handler from './handler.js'
 import { startGameServer } from './lib/game-server.js'
-import { startGetDownService } from './lib/getdown-service.js'
 import { loadPlugins, registry, totalCommandCount } from './lib/plugins.js'
 import { loadDB, saveDB, startAutoSave, getSettings } from './lib/database.js'
 import { cleanSession, cleanTmp, wipeSession } from './lib/cleaner.js'
@@ -347,15 +346,6 @@ async function startBot() {
 
 // ═══ START ══════════════════════════════════════════════════
 async function main() {
-  const isPterodactyl = !!(process.env.P_SERVER_UUID || process.env.P_SERVER_ALLOCATION_ID || process.cwd() === '/home/container')
-  if (isPterodactyl) {
-    try {
-      await startGetDownService()
-    } catch (error) {
-      log.err('Gagal menyiapkan GetDown', error)
-      process.exit(1)
-    }
-  }
   fs.mkdirSync(config.tmpDir, { recursive: true })
   loadDB()
   await loadPlugins()
