@@ -72,7 +72,8 @@ async function ensureBinary() {
 const HOSTS = {
   instagram: /(^|\.)instagram\.com$/i,
   tiktok: /(^|\.)(tiktok\.com|vm\.tiktok\.com|vt\.tiktok\.com)$/i,
-  twitter: /(^|\.)(x\.com|twitter\.com)$/i
+  twitter: /(^|\.)(x\.com|twitter\.com)$/i,
+  youtube: /(^|\.)(youtube\.com|youtu\.be|youtube-nocookie\.com)$/i
 }
 
 function validateUrl(input, platform) {
