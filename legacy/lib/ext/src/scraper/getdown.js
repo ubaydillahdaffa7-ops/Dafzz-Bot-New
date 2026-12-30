@@ -7,7 +7,7 @@ const POLL_INTERVAL_MS = 1000
 
 function extractVideoId(input) {
   const value = String(input || '').trim()
-  const match = value.match(/(?:youtu\\.be\\/|youtube(?:-nocookie)?\\.com\\/(?:watch\\?.*?v=|shorts\\/|embed\\/|live\\/))([A-Za-z0-9_-]{11})/)
+  const match = value.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?.*?v=|shorts\/|embed\/|live\/))([A-Za-z0-9_-]{11})/)
   if (match) return match[1]
   if (/^[A-Za-z0-9_-]{11}$/.test(value)) return value
   throw new Error('Tautan YouTube tidak valid.')
@@ -15,8 +15,8 @@ function extractVideoId(input) {
 
 function safeTitle(value, fallback) {
   const title = String(value || fallback || 'YouTube')
-    .replace(/[\\/:*?"<>|\\u0000-\\u001f]/g, ' ')
-    .replace(/\\s+/g, ' ')
+    .replace(/[\\/:*?"<>|\u0000-\u001f]/g, ' ')
+    .replace(/\s+/g, ' ')
     .trim()
     .slice(0, 120)
   return title || fallback || 'YouTube'
@@ -81,7 +81,7 @@ async function downloadGetDownVideo(input) {
     }
 
     const filePath = job.fileUrl
-    if (typeof filePath !== 'string' || !/^\\/api\\/jobs\\/[0-9a-f-]{36}\\/file$/i.test(filePath)) {
+    if (typeof filePath !== 'string' || !/^\/api\/jobs\/[0-9a-f-]{36}\/file$/i.test(filePath)) {
       throw new Error('GetDown tidak memberikan lokasi file yang valid.')
     }
     const fileResponse = await fetch(API_BASE + filePath, {
@@ -99,7 +99,7 @@ async function downloadGetDownVideo(input) {
       throw new Error('File GetDown bukan video MP4 yang valid.')
     }
 
-    const title = safeTitle(job.fileName, 'YouTube-' + videoId).replace(/\\.mp4$/i, '')
+    const title = safeTitle(job.fileName, 'YouTube-' + videoId).replace(/\.mp4$/i, '')
     return {
       buffer,
       title,
