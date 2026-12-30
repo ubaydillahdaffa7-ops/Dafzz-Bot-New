@@ -12,6 +12,19 @@ const VIDEO_EXTENSIONS = new Set(['.mp4'])
 const MAX_FILE_BYTES = 100 * 1024 * 1024
 const MAX_TOTAL_BYTES = 300 * 1024 * 1024
 const MAX_MEDIA_ITEMS = 20
+const TEMP_ROOT = path.join(process.cwd(), '.tmp', 'dafzz-downloads')
+
+function createTempDirectory(prefix) {
+  fs.mkdirSync(TEMP_ROOT, { recursive: true })
+  return fs.mkdtempSync(path.join(TEMP_ROOT, prefix))
+}
+
+function formatDownloadError(error) {
+  if (error?.code === 'ENOSPC' || /ENOSPC|no space left on device/i.test(error?.message || '')) {
+    return new Error('Storage sementara server penuh saat mengunduh Threads. File sementara sudah dibersihkan; periksa batas storage atau folder .tmp server.')
+  }
+  return error
+}
 
 function validateThreadsUrl(input) {
   let url
@@ -130,8 +143,9 @@ function collectMedia(directory) {
 async function downloadThreads(input) {
   const url = validateThreadsUrl(input)
   if (!fs.existsSync(SCRIPT)) throw new Error('File downloader Threads lokal tidak ditemukan.')
-  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'dafzz-threads-' + crypto.randomBytes(6).toString('hex') + '-'))
+  let directory
   try {
+    directory = createTempDirectory('threads-' + crypto.randomBytes(6).toString('hex') + '-')
     const result = await runThreadsDownloader(url, directory)
     const items = collectMedia(directory)
     if (!items.length) {
@@ -144,13 +158,15 @@ async function downloadThreads(input) {
       warning: result.code !== 0 ? 'Sebagian media gagal diambil; file yang berhasil tetap dikirim.' : ''
     }
   } catch (error) {
-    fs.rmSync(directory, { recursive: true, force: true })
-    throw error
+    if (directory) fs.rmSync(directory, { recursive: true, force: true })
+    throw formatDownloadError(error)
   }
 }
 
 function cleanupThreads(result) {
-  if (result?.directory) fs.rmSync(result.directory, { recursive: true, force: true })
+  if (result?.directory) {
+    try { fs.rmSync(result.directory, { recursive: true, force: true, maxRetries: 3, retryDelay: 150 }) } catch {}
+  }
 }
 
 module.exports = { downloadThreads, cleanupThreads }
