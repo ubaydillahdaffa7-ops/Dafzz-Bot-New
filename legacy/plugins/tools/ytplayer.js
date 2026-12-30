@@ -14,18 +14,42 @@ const __dirname = fileURLToPath(new URL('.', import.meta.url));
 let module = { exports: {} };
 let exports = module.exports;
 
-const { createDecipheriv } = require('crypto');
 const { spawn } = require('child_process');
+const fs = require('fs');
+const path = require('path');
 const yts = require('yt-search');
 const sharp = require('sharp');
 
-const METADATA_DECRYPTION_KEY = Buffer.from('C5D58EF67A7584E4A29F6C35BBC4EB12', 'hex');
+const YTDLM_OWNER_USER_ID = 'dafzz-bot-owner';
+let ytdlmProfileStore = null;
 
-const HEADERS = {
-  'Content-Type': 'application/json',
-  'Origin': 'https://yt.savetube.me',
-  'User-Agent': 'Mozilla/5.0 (Linux; Android 15) AppleWebKit/537.36 Chrome/130 Mobile Safari/537.36'
-};
+function getYtdlmProfileStore() {
+  if (!ytdlmProfileStore) {
+    const { ProfileStore } = require('@ytdlm/ytdlm');
+    ytdlmProfileStore = new ProfileStore({
+      configDir: path.join(process.cwd(), 'database', 'ytdlm')
+    });
+  }
+  return ytdlmProfileStore;
+}
+
+function resolveFfmpegPath() {
+  const candidates = [];
+  try {
+    const staticPath = require('ffmpeg-static');
+    if (typeof staticPath === 'string' && staticPath.trim()) candidates.push(staticPath);
+  } catch {}
+  try {
+    const installer = require('@ffmpeg-installer/ffmpeg');
+    if (typeof installer?.path === 'string' && installer.path.trim()) candidates.push(installer.path);
+  } catch {}
+  for (const candidate of candidates) {
+    try {
+      if (fs.existsSync(candidate)) return candidate;
+    } catch {}
+  }
+  return 'ffmpeg';
+}
 
 const FFMPEG_BITRATE = '12k';
 const FFMPEG_SAMPLE_RATE = '16000';
@@ -171,91 +195,13 @@ function toBase64Url(buffer) {
     .replace(/=+$/g, '');
 }
 
-async function savetube(url, { downloadType = 'audio', quality = '128kbps' } = {}) {
-  const idMatch = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([a-zA-Z0-9_-]{11})/);
-  if (!idMatch) throw new Error('URL YouTube tidak valid');
-
-  const videoId = idMatch[1];
-
-  const cdnRes = await fetch('https://media.savetube.vip/api/random-cdn', { headers: HEADERS })
-    .then(v => v.json())
-    .catch(() => null);
-
-  if (!cdnRes?.cdn) throw new Error('CDN tidak tersedia');
-  const cdn = cdnRes.cdn;
-
-  const info = await fetch(`https://${cdn}/v2/info`, {
-    method: 'POST',
-    headers: HEADERS,
-    body: JSON.stringify({ url: `https://www.youtube.com/watch?v=${videoId}` })
-  })
-    .then(v => v.json())
-    .catch(() => null);
-
-  if (!info?.data) throw new Error('Metadata kosong');
-
-  let metadata;
-  try {
-    const encrypted = Buffer.from(info.data, 'base64');
-    const decipher = createDecipheriv('aes-128-cbc', METADATA_DECRYPTION_KEY, encrypted.subarray(0, 16));
-    const decrypted = Buffer.concat([decipher.update(encrypted.subarray(16)), decipher.final()]);
-    metadata = JSON.parse(decrypted.toString('utf8'));
-  } catch {
-    throw new Error('Decrypt metadata gagal');
-  }
-
-  if (!metadata?.key) throw new Error('Key download tidak ditemukan');
-
-  const dl = await fetch(`https://${cdn}/download`, {
-    method: 'POST',
-    headers: HEADERS,
-    body: JSON.stringify({ id: videoId, downloadType, quality, key: metadata.key })
-  })
-    .then(v => v.json())
-    .catch(() => null);
-
-  if (!dl?.data?.downloadUrl) throw new Error(dl?.message || 'Download gagal');
-
-  return {
-    title: metadata.title,
-    duration: metadata.durationLabel,
-    thumbnail: metadata.thumbnail,
-    url: dl.data.downloadUrl
-  };
-}
-
-async function savetubeRetry(url, opts, retry = 3) {
-  let lastErr;
-  for (let i = 0; i < retry; i++) {
-    try {
-      return await savetube(url, opts);
-    } catch (e) {
-      lastErr = e;
-      if (i < retry - 1) await new Promise(r => setTimeout(r, 1000));
-    }
-  }
-  throw lastErr;
-}
-
-async function downloadAudioBuffer(url) {
-  if (!url) throw new Error('URL audio kosong');
-
-  const res = await fetch(url, { headers: { 'User-Agent': HEADERS['User-Agent'] } });
-  if (!res.ok) throw new Error(`Download audio gagal (${res.status})`);
-
-  const buffer = Buffer.from(await res.arrayBuffer());
-  if (!buffer.length || buffer.length > MAX_ORIGINAL_AUDIO_SIZE) throw new Error('Buffer audio bermasalah');
-
-  return buffer;
-}
-
 async function compressAudio(inputBuffer) {
   if (!Buffer.isBuffer(inputBuffer) || !inputBuffer.length) throw new Error('Input buffer kosong');
 
   return new Promise((resolve, reject) => {
     let ffmpeg;
     try {
-      ffmpeg = spawn('ffmpeg', [
+      ffmpeg = spawn(resolveFfmpegPath(), [
         '-hide_banner', '-loglevel', 'error',
         '-i', 'pipe:0',
         '-vn',
@@ -714,10 +660,30 @@ async function playMusic(dinomd, m, text) {
   const thumb = await getThumb(thumbUrl);
   const imageSrc = thumb?.length ? `data:image/jpeg;base64,${thumb.toString('base64')}` : '';
 
-  const audio = await savetubeRetry(ytUrl, { downloadType: 'audio', quality: '128kbps' });
-  if (!audio?.url) throw new Error('URL audio tidak tersedia');
+  const store = getYtdlmProfileStore();
+  const mapping = await store.getUserProfile(YTDLM_OWNER_USER_ID);
+  if (!mapping?.id) {
+    throw new Error('Akun YouTube belum terhubung. Owner jalankan .ytlogin satu kali.');
+  }
 
-  const originalBuffer = await downloadAudioBuffer(audio.url);
+  const { downloadAudio } = require('@ytdlm/ytdlm');
+  const result = await downloadAudio(ytUrl, null, {
+    profileStore: store,
+    userId: YTDLM_OWNER_USER_ID,
+    guest: false,
+    fallbackToGuest: false,
+    container: 'webm'
+  });
+  const originalBuffer = result?.buffer;
+  if (!Buffer.isBuffer(originalBuffer) || !originalBuffer.length) {
+    throw new Error('Provider OAuth tidak menghasilkan audio yang valid.');
+  }
+  if (originalBuffer.length > MAX_ORIGINAL_AUDIO_SIZE) {
+    throw new Error('Ukuran audio asli melebihi batas 25 MB.');
+  }
+
+  title = result.info?.title || title;
+  artist = result.info?.author || artist;
   const compressedBuffer = await compressAudio(originalBuffer);
 
   const audioB64 = toBase64Url(compressedBuffer);
