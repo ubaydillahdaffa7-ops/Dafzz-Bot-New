@@ -22,11 +22,11 @@ module.exports = __vx.plugin("vxnew/downloader/sssthreads", __meta, async functi
     let result
     try {
       result = await downloadThreads(text.trim())
-      const baseCaption = "*THREADS*\\n\\n✦ *Request by:* " + (m.pushName || "User")
+      const baseCaption = "*THREADS*\n\n✦ *Request by:* " + (m.pushName || "User")
       for (let i = 0; i < result.items.length; i++) {
         const item = result.items[i]
         const caption = result.items.length > 1
-          ? baseCaption + "\\n*Media:* " + (i + 1) + "/" + result.items.length
+          ? baseCaption + "\n*Media:* " + (i + 1) + "/" + result.items.length
           : baseCaption
         const buffer = fs.readFileSync(item.file)
         const stamp = Date.now() + "_" + (i + 1)
