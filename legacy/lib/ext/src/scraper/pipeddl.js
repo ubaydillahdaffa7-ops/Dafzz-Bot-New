@@ -3,6 +3,11 @@
 const axios = require('axios')
 
 const DEFAULT_INSTANCES = [
+  // These two instances were the only working stream endpoints in the
+  // latest available public-instance check (2026-12-08).
+  'https://pipedapi.ducks.party',
+  'https://api.piped.private.coffee',
+  // Secondary fallbacks; public instances can be intermittently unavailable.
   'https://pipedapi.kavin.rocks',
   'https://pipedapi.leptons.xyz',
   'https://pipedapi.nosebs.ru'
