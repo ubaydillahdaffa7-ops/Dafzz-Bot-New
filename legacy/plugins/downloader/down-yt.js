@@ -546,7 +546,7 @@ module.exports = __vx.plugin("downloader/down-yt", __meta, async function () {
       // YT — Download via public Piped API (no cookies, login, or API key)
       if (cmd === 'yt') {
           if (!text)
-              throw \`Contoh:\n\${usedPrefix}yt chase atlantic\n\${usedPrefix}yt https://youtu.be/xxx\`
+              throw "Contoh:\n" + usedPrefix + "yt chase atlantic\n" + usedPrefix + "yt https://youtu.be/xxx"
 
           const { downloadPipedVideo } = require("../../lib/ext/src/scraper/pipeddl.js")
           await m.react('⬇️').catch(() => {})
@@ -566,8 +566,8 @@ module.exports = __vx.plugin("downloader/down-yt", __meta, async function () {
                   {
                       video: result.buffer,
                       mimetype: 'video/mp4',
-                      fileName: \`\${safeTitle}.mp4\`,
-                      caption: \`❖ \${safeTitle}\n✦ DAFZZ BOT ᴍᴅ\n✧ Source: Piped (\${result.quality})\`
+                      fileName: safeTitle + '.mp4',
+                      caption: '❖ ' + safeTitle + '\n✦ DAFZZ BOT ᴍᴅ\n✧ Source: Piped (' + result.quality + ')'
                   },
                   { quoted: m }
               )
@@ -575,7 +575,7 @@ module.exports = __vx.plugin("downloader/down-yt", __meta, async function () {
           } catch (e) {
               console.error('[YT PIPED]', e)
               await m.react('✕').catch(() => {})
-              return m.reply(\`✕ Gagal mengunduh video YouTube: \${e.message || e}\`)
+              return m.reply('✕ Gagal mengunduh video YouTube: ' + (e.message || e))
           }
           return
       }
