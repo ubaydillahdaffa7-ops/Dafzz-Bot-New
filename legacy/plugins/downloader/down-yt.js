@@ -3,7 +3,9 @@ const __vx = require("../../lib/adapter/e2.js")
 const __meta = {
   "command": [
     "yt",
-    "ytinfo"
+    "ytinfo",
+    "ytlogin",
+    "ytlogout"
   ],
   "category": "downloader",
   "owner": false,
