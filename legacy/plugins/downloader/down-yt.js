@@ -543,12 +543,12 @@ module.exports = __vx.plugin("downloader/down-yt", __meta, async function () {
       const cmd = (command || '').toLowerCase()
   
       // ==========================================
-      // YT — Download via Newisty public API (no Piped, API key, or cookies)
+      // YT — Download via Prexzy public API (no API key or cookies)
       if (cmd === 'yt') {
           if (!text)
               throw "Contoh:\n" + usedPrefix + "yt chase atlantic\n" + usedPrefix + "yt https://youtu.be/xxx"
 
-          const { downloadNewistyVideo } = require("../../lib/ext/src/scraper/newistydl.js")
+          const { downloadPrexzyVideo } = require("../../lib/ext/src/scraper/newistydl.js")
           await m.react('⬇️').catch(() => {})
 
           try {
@@ -559,7 +559,7 @@ module.exports = __vx.plugin("downloader/down-yt", __meta, async function () {
                   target = vid.url
               }
 
-              const result = await downloadNewistyVideo(target)
+              const result = await downloadPrexzyVideo(target)
               const safeTitle = cleanName(result.title || 'YouTube')
               await conn.sendMessage(
                   m.chat,
@@ -567,13 +567,13 @@ module.exports = __vx.plugin("downloader/down-yt", __meta, async function () {
                       video: result.buffer,
                       mimetype: 'video/mp4',
                       fileName: cleanName(result.filename || safeTitle + '.mp4'),
-                      caption: '❖ ' + safeTitle + '\n✦ DAFZZ BOT ᴍᴅ\n✧ Source: Newisty API'
+                      caption: '❖ ' + safeTitle + '\n✦ DAFZZ BOT ᴍᴅ\n✧ Source: Prexzy API'
                   },
                   { quoted: m }
               )
               await m.react('✓').catch(() => {})
           } catch (e) {
-              console.error('[YT NEWISTY]', e)
+              console.error('[YT PREXZY]', e)
               await m.react('✕').catch(() => {})
               return m.reply('✕ Gagal mengunduh video YouTube: ' + (e.message || e))
           }
