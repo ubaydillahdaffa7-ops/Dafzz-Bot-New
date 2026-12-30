@@ -11,7 +11,7 @@ const HEADERS = {
 
 function extractVideoId(input) {
   const value = String(input || '').trim()
-  const match = value.match(/(?:youtu\\.be\\/|youtube(?:-nocookie)?\\.com\\/(?:watch\\?.*?v=|shorts\\/|embed\\/|live\\/))([A-Za-z0-9_-]{11})/)
+  const match = value.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?.*?v=|shorts\/|embed\/|live\/))([A-Za-z0-9_-]{11})/)
   if (match) return match[1]
   if (/^[A-Za-z0-9_-]{11}$/.test(value)) return value
   throw new Error('Tautan YouTube tidak valid.')
@@ -20,7 +20,7 @@ function extractVideoId(input) {
 function findMediaUrl(value, depth = 0) {
   if (!value || depth > 6) return null
   if (typeof value === 'string') {
-    if (/^https?:\\/\\//i.test(value) && /\\.(mp4|m4v|webm)(?:[?#]|$)|download|video|media/i.test(value)) return value
+    if (/^https?:\/\//i.test(value) && /\.(mp4|m4v|webm)(?:[?#]|$)|download|video|media/i.test(value)) return value
     return null
   }
   if (Array.isArray(value)) {
@@ -108,7 +108,7 @@ async function downloadPrexzyVideo(input) {
   }
 
   const mediaUrl = findMediaUrl(payload)
-  if (!mediaUrl || mediaUrl === youtubeUrl || /youtube\\.com\\/(?:watch|shorts)/i.test(mediaUrl)) {
+  if (!mediaUrl || mediaUrl === youtubeUrl || /youtube\.com\/(?:watch|shorts)/i.test(mediaUrl)) {
     const message = payload?.message || payload?.error || payload?.msg
     throw new Error(String(message || 'Prexzy tidak memberikan tautan video MP4.').slice(0, 220))
   }
@@ -129,8 +129,8 @@ async function downloadPrexzyVideo(input) {
   }
 
   const title = findTitle(payload) || ('YouTube-' + videoId)
-  const filename = /\\.mp4$/i.test(title) ? title : title + '.mp4'
-  return { buffer, title: title.replace(/\\.mp4$/i, ''), filename, videoId }
+  const filename = /\.mp4$/i.test(title) ? title : title + '.mp4'
+  return { buffer, title: title.replace(/\.mp4$/i, ''), filename, videoId }
 }
 
 module.exports = { downloadPrexzyVideo, extractVideoId }
