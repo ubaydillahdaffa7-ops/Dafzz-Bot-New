@@ -91,6 +91,11 @@ async function runThreadsDownloader(url, directory) {
     'python'
   ].filter(Boolean)
   const args = [SCRIPT, url, '--images', '--output-dir', directory, '--preset', 'medium']
+  // Optional authenticated access: set THREADS_COOKIE in the panel environment.
+  // Never log or include the cookie value in user-facing errors.
+  if (process.env.THREADS_COOKIE?.trim()) {
+    args.push('--cookie', process.env.THREADS_COOKIE.trim())
+  }
   const env = buildEnvironment()
   let lastError
 
