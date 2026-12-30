@@ -21,67 +21,75 @@ module.exports = __vx.plugin("vxnew/downloader/savett", __meta, async function (
   const __vxExports = {};
   const fetch = __vxDef(require("../../lib/newlib/fetch.js"));
   
+  const parseEasyDown = require("../../lib/ext/src/scraper/easydown.js")
   let handler = async (m, { conn, text, usedPrefix, command }) => {
-      if (!text) return m.reply(`*Format salah!*` + '\n\n' + `[pin] *Contoh:* *${usedPrefix + command} https://vt.tiktok.com/xxxx*`)
-      
-      await m.react('[wait]').catch(() => {})
-      try {
-          const apiKey = global.apikey?.vxapi
-          if (!global.web || !apiKey) throw new Error('Konfigurasi API SaveTT belum tersedia.')
-          const url = `${String(global.web).replace(/\/$/, '')}/api/downloader/savett?apikey=${encodeURIComponent(apiKey)}&url=${encodeURIComponent(text.trim())}`
-          const res = await fetch(url, { signal: AbortSignal.timeout(45000) })
-          if (!res.ok) throw new Error(`API SaveTT HTTP ${res.status}`)
-          const json = await res.json()
-          
-          if (!json.status || !json.result) throw new Error(json.error || 'Gagal memproses video SaveTT')
-          
-          let resData = json.result
-          let title = resData.title || '-'
-          let author = resData.author || '-'
-          let duration = resData.duration || '-'
-          let caption = `♪ *${global.botname || 'BOT'} - SAVETT TIKTOK DOWNLOADER*` + '\n\n' +
-              `[pin] *Judul:* ${title}` + '\n' +
-              `[user] *Author:* ${author}` + '\n' +
-              `[waktu] *Durasi:* ${duration}` + '\n' +
-              `✦ *Request by:* ${m.pushName || 'User'}`
-          
-          if (resData.type === 'slide' || (resData.images && resData.images.length > 0)) {
-              let images = Array.isArray(resData.images) ? resData.images.filter(value => { try { return new URL(value).protocol === 'https:' } catch { return false } }).slice(0, 10) : []
-              if (!images.length) throw new Error('URL foto slide tidak tersedia atau tidak valid.')
-              await m.reply(`[img] Menemukan *${images.length}* foto slide, sedang mengirim...`)
-              for (let i = 0; i < images.length; i++) {
-                  await conn.sendMessage(m.chat, {
-                      image: { url: images[i] },
-                      caption: `[img] *Slide ${i + 1}/${images.length}*` + '\n' + `[txt] ${title}`
-                  }, { quoted: m })
-              }
-              if (resData.music) {
-                  await conn.sendMessage(m.chat, {
-                      audio: { url: resData.music },
-                      mimetype: 'audio/mpeg',
-                      fileName: `${title.slice(0, 30) || 'tiktok_audio'}.mp3`
-                  }, { quoted: m }).catch(() => {})
-              }
-              await m.react('✓').catch(() => {})
-              return
-          }
-          
-          let videoUrl = resData.nowm || resData.video || resData.download_url || resData.url
-          if (!videoUrl) throw new Error('Link video tidak ditemukan')
-          try { if (new URL(videoUrl).protocol !== 'https:') throw new Error() } catch { throw new Error('URL video tidak valid atau tidak aman.') }
-          
-          await conn.sendMessage(m.chat, {
-              video: { url: videoUrl },
-              caption: caption,
-              fileName: `tiktok_${Date.now()}.mp4`
-          }, { quoted: m })
-          
-          await m.react('✓').catch(() => {})
-      } catch (e) {
-          await m.react('✕').catch(() => {})
-          m.reply(`✕ *Error:* ${e.message || 'Terjadi kesalahan pada server'}`)
+    if (!text) return m.reply('*Format salah!*\n\nContoh: ' + usedPrefix + command + ' https://...')
+    await m.react('[wait]').catch(() => {})
+    try {
+      const result = await parseEasyDown(text.trim(), "tiktok")
+      const media = result.media
+      const platformData = result.platformData
+      const videos = Array.isArray(media.videos) ? media.videos : []
+      const images = Array.isArray(media.images) ? media.images : []
+      const audios = Array.isArray(media.audios) ? media.audios : []
+      let selectedVideos = videos
+      if ("tiktok" === 'tiktok' && videos.length > 1) {
+        const withAudio = videos.filter(item => item.hasAudio === true)
+        const pool = withAudio.length ? withAudio : videos
+        selectedVideos = [pool.slice().sort((a, b) =>
+          ((b.width || 0) * (b.height || 0)) - ((a.width || 0) * (a.height || 0))
+        )[0]]
       }
+      const items = [
+        ...images.map(item => ({ ...item, mediaType: 'image' })),
+        ...selectedVideos.map(item => ({ ...item, mediaType: 'video' }))
+      ]
+      if (!items.length && audios.length) items.push({ ...audios[0], mediaType: 'audio' })
+      const unique = []
+      const seen = new Set()
+      for (const item of items) {
+        let parsed
+        try { parsed = new URL(item.url) } catch { continue }
+        if (parsed.protocol !== 'https:' || seen.has(parsed.href)) continue
+        seen.add(parsed.href)
+        unique.push({ ...item, url: parsed.href })
+      }
+      if (!unique.length) throw new Error('EasyDown tidak mengembalikan URL media yang dapat dikirim.')
+      const title = String(media.title || platformData.desc || platformData.text || 'Media').replace(/[\r\n]+/g, ' ').slice(0, 160)
+      const author = platformData.author?.nickname || platformData.author?.unique_id ||
+        platformData.user?.username || platformData.user?.name ||
+        platformData.user?.screen_name || ''
+      const baseCaption = '*TIKTOK*\n\n' + title +
+        (author ? '\n*Author:* ' + author : '') +
+        '\n✦ *Request by:* ' + (m.pushName || 'User')
+      for (let i = 0; i < unique.length; i++) {
+        const item = unique[i]
+        const caption = unique.length > 1 ? baseCaption + '\n\n*Media:* ' + (i + 1) + '/' + unique.length : baseCaption
+        const file = { url: item.url, ...(item.headers && typeof item.headers === 'object' ? { headers: item.headers } : {}) }
+        if (item.mediaType === 'video') {
+          await conn.sendMessage(m.chat, {
+            video: file,
+            caption,
+            mimetype: item.mimeType || 'video/mp4',
+            fileName: 'easydown_' + Date.now() + '_' + (i + 1) + '.mp4'
+          }, { quoted: m })
+        } else if (item.mediaType === 'audio') {
+          await conn.sendMessage(m.chat, {
+            audio: file,
+            mimetype: item.mimeType || 'audio/mpeg',
+            fileName: 'easydown_' + Date.now() + '_' + (i + 1) + '.mp3'
+          }, { quoted: m })
+        } else {
+          await conn.sendMessage(m.chat, { image: file, caption }, { quoted: m })
+        }
+      }
+      await m.react('✓').catch(() => {})
+    } catch (e) {
+      await m.react('✕').catch(() => {})
+      await m.reply('✕ *Error:* ' + (e.message || 'Gagal memproses media.'))
+    }
   }
+
   handler.help = ['savett <url>', 'savetiktok <url>']
   handler.tags = ['downloader']
   handler.command = /^(savett|savetiktok)$/i
