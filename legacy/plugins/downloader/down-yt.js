@@ -322,24 +322,56 @@ module.exports = __vx.plugin("downloader/down-yt", __meta, async function () {
           .slice(0, 150)
   }
   
+  function resolveFfmpegPath() {
+      const candidates = []
+      try {
+          const staticPath = require('ffmpeg-static')
+          if (typeof staticPath === 'string' && staticPath.trim()) candidates.push(staticPath)
+      } catch {}
+      try {
+          const installer = require('@ffmpeg-installer/ffmpeg')
+          if (typeof installer?.path === 'string' && installer.path.trim()) candidates.push(installer.path)
+      } catch {}
+      for (const candidate of candidates) {
+          try {
+              if (fs.existsSync(candidate)) return candidate
+          } catch {}
+      }
+      // Gunakan FFmpeg yang disediakan image/container jika kedua paket tidak membawa binary.
+      return 'ffmpeg'
+  }
+
   async function convertAudioToMp3(inputBuffer) {
-      const ffmpegPath = require('ffmpeg-static') || 'ffmpeg'
+      const ffmpegPath = resolveFfmpegPath()
       return new Promise((resolve, reject) => {
           const ffmpeg = spawn(ffmpegPath, [
               '-hide_banner', '-loglevel', 'error', '-i', 'pipe:0',
               '-vn', '-codec:a', 'libmp3lame', '-b:a', '192k',
               '-f', 'mp3', 'pipe:1'
-          ])
+          ], { windowsHide: true })
           const chunks = []
           let stderr = ''
+          let settled = false
+          const fail = error => {
+              if (settled) return
+              settled = true
+              reject(error)
+          }
           ffmpeg.stdout.on('data', chunk => chunks.push(chunk))
           ffmpeg.stderr.on('data', chunk => { stderr += chunk.toString() })
-          ffmpeg.on('error', reject)
+          ffmpeg.on('error', error => {
+              const detail = error.code === 'ENOENT'
+                  ? 'Binary FFmpeg tidak tersedia. Periksa instalasi ffmpeg-static / @ffmpeg-installer/ffmpeg atau sediakan ffmpeg di PATH container.'
+                  : error.message
+              fail(new Error('Konversi MP3 gagal: ' + detail))
+          })
           ffmpeg.on('close', code => {
-              if (code !== 0 || !chunks.length) return reject(new Error('Konversi MP3 gagal: ' + stderr.slice(-300)))
+              if (settled) return
+              if (code !== 0 || !chunks.length) return fail(new Error('Konversi MP3 gagal: ' + (stderr.slice(-300) || 'FFmpeg berhenti tanpa output.')))
+              settled = true
               resolve(Buffer.concat(chunks))
           })
-          ffmpeg.stdin.on('error', reject)
+          ffmpeg.stdin.on('error', fail)
           ffmpeg.stdin.end(inputBuffer)
       })
   }
