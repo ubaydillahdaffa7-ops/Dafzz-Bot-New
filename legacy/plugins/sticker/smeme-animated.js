@@ -188,7 +188,6 @@ async function renderMeme(imageBuffer, top, bottom) {
       'borderw=' + stroke,
       'fontsize=' + fontSize,
       'line_spacing=' + lineSpacing,
-      'text_align=center',
       'expansion=none',
       'fix_bounds=1'
     ].join(':');
