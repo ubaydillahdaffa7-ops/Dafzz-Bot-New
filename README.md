@@ -99,6 +99,8 @@ The current config.js defines **28 menu categories**. Categories without registe
 - npm.
 - A WhatsApp account for the bot connection.
 - Internet access.
+- Python 3.9+ for the local Threads downloader commands (`.sssthreads`, `.threadsv2`).
+- FFmpeg is recommended for Threads video audio muxing and H.264 compatibility.
 - Required third-party API credentials for commands that depend on external providers.
 
 ### Run on Termux or a Linux server
