@@ -206,8 +206,8 @@ def find_media(blocks: list, code: str | None) -> dict:
 
     if not matches:
         raise PostError(
-            "no media data in the page (private, deleted, or login wall) - "
-            "retry with --cookies-from-browser <browser>"
+            "Threads tidak menyajikan data media publik untuk postingan ini. "
+            "Postingan mungkin privat, dihapus, dibatasi, atau struktur halaman berubah."
         )
 
     # The page repeats the post in several payloads, sometimes truncated.
