@@ -665,23 +665,35 @@ async function playMusic(dinomd, m, text) {
   artist = result.info?.author || artist;
   const compressedBuffer = await compressAudio(originalBuffer);
 
-  const audioB64 = toBase64Url(compressedBuffer);
+  // Gunakan mesin audio yang sudah terbukti dipakai .play2.
+  // .play2 mendekode Base64 dengan WebAudio API, bukan HTMLAudioElement + Blob URL.
+  const os = require('os');
+  const tempAudioPath = path.join(os.tmpdir(), `dafzz-ytplayer-${process.pid}-${Date.now()}.webm`);
+  let embeddedAudio;
+  try {
+    fs.writeFileSync(tempAudioPath, originalBuffer);
+    const music = await import('../../../lib/music.js');
+    embeddedAudio = await music.buildEmbeddedAudio(tempAudioPath, durationSec);
 
-  const estimatedHtmlSize = Math.ceil(audioB64.length * 1.5) + 20000;
-  if (estimatedHtmlSize > MAX_HTML_SIZE) {
-    throw new Error('Audio terlalu besar setelah dikompres, coba lagu lain.');
+    const html = music.buildPlayerHtml({
+      title,
+      artist,
+      cover: imageSrc,
+      audioB64: embeddedAudio.b64,
+      audioMime: embeddedAudio.mime,
+      durationSec,
+      lyrics: {
+        synced: syncedLyrics.map(line => ({ t: line.time, text: line.text })),
+        plain: ''
+      },
+      ytUrl,
+      brand: 'DAFZZ BOT'
+    });
+
+    await music.sendRichHtml(dinomd, m.chat, html, `♫ YTPlayer — ${title}`, m);
+  } finally {
+    try { fs.unlinkSync(tempAudioPath); } catch {}
   }
-
-  const html = createMusicPlayer({
-    title,
-    artist,
-    duration,
-    audioB64,
-    imageSrc,
-    lyrics: syncedLyrics
-  });
-
-  await sendMusicPlayer(dinomd, m, html, `♫ YTPlayer — ${title}`);
 
   return { title, artist, duration };
 }
