@@ -22,7 +22,7 @@ let cacheExpiresAt = 0
 
 function extractVideoId(input) {
   const value = String(input || '').trim()
-  const match = value.match(/(?:youtu\\.be\\/|youtube(?:-nocookie)?\\.com\\/(?:watch\\?.*?v=|shorts\\/|embed\\/|live\\/))([A-Za-z0-9_-]{11})/)
+  const match = value.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?.*?v=|shorts\/|embed\/|live\/))([A-Za-z0-9_-]{11})/)
   if (match) return match[1]
   if (/^[A-Za-z0-9_-]{11}$/.test(value)) return value
   throw new Error('Tautan YouTube tidak valid.')
@@ -30,8 +30,8 @@ function extractVideoId(input) {
 
 function normalizeInstances(values) {
   return [...new Set((values || [])
-    .map(value => String(value || '').trim().replace(/\\/$/, ''))
-    .filter(value => /^https:\\/\\//i.test(value)))]
+    .map(value => String(value || '').trim().replace(/\/$/, ''))
+    .filter(value => /^https:\/\//i.test(value)))]
 }
 
 async function fetchDynamicInstances() {
@@ -63,9 +63,9 @@ async function fetchDynamicInstances() {
       timeout: 8000,
       maxContentLength: 256 * 1024
     })
-    const urls = String(response.data || '').split('\\n')
+    const urls = String(response.data || '').split('\n')
       .map(line => line.split('|')[1]?.trim())
-      .filter(value => value && /^https:\\/\\//i.test(value))
+      .filter(value => value && /^https:\/\//i.test(value))
     if (urls.length) {
       cachedInstances = normalizeInstances(urls)
       cacheExpiresAt = Date.now() + 15 * 60 * 1000
@@ -121,7 +121,7 @@ async function downloadPipedVideo(input) {
   const { data } = await getStreams(videoId)
 
   const streams = data.videoStreams
-    .filter(stream => stream && stream.url && /^video\\/mp4/i.test(stream.mimeType || '') && stream.videoOnly !== true)
+    .filter(stream => stream && stream.url && /^video\/mp4/i.test(stream.mimeType || '') && stream.videoOnly !== true)
     .sort((a, b) => Number(b.height || 0) - Number(a.height || 0))
 
   if (!streams.length) {
@@ -143,7 +143,7 @@ async function downloadPipedVideo(input) {
       if (buffer.length > MAX_BYTES) throw new Error('Ukuran video melebihi batas 100 MB.')
       return {
         buffer,
-        title: String(data.title || 'YouTube Video').replace(/[\\r\\n]+/g, ' ').slice(0, 160),
+        title: String(data.title || 'YouTube Video').replace(/[\r\n]+/g, ' ').slice(0, 160),
         uploader: data.uploader || '',
         ext: 'mp4',
         videoId,
