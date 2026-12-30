@@ -16,13 +16,6 @@ let exports = module.exports;
 
 'use strict';
 
-let createYtdl = null;
-let defaultYtdl = null;
-try {
-    const _ytdlMod = require("youtube-dl-exec");
-    createYtdl = _ytdlMod.create;
-    defaultYtdl = _ytdlMod;
-} catch (_) {}
 const fs = require("node:fs");
 const {
     execFile: i
@@ -36,6 +29,7 @@ const {
     mkdtemp: s,
     readdir: l,
     readFile: u,
+    writeFile: write,
     rm: c,
     stat: p
 } = require("node:fs/promises");
@@ -52,36 +46,10 @@ try { e = require("ffmpeg-static"); } catch (_) {}
 let n = null;
 try { n = require("@ffmpeg-installer/ffmpeg"); } catch (_) {}
 
-const g = r(i),
-    h = new Set;
-
-function getYtdlInstance() {
-    const candidates = [
-        process.env.YTDLP_PATH,
-        "/usr/local/bin/yt-dlp",
-        "/usr/bin/yt-dlp"
-    ].filter(Boolean);
-    for (const bin of candidates) {
-        try {
-            if (fs.existsSync(bin)) {
-                if (typeof createYtdl === "function") return createYtdl(bin);
-                return (url, flags = {}, opts = {}) => {
-                    const args = [];
-                    for (const [k, v] of Object.entries(flags || {})) {
-                        if (v === undefined || v === null || v === false) continue;
-                        const flag = "--" + k.replace(/[A-Z]/g, (ch) => "-" + ch.toLowerCase());
-                        if (v === true) args.push(flag);
-                        else args.push(flag, String(v));
-                    }
-                    args.push(url);
-                    return g(bin, args, { maxBuffer: 20 * 1024 * 1024, ...opts }).then((res) => res.stdout);
-                };
-            }
-        } catch (_) {}
-    }
-    if (defaultYtdl) return defaultYtdl;
-    throw new Error("youtube-dl-exec atau binary yt-dlp tidak tersedia di server.");
-}
+const { execFile: execFileCallback } = require("node:child_process");
+const { promisify } = require("node:util");
+const g = promisify(execFileCallback);
+const h = new Set;
 
 function y(t) {
     const e = String(t).trim().split(":");
@@ -141,66 +109,11 @@ function S(t) {
     return b(f.join(e, n)).then(n => n ? e : t);
 }
 
-function F(e, n, i = 36e4) {
-    return new Promise((r, a) => {
-        let o;
-        try {
-            const ytdl = getYtdlInstance();
-            o = ytdl.exec(e, n, {
-                windowsHide: true
-            });
-        } catch (t) {
-            return void a(t);
-        }
-        let s = "",
-            l = "",
-            u = false;
-        o.stdout?.setEncoding?.("utf8");
-        o.stderr?.setEncoding?.("utf8");
-        o.stdout?.on("data", t => {
-            s += t;
-        });
-        o.stderr?.on("data", t => {
-            l += t;
-        });
-        const c = (t, e) => {
-            if (!u) {
-                u = true;
-                clearTimeout(p);
-                t(e);
-            }
-        };
-        const p = setTimeout(() => {
-            try {
-                o.cancel?.();
-                o.kill?.("SIGKILL");
-            } catch {}
-            const t = new Error(`yt-dlp timeout setelah ${Math.round(i / 1e3)} detik.`);
-            t.ytDlpStderr = l;
-            t.ytDlpStdout = s;
-            c(a, t);
-        }, i);
-        Promise.resolve(o).then(t => {
-            const e = s.trim() || ("string" == typeof t ? t.trim() : "");
-            c(r, e);
-        }, t => {
-            t.ytDlpStderr = l || t?.stderr || "";
-            t.ytDlpStdout = s || t?.stdout || "";
-            c(a, t);
-        });
-    });
-}
-
 function $(t) {
     const e = String(t?.ytDlpStderr || t?.stderr || "").trim(),
         n = String(t?.ytDlpStdout || t?.stdout || "").trim(),
         i = e || n;
     return i ? i.split(/\r?\n/).map(t => t.trim()).filter(Boolean).slice(-8).join("\n").slice(-1e3) : String(t?.message || t || "Unknown error").replace(/The command spawned as:[\s\S]*/i, "yt-dlp berhenti dengan exit code non-zero.").slice(0, 1e3);
-}
-
-function x(t) {
-    const e = `${$(t)}\n${String(t?.message || "")}`.toLowerCase();
-    return /ffmpeg/.test(e) || /ffprobe/.test(e) || /segmentation fault|sigsegv|signal 11/.test(e);
 }
 
 async function P(t) {
@@ -266,123 +179,99 @@ let handler = async (m, { dinomd, Reply, text, prefix, command, isPremium, isCre
         await replyMsg("◌ Sedang mengambil dan memotong video YouTube...");
 
         const a_ffmpeg = await (async function() {
-            const t = [];
-            const i_system = await (async function() {
-                const t = [];
-                process.env.FFMPEG_PATH && t.push(process.env.FFMPEG_PATH.trim());
-                t.push("/usr/local/bin/ffmpeg", "/usr/bin/ffmpeg", "/bin/ffmpeg", "/opt/bin/ffmpeg");
-                const e_path = String(process.env.PATH || "").split(f.delimiter).filter(Boolean);
-                for (const n of e_path) t.push(f.join(n, "win32" === process.platform ? "ffmpeg.exe" : "ffmpeg"));
-                for (const e of [...new Set(t)]) {
-                    if (await b(e)) return e;
-                }
-                return null;
-            })();
-            if (i_system) {
-                t.push({
-                    path: i_system,
-                    source: "system/container"
-                });
+            const candidates = [];
+            process.env.FFMPEG_PATH && candidates.push(process.env.FFMPEG_PATH.trim());
+            candidates.push("/usr/local/bin/ffmpeg", "/usr/bin/ffmpeg", "/bin/ffmpeg", "/opt/bin/ffmpeg");
+            for (const dir of String(process.env.PATH || "").split(f.delimiter).filter(Boolean)) {
+                candidates.push(f.join(dir, process.platform === "win32" ? "ffmpeg.exe" : "ffmpeg"));
             }
-            const r_inst = await k(n?.path);
-            if (r_inst && !t.some(t => t.path === r_inst)) {
-                t.push({
-                    path: r_inst,
-                    source: "@ffmpeg-installer/ffmpeg"
-                });
+            const system = [];
+            for (const candidate of [...new Set(candidates)]) {
+                if (await b(candidate)) system.push(candidate);
             }
-            const a_stat = await k(e);
-            if (a_stat && !t.some(t => t.path === a_stat)) {
-                t.push({
-                    path: a_stat,
-                    source: "ffmpeg-static"
-                });
-            }
-            return t;
+            const installer = await k(n?.path);
+            if (installer) system.push(installer);
+            const bundled = await k(e);
+            if (bundled) system.push(bundled);
+            return [...new Set(system)];
         })();
 
-        const c_ffmpeg = [];
-        const h_err = [];
-        for (const t of a_ffmpeg) {
-            try {
-                await v(t.path);
-                c_ffmpeg.push(t);
-            } catch (e) {
-                h_err.push(`${t.source}: ${e?.message || e}`);
-            }
+        if (!a_ffmpeg.length) {
+            throw new Error("Binary FFmpeg tidak ditemukan. Pastikan FFmpeg tersedia pada container atau FFMPEG_PATH diarahkan ke binary yang valid.");
         }
 
-        if (!c_ffmpeg.length) {
-            const t = h_err.join("\n").slice(0, 700);
-            throw new Error("Tidak ada binary FFmpeg yang lolos tes dasar.\n" + (t || "Binary FFmpeg sistem dan package tidak ditemukan.") + "\n\nPasang FFmpeg sistem/container yang kompatibel, lalu set FFMPEG_PATH ke lokasi binary tersebut.");
+        const store = new (require("@ytdlm/ytdlm").ProfileStore)({
+            configDir: f.join(process.cwd(), "database", "ytdlm")
+        });
+        const ownerUserId = "dafzz-bot-owner";
+        const mapping = await store.getUserProfile(ownerUserId);
+        if (!mapping?.id) {
+            throw new Error("Akun YouTube belum terhubung. Owner jalankan .ytlogin satu kali.");
         }
 
-        const yData = await (async function(t) {
-            const e = await F(t, {
-                dumpSingleJson: true,
-                skipDownload: true,
-                noWarnings: true,
-                noPlaylist: true,
-                quiet: true
-            }, 6e4);
-            try {
-                return JSON.parse(e);
-            } catch {
-                throw new Error("Metadata video YouTube tidak dapat dibaca.");
-            }
-        })(l_url);
+        const { downloadVideo } = require("@ytdlm/ytdlm");
+        const result = await downloadVideo(l_url, null, {
+            profileStore: store,
+            userId: ownerUserId,
+            guest: false,
+            fallbackToGuest: false,
+            container: "mp4",
+            quality: "720p",
+            maxHeight: 720,
+            preferPremium: false
+        });
+        const sourceBuffer = result?.buffer;
+        if (!Buffer.isBuffer(sourceBuffer) || !sourceBuffer.length) {
+            throw new Error("OAuth downloader tidak menghasilkan video yang valid.");
+        }
+        if (sourceBuffer.length > 100 * 1024 * 1024) {
+            throw new Error("Video sumber melebihi batas pengunduhan 100 MB.");
+        }
 
-        if (yData.is_live) throw new Error("Live stream yang masih berlangsung belum didukung. Gunakan replay/VOD.");
-        const L = Number(yData.duration);
-        if (Number.isFinite(L) && E > L) throw new Error(`Rentang waktu melewati durasi video (${w(L)}).`);
+        const title = result.info?.title || "YouTube Clip";
+        const duration = Number(result.info?.duration);
+        if (Number.isFinite(duration) && duration > 0 && E > duration) {
+            throw new Error(`Rentang waktu melewati durasi video (${w(duration)}).`);
+        }
 
-        D = await s(f.join(d(), "lulli-ytclip-"));
-        const M = [];
-        let _ = null;
-        for (let t = 0; t < c_ffmpeg.length; t++) {
-            const e = c_ffmpeg[t];
-            const n_attempt = f.join(D, `attempt-${t + 1}`);
-            await o(n_attempt, { recursive: true });
+        D = await s(f.join(d(), "dafzz-ytclip-"));
+        const inputExt = result.ext === "webm" ? "webm" : "mp4";
+        const inputPath = f.join(D, "source." + inputExt);
+        const outputPath = f.join(D, "clip.mp4");
+        await write(inputPath, sourceBuffer);
+
+        let clipCreated = false;
+        const ffmpegErrors = [];
+        for (const ffmpegPath of a_ffmpeg) {
             try {
-                const t_loc = await S(e.path);
-                const i_out = f.join(n_attempt, "clip.%(ext)s");
-                console.log(`[ytclip] Using FFmpeg ${e.source}: ${e.path}`);
-                await F(l_url, {
-                    noWarnings: true,
-                    quiet: true,
-                    noProgress: true,
-                    noPlaylist: true,
-                    downloadSections: `*${m_start}-${g_end}`,
-                    format: "bv*[ext=mp4][height<=720]+ba[ext=m4a]/b[ext=mp4][height<=720]/b[height<=720]",
-                    mergeOutputFormat: "mp4",
-                    ffmpegLocation: t_loc,
-                    output: i_out
-                }, 36e4);
-                _ = await P(n_attempt);
-                if (!_) throw new Error("File hasil potongan tidak ditemukan setelah yt-dlp selesai.");
-                const r_stat = await p(_);
-                if (!r_stat.size) throw new Error("Hasil potongan kosong.");
-                if (r_stat.size > 67108864) throw new Error("Ukuran hasil melebihi batas 64 MB. Coba rentang waktu lebih pendek.");
+                await v(ffmpegPath);
+                await g(ffmpegPath, [
+                    "-hide_banner", "-loglevel", "error", "-y",
+                    "-ss", String(T), "-i", inputPath,
+                    "-t", String(j),
+                    "-map", "0:v:0?", "-map", "0:a:0?",
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
+                    "-c:a", "aac", "-b:a", "128k",
+                    "-movflags", "+faststart",
+                    outputPath
+                ], { timeout: 180000, windowsHide: true, maxBuffer: 4 * 1024 * 1024 });
+                const stat = await p(outputPath);
+                if (!stat.size) throw new Error("Hasil potongan kosong.");
+                if (stat.size > 64 * 1024 * 1024) throw new Error("Ukuran hasil melebihi batas 64 MB. Coba rentang waktu lebih pendek.");
+                clipCreated = true;
                 break;
-            } catch (t) {
-                const n_err = $(t);
-                console.error(`[ytclip] FFmpeg attempt failed (${e.source}):`, {
-                    binary: e.path,
-                    message: t?.message,
-                    stderr: t?.ytDlpStderr || t?.stderr
-                });
-                if (x(t)) {
-                    M.push(`${e.source}: ${n_err}`);
-                    continue;
-                }
-                throw t;
+            } catch (error) {
+                ffmpegErrors.push(String(error?.message || error).slice(0, 500));
+                await c(outputPath, { force: true }).catch(() => {});
             }
         }
+        if (!clipCreated) {
+            throw new Error("FFmpeg gagal memotong video. " + ffmpegErrors.join(" | ").slice(0, 900));
+        }
 
-        if (!_) throw new Error("Semua binary FFmpeg yang lolos tes dasar gagal memotong video.\n" + M.join("\n\n").slice(0, 900) + "\n\nGunakan FFmpeg sistem dari image/container Pterodactyl. Binary npm di environment ini tidak stabil.");
-
+        const _ = outputPath;
         const B = await u(_);
-        const G = `▣ *${String(yData.title || "YouTube Clip").slice(0, 180)}*\n\n◷ Durasi Klip: ${w(j)}\n Rentang: ${w(T)} – ${w(E)}`;
+        const G = `▣ *${String(title || "YouTube Clip").slice(0, 180)}*\n\n◷ Durasi Klip: ${w(j)}\n Rentang: ${w(T)} – ${w(E)}`;
 
         if (typeof dinomd?.sendMessage === 'function') {
             await dinomd.sendMessage(r, { react: { text: "✓", key: m.key } }).catch(() => {});
