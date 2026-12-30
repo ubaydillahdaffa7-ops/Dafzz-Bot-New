@@ -566,13 +566,13 @@ module.exports = __vx.plugin("downloader/down-yt", __meta, async function () {
               const mapping = await store.getUserProfile(YTDLM_OWNER_USER_ID)
 
               if (cmd === 'ytlogout') {
-                  if (!mapping?.profileId) return m.reply('ℹ️ Akun YouTube belum terhubung.')
-                  await store.deleteOwnProfile(YTDLM_OWNER_USER_ID, mapping.profileId)
+                  if (!mapping?.id) return m.reply('ℹ️ Akun YouTube belum terhubung.')
+                  await store.deleteOwnProfile(YTDLM_OWNER_USER_ID, mapping.id)
                   await m.react('✓').catch(() => {})
                   return m.reply('✓ Akun YouTube berhasil diputus. Jalankan .ytlogin untuk menghubungkan kembali.')
               }
 
-              if (mapping?.profileId) {
+              if (mapping?.id) {
                   return m.reply('✓ Akun YouTube sudah terhubung. Gunakan .ytlogout jika ingin mengganti akun.')
               }
 
@@ -623,7 +623,7 @@ module.exports = __vx.plugin("downloader/down-yt", __meta, async function () {
               // Use the owner's encrypted OAuth profile; never expose tokens in chat/logs.
               const store = getYtdlmProfileStore()
               const mapping = await store.getUserProfile(YTDLM_OWNER_USER_ID)
-              if (!mapping?.profileId) {
+              if (!mapping?.id) {
                   throw new Error('Akun YouTube belum terhubung. Owner harus menjalankan .ytlogin terlebih dahulu.')
               }
               const { downloadVideo } = require('@ytdlm/ytdlm')
