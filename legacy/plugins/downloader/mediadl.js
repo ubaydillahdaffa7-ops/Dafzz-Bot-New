@@ -167,6 +167,39 @@ module.exports = __vx.plugin("download/mediadl", __meta, async function () {
   
     await m.react("[jam]");
   
+    if (/^(https?:\/\/)?(www\.)?(m\.)?(youtube\.com|youtu\.be|music\.youtube\.com)\//i.test(url)) {
+      await m.react("[jam]");
+      try {
+        const { ProfileStore, downloadAudio, downloadVideo } = require("@ytdlm/ytdlm");
+        const store = new ProfileStore({ configDir: require("node:path").join(process.cwd(), "database", "ytdlm") });
+        const userId = "dafzz-bot-owner";
+        const mapping = await store.getUserProfile(userId);
+        if (!mapping?.id) throw new Error("Akun YouTube belum terhubung. Owner jalankan .ytlogin satu kali.");
+        const audioMode = /\b(mp3|audio)\b/i.test(url);
+        const target = url.replace(/\s+(mp3|audio|mp4|video)\s*$/i, "");
+        const options = { profileStore: store, userId, guest: false, fallbackToGuest: false };
+        if (audioMode) {
+          const result = await downloadAudio(target, null, { ...options, container: "webm" });
+          if (!Buffer.isBuffer(result?.buffer) || !result.buffer.length) throw new Error("Audio YouTube tidak tersedia.");
+          if (result.buffer.length > 100 * 1024 * 1024) throw new Error("Audio melebihi batas 100 MB.");
+          const ext = result.info?.ext || (result.info?.container === "mp4" ? "m4a" : "opus");
+          const safeName = String(result.info?.title || "YouTube").replace(/[\\/:*?"<>|]/g, "").slice(0, 80);
+          await sock.sendMessage(m.chat, { audio: result.buffer, mimetype: ext === "m4a" ? "audio/mp4" : "audio/ogg; codecs=opus", fileName: safeName + "." + ext, ptt: false }, { quoted: m });
+        } else {
+          const result = await downloadVideo(target, null, { ...options, container: "mp4", quality: "720p", maxHeight: 720 });
+          if (!Buffer.isBuffer(result?.buffer) || !result.buffer.length) throw new Error("Video YouTube tidak tersedia.");
+          if (result.buffer.length > 100 * 1024 * 1024) throw new Error("Video melebihi batas 100 MB.");
+          const ext = result.ext === "webm" ? "webm" : "mp4";
+          await sock.sendMessage(m.chat, { video: result.buffer, mimetype: ext === "webm" ? "video/webm" : "video/mp4", caption: "❖ " + (result.info?.title || "YouTube") + "\n✦ " + (result.info?.author || "DAFZZ BOT") }, { quoted: m });
+        }
+        await m.react("✓");
+      } catch (err) {
+        await m.react("✕");
+        return m.reply("✕ Gagal mengunduh YouTube: " + err.message);
+      }
+      return;
+    }
+
     try {
       const result = await mediaDownloader(url);
   
