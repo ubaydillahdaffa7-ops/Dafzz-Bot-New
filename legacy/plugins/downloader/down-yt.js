@@ -543,54 +543,43 @@ module.exports = __vx.plugin("downloader/down-yt", __meta, async function () {
       const cmd = (command || '').toLowerCase()
   
       // ==========================================
-      // YT — Direct video download via local yt-dlp (no external API key)
+      // YT — Download via public Piped API (no cookies, login, or API key)
       if (cmd === 'yt') {
           if (!text)
-              throw `Contoh:\n${usedPrefix}yt chase atlantic\n${usedPrefix}yt https://youtu.be/xxx`
+              throw `Contoh:\\n${usedPrefix}yt chase atlantic\\n${usedPrefix}yt https://youtu.be/xxx`
 
-          const { downloadSocial, cleanup } = require("../../lib/ext/src/scraper/socialdl.js")
-          let result
-          await m.react('[video]').catch(() => {})
+          const { downloadPipedVideo } = require("../../lib/ext/src/scraper/pipeddl.js")
+          await m.react('⬇️').catch(() => {})
 
           try {
-              const isUrl = /^(https:\/\/)?(www\.)?(youtube\.com|youtu\.be)\//i.test(text.trim())
               let target = text.trim()
+              const isUrl = /^(https?:\\/\\/)?(www\\.)?(youtube\\.com|youtu\\.be)\\//i.test(target)
               if (!isUrl) {
                   const vid = await resolveVideo(target)
                   target = vid.url
               }
 
-              result = await downloadSocial(target, 'youtube')
-              const ext = result.ext
+              const result = await downloadPipedVideo(target)
               const safeTitle = cleanName(result.title || 'YouTube')
-              const buffer = fs.readFileSync(result.file)
-              if (!buffer.length) throw new Error('File video kosong setelah diunduh.')
-              if (!['mp4', 'm4v', 'mov', 'webm'].includes(ext)) {
-                  throw new Error(`Format hasil tidak didukung sebagai video: .${ext || 'unknown'}`)
-              }
-
               await conn.sendMessage(
                   m.chat,
                   {
-                      video: buffer,
-                      mimetype: ext === 'webm' ? 'video/webm' : 'video/mp4',
-                      fileName: `${safeTitle}.${ext}`,
-                      caption: `❖ ${safeTitle}\n✦ DAFZZ BOT ᴍᴅ`
+                      video: result.buffer,
+                      mimetype: 'video/mp4',
+                      fileName: `${safeTitle}.mp4`,
+                      caption: `❖ ${safeTitle}\\n✦ DAFZZ BOT ᴍᴅ\\n✧ Source: Piped (${result.quality})`
                   },
                   { quoted: m }
               )
               await m.react('✓').catch(() => {})
           } catch (e) {
-              console.error('[YT]', e)
+              console.error('[YT PIPED]', e)
               await m.react('✕').catch(() => {})
               return m.reply(`✕ Gagal mengunduh video YouTube: ${e.message || e}`)
-          } finally {
-              cleanup(result)
           }
           return
       }
 
-      // ==========================================
       // YTMP3 — Audio
       // ==========================================
       if (cmd === 'ytmp3' || cmd === 'yta') {
