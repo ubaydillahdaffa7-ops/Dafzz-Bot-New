@@ -543,12 +543,12 @@ module.exports = __vx.plugin("downloader/down-yt", __meta, async function () {
       const cmd = (command || '').toLowerCase()
   
       // ==========================================
-      // YT — Download via public Piped API (no cookies, login, or API key)
+      // YT — Download via Newisty public API (no Piped, API key, or cookies)
       if (cmd === 'yt') {
           if (!text)
               throw "Contoh:\n" + usedPrefix + "yt chase atlantic\n" + usedPrefix + "yt https://youtu.be/xxx"
 
-          const { downloadPipedVideo } = require("../../lib/ext/src/scraper/pipeddl.js")
+          const { downloadNewistyVideo } = require("../../lib/ext/src/scraper/newistydl.js")
           await m.react('⬇️').catch(() => {})
 
           try {
@@ -559,21 +559,21 @@ module.exports = __vx.plugin("downloader/down-yt", __meta, async function () {
                   target = vid.url
               }
 
-              const result = await downloadPipedVideo(target)
+              const result = await downloadNewistyVideo(target)
               const safeTitle = cleanName(result.title || 'YouTube')
               await conn.sendMessage(
                   m.chat,
                   {
                       video: result.buffer,
                       mimetype: 'video/mp4',
-                      fileName: safeTitle + '.mp4',
-                      caption: '❖ ' + safeTitle + '\n✦ DAFZZ BOT ᴍᴅ\n✧ Source: Piped (' + result.quality + ')'
+                      fileName: cleanName(result.filename || safeTitle + '.mp4'),
+                      caption: '❖ ' + safeTitle + '\n✦ DAFZZ BOT ᴍᴅ\n✧ Source: Newisty API'
                   },
                   { quoted: m }
               )
               await m.react('✓').catch(() => {})
           } catch (e) {
-              console.error('[YT PIPED]', e)
+              console.error('[YT NEWISTY]', e)
               await m.react('✕').catch(() => {})
               return m.reply('✕ Gagal mengunduh video YouTube: ' + (e.message || e))
           }
