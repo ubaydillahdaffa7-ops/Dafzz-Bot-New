@@ -11,7 +11,7 @@ const DOWNLOAD_TIMEOUT = 120000
 
 function extractVideoId(input) {
   const value = String(input || '').trim()
-  const match = value.match(/(?:youtu\\.be\\/|youtube(?:-nocookie)?\\.com\\/(?:watch\\?.*?v=|shorts\\/|embed\\/|live\\/))([A-Za-z0-9_-]{11})/)
+  const match = value.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?.*?v=|shorts\/|embed\/|live\/))([A-Za-z0-9_-]{11})/)
   if (match) return match[1]
   if (/^[A-Za-z0-9_-]{11}$/.test(value)) return value
   throw new Error('Tautan YouTube tidak valid.')
@@ -180,8 +180,8 @@ async function downloadFlashDataVideo(input) {
   }
 
   const filename = fileData.filename || fileData.file_name || ('YouTube-' + videoId + '.mp4')
-  const title = String(filename).replace(/\\.mp4$/i, '') || ('YouTube-' + videoId)
-  return { buffer, title, filename: /\\.mp4$/i.test(filename) ? filename : filename + '.mp4', videoId }
+  const title = String(filename).replace(/\.mp4$/i, '') || ('YouTube-' + videoId)
+  return { buffer, title, filename: /\.mp4$/i.test(filename) ? filename : filename + '.mp4', videoId }
 }
 
 module.exports = { downloadFlashDataVideo, extractVideoId }
