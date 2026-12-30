@@ -543,43 +543,61 @@ module.exports = __vx.plugin("downloader/down-yt", __meta, async function () {
       const cmd = (command || '').toLowerCase()
   
       // ==========================================
-      // YT — Download via FlashData RapidAPI
+      // YT — Download via ytdlm (pure JavaScript, anonymous guest)
       if (cmd === 'yt') {
           if (!text)
               throw "Contoh:\n" + usedPrefix + "yt chase atlantic\n" + usedPrefix + "yt https://youtu.be/xxx"
 
-          const { downloadSocial, cleanup: cleanupSocial } = require("../../lib/ext/src/scraper/socialdl.js")
           await m.react('⬇️').catch(() => {})
-
-          let result
           try {
               let target = text.trim()
               const isUrl = /^(https?:\/\/)?(www\.)?(youtube\.com|youtu\.be)\//i.test(target)
+              let vid = null
+
               if (!isUrl) {
-                  const vid = await resolveVideo(target)
+                  vid = await resolveVideo(target)
                   target = vid.url
+              } else {
+                  vid = await resolveVideo(target)
               }
 
-              result = await downloadSocial(target, "youtube")
-              const safeTitle = cleanName(result.title || 'YouTube')
-              const buffer = fs.readFileSync(result.file)
+              // Lazy-load agar fitur lain tetap dapat berjalan bila dependensi belum terpasang.
+              const { downloadVideo } = require('@ytdlm/ytdlm')
+              const result = await downloadVideo(target, null, {
+                  guest: true,
+                  container: 'mp4',
+                  quality: '720p',
+                  maxHeight: 720,
+                  preferPremium: false
+              })
+
+              const buffer = result?.buffer
+              if (!Buffer.isBuffer(buffer) || buffer.length === 0) {
+                  throw new Error('Provider tidak menghasilkan file video yang valid.')
+              }
+              if (buffer.length > 100 * 1024 * 1024) {
+                  throw new Error('Ukuran video melebihi batas pengiriman 100 MB.')
+              }
+
+              const title = cleanName(result.info?.title || vid?.title || 'YouTube')
+              const ext = result.ext === 'webm' ? 'webm' : 'mp4'
               await conn.sendMessage(
                   m.chat,
                   {
                       video: buffer,
-                      mimetype: result.ext === 'webm' ? 'video/webm' : 'video/mp4',
-                      fileName: 'dafzz_youtube_' + Date.now() + '.' + (result.ext || 'mp4'),
-                      caption: '❖ ' + safeTitle + '\n✦ DAFZZ BOT ᴍᴅ\n✧ Source: same engine as .savett'
+                      mimetype: ext === 'webm' ? 'video/webm' : 'video/mp4',
+                      fileName: 'dafzz_youtube_' + Date.now() + '.' + ext,
+                      caption: '❖ ' + title +
+                          (result.info?.author ? '\n✦ Channel: ' + result.info.author : '') +
+                          '\n✦ DAFZZ BOT'
                   },
                   { quoted: m }
               )
               await m.react('✓').catch(() => {})
           } catch (e) {
-              console.error('[YT SOCIALDL]', e)
+              console.error('[YT YTDLM]', e)
               await m.react('✕').catch(() => {})
               return m.reply('✕ Gagal mengunduh video YouTube: ' + (e.message || e))
-          } finally {
-              cleanupSocial(result)
           }
           return
       }
