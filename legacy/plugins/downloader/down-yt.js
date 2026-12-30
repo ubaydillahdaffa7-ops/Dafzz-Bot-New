@@ -543,26 +543,51 @@ module.exports = __vx.plugin("downloader/down-yt", __meta, async function () {
       const cmd = (command || '').toLowerCase()
   
       // ==========================================
-      // YT — Buttons
-      // ==========================================
+      // YT — Direct video download (no button menu)
       if (cmd === 'yt') {
           if (!text)
               throw `Contoh:\n${usedPrefix}yt chase atlantic\n${usedPrefix}yt https://youtu.be/xxx`
-  
-          await m.react('[cari]')
-  
+
+          await m.react('[video]').catch(() => {})
+
           try {
-              const vid = await resolveVideo(text)
-              await sendYtButtons(conn, m, vid, usedPrefix)
-              await m.react('✓')
+              const vid = await resolveVideo(text.trim())
+              const res = await scrapeYtmp3(vid.url, 'mp4')
+              if (res.status === 'error') throw new Error(res.message || 'Gagal mengambil video YouTube.')
+
+              let buffer = await downloadBuffer(res.downloadUrl)
+              if (!buffer?.length) throw new Error('File video kosong dari provider.')
+              if (!await checkFFmpeg()) throw new Error('FFmpeg tidak ditemukan di server.')
+
+              try {
+                  buffer = await compressMP4(buffer)
+              } catch (compressError) {
+                  console.error('[YT COMPRESS]', compressError)
+                  throw new Error('Gagal memproses video: ' + (compressError?.message || compressError))
+              }
+
+              if (!buffer?.length) throw new Error('Hasil video kosong setelah diproses.')
+
+              await conn.sendMessage(
+                  m.chat,
+                  {
+                      video: buffer,
+                      mimetype: 'video/mp4',
+                      fileName: `${cleanName(res.title || vid.title || 'YouTube')}.mp4`,
+                      caption: `❖ ${res.title || vid.title}\n[TV] Channel: ${vid.author}\n[waktu] Durasi: ${vid.timestamp}\n\n❀ DAFZZ BOT ᴍᴅ ❀`
+                  },
+                  { quoted: m }
+              )
+
+              await m.react('✓').catch(() => {})
           } catch (e) {
               console.error('[YT]', e)
-              await m.react('✕')
-              return m.reply(`✕ ${e.message || e}`)
+              await m.react('✕').catch(() => {})
+              return m.reply(`✕ Gagal mengunduh video YouTube: ${e.message || e}`)
           }
           return
       }
-  
+
       // ==========================================
       // YTMP3 — Audio
       // ==========================================
