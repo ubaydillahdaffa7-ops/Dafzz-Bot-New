@@ -152,36 +152,25 @@ const feature = async ({ rbG, rbLib }) => {
   ]
 
   async function getAudioStream(videoId) {
-    for (const c of PLAYER_CLIENTS) {
-      try {
-        const body = { ...c.ctx(), videoId, contentCheckOk: true, racyCheckOk: true }
-        const res = await withRetry(() => axios.post(`${YT_API}player?prettyPrint=false`, body, {
-          headers: { 'Content-Type': 'application/json', 'User-Agent': c.ua, 'Accept-Language': `${HL},en;q=0.9`, ...c.extra },
-          timeout: 20000,
-          responseType: 'json'
-        }), 2)
-        const d = res.data
-        if (d?.playabilityStatus?.status !== 'OK') continue
-        const sd = d.streamingData || {}
-        const audios = [].concat(sd.adaptiveFormats || [], sd.formats || [])
-          .filter((f) => /^audio\//.test(f.mimeType || '') && f.url)
-        if (!audios.length) continue
-        audios.sort((a, b) => {
-          const am = /audio\/mp4/.test(a.mimeType) ? 1 : 0
-          const bm = /audio\/mp4/.test(b.mimeType) ? 1 : 0
-          return bm - am || (b.bitrate || 0) - (a.bitrate || 0)
-        })
-        const best = audios[0]
-        return {
-          url: best.url,
-          mime: (best.mimeType || 'audio/mp4').split(';')[0],
-          size: best.contentLength ? parseInt(best.contentLength, 10) : null,
-          ua: c.ua,
-          title: d.videoDetails?.title || null
-        }
-      } catch {}
+    const { ProfileStore, downloadAudio } = require('@ytdlm/ytdlm')
+    const store = new ProfileStore({ configDir: require('node:path').join(process.cwd(), 'database', 'ytdlm') })
+    const userId = 'dafzz-bot-owner'
+    const mapping = await store.getUserProfile(userId)
+    if (!mapping?.id) throw new Error('Akun YouTube belum terhubung. Owner jalankan .ytlogin satu kali.')
+    const result = await downloadAudio('https://www.youtube.com/watch?v=' + videoId, null, {
+      profileStore: store,
+      userId,
+      guest: false,
+      fallbackToGuest: false,
+      container: 'webm'
+    })
+    if (!Buffer.isBuffer(result?.buffer) || !result.buffer.length) throw new Error('Stream audio tidak tersedia untuk lagu ini')
+    return {
+      buffer: result.buffer,
+      mime: result.info?.container === 'mp4' ? 'audio/mp4' : 'audio/ogg; codecs=opus',
+      ext: result.info?.ext || (result.info?.container === 'mp4' ? 'm4a' : 'opus'),
+      title: result.info?.title || null
     }
-    return null
   }
 
   async function downloadAudio(stream) {
@@ -264,12 +253,12 @@ const feature = async ({ rbG, rbLib }) => {
         await m.reply(caption)
       }
 
-      const audio = await downloadAudio(stream)
+      const audio = stream.buffer
       const safeName = song.title.replace(/[\\/:*?"<>|]/g, '').slice(0, 80) || 'audio'
       await conn.sendMessage(m.chat, {
         audio,
-        mimetype: stream.mime === 'audio/webm' ? 'audio/webm' : 'audio/mp4',
-        fileName: `${safeName}.${stream.mime === 'audio/webm' ? 'webm' : 'm4a'}`
+        mimetype: stream.mime,
+        fileName: `${safeName}.${stream.ext}`
       }, { quoted: m })
       await m.react('✅')
     } catch (e) {
