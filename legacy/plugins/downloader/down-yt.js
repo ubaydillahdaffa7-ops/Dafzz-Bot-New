@@ -322,6 +322,28 @@ module.exports = __vx.plugin("downloader/down-yt", __meta, async function () {
           .slice(0, 150)
   }
   
+  async function convertAudioToMp3(inputBuffer) {
+      const ffmpegPath = require('ffmpeg-static') || 'ffmpeg'
+      return new Promise((resolve, reject) => {
+          const ffmpeg = spawn(ffmpegPath, [
+              '-hide_banner', '-loglevel', 'error', '-i', 'pipe:0',
+              '-vn', '-codec:a', 'libmp3lame', '-b:a', '192k',
+              '-f', 'mp3', 'pipe:1'
+          ])
+          const chunks = []
+          let stderr = ''
+          ffmpeg.stdout.on('data', chunk => chunks.push(chunk))
+          ffmpeg.stderr.on('data', chunk => { stderr += chunk.toString() })
+          ffmpeg.on('error', reject)
+          ffmpeg.on('close', code => {
+              if (code !== 0 || !chunks.length) return reject(new Error('Konversi MP3 gagal: ' + stderr.slice(-300)))
+              resolve(Buffer.concat(chunks))
+          })
+          ffmpeg.stdin.on('error', reject)
+          ffmpeg.stdin.end(inputBuffer)
+      })
+  }
+
   // ============================================================
   // THUMBNAIL HELPERS
   // ============================================================
@@ -640,12 +662,11 @@ module.exports = __vx.plugin("downloader/down-yt", __meta, async function () {
                   const buffer = result?.buffer;
                   if (!Buffer.isBuffer(buffer) || !buffer.length) throw new Error('Provider tidak menghasilkan audio yang valid.');
                   if (buffer.length > 100 * 1024 * 1024) throw new Error('Ukuran audio melebihi batas pengiriman 100 MB.');
-                  const ext = result.info?.ext || (result.info?.container === 'mp4' ? 'm4a' : 'opus');
-                  const mime = ext === 'm4a' ? 'audio/mp4' : 'audio/ogg; codecs=opus';
+                  const mp3Buffer = await convertAudioToMp3(buffer);
                   await conn.sendMessage(m.chat, {
-                      audio: buffer,
-                      mimetype: mime,
-                      fileName: cleanName(result.info?.title || vid.title || 'YouTube') + '.' + ext,
+                      audio: mp3Buffer,
+                      mimetype: 'audio/mpeg',
+                      fileName: cleanName(result.info?.title || vid.title || 'YouTube') + '.mp3',
                       ptt: false
                   }, { quoted: m });
               } else {
