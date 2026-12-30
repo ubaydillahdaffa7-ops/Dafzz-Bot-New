@@ -707,35 +707,45 @@ async function playMusic(dinomd, m, text) {
   return { title, artist, duration };
 }
 
-let handler = async (m, { dinomd, text, Reply, isRegistered, isCreator, isPremium, checkLimit, addLimit }) => {
-  if (!isRegistered(m.sender) && !isCreator) {
-    return Reply(global.mess.verifikasi);
+let handler = async (m, { dinomd, lena, conn, sock, text, Reply, reply, isRegistered, isCreator, isPremium, checkLimit, addLimit }) => {
+  const client = dinomd || lena || conn || sock;
+  const replyMsg = (message) => {
+    if (typeof Reply === 'function') return Reply(message);
+    if (typeof reply === 'function') return reply(message);
+    if (typeof m.reply === 'function') return m.reply(message);
+    if (typeof client?.sendMessage === 'function') return client.sendMessage(m.chat, { text: String(message) }, { quoted: m });
+    throw new Error('Fungsi reply dan koneksi WhatsApp tidak tersedia.');
+  };
+
+  if (!client) {
+    console.error('[YTPLAYER] Koneksi WhatsApp tidak tersedia pada context handler.');
+    return replyMsg('✕ Koneksi WhatsApp tidak tersedia untuk YTPlayer.');
   }
-
-  if (!text) {
-    return Reply('♫ Masukkan judul lagu atau link YouTube.\n\nContoh: *.ytplayer Silhouette KANA-BOON*');
+  if (typeof isRegistered === 'function' && !isRegistered(m.sender) && !isCreator) {
+    return replyMsg(global.mess?.verifikasi || '✕ Anda belum terdaftar.');
   }
-
-  if (checkLimit(m.sender, isPremium, isCreator)) {
-    return Reply(global.mess.limit);
+  if (!String(text || '').trim()) {
+    return replyMsg('♫ Masukkan judul lagu atau link YouTube.\\n\\nContoh: *.ytplayer Silhouette KANA-BOON*');
   }
-
-  addLimit(m.sender, isPremium, isCreator);
-
-  await dinomd.sendMessage(m.chat, { react: { text: '♫', key: m.key } });
+  if (typeof checkLimit === 'function' && checkLimit(m.sender, isPremium, isCreator)) {
+    return replyMsg(global.mess?.limit || '✕ Limit command habis.');
+  }
 
   try {
-    await playMusic(dinomd, m, text);
-    await dinomd.sendMessage(m.chat, { react: { text: '✓', key: m.key } });
+    if (typeof addLimit === 'function') addLimit(m.sender, isPremium, isCreator);
+    await replyMsg('♫ Sedang menyiapkan YTPlayer. Mohon tunggu...');
+    await client.sendMessage(m.chat, { react: { text: '♫', key: m.key } }).catch(() => {});
+    console.log('[YTPLAYER] Mulai:', String(text).slice(0, 160));
+    await playMusic(client, m, String(text).trim());
+    await client.sendMessage(m.chat, { react: { text: '✓', key: m.key } }).catch(() => {});
+    console.log('[YTPLAYER] Berhasil mengirim player.');
   } catch (e) {
-    console.error('[YTPLAYER ERROR]', e?.message || e);
-    await dinomd.sendMessage(m.chat, { react: { text: '✕', key: m.key } });
-
-    if (e?.message === 'NOT_FOUND') {
-      Reply('✕ Lagunya nggak ketemu, coba judul lain.');
-    } else {
-      Reply(`✕ Terjadi error saat memutar lagu.\n> ${e?.message || 'Unknown error'}`);
-    }
+    console.error('[YTPLAYER ERROR]', e?.stack || e?.message || e);
+    await client.sendMessage(m.chat, { react: { text: '✕', key: m.key } }).catch(() => {});
+    const detail = e?.message || String(e) || 'Unknown error';
+    await replyMsg(e?.message === 'NOT_FOUND'
+      ? '✕ Lagunya tidak ditemukan. Coba judul atau link YouTube lain.'
+      : '✕ YTPlayer gagal diproses.\\n> ' + detail.slice(0, 700));
   }
 };
 
