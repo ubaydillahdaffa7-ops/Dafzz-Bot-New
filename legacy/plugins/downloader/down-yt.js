@@ -295,7 +295,7 @@ module.exports = __vx.plugin("downloader/down-yt", __meta, async function () {
   
   function cleanName(name = 'file') {
       return String(name)
-          .replace(/[\\/:*?"<>|]/g, '')
+          .replace(/[\/:*?"<>|]/g, '')
           .replace(/\s+/g, ' ')
           .trim()
           .slice(0, 150)
@@ -554,7 +554,7 @@ module.exports = __vx.plugin("downloader/down-yt", __meta, async function () {
           let result
           try {
               let target = text.trim()
-              const isUrl = /^(https?:\\/\\/)?(www\\.)?(youtube\\.com|youtu\\.be)\\//i.test(target)
+              const isUrl = /^(https?:\/\/)?(www\.)?(youtube\.com|youtu\.be)\//i.test(target)
               if (!isUrl) {
                   const vid = await resolveVideo(target)
                   target = vid.url
@@ -569,7 +569,7 @@ module.exports = __vx.plugin("downloader/down-yt", __meta, async function () {
                       video: buffer,
                       mimetype: result.ext === 'webm' ? 'video/webm' : 'video/mp4',
                       fileName: 'dafzz_youtube_' + Date.now() + '.' + (result.ext || 'mp4'),
-                      caption: '❖ ' + safeTitle + '\\n✦ DAFZZ BOT ᴍᴅ\\n✧ Source: same engine as .savett'
+                      caption: '❖ ' + safeTitle + '\n✦ DAFZZ BOT ᴍᴅ\n✧ Source: same engine as .savett'
                   },
                   { quoted: m }
               )
