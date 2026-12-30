@@ -1,9 +1,7 @@
 // DAFZZ BOT
 import { rbRun, rbRegister } from '../../lib/dinomd-shim.mjs'
 import axios from 'axios'
-import { createRequire } from 'node:module'
-
-const require = createRequire(import.meta.url)
+import { fetchMp3, removeTempFile } from '../../../lib/music.js'
 import { wrapClassic, oneCommand } from '../../lib/dinomd-shim.mjs'
 
 const feature = async ({ rbG, rbLib }) => {
@@ -154,27 +152,6 @@ const feature = async ({ rbG, rbLib }) => {
     }
   ]
 
-  async function getAudioStream(videoId) {
-    const { ProfileStore, downloadAudio } = require('@ytdlm/ytdlm')
-    const store = new ProfileStore({ configDir: require('node:path').join(process.cwd(), 'database', 'ytdlm') })
-    const userId = 'dafzz-bot-owner'
-    const mapping = await store.getUserProfile(userId)
-    if (!mapping?.id) throw new Error('Akun YouTube belum terhubung. Owner jalankan .ytlogin satu kali.')
-    const result = await downloadAudio('https://www.youtube.com/watch?v=' + videoId, null, {
-      profileStore: store,
-      userId,
-      guest: false,
-      fallbackToGuest: false,
-      container: 'webm'
-    })
-    if (!Buffer.isBuffer(result?.buffer) || !result.buffer.length) throw new Error('Stream audio tidak tersedia untuk lagu ini')
-    return {
-      buffer: result.buffer,
-      mime: result.info?.container === 'mp4' ? 'audio/mp4' : 'audio/webm',
-      ext: result.info?.ext || (result.info?.container === 'mp4' ? 'm4a' : 'webm'),
-      title: result.info?.title || null
-    }
-  }
 
   async function downloadAudio(stream) {
     const headers = { 'User-Agent': stream.ua, Origin: 'https://www.youtube.com', Referer: 'https://www.youtube.com/' }
@@ -236,9 +213,6 @@ const feature = async ({ rbG, rbLib }) => {
       }
 
       const song = songs[0]
-      const stream = await getAudioStream(song.videoId)
-      if (!stream) throw new Error('Stream audio tidak tersedia untuk lagu ini')
-
       const caption =
         `*— YOUTUBE MUSIC —*\n\n` +
         `❀ Judul : ${song.title}\n` +
@@ -256,13 +230,22 @@ const feature = async ({ rbG, rbLib }) => {
         await m.reply(caption)
       }
 
-      const audio = stream.buffer
-      const safeName = song.title.replace(/[\\/:*?"<>|]/g, '').slice(0, 80) || 'audio'
-      await conn.sendMessage(m.chat, {
-        audio,
-        mimetype: stream.mime,
-        fileName: `${safeName}.${stream.ext}`
-      }, { quoted: m })
+      // Samakan jalur unduh dan pengiriman dengan command .play yang sudah berfungsi.
+      let downloaded
+      try {
+        downloaded = await fetchMp3(`https://www.youtube.com/watch?v=${song.videoId}`)
+        const safeName = song.title.replace(/[\\/:*?"<>|]/g, '').slice(0, 80) || 'audio'
+        await conn.sendMessage(m.chat, {
+          audio: { url: downloaded.mp3Path },
+          mimetype: 'audio/mpeg',
+          fileName: `${safeName}.mp3`
+        }, { quoted: m })
+      } finally {
+        if (downloaded?.mp3Path) removeTempFile(downloaded.mp3Path)
+        if (downloaded?.info?.filePath && downloaded.info.filePath !== downloaded.mp3Path) {
+          removeTempFile(downloaded.info.filePath)
+        }
+      }
       await m.react('✅')
     } catch (e) {
       await m.react('❌')
