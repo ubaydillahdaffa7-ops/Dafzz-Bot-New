@@ -2,13 +2,25 @@
 
 const { spawn } = require('child_process')
 const fs = require('fs')
-const os = require('os')
 const path = require('path')
 const crypto = require('crypto')
 const axios = require('axios')
 
 const BIN = path.join(process.cwd(), 'bin', process.platform === 'win32' ? 'yt-dlp.exe' : 'yt-dlp')
 const MAX_BYTES = 100 * 1024 * 1024
+const TEMP_ROOT = path.join(process.cwd(), '.tmp', 'dafzz-downloads')
+
+function createTempDirectory(prefix) {
+  fs.mkdirSync(TEMP_ROOT, { recursive: true })
+  return fs.mkdtempSync(path.join(TEMP_ROOT, prefix))
+}
+
+function formatDownloadError(error) {
+  if (error?.code === 'ENOSPC' || /ENOSPC|no space left on device/i.test(error?.message || '')) {
+    return new Error('Storage sementara server penuh saat mengunduh media. Periksa batas storage atau folder .tmp server.')
+  }
+  return error
+}
 
 function run(bin, args, timeout = 180000) {
   return new Promise((resolve, reject) => {
@@ -76,9 +88,10 @@ async function downloadSocial(input, platform) {
   const url = validateUrl(input, platform)
   const bin = await ensureBinary()
   const id = crypto.randomBytes(8).toString('hex')
-  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'dafzz-social-' + id + '-'))
-  const output = path.join(directory, '%(id)s.%(ext)s')
+  let directory
   try {
+    directory = createTempDirectory('social-' + id + '-')
+    const output = path.join(directory, '%(id)s.%(ext)s')
     await run(bin, [
       '--no-warnings', '--no-playlist', '--no-part', '--no-simulate',
       '--format', 'best[ext=mp4]/best',
@@ -103,13 +116,15 @@ async function downloadSocial(input, platform) {
       ext: path.extname(mediaName).slice(1).toLowerCase()
     }
   } catch (error) {
-    fs.rmSync(directory, { recursive: true, force: true })
-    throw error
+    if (directory) fs.rmSync(directory, { recursive: true, force: true })
+    throw formatDownloadError(error)
   }
 }
 
 function cleanup(result) {
-  if (result?.directory) fs.rmSync(result.directory, { recursive: true, force: true })
+  if (result?.directory) {
+    try { fs.rmSync(result.directory, { recursive: true, force: true, maxRetries: 3, retryDelay: 150 }) } catch {}
+  }
 }
 
 module.exports = { downloadSocial, cleanup }
