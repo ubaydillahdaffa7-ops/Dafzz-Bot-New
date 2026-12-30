@@ -11,7 +11,7 @@ const HEADERS = {
 
 function extractVideoId(input) {
   const value = String(input || '').trim()
-  const match = value.match(/(?:youtu\\.be\\/|youtube(?:-nocookie)?\\.com\\/(?:watch\\?.*?v=|shorts\\/|embed\\/|live\\/))([A-Za-z0-9_-]{11})/)
+  const match = value.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?.*?v=|shorts\/|embed\/|live\/))([A-Za-z0-9_-]{11})/)
   if (match) return match[1]
   if (/^[A-Za-z0-9_-]{11}$/.test(value)) return value
   throw new Error('Tautan YouTube tidak valid.')
@@ -102,7 +102,7 @@ async function downloadNewistyVideo(input) {
   const filename = finalState.filename || ('YouTube-' + videoId + '.mp4')
   return {
     buffer,
-    title: filename.replace(/\\.mp4$/i, ''),
+    title: filename.replace(/\.mp4$/i, ''),
     filename: filename.toLowerCase().endsWith('.mp4') ? filename : filename + '.mp4',
     videoId
   }
