@@ -5,9 +5,9 @@
   "type": "module",
   "main": "index.js",
   "scripts": {
-    "start": "node --env-file-if-exists=.env --expose-gc --max-old-space-size=384 index.js",
+    "start": "node --env-file-if-exists=.env lib/start-getdown.js",
     "dev": "node --env-file-if-exists=.env --watch --expose-gc index.js",
-    "start:panel": "node --env-file-if-exists=.env --expose-gc --max-old-space-size=480 index.js"
+    "start:panel": "node --env-file-if-exists=.env lib/start-getdown.js"
   },
   "engines": {
     "node": ">=22.12.0"
