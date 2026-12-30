@@ -25,10 +25,24 @@ module.exports = __vx.plugin("vxnew/downloader/savett", __meta, async function (
         (result.uploader ? "\n*Author:* " + result.uploader : "") +
         "\n✦ *Request by:* " + (m.pushName || "User")
       const buffer = require("fs").readFileSync(result.file)
-      const video = ["mp4", "m4v", "webm", "mov"].includes(result.ext)
-      const payload = video
-        ? { video: buffer, caption, mimetype: result.ext === "webm" ? "video/webm" : "video/mp4", fileName: "dafzz_tiktok_" + Date.now() + "." + result.ext }
-        : { document: buffer, caption, mimetype: "application/octet-stream", fileName: "dafzz_tiktok_" + Date.now() + "." + result.ext }
+      const ext = String(result.ext || "").toLowerCase()
+      const fileName = "dafzz_tiktok_" + Date.now() + "." + ext
+      let payload
+
+      if (["mp4", "m4v", "mov", "webm"].includes(ext)) {
+        payload = {
+          video: buffer,
+          caption,
+          mimetype: ext === "webm" ? "video/webm" : "video/mp4",
+          fileName
+        }
+      } else if (["jpg", "jpeg", "png", "webp"].includes(ext)) {
+        const mimetype = ext === "png" ? "image/png" : ext === "webp" ? "image/webp" : "image/jpeg"
+        payload = { image: buffer, caption, mimetype }
+      } else {
+        throw new Error("Format media tidak didukung untuk dikirim langsung sebagai foto/video: ." + (ext || "unknown"))
+      }
+
       await conn.sendMessage(m.chat, payload, { quoted: m })
       await m.react("✓").catch(() => {})
     } catch (error) {
