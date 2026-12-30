@@ -583,39 +583,18 @@ function createMusicPlayer({ title, artist, duration, audioB64, imageSrc, lyrics
 </script>`;
 }
 
+const { AIRich } = require('../../lib/MessageBuilder.js');
+
 async function sendMusicPlayer(dinomd, m, html, titleText) {
-  await dinomd.relayMessage(
-    m.chat,
-    {
-      messageContextInfo: { deviceListMetadata: {}, deviceListMetadataVersion: 2, botMetadata: {} },
-      botForwardedMessage: {
-        message: {
-          richResponseMessage: {
-            messageType: 1,
-            submessages: [{ messageType: 2, messageText: titleText }],
-            unifiedResponse: {
-              data: Buffer.from(JSON.stringify({
-                response_id: 'ytplayer-' + Date.now(),
-                sections: [{
-                  view_model: {
-                    primitive: { __typename: 'GenAIaeacdsnwHtmlPrimitive', payload: html, trusted_sources: [] },
-                    __typename: 'GenAISingleLayoutViewModel'
-                  }
-                }]
-              })).toString('base64')
-            },
-            contextInfo: {
-              forwardingScore: 1,
-              isForwarded: true,
-              forwardedAiBotMessageInfo: { botJid: '867051314767696@bot' },
-              forwardOrigin: 4
-            }
-          }
-        }
-      }
-    },
-    { messageId: m.key.id }
+  const aiRich = new AIRich(dinomd).addSection(
+    AIRich.newLayout('Single', {
+      __typename: 'GenAIaeacdsnwHtmlPrimitive',
+      payload: html,
+      trusted_sources: []
+    })
   );
+
+  await aiRich.send(m.chat, { quoted: m });
 }
 
 async function playMusic(dinomd, m, text) {
