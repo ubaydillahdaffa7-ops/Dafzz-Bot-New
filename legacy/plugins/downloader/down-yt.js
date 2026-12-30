@@ -5,7 +5,13 @@ const __meta = {
     "yt",
     "ytinfo",
     "ytlogin",
-    "ytlogout"
+    "ytlogout",
+    "ytmp3", "yta", "ytmp4", "ytv",
+    "ytmp3v2", "yta2", "ytaudio2",
+    "ytmp4v2", "ytvv2", "ytmp4is", "ytvis",
+    "ytdl", "ytdlmp3", "ytdlmp4", "y2mate",
+    "ssyt", "ssyoutubeytdl",
+    "ytsave", "savetube", "ytshortdown"
   ],
   "category": "downloader",
   "owner": false,
@@ -602,6 +608,75 @@ module.exports = __vx.plugin("downloader/down-yt", __meta, async function () {
       }
 
       // ==========================================
+      // ALL YOUTUBE DOWNLOAD ALIASES — one encrypted OAuth profile
+      const videoCommands = new Set(['yt', 'ytmp4', 'ytv', 'ytmp4v2', 'ytvv2', 'ytmp4is', 'ytvis', 'ytdlmp4', 'ssyt', 'ssyoutubeytdl']);
+      const audioCommands = new Set(['ytmp3', 'yta', 'ytmp3v2', 'yta2', 'ytaudio2', 'ytdl', 'ytdlmp3', 'y2mate']);
+      const saveCommands = new Set(['ytsave', 'savetube', 'ytshortdown']);
+      if (videoCommands.has(cmd) || audioCommands.has(cmd) || saveCommands.has(cmd)) {
+          const parts = String(text || '').trim().split(/\\s+/);
+          const targetText = parts[0] || '';
+          if (!targetText) return m.reply('Contoh: ' + usedPrefix + cmd + ' https://youtu.be/VIDEO_ID');
+          let wantAudio = audioCommands.has(cmd) || (saveCommands.has(cmd) && /^(audio|mp3)$/i.test(parts[1] || ''));
+          if (cmd === 'ytmp4is' || cmd === 'ytvis' || cmd === 'y2mate') {
+              if (/^(mp3|audio)$/i.test(parts[1] || '')) wantAudio = true;
+              if (/^mp4$/i.test(parts[1] || '')) wantAudio = false;
+          }
+          if (cmd === 'ytdl' && /mp4/i.test(parts[1] || '')) wantAudio = false;
+          await m.react('⬇️').catch(() => {});
+          try {
+              const vid = await resolveVideo(targetText);
+              const store = getYtdlmProfileStore();
+              const mapping = await store.getUserProfile(YTDLM_OWNER_USER_ID);
+              if (!mapping?.id) throw new Error('Akun YouTube belum terhubung. Owner jalankan .ytlogin satu kali.');
+              const { downloadAudio, downloadVideo } = require('@ytdlm/ytdlm');
+              const options = {
+                  profileStore: store,
+                  userId: YTDLM_OWNER_USER_ID,
+                  guest: false,
+                  fallbackToGuest: false
+              };
+              if (wantAudio) {
+                  const result = await downloadAudio(targetText, null, { ...options, container: 'webm' });
+                  const buffer = result?.buffer;
+                  if (!Buffer.isBuffer(buffer) || !buffer.length) throw new Error('Provider tidak menghasilkan audio yang valid.');
+                  if (buffer.length > 100 * 1024 * 1024) throw new Error('Ukuran audio melebihi batas pengiriman 100 MB.');
+                  const ext = result.info?.ext || (result.info?.container === 'mp4' ? 'm4a' : 'opus');
+                  const mime = ext === 'm4a' ? 'audio/mp4' : 'audio/ogg; codecs=opus';
+                  await conn.sendMessage(m.chat, {
+                      audio: buffer,
+                      mimetype: mime,
+                      fileName: cleanName(result.info?.title || vid.title || 'YouTube') + '.' + ext,
+                      ptt: false
+                  }, { quoted: m });
+              } else {
+                  const result = await downloadVideo(targetText, null, {
+                      ...options,
+                      container: 'mp4',
+                      quality: '720p',
+                      maxHeight: 720,
+                      preferPremium: false
+                  });
+                  const buffer = result?.buffer;
+                  if (!Buffer.isBuffer(buffer) || !buffer.length) throw new Error('Provider tidak menghasilkan video yang valid.');
+                  if (buffer.length > 100 * 1024 * 1024) throw new Error('Ukuran video melebihi batas pengiriman 100 MB.');
+                  const ext = result.ext === 'webm' ? 'webm' : 'mp4';
+                  await conn.sendMessage(m.chat, {
+                      video: buffer,
+                      mimetype: ext === 'webm' ? 'video/webm' : 'video/mp4',
+                      fileName: cleanName(result.info?.title || vid.title || 'YouTube') + '.' + ext,
+                      caption: '❖ ' + (result.info?.title || vid.title || 'YouTube') + '\\n✦ ' + (result.info?.author || vid.author || '-') + '\\n✦ DAFZZ BOT'
+                  }, { quoted: m });
+              }
+              await m.react('✓').catch(() => {});
+          } catch (e) {
+              console.error('[YT OAUTH DOWNLOADER]', e);
+              await m.react('✕').catch(() => {});
+              return m.reply('✕ Gagal mengunduh YouTube: ' + (e?.message || e));
+          }
+          return;
+      }
+
+      // ==========================================
       // YT — Download using encrypted YouTube OAuth profile
       if (cmd === 'yt') {
           if (!text)
@@ -870,7 +945,7 @@ module.exports = __vx.plugin("downloader/down-yt", __meta, async function () {
   
   handler.help = ['yt','ytinfo','ytlogin','ytlogout']
   handler.tags = ['downloader']
-  handler.command = /^(yt|ytinfo|ytlogin|ytlogout)$/i
+  handler.command = /^(yt|ytinfo|ytlogin|ytlogout|ytmp3|yta|ytmp4|ytv|ytmp3v2|yta2|ytaudio2|ytmp4v2|ytvv2|ytmp4is|ytvis|ytdl|ytdlmp3|ytdlmp4|y2mate|ssyt|ssyoutubeytdl|ytsave|savetube|ytshortdown)$/i
   handler.limit = true
   
   const __vxDefault = handler
