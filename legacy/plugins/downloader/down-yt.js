@@ -543,47 +543,49 @@ module.exports = __vx.plugin("downloader/down-yt", __meta, async function () {
       const cmd = (command || '').toLowerCase()
   
       // ==========================================
-      // YT — Direct video download (no button menu)
+      // YT — Direct video download via local yt-dlp (no external API key)
       if (cmd === 'yt') {
           if (!text)
               throw `Contoh:\n${usedPrefix}yt chase atlantic\n${usedPrefix}yt https://youtu.be/xxx`
 
+          const { downloadSocial, cleanup } = require("../../lib/ext/src/scraper/socialdl.js")
+          let result
           await m.react('[video]').catch(() => {})
 
           try {
-              const vid = await resolveVideo(text.trim())
-              const res = await scrapeYtmp3(vid.url, 'mp4')
-              if (res.status === 'error') throw new Error(res.message || 'Gagal mengambil video YouTube.')
-
-              let buffer = await downloadBuffer(res.downloadUrl)
-              if (!buffer?.length) throw new Error('File video kosong dari provider.')
-              if (!await checkFFmpeg()) throw new Error('FFmpeg tidak ditemukan di server.')
-
-              try {
-                  buffer = await compressMP4(buffer)
-              } catch (compressError) {
-                  console.error('[YT COMPRESS]', compressError)
-                  throw new Error('Gagal memproses video: ' + (compressError?.message || compressError))
+              const isUrl = /^(https:\/\/)?(www\.)?(youtube\.com|youtu\.be)\//i.test(text.trim())
+              let target = text.trim()
+              if (!isUrl) {
+                  const vid = await resolveVideo(target)
+                  target = vid.url
               }
 
-              if (!buffer?.length) throw new Error('Hasil video kosong setelah diproses.')
+              result = await downloadSocial(target, 'youtube')
+              const ext = result.ext
+              const safeTitle = cleanName(result.title || 'YouTube')
+              const buffer = fs.readFileSync(result.file)
+              if (!buffer.length) throw new Error('File video kosong setelah diunduh.')
+              if (!['mp4', 'm4v', 'mov', 'webm'].includes(ext)) {
+                  throw new Error(`Format hasil tidak didukung sebagai video: .${ext || 'unknown'}`)
+              }
 
               await conn.sendMessage(
                   m.chat,
                   {
                       video: buffer,
-                      mimetype: 'video/mp4',
-                      fileName: `${cleanName(res.title || vid.title || 'YouTube')}.mp4`,
-                      caption: `❖ ${res.title || vid.title}\n[TV] Channel: ${vid.author}\n[waktu] Durasi: ${vid.timestamp}\n\n❀ DAFZZ BOT ᴍᴅ ❀`
+                      mimetype: ext === 'webm' ? 'video/webm' : 'video/mp4',
+                      fileName: `${safeTitle}.${ext}`,
+                      caption: `❖ ${safeTitle}\n✦ DAFZZ BOT ᴍᴅ`
                   },
                   { quoted: m }
               )
-
               await m.react('✓').catch(() => {})
           } catch (e) {
               console.error('[YT]', e)
               await m.react('✕').catch(() => {})
               return m.reply(`✕ Gagal mengunduh video YouTube: ${e.message || e}`)
+          } finally {
+              cleanup(result)
           }
           return
       }
