@@ -543,7 +543,7 @@ module.exports = __vx.plugin("downloader/down-yt", __meta, async function () {
       const cmd = (command || '').toLowerCase()
   
       // ==========================================
-      // YT — Download via Prexzy public API (no API key or cookies)
+      // YT — Download via FlashData RapidAPI
       if (cmd === 'yt') {
           if (!text)
               throw "Contoh:\n" + usedPrefix + "yt chase atlantic\n" + usedPrefix + "yt https://youtu.be/xxx"
@@ -567,7 +567,7 @@ module.exports = __vx.plugin("downloader/down-yt", __meta, async function () {
                       video: result.buffer,
                       mimetype: 'video/mp4',
                       fileName: cleanName(result.filename || safeTitle + '.mp4'),
-                      caption: '❖ ' + safeTitle + '\n✦ DAFZZ BOT ᴍᴅ\n✧ Source: Prexzy API'
+                      caption: '❖ ' + safeTitle + '\n✦ DAFZZ BOT ᴍᴅ\n✧ Source: FlashData API'
                   },
                   { quoted: m }
               )
