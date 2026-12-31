@@ -408,25 +408,39 @@ async function getAnimeSeason(seasonName, year, limit) {
 }
 
 
-async function searchCharacter(query) {
+async function searchCharacter(query, expectedGender) {
   const term = clean(query);
   if (!term) return null;
-  return cached("character:" + term.toLowerCase(), async () => {
+  const genderFilter = expectedGender === "Female" || expectedGender === "Male" ? expectedGender : null;
+  return cached("character:" + term.toLowerCase() + ":" + (genderFilter || "any"), async () => {
     const data = await aniListRequest(
-      "query ($search: String) { Character(search: $search) { id name { full native } image { large } description(asHtml: false) favourites media(perPage: 5, sort: POPULARITY_DESC) { nodes { title { romaji english } } } } }",
+      "query ($search: String) { Character(search: $search) { id name { full native alternative } image { large } description(asHtml: false) gender age dateOfBirth { year month day } bloodType favourites siteUrl media(perPage: 10, sort: POPULARITY_DESC) { nodes { id type format title { romaji english native } siteUrl } } } }",
       { search: term }
     );
     const item = data.Character;
     if (!item) return null;
+    const gender = clean(item.gender);
+    if (genderFilter && gender.toLowerCase() !== genderFilter.toLowerCase()) return null;
+    const media = (item.media && item.media.nodes || []).filter(x => x && x.type === "ANIME");
+    const date = item.dateOfBirth || {};
+    const birthday = date.day && date.month
+      ? String(date.day).padStart(2, "0") + "-" + String(date.month).padStart(2, "0") + (date.year ? "-" + date.year : "")
+      : "Tidak diketahui";
     return {
       id: item.id,
-      name: clean(item.name && item.name.full, "Unknown"),
-      nameJapanese: clean(item.name && item.name.native),
+      name: clean(item.name && item.name.full, "Tidak diketahui"),
+      nameJapanese: clean(item.name && item.name.native, "Tidak diketahui"),
+      alternatives: Array.isArray(item.name && item.name.alternative) ? item.name.alternative.filter(Boolean) : [],
       image: clean(item.image && item.image.large),
-      favorites: item.favourites || 0,
-      seiyuu: "N/A",
-      animeAppear: (item.media && item.media.nodes || []).map(x => clean(x.title && (x.title.english || x.title.romaji))).filter(Boolean),
-      about: clean(item.description).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").slice(0, 1200)
+      gender: gender || "Tidak diketahui",
+      age: clean(item.age, "Tidak diketahui"),
+      birthday,
+      bloodType: clean(item.bloodType, "Tidak diketahui"),
+      favorites: Number(item.favourites) || 0,
+      animeAppear: media.map(x => clean(x.title && (x.title.english || x.title.romaji || x.title.native))).filter(Boolean),
+      animeLinks: media.map(x => ({ title: clean(x.title && (x.title.english || x.title.romaji || x.title.native)), url: clean(x.siteUrl) })).filter(x => x.title),
+      about: clean(item.description).replace(/<br\s*\/?\s*>/gi, "\n").replace(/<[^>]*>/g, " ").replace(/~!/g, "").replace(/!~/g, "").replace(/\s+/g, " ").slice(0, 1800),
+      url: clean(item.siteUrl, "https://anilist.co")
     };
   });
 }
