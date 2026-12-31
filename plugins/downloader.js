@@ -20,11 +20,37 @@ function normalizeTikTokUrl(input) {
 }
 
 async function tikwm(url) {
-  const safeUrl = normalizeTikTokUrl(url)
-  const api = `${config.apis.tikwm}?url=${encodeURIComponent(safeUrl)}&hd=1`
-  const json = await fetchJson(api, { timeout: 30000 })
-  if (json.code !== 0 || !json.data) throw new Error(json.msg || 'Video tidak ditemukan / link tidak valid')
-  return json.data
+  const safeUrl = normalizeTikTokUrl(url);
+  const endpoint = new URL("https://tdownv4.sl-bjs.workers.dev/");
+  endpoint.searchParams.set("down", safeUrl);
+
+  const json = await fetchJson(endpoint.toString(), {
+    timeout: 45000,
+    headers: {
+      Accept: "application/json",
+      Referer: "https://www.tiktok.com/"
+    }
+  });
+
+  if (!json || !json.download_url) {
+    throw new Error(json?.error || json?.message || "Provider tidak menemukan media TikTok.");
+  }
+
+  return {
+    title: json.title || "",
+    content_type: json.content_type || "video",
+    duration: json.author?.duration ?? 0,
+    author: {
+      nickname: json.author?.nickname || json.author?.username || "-",
+      unique_id: json.author?.username || "-"
+    },
+    digg_count: json.author?.like_count ?? 0,
+    comment_count: json.author?.comment_count ?? 0,
+    play: json.download_url,
+    hdplay: json.download_url,
+    music: json.author?.audio_url || json.audio_url || null,
+    music_info: { title: json.title || "tiktok" }
+  };
 }
 
 const abs = (u) => {
