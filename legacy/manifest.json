@@ -207,6 +207,7 @@
   "plugins/ai/wink.js",
   "plugins/ai/zai.js",
   "plugins/ai/zero.js",
+  "plugins/anime/anime.js",
   "plugins/anime/alqanime.js",
   "plugins/anime/anibatch.js",
   "plugins/anime/anichin.js",
