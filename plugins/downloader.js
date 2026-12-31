@@ -54,6 +54,8 @@ async function tikwm(url) {
 
   return {
     title: data.text || "",
+    sourceUrl: safeUrl,
+    quality: selected?.quality || "1080p",
     content_type: images.length ? "photo" : "video",
     duration: video?.durationMs ? Math.round(video.durationMs / 1000) : 0,
     author: {
@@ -77,8 +79,14 @@ const abs = (u) => {
   return resolved.toString()
 }
 
-async function fetchTikTokMedia(url, kind = 'video') {
-  const mediaUrl = abs(url)
+async function fetchTikTokMedia(url, kind = 'video', options = {}) {
+  let mediaUrl = abs(url)
+  if (kind === 'video' && options.sourceUrl) {
+    const downloadEndpoint = new URL('https://download-tktk-video.drummerduck.com/api/download')
+    downloadEndpoint.searchParams.set('url', options.sourceUrl)
+    downloadEndpoint.searchParams.set('quality', options.quality || '1080p')
+    mediaUrl = downloadEndpoint.toString()
+  }
   if (!mediaUrl) throw new Error('Tautan media TikTok tidak tersedia.')
 
   const response = await fetch(mediaUrl, {
@@ -135,7 +143,10 @@ export default [
       } else {
         const videoUrl = abs(d.hdplay || d.play)
         if (!videoUrl) throw new Error('Tautan video TikTok tidak tersedia.')
-        const videoBuffer = await fetchTikTokMedia(videoUrl, 'video')
+        const videoBuffer = await fetchTikTokMedia(videoUrl, 'video', {
+          sourceUrl: d.sourceUrl,
+          quality: d.quality
+        })
         await sock.sendMessage(m.chat, { video: videoBuffer, caption }, { quoted: m.raw })
       }
 
