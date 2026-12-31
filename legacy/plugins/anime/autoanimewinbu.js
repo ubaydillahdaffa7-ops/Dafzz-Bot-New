@@ -42,8 +42,11 @@ module.exports = __vx.plugin("anime/autoanimewinbu", __meta, async function () {
       isEnabled: true
   }
   
-  async function handler(m, { sock, args }) {
-      const sub = m.text
+  async function handler(m, { sock }) {
+      const raw = String(m.text || '').trim()
+      const parts = raw ? raw.split(/\s+/) : []
+      const sub = String(parts.shift() || '').toLowerCase()
+      const rest = parts.join(' ').trim()
       const state = loadState()
   
   
@@ -163,51 +166,45 @@ module.exports = __vx.plugin("anime/autoanimewinbu", __meta, async function () {
   
           case 'addgrup':
           case 'addgroup': {
-              const rest = (typeof args === 'string' ? args : '').replace(/^(addgrup|addgroup)\s*/i, '').trim()
               let grupId = rest
-  
-              if (!grupId && m.isGroup) {
-                  grupId = m.chat
-              }
-  
-              if (!grupId || !grupId.includes('@g.us')) {
+              if (!grupId && m.isGroup) grupId = m.chat
+              grupId = String(grupId || '').trim().replace(/:\\d+(?=@g\\.us$)/i, '')
+
+              if (!grupId || !/^\\d{5,20}-\\d+@g\\.us$|^\\d{5,25}@g\\.us$/i.test(grupId)) {
                   return m.reply(
-                      `✕ ID grup tidak valid\n\n` +
-                      `> Gunakan di dalam grup, atau:\n` +
-                      `> \`${m.prefix}autoanimewinbu addgrup 120363xxx@g.us\``
+                      `✕ ID grup tidak valid.\\n\\n` +
+                      `Jalankan \`.aaw addgrup\` langsung di grup target,\\n` +
+                      `atau gunakan \`.aaw addgrup 120363xxx@g.us\`.`
                   )
               }
-  
-              const groups = state.groups || []
-              if (groups.includes(grupId)) {
-                  return m.reply(`[!] Grup sudah ada di daftar target`)
-              }
-  
+
+              const groups = Array.isArray(state.groups) ? [...state.groups] : []
+              if (groups.includes(grupId)) return m.reply('Grup tersebut sudah terdaftar sebagai target.')
+
               groups.push(grupId)
-              saveState({ ...state, groups })
-              return m.reply(`✓ Grup \`${grupId}\` ditambahkan ke target\n> Total: *${groups.length}* grup`)
+              if (!saveState({ ...state, groups })) {
+                  return m.reply('✕ Gagal menyimpan grup target. Periksa izin tulis folder data pada server.')
+              }
+              return m.reply(`✓ Grup berhasil ditambahkan ke target Auto Anime.\\nID: \`\${grupId}\`\\nTotal grup: *\${groups.length}*`)
           }
-  
+
           case 'delgrup':
           case 'delgroup': {
-              const rest = (typeof args === 'string' ? args : '').replace(/^(delgrup|delgroup)\s*/i, '').trim()
               let grupId = rest
-  
-              if (!grupId && m.isGroup) {
-                  grupId = m.chat
-              }
-  
-              const groups = state.groups || []
+              if (!grupId && m.isGroup) grupId = m.chat
+              grupId = String(grupId || '').trim().replace(/:\\d+(?=@g\\.us$)/i, '')
+
+              const groups = Array.isArray(state.groups) ? [...state.groups] : []
               const idx = groups.indexOf(grupId)
-              if (idx === -1) {
-                  return m.reply(`✕ Grup tidak ditemukan di daftar target`)
-              }
-  
+              if (idx === -1) return m.reply('Grup tidak ditemukan di daftar target.')
+
               groups.splice(idx, 1)
-              saveState({ ...state, groups })
-              return m.reply(`✓ Grup \`${grupId}\` dihapus dari target\n> Sisa: *${groups.length}* grup`)
+              if (!saveState({ ...state, groups })) {
+                  return m.reply('✕ Gagal menyimpan perubahan daftar grup. Periksa izin tulis folder data.')
+              }
+              return m.reply(`✓ Grup \`\${grupId}\` dihapus dari target.\\nSisa: *\${groups.length}* grup`)
           }
-  
+
           case 'interval': {
               const rest = (typeof args === 'string' ? args : '').replace(/^interval\s*/i, '').trim()
               const mins = parseInt(rest)
