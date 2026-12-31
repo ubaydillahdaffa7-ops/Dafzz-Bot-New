@@ -261,7 +261,7 @@ async function notifyAndSend(sock, groupIds, linkObj, meta) {
 
     for (const gid of groupIds) {
         try {
-            const downloadText = caption + `\\n\\nDownload: \${pageUrl}`
+            const downloadText = caption + `\n\nDownload: ${pageUrl}`
             const msgPayload = coverBuffer
                 ? { image: coverBuffer, caption: downloadText }
                 : { text: downloadText }
