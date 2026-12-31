@@ -3,7 +3,6 @@
 // Tambah downloader lain dengan pola yang sama.
 // ═══════════════════════════════════════════════════════════
 import config from '../config.js'
-import { button } from '../lib/button.js'
 import { fetchJson, isUrl } from '../lib/myfunc.js'
 
 const p = () => config.prefix[0]
@@ -86,7 +85,7 @@ export default [
     desc: 'Unduh video/foto TikTok tanpa watermark',
     usage: '<link tiktok>',
     needsText: true,
-    run: async ({ sock, m, text, sendButtons }) => {
+    run: async ({ sock, m, text }) => {
       if (!isUrl(text)) return m.reply('✕ Link tidak valid. Kirim link TikTok yang lengkap.')
       await m.reply(config.msg.wait)
 
