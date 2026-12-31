@@ -53,32 +53,32 @@ module.exports = __vx.plugin("anime/waifu", __meta, async function () {
     const anime = char.animeLinks && char.animeLinks.length
       ? char.animeLinks.slice(0, 6).map((item, index) =>
           "┃ " + (index + 1) + ". " + fancy(item.title) +
-          (item.url ? "\\n┃    " + item.url : "")
-        ).join("\\n")
+          (item.url ? "\n┃    " + item.url : "")
+        ).join("\n")
       : "┃ " + fancy("Tidak diketahui");
     const aliases = char.alternatives && char.alternatives.length
       ? char.alternatives.slice(0, 5).map(fancy).join(", ")
       : fancy("Tidak diketahui");
     const description = value(char.about).slice(0, 1300);
-    const about = description.split(/\\n{2,}/).map(part =>
-      part.split(/\\n/).map(line => "┃ " + fancy(line.trim())).join("\\n")
-    ).join("\\n┃\\n");
+    const about = description.split(/\n{2,}/).map(part =>
+      part.split(/\n/).map(line => "┃ " + fancy(line.trim())).join("\n")
+    ).join("\n┃\n");
     const title = fancy("DAFZZ Bot — Waifu Profile");
-    return "⌜ " + title + " ⌟\\n\\n" +
-      "╭┈┈⬡ `⌜ " + fancy("Identitas Karakter") + " ⌟`\\n" +
-      "┃ ✧ *" + fancy("Nama") + ":* " + fancy(value(char.name)) + "\\n" +
-      "┃ ✧ *" + fancy("Nama Jepang") + ":* " + value(char.nameJapanese) + "\\n" +
-      "┃ ✧ *" + fancy("Nama lain") + ":* " + aliases + "\\n" +
-      "┃ ✧ *" + fancy("Gender") + ":* " + fancy(value(char.gender)) + "\\n" +
-      "┃ ✧ *" + fancy("Umur") + ":* " + fancy(value(char.age)) + "\\n" +
-      "┃ ✧ *" + fancy("Ulang tahun") + ":* " + fancy(value(char.birthday)) + "\\n" +
-      "┃ ✧ *" + fancy("Golongan darah") + ":* " + fancy(value(char.bloodType)) + "\\n" +
-      "┃ ✧ *" + fancy("Favorit AniList") + ":* " + fancy((Number(char.favorites) || 0).toLocaleString("id-ID")) + "\\n" +
-      "╰┈┈⬡\\n\\n" +
-      "╭┈┈⬡ `⌜ " + fancy("Anime/Kemunculan") + " ⌟`\\n" + anime + "\\n╰┈┈⬡\\n\\n" +
-      "╭┈┈⬡ `⌜ " + fancy("Deskripsi & Fakta") + " ⌟`\\n" +
-      (about || "┃ " + fancy("Tidak diketahui")) + "\\n╰┈┈⬡\\n\\n" +
-      "┃ `⌜ " + fancy("Sumber Profil:") + " ⌟`\\n" +
+    return "⌜ " + title + " ⌟\n\n" +
+      "╭┈┈⬡ `⌜ " + fancy("Identitas Karakter") + " ⌟`\n" +
+      "┃ ✧ *" + fancy("Nama") + ":* " + fancy(value(char.name)) + "\n" +
+      "┃ ✧ *" + fancy("Nama Jepang") + ":* " + value(char.nameJapanese) + "\n" +
+      "┃ ✧ *" + fancy("Nama lain") + ":* " + aliases + "\n" +
+      "┃ ✧ *" + fancy("Gender") + ":* " + fancy(value(char.gender)) + "\n" +
+      "┃ ✧ *" + fancy("Umur") + ":* " + fancy(value(char.age)) + "\n" +
+      "┃ ✧ *" + fancy("Ulang tahun") + ":* " + fancy(value(char.birthday)) + "\n" +
+      "┃ ✧ *" + fancy("Golongan darah") + ":* " + fancy(value(char.bloodType)) + "\n" +
+      "┃ ✧ *" + fancy("Favorit AniList") + ":* " + fancy((Number(char.favorites) || 0).toLocaleString("id-ID")) + "\n" +
+      "╰┈┈⬡\n\n" +
+      "╭┈┈⬡ `⌜ " + fancy("Anime/Kemunculan") + " ⌟`\n" + anime + "\n╰┈┈⬡\n\n" +
+      "╭┈┈⬡ `⌜ " + fancy("Deskripsi & Fakta") + " ⌟`\n" +
+      (about || "┃ " + fancy("Tidak diketahui")) + "\n╰┈┈⬡\n\n" +
+      "┃ `⌜ " + fancy("Sumber Profil:") + " ⌟`\n" +
       "┃ " + value(char.url);
   }
 
