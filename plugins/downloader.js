@@ -21,35 +21,53 @@ function normalizeTikTokUrl(input) {
 
 async function tikwm(url) {
   const safeUrl = normalizeTikTokUrl(url);
-  const endpoint = new URL("https://tdownv4.sl-bjs.workers.dev/");
-  endpoint.searchParams.set("down", safeUrl);
+  const endpoint = new URL("https://download-tktk-video.drummerduck.com/api/extract");
+  endpoint.searchParams.set("url", safeUrl);
 
   const json = await fetchJson(endpoint.toString(), {
     timeout: 45000,
-    headers: {
-      Accept: "application/json",
-      Referer: "https://www.tiktok.com/"
-    }
+    headers: { Accept: "application/json" }
   });
 
-  if (!json || !json.download_url) {
-    throw new Error(json?.error || json?.message || "Provider tidak menemukan media TikTok.");
+  if (!json?.ok || !json?.data) {
+    const code = json?.error?.code || "PROVIDER_ERROR";
+    const message = json?.error?.message || "Provider tidak menemukan media TikTok.";
+    throw new Error(`DrummerDuck (${code}): ${message}`);
+  }
+
+  const data = json.data;
+  const media = Array.isArray(data.media) ? data.media : [];
+  const video = media.find(item => item?.type === "video" && Array.isArray(item.variants));
+  const audio = media.find(item => item?.type === "audio" && Array.isArray(item.variants));
+  const images = media
+    .filter(item => item?.type === "image")
+    .flatMap(item => (item.variants || []).map(variant => variant?.url).filter(Boolean));
+
+  const variants = video?.variants || [];
+  const selected = variants.find(item => /1080|hd/i.test(String(item?.quality || "")) && item?.url)
+    || variants.find(item => item?.url)
+    || null;
+  const audioVariant = audio?.variants?.find(item => item?.url) || null;
+
+  if (!selected && !images.length) {
+    throw new Error("DrummerDuck tidak mengembalikan file video/foto yang bisa diunduh.");
   }
 
   return {
-    title: json.title || "",
-    content_type: json.content_type || "video",
-    duration: json.author?.duration ?? 0,
+    title: data.text || "",
+    content_type: images.length ? "photo" : "video",
+    duration: video?.durationMs ? Math.round(video.durationMs / 1000) : 0,
     author: {
-      nickname: json.author?.nickname || json.author?.username || "-",
-      unique_id: json.author?.username || "-"
+      nickname: data.author?.name || data.author?.handle || "-",
+      unique_id: data.author?.handle || "-"
     },
-    digg_count: json.author?.like_count ?? 0,
-    comment_count: json.author?.comment_count ?? 0,
-    play: json.download_url,
-    hdplay: json.download_url,
-    music: json.author?.audio_url || json.audio_url || null,
-    music_info: { title: json.title || "tiktok" }
+    digg_count: data.stats?.digg_count ?? 0,
+    comment_count: data.stats?.comment_count ?? 0,
+    play: selected?.url || null,
+    hdplay: selected?.url || null,
+    images,
+    music: audioVariant?.url || null,
+    music_info: { title: audio?.title || data.text || "tiktok" }
   };
 }
 
@@ -96,10 +114,7 @@ export default [
       }
 
       if (d.music && typeof d.music === 'string') {
-        await sendButtons({
-          text: '♫ _Mau audionya juga?_',
-          buttons: [button.reply('♫ Ambil Audio', `${p()}tiktokmp3 ${text}`)]
-        })
+        await m.reply(`♫ Audio tersedia. Gunakan: ${p()}tiktokmp3 ${text}`)
       }
     }
   },
