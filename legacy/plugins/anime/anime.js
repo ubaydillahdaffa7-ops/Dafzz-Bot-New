@@ -187,7 +187,8 @@ function candidateSlug(item) {
 
 function chooseSearchResult(items, query) {
   const key = String(query || '').trim().toLowerCase();
-  const rows = (Array.isArray(items) ? items : []).filter(isSafeAnime)
+  const list = Array.isArray(items) ? items : (items && Array.isArray(items.items) ? items.items : []);
+  const rows = list.filter(isSafeAnime)
     .map(item => ({ item, slug: candidateSlug(item) }))
     .filter(row => row.slug);
   if (!rows.length) return null;
