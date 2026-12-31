@@ -54,10 +54,10 @@ module.exports = __vx.plugin("anime/waifu", __meta, async function () {
       const imported = await import("jimp");
       const Jimp = imported.Jimp || imported.default || imported;
       const source = await Jimp.read(url);
-      source.scaleToFit(620, 620);
-      const canvas = new Jimp(900, 900, 0x303030ff);
-      const x = Math.round((900 - source.bitmap.width) / 2);
-      const y = Math.round((900 - source.bitmap.height) / 2);
+      source.scaleToFit(400, 400);
+      const canvas = new Jimp(960, 540, 0x303030ff);
+      const x = Math.round((960 - source.bitmap.width) / 2);
+      const y = Math.round((540 - source.bitmap.height) / 2);
       canvas.composite(source, x, y);
       return await canvas.getBufferAsync(Jimp.MIME_JPEG);
     } catch (error) {
