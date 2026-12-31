@@ -62,7 +62,8 @@ module.exports = __vx.plugin("owner/self", __meta, async function () {
               return await m.reply('✕ *ᴀᴋsᴇs ᴅɪᴛᴏʟᴀᴋ*\n\n> Hanya owner yang bisa mengubah mode bot!');
           }
           // Sinkronkan dengan database utama yang dibaca handler.js.
-          const mainDatabase = await import('../../../lib/database.js');
+          const mainDatabase = globalThis.mainDatabase;
+          if (!mainDatabase) throw new Error('Main database bridge belum tersedia');
           const settings = mainDatabase.getSettings();
           const currentMode = settings.mode || 'public';
           if (currentMode === 'self') {
