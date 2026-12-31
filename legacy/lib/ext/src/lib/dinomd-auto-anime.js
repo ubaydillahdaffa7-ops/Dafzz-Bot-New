@@ -261,22 +261,12 @@ async function notifyAndSend(sock, groupIds, linkObj, meta) {
 
     for (const gid of groupIds) {
         try {
+            const downloadText = caption + `\\n\\nDownload: \${pageUrl}`
             const msgPayload = coverBuffer
-                ? { image: coverBuffer, caption, footer: 'Klik tombol di bawah untuk download video [objek]' }
-                : { text: caption, footer: 'Klik tombol di bawah untuk download video [objek]' }
+                ? { image: coverBuffer, caption: downloadText }
+                : { text: downloadText }
 
-            await sock.sendMessage(gid, {
-                ...msgPayload,
-                interactiveButtons: [
-                    {
-                        name: 'cta_url',
-                        buttonParamsJson: JSON.stringify({
-                            display_text: `Download ${linkObj.quality}`,
-                            url: pageUrl
-                        })
-                    }
-                ]
-            })
+            await sock.sendMessage(gid, msgPayload)
             console.log(`[AutoAnime-Winbu] ✓ Notified ${gid}: ${meta.title} ${meta.episode}`)
             await new Promise(r => setTimeout(r, 3000))
         } catch (e) {
