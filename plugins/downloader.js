@@ -77,6 +77,31 @@ const abs = (u) => {
   return resolved.toString()
 }
 
+async function fetchTikTokMedia(url, kind = 'video') {
+  const mediaUrl = abs(url)
+  if (!mediaUrl) throw new Error('Tautan media TikTok tidak tersedia.')
+
+  const response = await fetch(mediaUrl, {
+    method: 'GET',
+    redirect: 'follow',
+    headers: {
+      'User-Agent': 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36',
+      'Accept': kind === 'image' ? 'image/avif,image/webp,image/apng,image/*,*/*;q=0.8' : 'video/*,*/*;q=0.8',
+      'Referer': 'https://www.tiktok.com/'
+    },
+    signal: AbortSignal.timeout(60000)
+  })
+
+  if (!response.ok) throw new Error(`CDN TikTok gagal mengirim media (HTTP ${response.status}).`)
+  const length = Number(response.headers.get('content-length') || 0)
+  if (length > 100 * 1024 * 1024) throw new Error('Ukuran media melebihi batas 100 MB.')
+
+  const buffer = Buffer.from(await response.arrayBuffer())
+  if (!buffer.length) throw new Error('File media TikTok kosong.')
+  if (buffer.length > 100 * 1024 * 1024) throw new Error('Ukuran media melebihi batas 100 MB.')
+  return buffer
+}
+
 export default [
   {
     name: 'tiktok',
@@ -103,13 +128,15 @@ export default [
         const images = d.images.slice(0, 10).map(abs).filter(Boolean)
         if (!images.length) throw new Error('Tautan foto TikTok tidak tersedia.')
         for (const img of images) {
-          await sock.sendMessage(m.chat, { image: { url: img } }, { quoted: m.raw })
+          const imageBuffer = await fetchTikTokMedia(img, 'image')
+          await sock.sendMessage(m.chat, { image: imageBuffer }, { quoted: m.raw })
         }
         await m.reply(caption)
       } else {
         const videoUrl = abs(d.hdplay || d.play)
         if (!videoUrl) throw new Error('Tautan video TikTok tidak tersedia.')
-        await sock.sendMessage(m.chat, { video: { url: videoUrl }, caption }, { quoted: m.raw })
+        const videoBuffer = await fetchTikTokMedia(videoUrl, 'video')
+        await sock.sendMessage(m.chat, { video: videoBuffer, caption }, { quoted: m.raw })
       }
 
       if (d.music && typeof d.music === 'string') {
@@ -131,9 +158,10 @@ export default [
       if (!d.music) throw new Error('Audio tidak tersedia')
       const audioUrl = abs(d.music)
       if (!audioUrl) throw new Error('Tautan audio tidak tersedia.')
+      const audioBuffer = await fetchTikTokMedia(audioUrl, 'audio')
       await sock.sendMessage(
         m.chat,
-        { audio: { url: audioUrl }, mimetype: 'audio/mpeg', fileName: `${(d.music_info?.title || 'tiktok').slice(0, 60)}.mp3` },
+        { audio: audioBuffer, mimetype: 'audio/mpeg', fileName: `${(d.music_info?.title || 'tiktok').slice(0, 60)}.mp3` },
         { quoted: m.raw }
       )
     }
