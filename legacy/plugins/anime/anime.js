@@ -1,14 +1,14 @@
 'use strict';
 
-const nonton = require('./NontonAnime.js');
-const play = require('./Animeplay.js');
+const nonton = require('./NontonAnime.cjs');
+const play = require('./Animeplay.cjs');
 const {
   normalizeSlug,
   pageNumber,
   isSafeAnime,
   assertSafeQuery,
   cleanGenres
-} = require('./anime-helper.js');
+} = require('./anime-helper.cjs');
 
 function cap(value, limit) {
   const text = String(value == null ? '' : value);
