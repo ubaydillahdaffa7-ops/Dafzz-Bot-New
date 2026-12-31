@@ -2,107 +2,47 @@
 import { rbRun, rbRegister } from '../../lib/dinomd-shim.mjs'
 import axios from 'axios'
 import { wrapPlugin, te, oneCommand } from '../../lib/dinomd-shim.mjs'
-import * as cheerio from 'cheerio'
-import crypto from 'crypto'
-import { generateWAMessage, generateWAMessageFromContent, jidNormalizedUser } from '@whiskeysockets/baileys'
 
 const feature = async ({ rbG, rbLib }) => {
   const _tiktokdl2 = (() => {
-  const headers = {
-      'Content-Type': 'application/x-www-form-urlencoded',
-      Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
-      Origin: 'https://savett.cc',
-      Referer: 'https://savett.cc/en1/download',
-      'User-Agent': 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Mobile Safari/537.36'
-  }
-
-  async function getToken() {
-      const res = await axios.get('https://savett.cc/en1/download', { timeout: 20000 })
-      const csrf = res.data.match(/name="csrf_token" value="([^"]+)"/)?.[1]
-      const cookies = res.headers['set-cookie'] || []
-      const cookie = cookies.map(v => v.split(';')[0]).join('; ')
-      if (!csrf || !cookie) throw new Error('Token sesi SaveTT tidak ditemukan.')
-      return { csrf, cookie }
-  }
-
-  async function fetchTikTok(url, csrf, cookie) {
-      const res = await axios.post(
-          'https://savett.cc/en1/download',
-          `csrf_token=${encodeURIComponent(csrf)}&url=${encodeURIComponent(url)}`,
-          { headers: { ...headers, Cookie: cookie }, timeout: 30000 }
-      )
-      return res.data
-  }
-
-  function parseResponse(html) {
-      const $ = cheerio.load(html)
-
-      const stats = []
-      $('#video-info .my-1 span').each((_, el) => {
-          stats.push($(el).text().trim())
-      })
-
-      const data = {
-          username: $('#video-info h3').first().text().trim(),
-          views: stats[0] || null,
-          likes: stats[1] || null,
-          bookmarks: stats[2] || null,
-          comments: stats[3] || null,
-          shares: stats[4] || null,
-          duration: $('#video-info p.text-muted').first().text().replace(/Duration:/i, '').trim() || null,
-          type: null,
-          downloads: { nowm: [], wm: [] },
-          mp3: [],
-          slides: []
-      }
-
-      const slides = $('.carousel-item[data-data]')
-
-      if (slides.length) {
-          data.type = 'photo'
-          slides.each((_, el) => {
-              try {
-                  const json = JSON.parse($(el).attr('data-data').replace(/&quot;/g, '"'))
-                  if (Array.isArray(json.URL)) {
-                      json.URL.forEach(url => {
-                          data.slides.push({ index: data.slides.length + 1, url })
-                      })
-                  }
-              } catch {}
-          })
-          return data
-      }
-
-      data.type = 'video'
-
-      $('#formatselect option').each((_, el) => {
-          const label = $(el).text().toLowerCase()
-          const raw = $(el).attr('value')
-          if (!raw) return
-
-          try {
-              const json = JSON.parse(raw.replace(/&quot;/g, '"'))
-              if (!json.URL) return
-
-              if (label.includes('mp4') && !label.includes('watermark')) {
-                  data.downloads.nowm.push(...json.URL)
-              }
-              if (label.includes('watermark')) {
-                  data.downloads.wm.push(...json.URL)
-              }
-              if (label.includes('mp3')) {
-                  data.mp3.push(...json.URL)
-              }
-          } catch {}
-      })
-
-      return data
-  }
-
   async function savett(url) {
-      const { csrf, cookie } = await getToken()
-      const html = await fetchTikTok(url, csrf, cookie)
-      return parseResponse(html)
+      const response = await axios.get('https://api.ttget.com/free/tiktok', {
+          params: { url },
+          timeout: 45000,
+          headers: { Accept: 'application/json', 'User-Agent': 'Mozilla/5.0' }
+      })
+      const payload = response.data
+      if (!payload || typeof payload !== 'object') throw new Error('Respons TTGet tidak valid.')
+      if (payload.code === -1) throw new Error('Kuota gratis TTGet habis (5 permintaan per IP per hari).')
+      const data = payload.data && typeof payload.data === 'object' ? payload.data : payload
+      const pick = (...values) => values.find(v => typeof v === 'string' && /^https:\/\//i.test(v))
+      const list = (...values) => {
+          for (const value of values) {
+              if (!Array.isArray(value)) continue
+              const urls = value.map(v => typeof v === 'string' ? v : v?.url || v?.src)
+                  .filter(v => typeof v === 'string' && /^https:\/\//i.test(v))
+              if (urls.length) return urls
+          }
+          return []
+      }
+      const slides = list(data.images, data.image_urls, data.photo_urls, data.photos, data.slides, data.image_list)
+      const video = pick(data.video_link_nwm, data.video_url, data.video, data.play, data.hdplay)
+      const music = pick(data.music_url, data.audio_url, data.music, data.audio)
+      const author = data.author && typeof data.author === 'object' ? data.author : {}
+      const username = author.nickname || author.name || author.unique_id || data.author_name || data.author_unique_id || '-'
+      if (!video && !slides.length && !music) throw new Error(payload.message || data.message || 'TTGet tidak menyediakan media untuk tautan ini.')
+      return {
+          username,
+          views: data.play_count || data.view_count || null,
+          likes: data.digg_count || data.like_count || data.likes || null,
+          comments: data.comment_count || data.comments || null,
+          shares: data.share_count || data.shares || null,
+          duration: data.duration || null,
+          type: slides.length ? 'photo' : 'video',
+          downloads: { nowm: video ? [video] : [], wm: [] },
+          mp3: music ? [music] : [],
+          slides: slides.map((url, index) => ({ index: index + 1, url }))
+      }
   }
 
   const pluginConfig = {
@@ -202,44 +142,8 @@ const feature = async ({ rbG, rbLib }) => {
                   throw new Error('Gagal mengunduh gambar slide')
               }
 
-              const opener = generateWAMessageFromContent(
-                  m.chat,
-                  {
-                      messageContextInfo: { messageSecret: crypto.randomBytes(32) },
-                      albumMessage: {
-                          expectedImageCount: mediaList.length,
-                          expectedVideoCount: 0
-                      }
-                  },
-                  {
-                      userJid: jidNormalizedUser(sock.user.id),
-                      quoted: m,
-                      upload: sock.waUploadToServer
-                  }
-              )
-
-              await sock.relayMessage(opener.key.remoteJid, opener.message, {
-                  messageId: opener.key.id
-              })
-
-              for (const content of mediaList) {
-                  const msg = await generateWAMessage(
-                      opener.key.remoteJid,
-                      content,
-                      { upload: sock.waUploadToServer }
-                  )
-
-                  msg.message.messageContextInfo = {
-                      messageSecret: crypto.randomBytes(32),
-                      messageAssociation: {
-                          associationType: 1,
-                          parentMessageKey: opener.key
-                      }
-                  }
-
-                  await sock.relayMessage(msg.key.remoteJid, msg.message, {
-                      messageId: msg.key.id
-                  })
+              for (let i = 0; i < mediaList.length; i++) {
+                  await sock.sendMessage(m.chat, mediaList[i], { quoted: m })
               }
 
               if (result.mp3.length > 0) {
