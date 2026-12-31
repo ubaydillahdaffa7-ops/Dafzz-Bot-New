@@ -40,31 +40,46 @@ module.exports = __vx.plugin("anime/husbu", __meta, async function () {
     return text && String(text).trim() ? String(text).trim() : "Tidak diketahui";
   }
 
+  function fancy(text) {
+    const normal = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+    const styled = "𝘼𝘽𝘾𝘿𝙀𝙁𝙂𝙃𝙄𝙅𝙆𝙇𝙈𝙉𝙊𝙋𝙌𝙍𝙎𝙏𝙐𝙑𝙒𝙓𝙔𝙕𝙖𝙗𝙘𝙙𝙚𝙛𝙜𝙝𝙞𝙟𝙠𝙡𝙢𝙣𝙤𝙥𝙦𝙧𝙨𝙩𝙪𝙫𝙬𝙭𝙮𝙯0123456789";
+    return String(text).replace(/[A-Za-z0-9]/g, char => {
+      const index = normal.indexOf(char);
+      return index >= 0 ? Array.from(styled)[index] : char;
+    });
+  }
+
   function formatProfile(char) {
     const anime = char.animeLinks && char.animeLinks.length
-      ? char.animeLinks.slice(0, 6).map((item, index) => {
-          const label = item.url ? item.title + " (" + item.url + ")" : item.title;
-          return (index + 1) + ". " + label;
-        }).join("\n")
-      : "Tidak diketahui";
+      ? char.animeLinks.slice(0, 6).map((item, index) =>
+          "┃ " + (index + 1) + ". " + fancy(item.title) +
+          (item.url ? "\\n┃    " + item.url : "")
+        ).join("\\n")
+      : "┃ " + fancy("Tidak diketahui");
     const aliases = char.alternatives && char.alternatives.length
-      ? char.alternatives.slice(0, 5).join(", ")
-      : "Tidak diketahui";
-    const about = value(char.about).slice(0, 1100);
-    return "💙 *DAFZZ BOT — HUSBU PROFILE*\n" +
-      "╭┈┈⬡ *IDENTITAS KARAKTER*\n" +
-      "┃ ✧ *Nama:* " + value(char.name) + "\n" +
-      "┃ ✧ *Nama Jepang:* " + value(char.nameJapanese) + "\n" +
-      "┃ ✧ *Nama lain:* " + aliases + "\n" +
-      "┃ ✧ *Gender:* " + value(char.gender) + "\n" +
-      "┃ ✧ *Umur:* " + value(char.age) + "\n" +
-      "┃ ✧ *Ulang tahun:* " + value(char.birthday) + "\n" +
-      "┃ ✧ *Golongan darah:* " + value(char.bloodType) + "\n" +
-      "┃ ✧ *Favorit AniList:* " + (Number(char.favorites) || 0).toLocaleString("id-ID") + "\n" +
-      "╰┈┈⬡\n\n" +
-      "╭┈┈⬡ *ANIME / KEMUNCULAN*\n" + anime + "\n╰┈┈⬡\n\n" +
-      "╭┈┈⬡ *DESKRIPSI & FAKTA*\n" + about + "\n╰┈┈⬡\n\n" +
-      "Sumber profil: " + value(char.url);
+      ? char.alternatives.slice(0, 5).map(fancy).join(", ")
+      : fancy("Tidak diketahui");
+    const description = value(char.about).slice(0, 1300);
+    const about = description.split(/\\n{2,}/).map(part =>
+      part.split(/\\n/).map(line => "┃ " + fancy(line.trim())).join("\\n")
+    ).join("\\n┃\\n");
+    const title = fancy("DAFZZ Bot — Husbu Profile");
+    return "⌜ " + title + " ⌟\\n\\n" +
+      "╭┈┈⬡ `⌜ " + fancy("Identitas Karakter") + " ⌟`\\n" +
+      "┃ ✧ *" + fancy("Nama") + ":* " + fancy(value(char.name)) + "\\n" +
+      "┃ ✧ *" + fancy("Nama Jepang") + ":* " + value(char.nameJapanese) + "\\n" +
+      "┃ ✧ *" + fancy("Nama lain") + ":* " + aliases + "\\n" +
+      "┃ ✧ *" + fancy("Gender") + ":* " + fancy(value(char.gender)) + "\\n" +
+      "┃ ✧ *" + fancy("Umur") + ":* " + fancy(value(char.age)) + "\\n" +
+      "┃ ✧ *" + fancy("Ulang tahun") + ":* " + fancy(value(char.birthday)) + "\\n" +
+      "┃ ✧ *" + fancy("Golongan darah") + ":* " + fancy(value(char.bloodType)) + "\\n" +
+      "┃ ✧ *" + fancy("Favorit AniList") + ":* " + fancy((Number(char.favorites) || 0).toLocaleString("id-ID")) + "\\n" +
+      "╰┈┈⬡\\n\\n" +
+      "╭┈┈⬡ `⌜ " + fancy("Anime/Kemunculan") + " ⌟`\\n" + anime + "\\n╰┈┈⬡\\n\\n" +
+      "╭┈┈⬡ `⌜ " + fancy("Deskripsi & Fakta") + " ⌟`\\n" +
+      (about || "┃ " + fancy("Tidak diketahui")) + "\\n╰┈┈⬡\\n\\n" +
+      "┃ `⌜ " + fancy("Sumber Profil:") + " ⌟`\\n" +
+      "┃ " + value(char.url);
   }
 
   async function handler(m, { sock }) {
