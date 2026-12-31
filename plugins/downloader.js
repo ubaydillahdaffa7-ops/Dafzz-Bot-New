@@ -3,7 +3,9 @@
 // Tambah downloader lain dengan pola yang sama.
 // ═══════════════════════════════════════════════════════════
 import config from '../config.js'
-import { fetchJson, isUrl } from '../lib/myfunc.js'
+import { isUrl } from '../lib/myfunc.js'
+import axios from 'axios'
+import * as cheerio from 'cheerio'
 
 const p = () => config.prefix[0]
 
@@ -18,58 +20,96 @@ function normalizeTikTokUrl(input) {
   return parsed.toString()
 }
 
+const SAVETT_URL = 'https://savett.cc/en1/download'
+const SAVETT_HEADERS = {
+  'Content-Type': 'application/x-www-form-urlencoded',
+  Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+  Origin: 'https://savett.cc',
+  Referer: SAVETT_URL,
+  'User-Agent': 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36'
+}
+
+async function getSaveTTSession() {
+  const response = await axios.get(SAVETT_URL, {
+    timeout: 20000,
+    headers: { 'User-Agent': SAVETT_HEADERS['User-Agent'], Accept: SAVETT_HEADERS.Accept }
+  })
+  const html = typeof response.data === 'string' ? response.data : ''
+  const csrf = html.match(/name=["']csrf_token["']\\s+value=["']([^"']+)["']/i)?.[1]
+  const cookies = response.headers['set-cookie'] || []
+  const cookie = cookies.map(value => value.split(';')[0]).filter(Boolean).join('; ')
+  if (!csrf || !cookie) throw new Error('SaveTT tidak memberikan token sesi/CSRF. Scraper lama mungkin sudah berubah.')
+  return { csrf, cookie }
+}
+
+function parseSaveTT(html) {
+  const $ = cheerio.load(html)
+  const result = {
+    username: $('#video-info h3').first().text().trim() || '-',
+    duration: $('#video-info p.text-muted').first().text().replace(/Duration:/i, '').trim() || '-',
+    type: 'video',
+    videos: [],
+    audio: [],
+    images: []
+  }
+  $('.carousel-item[data-data]').each((_, element) => {
+    try {
+      const raw = String($(element).attr('data-data') || '').replace(/&quot;/g, '"')
+      const data = JSON.parse(raw)
+      for (const url of Array.isArray(data.URL) ? data.URL : []) {
+        if (typeof url === 'string' && /^https:\\/\\//i.test(url)) result.images.push(url)
+      }
+    } catch {}
+  })
+  if (result.images.length) {
+    result.type = 'photo'
+    return result
+  }
+  $('#formatselect option').each((_, element) => {
+    try {
+      const label = $(element).text().toLowerCase()
+      const raw = $(element).attr('value')
+      if (!raw) return
+      const data = JSON.parse(String(raw).replace(/&quot;/g, '"'))
+      const urls = Array.isArray(data.URL) ? data.URL : (typeof data.URL === 'string' ? [data.URL] : [])
+      for (const url of urls) {
+        if (typeof url !== 'string' || !/^https:\\/\\//i.test(url)) continue
+        if (label.includes('mp3')) result.audio.push(url)
+        else if (label.includes('mp4') && !label.includes('watermark')) result.videos.push(url)
+      }
+    } catch {}
+  })
+  return result
+}
+
 async function tikwm(url) {
-  const safeUrl = normalizeTikTokUrl(url);
-  const endpoint = new URL("https://download-tktk-video.drummerduck.com/api/extract");
-  endpoint.searchParams.set("url", safeUrl);
-
-  const json = await fetchJson(endpoint.toString(), {
-    timeout: 45000,
-    headers: { Accept: "application/json" }
-  });
-
-  if (!json?.ok || !json?.data) {
-    const code = json?.error?.code || "PROVIDER_ERROR";
-    const message = json?.error?.message || "Provider tidak menemukan media TikTok.";
-    throw new Error(`DrummerDuck (${code}): ${message}`);
+  const safeUrl = normalizeTikTokUrl(url)
+  const { csrf, cookie } = await getSaveTTSession()
+  const response = await axios.post(
+    SAVETT_URL,
+    `csrf_token=${encodeURIComponent(csrf)}&url=${encodeURIComponent(safeUrl)}`,
+    {
+      timeout: 45000,
+      headers: { ...SAVETT_HEADERS, Cookie: cookie },
+      maxRedirects: 5
+    }
+  )
+  const parsed = parseSaveTT(typeof response.data === 'string' ? response.data : '')
+  if (!parsed.videos.length && !parsed.images.length && !parsed.audio.length) {
+    throw new Error('SaveTT tidak mengembalikan media. Struktur halaman atau layanan mungkin berubah.')
   }
-
-  const data = json.data;
-  const media = Array.isArray(data.media) ? data.media : [];
-  const video = media.find(item => item?.type === "video" && Array.isArray(item.variants));
-  const audio = media.find(item => item?.type === "audio" && Array.isArray(item.variants));
-  const images = media
-    .filter(item => item?.type === "image")
-    .flatMap(item => (item.variants || []).map(variant => variant?.url).filter(Boolean));
-
-  const variants = video?.variants || [];
-  const selected = variants.find(item => /1080|hd/i.test(String(item?.quality || "")) && item?.url)
-    || variants.find(item => item?.url)
-    || null;
-  const audioVariant = audio?.variants?.find(item => item?.url) || null;
-
-  if (!selected && !images.length) {
-    throw new Error("DrummerDuck tidak mengembalikan file video/foto yang bisa diunduh.");
-  }
-
   return {
-    title: data.text || "",
-    sourceUrl: safeUrl,
-    quality: selected?.quality || "1080p",
-    content_type: images.length ? "photo" : "video",
-    duration: video?.durationMs ? Math.round(video.durationMs / 1000) : 0,
-    author: {
-      nickname: data.author?.name || data.author?.handle || "-",
-      unique_id: data.author?.handle || "-"
-    },
-    digg_count: data.stats?.digg_count ?? 0,
-    comment_count: data.stats?.comment_count ?? 0,
-    play: selected?.url || null,
-    hdplay: selected?.url || null,
-    images,
-    music: audioVariant?.url || null,
-    music_info: { title: audio?.title || data.text || "tiktok" }
-  };
+    title: parsed.username,
+    author: { nickname: parsed.username, unique_id: parsed.username.replace(/^@/, '') },
+    duration: parsed.duration,
+    digg_count: 0,
+    comment_count: 0,
+    play: parsed.videos[0] || null,
+    hdplay: parsed.videos[0] || null,
+    images: parsed.images,
+    music: parsed.audio[0] || null,
+    music_info: { title: parsed.username || 'tiktok' }
+  }
 }
 
 const abs = (u) => {
@@ -79,32 +119,21 @@ const abs = (u) => {
   return resolved.toString()
 }
 
-async function fetchTikTokMedia(url, kind = 'video', options = {}) {
-  let mediaUrl = abs(url)
-  if (kind === 'video' && options.sourceUrl) {
-    const downloadEndpoint = new URL('https://download-tktk-video.drummerduck.com/api/download')
-    downloadEndpoint.searchParams.set('url', options.sourceUrl)
-    downloadEndpoint.searchParams.set('quality', options.quality || '1080p')
-    mediaUrl = downloadEndpoint.toString()
-  }
+async function fetchTikTokMedia(url, kind = 'video') {
+  const mediaUrl = abs(url)
   if (!mediaUrl) throw new Error('Tautan media TikTok tidak tersedia.')
-
-  const response = await fetch(mediaUrl, {
-    method: 'GET',
-    redirect: 'follow',
+  const response = await axios.get(mediaUrl, {
+    responseType: 'arraybuffer',
+    timeout: 60000,
+    maxContentLength: 100 * 1024 * 1024,
+    maxBodyLength: 100 * 1024 * 1024,
     headers: {
-      'User-Agent': 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36',
-      'Accept': kind === 'image' ? 'image/avif,image/webp,image/apng,image/*,*/*;q=0.8' : 'video/*,*/*;q=0.8',
-      'Referer': 'https://www.tiktok.com/'
-    },
-    signal: AbortSignal.timeout(60000)
+      'User-Agent': SAVETT_HEADERS['User-Agent'],
+      'Referer': 'https://www.tiktok.com/',
+      'Accept': kind === 'image' ? 'image/avif,image/webp,image/apng,image/*,*/*;q=0.8' : '*/*'
+    }
   })
-
-  if (!response.ok) throw new Error(`CDN TikTok gagal mengirim media (HTTP ${response.status}).`)
-  const length = Number(response.headers.get('content-length') || 0)
-  if (length > 100 * 1024 * 1024) throw new Error('Ukuran media melebihi batas 100 MB.')
-
-  const buffer = Buffer.from(await response.arrayBuffer())
+  const buffer = Buffer.from(response.data)
   if (!buffer.length) throw new Error('File media TikTok kosong.')
   if (buffer.length > 100 * 1024 * 1024) throw new Error('Ukuran media melebihi batas 100 MB.')
   return buffer
