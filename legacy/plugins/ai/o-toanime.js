@@ -2,7 +2,7 @@
 const __vx = require("../../lib/adapter/e3.js")
 const __meta = {
   "name": "toanime",
-  "command": ["anime","animefy"],
+  "command": ["animefy"],
   "category": "ai",
   "desc": "Ubah foto menjadi gaya anime/Ghibli Studio",
   "usage": ".toanime (reply/kirim gambar)",
@@ -29,7 +29,7 @@ module.exports = __vx.plugin("ai/toanime", __meta, async function () {
   const { live3d } = require("../../lib/ext/src/scraper/seaart.e3.js");
   const pluginConfig = {
       name: 'toanime',
-      alias: ['anime', 'animefy', 'ghibli'],
+      alias: ['animefy', 'ghibli'],
       category: 'ai',
       description: 'Ubah foto menjadi gaya anime/Ghibli Studio',
       usage: '.toanime (reply/kirim gambar)',
