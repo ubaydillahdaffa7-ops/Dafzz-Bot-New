@@ -48,7 +48,11 @@ function saveState(state) {
     try {
         if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true })
         fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 2))
-    } catch {}
+        return true
+    } catch (error) {
+        console.error('[AutoAnime-Winbu] Gagal menyimpan state:', error.message)
+        return false
+    }
 }
 
 async function fetchPage(url) {
