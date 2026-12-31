@@ -49,6 +49,23 @@ module.exports = __vx.plugin("anime/husbu", __meta, async function () {
     });
   }
 
+  async function prepareCharacterImage(url) {
+    try {
+      const imported = await import("jimp");
+      const Jimp = imported.Jimp || imported.default || imported;
+      const source = await Jimp.read(url);
+      source.scaleToFit(620, 620);
+      const canvas = new Jimp(900, 900, 0x303030ff);
+      const x = Math.round((900 - source.bitmap.width) / 2);
+      const y = Math.round((900 - source.bitmap.height) / 2);
+      canvas.composite(source, x, y);
+      return await canvas.getBufferAsync(Jimp.MIME_JPEG);
+    } catch (error) {
+      console.warn("[CHARACTER-IMAGE] Preview framing failed:", error.message);
+      return { url };
+    }
+  }
+
   function formatProfile(char) {
     const anime = char.animeLinks && char.animeLinks.length
       ? char.animeLinks.slice(0, 6).map((item, index) =>
@@ -61,7 +78,7 @@ module.exports = __vx.plugin("anime/husbu", __meta, async function () {
       : fancy("Tidak diketahui");
     const description = value(char.about).slice(0, 1300);
     const about = description.split(/\n{2,}/).map(part =>
-      part.split(/\n/).map(line => "┃ " + fancy(line.trim())).join("\n")
+      part.split(/\n/).map(line => "┃ " + line.trim()).join("\n")
     ).join("\n┃\n");
     const title = fancy("DAFZZ Bot — Husbu Profile");
     return "⌜ " + title + " ⌟\n\n" +
@@ -99,7 +116,8 @@ module.exports = __vx.plugin("anime/husbu", __meta, async function () {
       }
       const caption = formatProfile(char);
       if (char.image) {
-        await sock.sendMessage(m.chat, { image: { url: char.image }, caption }, { quoted: m });
+        const image = await prepareCharacterImage(char.image);
+        await sock.sendMessage(m.chat, { image, caption }, { quoted: m });
       } else {
         await m.reply(caption);
       }
