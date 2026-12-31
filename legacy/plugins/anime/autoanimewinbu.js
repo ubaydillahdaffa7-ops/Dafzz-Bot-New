@@ -18,7 +18,7 @@ const __meta = {
     "assets": []
   }
 }
-const __vdir = require('path').join(__dirname, "../../lib/ext/plugins/anime").split('\\').join('/')
+const __vdir = require('path').join(__dirname, "../../lib/ext/plugins/anime").split('\').join('/')
 module.exports = __vx.plugin("anime/autoanimewinbu", __meta, async function () {
   const __dirname = __vdir, __filename = __vdir + '/autoanimewinbu.js'
   const __vxDef = (m) => (m && m.__esModule ? m.default : m);
@@ -71,11 +71,11 @@ module.exports = __vx.plugin("anime/autoanimewinbu", __meta, async function () {
               saveState({ ...state, enabled: true })
   
               return m.reply(
-                  `✓ *ᴀᴜᴛᴏ ᴀɴɪᴍᴇ ᴀᴋᴛɪꜰ*\\n\\n` +
-                  `> Grup target: *\${groups.length}*\\n` +
-                  `> Interval: *\${interval} menit*\\n` +
-                  `> Filter: *Pixeldrain 720p+*\\n` +
-                  `> Batas usia episode: *24 jam*\\n\\n` +
+                  `✓ *ᴀᴜᴛᴏ ᴀɴɪᴍᴇ ᴀᴋᴛɪꜰ*\n\n` +
+                  `> Grup target: *${groups.length}*\n` +
+                  `> Interval: *${interval} menit*\n` +
+                  `> Filter: *Pixeldrain 720p+*\n` +
+                  `> Batas usia episode: *24 jam*\n\n` +
                   `Pengecekan pertama dimulai. Gunakan \`.aaw status\` untuk melihat status.`
               )
           }
@@ -152,12 +152,12 @@ module.exports = __vx.plugin("anime/autoanimewinbu", __meta, async function () {
           case 'addgroup': {
               let grupId = rest
               if (!grupId && m.isGroup) grupId = m.chat
-              grupId = String(grupId || '').trim().replace(/:\\d+(?=@g\\.us$)/i, '')
+              grupId = String(grupId || '').trim().replace(/:\d+(?=@g\.us$)/i, '')
 
-              if (!grupId || !/^\\d{5,20}-\\d+@g\\.us$|^\\d{5,25}@g\\.us$/i.test(grupId)) {
+              if (!grupId || !/^\d{5,20}-\d+@g\.us$|^\d{5,25}@g\.us$/i.test(grupId)) {
                   return m.reply(
-                      `✕ ID grup tidak valid.\\n\\n` +
-                      `Jalankan \`.aaw addgrup\` langsung di grup target,\\n` +
+                      `✕ ID grup tidak valid.\n\n` +
+                      `Jalankan \`.aaw addgrup\` langsung di grup target,\n` +
                       `atau gunakan \`.aaw addgrup 120363xxx@g.us\`.`
                   )
               }
@@ -169,14 +169,14 @@ module.exports = __vx.plugin("anime/autoanimewinbu", __meta, async function () {
               if (!saveState({ ...state, groups })) {
                   return m.reply('✕ Gagal menyimpan grup target. Periksa izin tulis folder data pada server.')
               }
-              return m.reply(`✓ Grup berhasil ditambahkan ke target Auto Anime.\\nID: \`\${grupId}\`\\nTotal grup: *\${groups.length}*`)
+              return m.reply(`✓ Grup berhasil ditambahkan ke target Auto Anime.\nID: \`${grupId}\`\nTotal grup: *${groups.length}*`)
           }
 
           case 'delgrup':
           case 'delgroup': {
               let grupId = rest
               if (!grupId && m.isGroup) grupId = m.chat
-              grupId = String(grupId || '').trim().replace(/:\\d+(?=@g\\.us$)/i, '')
+              grupId = String(grupId || '').trim().replace(/:\d+(?=@g\.us$)/i, '')
 
               const groups = Array.isArray(state.groups) ? [...state.groups] : []
               const idx = groups.indexOf(grupId)
@@ -186,12 +186,11 @@ module.exports = __vx.plugin("anime/autoanimewinbu", __meta, async function () {
               if (!saveState({ ...state, groups })) {
                   return m.reply('✕ Gagal menyimpan perubahan daftar grup. Periksa izin tulis folder data.')
               }
-              return m.reply(`✓ Grup \`\${grupId}\` dihapus dari target.\\nSisa: *\${groups.length}* grup`)
+              return m.reply(`✓ Grup \`${grupId}\` dihapus dari target.\nSisa: *${groups.length}* grup`)
           }
 
           case 'interval': {
-              const rest = (typeof args === 'string' ? args : '').replace(/^interval\s*/i, '').trim()
-              const mins = parseInt(rest)
+              const mins = parseInt(rest, 10)
               if (!mins || mins < 1 || mins > 60) {
                   return m.reply(`✕ Interval harus 1-60 menit\n\n> Contoh: \`${m.prefix}autoanimewinbu interval 10\``)
               }
@@ -209,18 +208,18 @@ module.exports = __vx.plugin("anime/autoanimewinbu", __meta, async function () {
           default: {
               const running = isRunning()
               return m.reply(
-                  `*ᴀᴜᴛᴏ ᴀɴɪᴍᴇ ᴡɪɴʙᴜ*\\n\\n` +
-                  `> Status: *\${running ? 'ON' : 'OFF'}*\\n\\n` +
-                  `*ᴄᴏᴍᴍᴀɴᴅs:*\\n` +
-                  `> \`.aaw start\` — Mulai auto-check\\n` +
-                  `> \`.aaw stop\` — Hentikan\\n` +
-                  `> \`.aaw status\` — Lihat status\\n` +
-                  `> \`.aaw cek\` — Cek manual\\n` +
-                  `> \`.aaw list\` — Daftar anime terbaru\\n` +
-                  `> \`.aaw addgrup\` — Tambah grup tempat command dijalankan\\n` +
-                  `> \`.aaw addgrup ID_GRUP@g.us\` — Tambah grup berdasarkan ID\\n` +
-                  `> \`.aaw delgrup\` — Hapus grup tempat command dijalankan\\n` +
-                  `> \`.aaw interval 10\` — Ubah interval\\n` +
+                  `*ᴀᴜᴛᴏ ᴀɴɪᴍᴇ ᴡɪɴʙᴜ*\n\n` +
+                  `> Status: *${running ? 'ON' : 'OFF'}*\n\n` +
+                  `*ᴄᴏᴍᴍᴀɴᴅs:*\n` +
+                  `> \`.aaw start\` — Mulai auto-check\n` +
+                  `> \`.aaw stop\` — Hentikan\n` +
+                  `> \`.aaw status\` — Lihat status\n` +
+                  `> \`.aaw cek\` — Cek manual\n` +
+                  `> \`.aaw list\` — Daftar anime terbaru\n` +
+                  `> \`.aaw addgrup\` — Tambah grup tempat command dijalankan\n` +
+                  `> \`.aaw addgrup ID_GRUP@g.us\` — Tambah grup berdasarkan ID\n` +
+                  `> \`.aaw delgrup\` — Hapus grup tempat command dijalankan\n` +
+                  `> \`.aaw interval 10\` — Ubah interval\n` +
                   `> \`.aaw reset\` — Reset riwayat terkirim`
               )
           }
