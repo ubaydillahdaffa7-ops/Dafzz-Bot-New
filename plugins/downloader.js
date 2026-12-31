@@ -35,7 +35,7 @@ async function getSaveTTSession() {
     headers: { 'User-Agent': SAVETT_HEADERS['User-Agent'], Accept: SAVETT_HEADERS.Accept }
   })
   const html = typeof response.data === 'string' ? response.data : ''
-  const csrf = html.match(/name=["']csrf_token["']\\s+value=["']([^"']+)["']/i)?.[1]
+  const csrf = html.match(/name=["']csrf_token["']\s+value=["']([^"']+)["']/i)?.[1]
   const cookies = response.headers['set-cookie'] || []
   const cookie = cookies.map(value => value.split(';')[0]).filter(Boolean).join('; ')
   if (!csrf || !cookie) throw new Error('SaveTT tidak memberikan token sesi/CSRF. Scraper lama mungkin sudah berubah.')
@@ -57,7 +57,7 @@ function parseSaveTT(html) {
       const raw = String($(element).attr('data-data') || '').replace(/&quot;/g, '"')
       const data = JSON.parse(raw)
       for (const url of Array.isArray(data.URL) ? data.URL : []) {
-        if (typeof url === 'string' && /^https:\\/\\//i.test(url)) result.images.push(url)
+        if (typeof url === 'string' && /^https:\/\//i.test(url)) result.images.push(url)
       }
     } catch {}
   })
@@ -73,7 +73,7 @@ function parseSaveTT(html) {
       const data = JSON.parse(String(raw).replace(/&quot;/g, '"'))
       const urls = Array.isArray(data.URL) ? data.URL : (typeof data.URL === 'string' ? [data.URL] : [])
       for (const url of urls) {
-        if (typeof url !== 'string' || !/^https:\\/\\//i.test(url)) continue
+        if (typeof url !== 'string' || !/^https:\/\//i.test(url)) continue
         if (label.includes('mp3')) result.audio.push(url)
         else if (label.includes('mp4') && !label.includes('watermark')) result.videos.push(url)
       }
