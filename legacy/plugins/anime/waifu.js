@@ -45,35 +45,35 @@ module.exports = __vx.plugin("anime/waifu", __meta, async function () {
       ? char.animeLinks.slice(0, 6).map((item, index) => {
           const label = item.url ? item.title + " (" + item.url + ")" : item.title;
           return (index + 1) + ". " + label;
-        }).join("\\n")
+        }).join("\n")
       : "Tidak diketahui";
     const aliases = char.alternatives && char.alternatives.length
       ? char.alternatives.slice(0, 5).join(", ")
       : "Tidak diketahui";
     const about = value(char.about).slice(0, 1100);
-    return "💖 *DAFZZ BOT — WAIFU PROFILE*\\n" +
-      "╭┈┈⬡ *IDENTITAS KARAKTER*\\n" +
-      "┃ ✧ *Nama:* " + value(char.name) + "\\n" +
-      "┃ ✧ *Nama Jepang:* " + value(char.nameJapanese) + "\\n" +
-      "┃ ✧ *Nama lain:* " + aliases + "\\n" +
-      "┃ ✧ *Gender:* " + value(char.gender) + "\\n" +
-      "┃ ✧ *Umur:* " + value(char.age) + "\\n" +
-      "┃ ✧ *Ulang tahun:* " + value(char.birthday) + "\\n" +
-      "┃ ✧ *Golongan darah:* " + value(char.bloodType) + "\\n" +
-      "┃ ✧ *Favorit AniList:* " + (Number(char.favorites) || 0).toLocaleString("id-ID") + "\\n" +
-      "╰┈┈⬡\\n\\n" +
-      "╭┈┈⬡ *ANIME / KEMUNCULAN*\\n" + anime + "\\n╰┈┈⬡\\n\\n" +
-      "╭┈┈⬡ *DESKRIPSI & FAKTA*\\n" + about + "\\n╰┈┈⬡\\n\\n" +
+    return "💖 *DAFZZ BOT — WAIFU PROFILE*\n" +
+      "╭┈┈⬡ *IDENTITAS KARAKTER*\n" +
+      "┃ ✧ *Nama:* " + value(char.name) + "\n" +
+      "┃ ✧ *Nama Jepang:* " + value(char.nameJapanese) + "\n" +
+      "┃ ✧ *Nama lain:* " + aliases + "\n" +
+      "┃ ✧ *Gender:* " + value(char.gender) + "\n" +
+      "┃ ✧ *Umur:* " + value(char.age) + "\n" +
+      "┃ ✧ *Ulang tahun:* " + value(char.birthday) + "\n" +
+      "┃ ✧ *Golongan darah:* " + value(char.bloodType) + "\n" +
+      "┃ ✧ *Favorit AniList:* " + (Number(char.favorites) || 0).toLocaleString("id-ID") + "\n" +
+      "╰┈┈⬡\n\n" +
+      "╭┈┈⬡ *ANIME / KEMUNCULAN*\n" + anime + "\n╰┈┈⬡\n\n" +
+      "╭┈┈⬡ *DESKRIPSI & FAKTA*\n" + about + "\n╰┈┈⬡\n\n" +
       "Sumber profil: " + value(char.url);
   }
 
   async function handler(m, { sock }) {
     const query = String(m.text || "").trim();
     if (!query) {
-      return m.reply("╭┈┈⬡ *CARA PAKAI*\\n" +
-        "┃ .waifu <nama karakter>\\n" +
-        "┃ Contoh: .waifu Sumire Kakei\\n" +
-        "╰┈┈⬡\\nCari profil karakter perempuan lengkap dari AniList.");
+      return m.reply("╭┈┈⬡ *CARA PAKAI*\n" +
+        "┃ .waifu <nama karakter>\n" +
+        "┃ Contoh: .waifu Sumire Kakei\n" +
+        "╰┈┈⬡\nCari profil karakter perempuan lengkap dari AniList.");
     }
     await m.react("⏳").catch(() => null);
     try {
