@@ -170,6 +170,81 @@ function fallbackError(error) {
   return !!error && ['NOT_FOUND', 'UPSTREAM', 'UPSTREAM_FORMAT', 'NOT_LIVE', 'NETWORK', 'TIMEOUT'].includes(error.code);
 }
 
+function candidateSlug(item) {
+  if (!item || typeof item !== 'object') return null;
+  if (item.slug) {
+    try { return normalizeSlug(item.slug); } catch {}
+  }
+  if (item.url) {
+    try {
+      const parts = new URL(item.url).pathname.split('/').filter(Boolean);
+      const slug = parts[0] === 'anime' ? parts[1] : parts[0];
+      if (slug) return normalizeSlug(slug.replace(/-episode-\\d+$/i, ''));
+    } catch {}
+  }
+  return null;
+}
+
+function chooseSearchResult(items, query) {
+  const key = String(query || '').trim().toLowerCase();
+  const rows = (Array.isArray(items) ? items : []).filter(isSafeAnime)
+    .map(item => ({ item, slug: candidateSlug(item) }))
+    .filter(row => row.slug);
+  if (!rows.length) return null;
+  const score = (item, slug) => {
+    const title = String(item.title || item.name || '').toLowerCase();
+    if (title === key) return 0;
+    if (slug.toLowerCase() === key) return 1;
+    if (title.includes(key)) return 2;
+    if (slug.toLowerCase().includes(key)) return 3;
+    return 4;
+  };
+  return rows.sort((x, y) => score(x.item, x.slug) - score(y.item, y.slug))[0];
+}
+
+function hasResolvedData(method, result) {
+  if (method === 'episodes') {
+    if (Array.isArray(result)) return result.length > 0;
+    return !!(result && Array.isArray(result.episodes) && result.episodes.length);
+  }
+  return !!result;
+}
+
+async function callWithSlugResolution(engine, query, method, extraArgs) {
+  const value = String(query || '').trim();
+  const args = Array.isArray(extraArgs) ? extraArgs : [];
+  let lastError = null;
+  try {
+    const direct = await engine[method](normalizeSlug(value), ...args);
+    if (hasResolvedData(method, direct)) return direct;
+    lastError = Object.assign(new Error('Data anime tidak ditemukan.'), { code: 'NOT_FOUND' });
+  } catch (error) {
+    if (!fallbackError(error)) throw error;
+    lastError = error;
+  }
+
+  const selected = chooseSearchResult(await engine.search(value), value);
+  if (!selected) throw lastError || Object.assign(new Error('Anime tidak ditemukan.'), { code: 'NOT_FOUND' });
+  const result = await engine[method](selected.slug, ...args);
+  if (!hasResolvedData(method, result)) {
+    throw Object.assign(new Error('Data anime atau episode tidak ditemukan.'), { code: 'NOT_FOUND' });
+  }
+  return result;
+}
+
+async function callAcrossAnimeSources(query, method, extraArgs) {
+  let lastError = null;
+  for (const engine of [nonton, play]) {
+    try {
+      return await callWithSlugResolution(engine, query, method, extraArgs);
+    } catch (error) {
+      if (!fallbackError(error)) throw error;
+      lastError = error;
+    }
+  }
+  throw lastError || Object.assign(new Error('Anime tidak ditemukan.'), { code: 'NOT_FOUND' });
+}
+
 function dayCode(value) {
   const map = {
     senin: 'mon', sen: 'mon', monday: 'mon',
@@ -322,40 +397,28 @@ async function handler(m, ctx) {
       }
 
       case 'animedetail': {
-        if (!input) return m.reply('Masukkan slug anime.\nContoh: .animedetail frieren');
-        const slug = normalizeSlug(input);
-        let result;
-        try { result = await nonton.detail(slug); }
-        catch (error) {
-          if (!fallbackError(error)) throw error;
-          result = await play.detail(slug);
-        }
+        if (!input) return m.reply('Masukkan judul atau slug anime.\\nContoh: .animedetail Frieren');
+        const result = await callAcrossAnimeSources(input, 'detail');
         return m.reply(formatDetail(result));
       }
 
       case 'animeeps': {
-        if (!input) return m.reply('Masukkan slug anime.\nContoh: .animeeps frieren');
-        const slug = normalizeSlug(input);
-        let result;
-        try { result = await nonton.episodes(slug); }
-        catch (error) {
-          if (!fallbackError(error)) throw error;
-          result = await play.episodes(slug);
-        }
+        if (!input) return m.reply('Masukkan judul atau slug anime.\\nContoh: .animeeps Frieren');
+        const result = await callAcrossAnimeSources(input, 'episodes');
         return m.reply(formatEpisodes(result));
       }
 
       case 'animedl': {
-        if (!input) return m.reply('Masukkan slug dan nomor episode.\nContoh: .animedl blue-lock | 1');
+        if (!input) return m.reply('Masukkan judul/slug dan nomor episode.\\nContoh: .animedl Frieren | 1');
         const target = parseSlugEpisode(input);
-        const result = await nonton.stream(target.slug, target.episode);
+        const result = await callWithSlugResolution(nonton, target.slug, 'stream', [target.episode]);
         return m.reply(formatNontonStream(result));
       }
 
       case 'animeplaydl': {
-        if (!input) return m.reply('Masukkan slug dan nomor episode.\nContoh: .animeplaydl frieren | 1');
+        if (!input) return m.reply('Masukkan judul/slug dan nomor episode.\\nContoh: .animeplaydl Frieren | 1');
         const target = parseSlugEpisode(input);
-        const result = await play.stream(target.slug, target.episode);
+        const result = await callWithSlugResolution(play, target.slug, 'stream', [target.episode]);
         return m.reply(formatPlayStream(result));
       }
 
