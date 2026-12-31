@@ -70,32 +70,16 @@ module.exports = __vx.plugin("anime/autoanimewinbu", __meta, async function () {
               startAutoCheck(sock, interval)
               saveState({ ...state, enabled: true })
   
-              return sock.sendMessage(m.chat, {
-                  text: `✓ *ᴀᴜᴛᴏ ᴀɴɪᴍᴇ sᴛᴀʀᴛᴇᴅ*\n\n` +
-                      `> [WA] Grup target: *${groups.length}*\n` +
-                      `> [waktu] Interval: *${interval} menit*\n` +
-                      `> [film] Filter: *Pixeldrain 720p+*\n` +
-                      `> [waktu] Max age: *24 jam*\n\n` +
-                      `Pengecekan pertama dimulai...`,
-                  interactiveButtons: [
-                      {
-                          name: 'quick_reply',
-                          buttonParamsJson: JSON.stringify({
-                              display_text: '[grafik] Status',
-                              id: `${m.prefix}autoanimewinbu status`
-                          })
-                      },
-                      {
-                          name: 'quick_reply',
-                          buttonParamsJson: JSON.stringify({
-                              display_text: '[stop] Stop',
-                              id: `${m.prefix}autoanimewinbu stop`
-                          })
-                      }
-                  ]
-              }, { quoted: m })
+              return m.reply(
+                  `✓ *ᴀᴜᴛᴏ ᴀɴɪᴍᴇ ᴀᴋᴛɪꜰ*\\n\\n` +
+                  `> Grup target: *\${groups.length}*\\n` +
+                  `> Interval: *\${interval} menit*\\n` +
+                  `> Filter: *Pixeldrain 720p+*\\n` +
+                  `> Batas usia episode: *24 jam*\\n\\n` +
+                  `Pengecekan pertama dimulai. Gunakan \`.aaw status\` untuk melihat status.`
+              )
           }
-  
+
           case 'stop': {
               stopAutoCheck()
               saveState({ ...state, enabled: false })
@@ -224,36 +208,21 @@ module.exports = __vx.plugin("anime/autoanimewinbu", __meta, async function () {
   
           default: {
               const running = isRunning()
-              return sock.sendMessage(m.chat, {
-                  text: `[video] *ᴀᴜᴛᴏ ᴀɴɪᴍᴇ ᴡɪɴʙᴜ*\n\n` +
-                      `> Status: *${running ? '[hijau] ON' : '[merah] OFF'}*\n\n` +
-                      `*ᴄᴏᴍᴍᴀɴᴅs:*\n` +
-                      `> \`${m.prefix}aaw start\` — Mulai auto-check\n` +
-                      `> \`${m.prefix}aaw stop\` — Hentikan\n` +
-                      `> \`${m.prefix}aaw status\` — Lihat status\n` +
-                      `> \`${m.prefix}aaw cek\` — Manual check sekarang\n` +
-                      `> \`${m.prefix}aaw list\` — Daftar anime terbaru\n` +
-                      `> \`${m.prefix}aaw addgrup\` — Tambah grup target\n` +
-                      `> \`${m.prefix}aaw delgrup\` — Hapus grup target\n` +
-                      `> \`${m.prefix}aaw interval 10\` — Ubah interval\n` +
-                      `> \`${m.prefix}aaw reset\` — Reset riwayat terkirim`,
-                  interactiveButtons: [
-                      {
-                          name: 'quick_reply',
-                          buttonParamsJson: JSON.stringify({
-                              display_text: running ? '[stop] Stop' : '|> Start',
-                              id: `${m.prefix}autoanimewinbu ${running ? 'stop' : 'start'}`
-                          })
-                      },
-                      {
-                          name: 'quick_reply',
-                          buttonParamsJson: JSON.stringify({
-                              display_text: '[grafik] Status',
-                              id: `${m.prefix}autoanimewinbu status`
-                          })
-                      }
-                  ]
-              }, { quoted: m })
+              return m.reply(
+                  `*ᴀᴜᴛᴏ ᴀɴɪᴍᴇ ᴡɪɴʙᴜ*\\n\\n` +
+                  `> Status: *\${running ? 'ON' : 'OFF'}*\\n\\n` +
+                  `*ᴄᴏᴍᴍᴀɴᴅs:*\\n` +
+                  `> \`.aaw start\` — Mulai auto-check\\n` +
+                  `> \`.aaw stop\` — Hentikan\\n` +
+                  `> \`.aaw status\` — Lihat status\\n` +
+                  `> \`.aaw cek\` — Cek manual\\n` +
+                  `> \`.aaw list\` — Daftar anime terbaru\\n` +
+                  `> \`.aaw addgrup\` — Tambah grup tempat command dijalankan\\n` +
+                  `> \`.aaw addgrup ID_GRUP@g.us\` — Tambah grup berdasarkan ID\\n` +
+                  `> \`.aaw delgrup\` — Hapus grup tempat command dijalankan\\n` +
+                  `> \`.aaw interval 10\` — Ubah interval\\n` +
+                  `> \`.aaw reset\` — Reset riwayat terkirim`
+              )
           }
       }
   }
