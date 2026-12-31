@@ -409,7 +409,7 @@ async function getAnimeSeason(seasonName, year, limit) {
 
 
 function normalizeCharacterName(value) {
-  return clean(value).normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  return clean(value).normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
 }
 
 async function getPreferredCharacterImage(character, query) {
@@ -436,7 +436,7 @@ async function getPreferredCharacterImage(character, query) {
     const pictures = await jikanRequest("/characters/" + matches[0].mal_id + "/pictures", {});
     const gallery = (pictures.data || [])
       .map((picture) => clean(picture && picture.large_image_url, clean(picture && picture.image_url)))
-      .filter((url) => /^https?:\\/\\//i.test(url));
+      .filter((url) => url.startsWith("https://") || url.startsWith("http://"));
     if (gallery.length) return gallery[0];
 
     const images = matches[0].images || {};
