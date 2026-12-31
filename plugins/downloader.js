@@ -84,31 +84,62 @@ function parseSaveTT(html) {
 
 async function tikwm(url) {
   const safeUrl = normalizeTikTokUrl(url)
-  const { csrf, cookie } = await getSaveTTSession()
-  const response = await axios.post(
-    SAVETT_URL,
-    `csrf_token=${encodeURIComponent(csrf)}&url=${encodeURIComponent(safeUrl)}`,
-    {
-      timeout: 45000,
-      headers: { ...SAVETT_HEADERS, Cookie: cookie },
-      maxRedirects: 5
+  const response = await axios.get('https://api.ttget.com/free/tiktok', {
+    params: { url: safeUrl },
+    timeout: 45000,
+    headers: {
+      Accept: 'application/json',
+      'User-Agent': SAVETT_HEADERS['User-Agent']
     }
-  )
-  const parsed = parseSaveTT(typeof response.data === 'string' ? response.data : '')
-  if (!parsed.videos.length && !parsed.images.length && !parsed.audio.length) {
-    throw new Error('SaveTT tidak mengembalikan media. Struktur halaman atau layanan mungkin berubah.')
+  })
+
+  const payload = response.data
+  if (!payload || typeof payload !== 'object') {
+    throw new Error('TTGet mengirim respons yang tidak valid.')
   }
+  if (payload.code === -1) {
+    const error = new Error('Kuota gratis TTGet hari ini sudah habis (5 permintaan per IP per hari).')
+    error.code = 'TTGET_QUOTA'
+    throw error
+  }
+
+  const data = payload.data && typeof payload.data === 'object' ? payload.data : payload
+  const pick = (...values) => values.find(value => typeof value === 'string' && /^https:\/\//i.test(value))
+  const pickList = (...values) => {
+    for (const value of values) {
+      if (!Array.isArray(value)) continue
+      const urls = value.map(item => typeof item === 'string' ? item : item?.url || item?.src).filter(item => typeof item === 'string' && /^https:\/\//i.test(item))
+      if (urls.length) return urls
+    }
+    return []
+  }
+
+  const images = pickList(data.images, data.image_urls, data.photo_urls, data.photos, data.slides, data.image_list)
+  const video = pick(data.video_link_nwm, data.video_url, data.video, data.play, data.hdplay)
+  const music = pick(data.music_url, data.audio_url, data.music, data.audio)
+  const authorData = data.author && typeof data.author === 'object' ? data.author : {}
+  const authorName = authorData.nickname || authorData.name || authorData.unique_id || data.author_name || data.author_unique_id || '-'
+  const title = data.title || data.desc || data.caption || data.description || authorName
+
+  if (!video && !images.length && !music) {
+    const message = payload.message || data.message || 'TTGet tidak mengembalikan tautan media yang dikenali.'
+    throw new Error(String(message).slice(0, 220))
+  }
+
   return {
-    title: parsed.username,
-    author: { nickname: parsed.username, unique_id: parsed.username.replace(/^@/, '') },
-    duration: parsed.duration,
-    digg_count: 0,
-    comment_count: 0,
-    play: parsed.videos[0] || null,
-    hdplay: parsed.videos[0] || null,
-    images: parsed.images,
-    music: parsed.audio[0] || null,
-    music_info: { title: parsed.username || 'tiktok' }
+    title,
+    author: {
+      nickname: authorData.nickname || authorData.name || authorName,
+      unique_id: authorData.unique_id || authorData.username || data.author_unique_id || authorName
+    },
+    duration: data.duration || 0,
+    digg_count: data.digg_count || data.like_count || data.likes || 0,
+    comment_count: data.comment_count || data.comments || 0,
+    play: video,
+    hdplay: pick(data.video_link_nwm, data.video_hd_link_nwm, data.video_hd_url, video),
+    images,
+    music,
+    music_info: { title: data.music_title || data.music_name || title || 'tiktok' }
   }
 }
 
