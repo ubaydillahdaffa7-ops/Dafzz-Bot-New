@@ -408,6 +408,46 @@ async function getAnimeSeason(seasonName, year, limit) {
 }
 
 
+function normalizeCharacterName(value) {
+  return clean(value).normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+
+async function getPreferredCharacterImage(character, query) {
+  const anilistImage = clean(character.image && character.image.large);
+  const names = [
+    clean(character.name && character.name.full),
+    clean(character.name && character.name.native),
+    ...(Array.isArray(character.name && character.name.alternative) ? character.name.alternative : []),
+    clean(query)
+  ].map(normalizeCharacterName).filter(Boolean);
+  try {
+    const result = await jikanRequest("/characters", {
+      q: clean(character.name && character.name.full, query),
+      limit: 10,
+      order_by: "favorites",
+      sort: "desc"
+    });
+    const matches = (result.data || []).filter((entry) => {
+      const candidate = normalizeCharacterName(entry && entry.name);
+      return candidate && names.includes(candidate);
+    });
+    if (!matches.length) return anilistImage;
+
+    const pictures = await jikanRequest("/characters/" + matches[0].mal_id + "/pictures", {});
+    const gallery = (pictures.data || [])
+      .map((picture) => clean(picture && picture.large_image_url, clean(picture && picture.image_url)))
+      .filter((url) => /^https?:\\/\\//i.test(url));
+    if (gallery.length) return gallery[0];
+
+    const images = matches[0].images || {};
+    const jikanImage = clean(images.webp && images.webp.image_url, clean(images.jpg && images.jpg.image_url));
+    return jikanImage || anilistImage;
+  } catch (error) {
+    console.warn("[ANIME-API] Character image fallback unavailable:", error.message);
+    return anilistImage;
+  }
+}
+
 async function searchCharacter(query, expectedGender) {
   const term = clean(query);
   if (!term) return null;
@@ -431,7 +471,7 @@ async function searchCharacter(query, expectedGender) {
       name: clean(item.name && item.name.full, "Tidak diketahui"),
       nameJapanese: clean(item.name && item.name.native, "Tidak diketahui"),
       alternatives: Array.isArray(item.name && item.name.alternative) ? item.name.alternative.filter(Boolean) : [],
-      image: clean(item.image && item.image.large),
+      image: await getPreferredCharacterImage(item, term),
       gender: gender || "Tidak diketahui",
       age: clean(item.age, "Tidak diketahui"),
       birthday,
