@@ -179,7 +179,7 @@ function candidateSlug(item) {
     try {
       const parts = new URL(item.url).pathname.split('/').filter(Boolean);
       const slug = parts[0] === 'anime' ? parts[1] : parts[0];
-      if (slug) return normalizeSlug(slug.replace(/-episode-\\d+$/i, ''));
+      if (slug) return normalizeSlug(slug.replace(/-episode-\d+$/i, ''));
     } catch {}
   }
   return null;
@@ -204,11 +204,24 @@ function chooseSearchResult(items, query) {
 }
 
 function hasResolvedData(method, result) {
+  if (!result || typeof result !== 'object') return false;
   if (method === 'episodes') {
     if (Array.isArray(result)) return result.length > 0;
-    return !!(result && Array.isArray(result.episodes) && result.episodes.length);
+    return Array.isArray(result.episodes) && result.episodes.length > 0;
   }
-  return !!result;
+  if (method === 'detail') {
+    const title = String(result.title || '').trim().toLowerCase();
+    const slug = String(result.slug || '').trim().toLowerCase();
+    return Number(result.episodeCount) > 0 ||
+      (Array.isArray(result.episodes) && result.episodes.length > 0) ||
+      (Array.isArray(result.genres) && result.genres.length > 0) ||
+      (String(result.synopsis || '').trim().length > 30) ||
+      (!!title && !!slug && title !== slug);
+  }
+  if (method === 'stream') {
+    return ['servers', 'embeds', 'downloads'].some(key => Array.isArray(result[key]) && result[key].length > 0);
+  }
+  return true;
 }
 
 async function callWithSlugResolution(engine, query, method, extraArgs) {
