@@ -320,10 +320,13 @@ async function startBot() {
       log.warn(`Koneksi tertutup: ${reason}`)
 
       if (code === DisconnectReason.loggedOut) {
-        log.warn('Session dihapus karena logout. Pairing ulang diperlukan.')
-        wipeSession(config.sessionDir)
+        // Baileys 7.2+ maps stream:error 516 to loggedOut.
+        // Preserve local credentials: this may be a server-side pairing rejection,
+        // not an explicit user logout. Do not retry with the same rejected creds.
+        log.err('WhatsApp menandai koneksi sebagai loggedOut (401/516). Session lokal dipertahankan; pairing otomatis dihentikan agar kredensial tidak terhapus.', '')
+        saveDB(true)
         destroySocket(s)
-        return scheduleReconnect(2000)
+        return
       }
       if (code === DisconnectReason.connectionReplaced) {
         log.err('Session dibuka di tempat lain. Bot dihentikan agar tidak saling tabrak.', '')
