@@ -276,7 +276,6 @@ async function startBot() {
       log.err('Gagal meminta pairing code', e)
     }
   }
-  if (!registered) setTimeout(requestPairing, 8000).unref()
 
   // ── Events ──────────────────────────────────────────────
   s.ev.on('creds.update', saveCreds)
