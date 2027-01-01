@@ -259,6 +259,11 @@ async function startBot() {
   }
   // ── Pairing code ────────────────────────────────────────
   let pairingRequested = false
+  let connectWatchdog = null
+  const clearConnectWatchdog = () => {
+    if (connectWatchdog) clearTimeout(connectWatchdog)
+    connectWatchdog = null
+  }
   const requestPairing = async () => {
     if (pairingRequested || myGen !== generation || s.authState.creds.registered) return
     pairingRequested = true
@@ -281,9 +286,23 @@ async function startBot() {
     const { connection, lastDisconnect, qr } = update
 
     if (qr && !s.authState.creds.registered) await requestPairing()
-    if (connection === 'connecting') log.sys('conn', 'Menghubungkan ke WhatsApp...')
+    if (connection === 'connecting') {
+      log.sys('conn', 'Menghubungkan ke WhatsApp...')
+      if (!connectWatchdog) {
+        connectWatchdog = setTimeout(() => {
+          if (myGen !== generation || sock !== s) return
+          log.warn('Koneksi WhatsApp macet lebih dari 75 detik; socket di-reset tanpa menghapus session.')
+          clearConnectWatchdog()
+          sock = null
+          destroySocket(s)
+          scheduleReconnect(2000)
+        }, 75000)
+        connectWatchdog.unref?.()
+      }
+    }
 
     if (connection === 'open') {
+      clearConnectWatchdog()
       attempts = 0
       badSessionCount = 0
       const name = s.user?.name || config.botName
@@ -296,6 +315,7 @@ async function startBot() {
     }
 
     if (connection === 'close') {
+      clearConnectWatchdog()
       const code = lastDisconnect?.error?.output?.statusCode
       const reason = DISCONNECT_TEXT[code] || `Terputus (${code ?? 'unknown'})`
       log.warn(`Koneksi tertutup: ${reason}`)
