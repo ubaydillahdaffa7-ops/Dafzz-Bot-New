@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d18"><title>DAFZZ • HTML Game Center</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:22px 14px 40px;background:#080d18;color:#eef3ff;font:15px Arial,sans-serif}
+main{max-width:760px;margin:auto}.hero,.card{border:1px solid #26334e;background:linear-gradient(145deg,#17233a,#0e1526);border-radius:18px}
+.hero{padding:22px;margin-bottom:16px}.tag{color:#8ab8ff;font-size:11px;font-weight:bold;letter-spacing:2px}h1{font-size:26px;margin:9px 0}p{color:#aab8d0;line-height:1.55}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.card{padding:15px;display:flex;flex-direction:column;gap:7px}.card strong{font-size:16px}.card small{color:#9cacc8;line-height:1.4}
+a.btn{display:inline-block;margin-top:6px;padding:11px 13px;border-radius:10px;background:#284b7d;color:#fff;text-decoration:none;font-weight:bold;text-align:center}
+a.play{background:#26745f}.section{margin:22px 0 10px;font-size:17px}.foot{font-size:12px;color:#8190aa;margin-top:20px}
+</style></head><body><main>
+<section class="hero"><div class="tag">DAFZZ BOT • MENU DASHBOARD</div><h1>DAFZZ MENU DASHBOARD</h1><p>Pilih game untuk membukanya. Game yang sudah di-host sebagai halaman web dapat langsung dimainkan; game lain akan membuka chat Telegram dengan command siap dikirim.</p>
+<a class="btn play" href="../dafpark/">▶ Mainkan DAF PARK — Blip's Grove</a></section>
+<h2 class="section">Game HTML</h2><section class="grid" id="games"></section>
+<h2 class="section">HTML & dashboard lainnya</h2><section class="grid" id="tools"></section>
+<p class="foot">Game yang memerlukan engine atau sesi bot tetap dijalankan melalui command DAFZZ. Halaman ini tidak mengubah mekanisme WhatsApp.</p>
+</main><script>
+const bot='DafzzPersonalBot';
+const games=[
+['Flappy Bird','Terbang melewati pipa','flappybird','🐦'],
+['Catur','Permainan strategi klasik','catur','♟️'],
+['XOZO','Tic Tac Toe melawan robot','xozo','⭕'],
+['Dino Run','Endless runner','dinogame','🦖'],
+['PINZO','Piano dengan tujuh tuts','pinzo','🎹'],
+['KJZO','Chase runner','kjzo','🏃'],
+['PIXZO','Pixel maze','pixzo','🧩'],
+['GALAGA','Arcade space shooter','galaga','✈️'],
+['ZONIC V2','Speed adventure versi 2','zonicv2','⚡'],
+['2048','Gabungkan angka sampai 2048','2048','🔢'],
+['Guitar Hero','Tap not ikuti irama','guitarhero','🎸'],
+['DAF PARK','Arena ayam • Solo & Multiplayer Room','dafpark','🐤','../dafpark/']
+];
+const tools=[
+['Dashboard Menu HTML','Buka dashboard menu','.menudash','🧭'],
+['HTML Game Launcher','Daftar game HTML','.gamehtml','🎮'],
+['Kalkulator HTML','Kalkulator berbasis HTML','.calchtml','🧮'],
+['Piano HTML','Piano interaktif','.piano','🎹'],
+['YouTube Player','Player media HTML','.ytplayer','▶️'],
+['TikTok HTML','Tampilan HTML TikTok','.tthtml','📱']
+];
+function card(item){const [name,desc,cmd,icon,url]=item;const href=url||('https://t.me/'+bot+'?text='+encodeURIComponent('.'+cmd));return '<article class="card"><strong>'+icon+' '+name+'</strong><small>'+desc+'</small><a class="btn '+(url?'play':'')+'" href="'+href+'">'+(url?'Mainkan':'Buka di Telegram')+'</a></article>'}
+document.getElementById('games').innerHTML=games.map(card).join('');
+document.getElementById('tools').innerHTML=tools.map(card).join('');
+</script></body></html>
