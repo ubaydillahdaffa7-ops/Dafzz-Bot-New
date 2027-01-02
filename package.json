@@ -70,8 +70,7 @@
     "@zapo-js/voip": "^1.4.0",
     "ws": "^8.18.0",
     "@noto-pdf-ts/core": "0.1.0-alpha.2",
-    "onnxruntime-web": "1.30.0",
-    "grammy": "^1.36.3"
+    "onnxruntime-web": "1.30.0"
   },
   "optionalDependencies": {
     "playwright": "^1.65.2",
