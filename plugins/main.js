@@ -443,7 +443,6 @@ export default [
         ['Source', config.links.source],
         ['Saluran', config.links.channel],
         ['Grup', config.links.group],
-        ['Telegram', config.links.telegram],
         ['Instagram', config.links.instagram]
       ].filter(([, url]) => url)
       return m.reply([
