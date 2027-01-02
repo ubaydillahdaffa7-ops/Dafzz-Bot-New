@@ -48,7 +48,6 @@ const config = {
   links: {
     channel: 'https://whatsapp.com/channel/0029Vb93ACfISTkOOZTWHD0Z', // tombol kanan menu
     group: '',
-    telegram: '', // belum tersedia
     instagram: '', // belum tersedia
     source: ''
   },
@@ -205,13 +204,6 @@ const config = {
     pterodactyl: { egg: env.PTERODACTYL_EGG || '15', nestid: env.PTERODACTYL_NEST_ID || '5', loc: env.PTERODACTYL_LOCATION_ID || '1', domain: env.PTERODACTYL_DOMAIN || 'https://', apikey: env.PTERODACTYL_API_KEY || '', capikey: env.PTERODACTYL_CLIENT_API_KEY || '' },
     // Cloudflare (fitur subdomain)
     cloudflare: { cloudflareZoneId: env.CLOUDFLARE_ZONE_ID || '', cloudflareApiToken: env.CLOUDFLARE_API_TOKEN || '', cloudflareDomain: env.CLOUDFLARE_DOMAIN || '' },
-    // Telegram
-    telegram: {
-      botToken: env.TELEGRAM_BOT_TOKEN || '',
-      ownerId: String(env.TELEGRAM_OWNER_ID || '9006993270'),
-      menuPhoto: 'https://pomf2.lain.la/f/ut0xqvuz.jpg',
-      menuAudio: ''
-    },
     premku: env.PREMKU_API_KEY || '',
     profit: 25,
     misc: { delayJpm: 3000 }
