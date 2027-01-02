@@ -62,6 +62,7 @@ for (const sig of ['SIGINT', 'SIGTERM']) {
 let sock = null
 let generation = 0
 let attempts = 0
+let connectionFailCount = 0
 let badSessionCount = 0
 let pairingNumber = ''
 let backgroundStarted = false
@@ -178,7 +179,19 @@ function destroySocket(s) {
   } catch {}
 }
 
+function stopWhatsAppAfterFailures(s, reason = 'Koneksi gagal') {
+  if (connectionFailCount < 3) return false
+  // Hentikan hanya socket WhatsApp; Telegram dan kredensial session tetap berjalan/tersimpan.
+  generation++
+  sock = null
+  destroySocket(s)
+  log.err(`WhatsApp dihentikan setelah 3 kali gagal menghubungkan (${reason}). Session tidak dihapus; Telegram tetap aktif.`, '')
+  saveDB(true)
+  return true
+}
+
 function scheduleReconnect(ms) {
+  if (connectionFailCount >= 3) return
   log.info(`Menyambung ulang dalam ${Math.round(ms / 1000)} detik...`)
   setTimeout(() => startBot().catch((e) => log.err('Gagal start ulang', e)), ms)
 }
@@ -291,8 +304,10 @@ async function startBot() {
       if (!connectWatchdog) {
         connectWatchdog = setTimeout(() => {
           if (myGen !== generation || sock !== s) return
-          log.warn('Koneksi WhatsApp macet lebih dari 75 detik; socket di-reset tanpa menghapus session.')
+          log.warn('Koneksi WhatsApp macet lebih dari 75 detik.')
           clearConnectWatchdog()
+          connectionFailCount++
+          if (stopWhatsAppAfterFailures(s, 'timeout 75 detik')) return
           sock = null
           destroySocket(s)
           scheduleReconnect(2000)
@@ -304,6 +319,7 @@ async function startBot() {
     if (connection === 'open') {
       clearConnectWatchdog()
       attempts = 0
+      connectionFailCount = 0
       badSessionCount = 0
       const name = s.user?.name || config.botName
       const num = String(s.user?.id || '').split(':')[0].split('@')[0]
@@ -341,6 +357,8 @@ async function startBot() {
       }
 
       destroySocket(s)
+      connectionFailCount++
+      if (stopWhatsAppAfterFailures(s, reason)) return
       if (code === DisconnectReason.restartRequired) return scheduleReconnect(500)
       attempts++
       scheduleReconnect(Math.min(30000, 2000 * 2 ** Math.min(attempts, 4)))
