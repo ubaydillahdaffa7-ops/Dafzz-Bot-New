@@ -208,7 +208,7 @@ const config = {
     // Telegram
     telegram: {
       botToken: env.TELEGRAM_BOT_TOKEN || '',
-      ownerId: env.TELEGRAM_OWNER_ID || '',
+      ownerId: String(env.TELEGRAM_OWNER_ID || '9006993270'),
       menuPhoto: 'https://pomf2.lain.la/f/ut0xqvuz.jpg',
       menuAudio: ''
     },
