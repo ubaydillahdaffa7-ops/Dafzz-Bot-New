@@ -18,6 +18,7 @@ import makeWASocket, {
 } from '@whiskeysockets/baileys'
 
 import config from './config.js'
+import { startTelegramBot } from './lib/telegram.js'
 import { deEmoji, deEmojiContent } from './lib/icons.js'
 import { styleScope, vxStyleContent } from './lib/style.js'
 import log from './lib/logger.js'
@@ -375,6 +376,7 @@ async function main() {
   await cleanTmp(config.tmpDir, 0)
 
   log.banner({ mode: getSettings().mode, commands: totalCommandCount(), baileys: baileysVersion() })
+  void startTelegramBot().catch((e) => log.err('Telegram gagal start', e))
   await startBot()
 }
 
