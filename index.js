@@ -18,7 +18,6 @@ import makeWASocket, {
 } from '@whiskeysockets/baileys'
 
 import config from './config.js'
-import { startTelegramBot } from './lib/telegram.js'
 import { deEmoji, deEmojiContent } from './lib/icons.js'
 import { styleScope, vxStyleContent } from './lib/style.js'
 import log from './lib/logger.js'
@@ -181,11 +180,11 @@ function destroySocket(s) {
 
 function stopWhatsAppAfterFailures(s, reason = 'Koneksi gagal') {
   if (connectionFailCount < 3) return false
-  // Hentikan hanya socket WhatsApp; Telegram dan kredensial session tetap berjalan/tersimpan.
+  // Hentikan hanya socket WhatsApp; kredensial session tetap berjalan/tersimpan.
   generation++
   sock = null
   destroySocket(s)
-  log.err(`WhatsApp dihentikan setelah 3 kali gagal menghubungkan (${reason}). Session tidak dihapus; Telegram tetap aktif.`, '')
+  log.err(`WhatsApp dihentikan setelah 3 kali gagal menghubungkan (${reason}). Session tidak dihapus.`, '')
   saveDB(true)
   return true
 }
@@ -394,7 +393,6 @@ async function main() {
   await cleanTmp(config.tmpDir, 0)
 
   log.banner({ mode: getSettings().mode, commands: totalCommandCount(), baileys: baileysVersion() })
-  void startTelegramBot().catch((e) => log.err('Telegram gagal start', e))
   await startBot()
 }
 
